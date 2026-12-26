@@ -1,0 +1,312 @@
+# Tiệm Cầm Đồ Tà Vật: bản mô tả game
+
+Bản 1.0, đã duyệt ngày 26/12/2026, gồm cả lựa chọn Three.js (cách A, mục 13).
+
+## 0. Nguồn tư liệu và độ tin cậy
+
+Trang truyện chặn truy cập tự động, nên bản này chỉ dựa trên phần đã đọc được. Mỗi thông tin thuộc một trong ba mức:
+
+| Ký hiệu | Nghĩa |
+|---|---|
+| **[T]** | Có trong truyện: nội dung chương 1, phần giới thiệu, hoặc tên chương 1–400 |
+| **[B]** | Do bạn cung cấp trong yêu cầu |
+| **[Đ]** | Tôi đề xuất, cần đối chiếu với truyện |
+
+Ba phần **chưa có dữ liệu gốc**, hiện dùng giá trị tạm:
+
+1. Giá bán từng tà vật và giá vật phẩm.
+2. Cách thu phục và điểm yếu cụ thể của từng tà vật.
+3. Lai lịch, năng lực và loại linh đan phù hợp của từng nhân viên.
+
+Các giá trị này nằm trong tệp dữ liệu riêng, nên khi có số liệu đúng thì chỉ sửa dữ liệu, không sửa mã.
+
+## 1. Ý tưởng cốt lõi
+
+Người chơi là Lục Phi, vừa tốt nghiệp đại học và tiếp quản tiệm cầm đồ Tà Tự Hào ở Phố Cổ Vật. Ông nội mất tích ba năm trước, để lại lời dặn: thu được ba món tà vật trong một tháng thì mới được tiếp tục làm nghề **[T]**.
+
+Mỗi màn là một vụ tà vật. Người chơi điều tra để hiểu nó là gì, chuẩn bị đúng món khắc chế, rồi đấu pháp và thu phục.
+
+**Điểm khác biệt:** hiểu đúng tà vật quan trọng hơn đánh mạnh. Đi bừa vào vẫn được, nhưng sẽ không thu phục nổi.
+
+**Mục tiêu**
+- Chơi ngay trên trình duyệt máy tính, điều khiển hoàn toàn bằng bàn phím.
+- 20 màn, mỗi màn 10–20 phút, có tà vật và cách thu phục riêng.
+- Không khí rùng rợn dân gian: sương, nến, giấy tiền, bóng lạ.
+
+**Chưa làm trong bản đầu:** nhiều người chơi, điện thoại, nạp tiền, lồng tiếng, các vụ sau chương 400.
+
+**Coi là thất bại nếu:** 20 màn chỉ khác nhau cái tên; người chơi thắng mà không cần điều tra; hoặc người chơi bị kẹt vì lỡ bán món cần dùng.
+
+## 2. Vòng chơi
+
+```
+ Tiệm Tà Tự Hào ──> Bản đồ tổng ──> Vào màn: khám phá, tìm manh mối
+   ^  bán, mua, luyện hóa                      │
+   │  chăm nhân viên                           v
+   │                                  Nhận diện tà vật
+   │                                           │
+   └── nhận tà vật, tu vi, tiền <── Thu phục <── Đấu pháp
+```
+
+Một màn có 5 bước:
+
+1. **Nhận vụ.** Khách tới tiệm kể chuyện; lời kể có thể thiếu hoặc sai.
+2. **Chuẩn bị.** Chọn 3 tà vật, 3 loại vật phẩm, 3 nhân viên.
+3. **Khám phá.** Tìm ít nhất 3 trong 5 manh mối bằng Âm Nhãn, hỏi chuyện, giải đố.
+4. **Nhận diện.** Chọn hệ của tà vật trong sổ tay. Đúng thì lộ điểm yếu; sai thì tà vật nổi giận, mạnh thêm 25%, được chọn lại sau khi tìm thêm manh mối.
+5. **Đấu pháp và thu phục.** Đưa sát khí của nó xuống dưới 20%, rồi làm nghi thức riêng của màn.
+
+**Rút lui:** được phép bất cứ lúc nào. Giữ nguyên manh mối, chỉ mất vật phẩm đã dùng.
+
+**Gục ngã:** tỉnh lại ở tiệm, giữ manh mối, nhân viên đi cùng mất thêm 20 thể lực.
+
+## 3. Bản đồ tổng và điều kiện màn
+
+- Bản đồ dạng tranh cuộn cổ, mỗi vụ là một ngọn đèn lồng: xám là chưa đủ điều kiện, đỏ là đủ, vàng là đã xong.
+- **Vào được mọi màn ngay từ đầu [B].** Thiếu điều kiện vẫn khám phá được, nhưng bước thu phục thất bại và game nói rõ đang thiếu gì.
+- Mỗi màn cần đủ **cấp tu vi** và **một món mấu chốt**. Món mấu chốt luôn có hai cách kiếm: thu được từ màn khác, hoặc mua bản thay thế đắt hơn. Món cho màn 1–6 bán ở Phố Cổ Vật; món cho màn 7–20 bán ở Quỷ Thị, mở sau màn 6.
+
+## 4. Hai mươi màn
+
+Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tên chương **[T]**; ranh giới từng vụ là suy đoán từ tên chương. Hệ, cấp và cách thu phục là **[Đ]**.
+
+| # | Vụ (chương) | Dấu vết trong truyện | Bối cảnh | Hệ | Cấp | Cách thu phục và món mấu chốt |
+|---|---|---|---|---|---|---|
+| 1 | Dây chuyền xương người (1–7) | Tạ Dao có hơn mười cái bóng; người kiễng chân là quỷ nhập | Tiệm, nhà Tạ Dao | Oán hồn | 1 | Tách từng cái bóng bằng đèn, rồi rắc gạo nếp. Màn hướng dẫn |
+| 2 | Tiền ngậm miệng người chết (8–17) | Ngạ Quỷ Sát, Thực Nhục Thôn, đồng tiền dò đường, âm trạch | Làng hoang, mộ cổ | Sát | 1 | Bày mâm cúng dụ ngạ quỷ, trả oán trăm năm. Cần mâm cúng |
+| 3 | Bão Tài Phật Mẫu (18–28) | Thảm án phố đồ cổ, lấy mạng đổi tài vận, gà khắc trùng | Phố Cổ Vật ban đêm | Trùng cổ | 2 | Thả gà trống phá đàn trùng, đánh vào tượng. Cần Chân Dương Tiên |
+| 4 | Tử Mẫu Xà Thuế (29–33) | Rắn con báo thù, bí mật Tô công tử | Biệt thự | Yêu | 3 | Trả xác lột con về với mẹ, không giết. Cần hùng hoàng |
+| 5 | Âm bài chuyển vận (37–52) | Nữ streamer, trang điểm người chết, đoạt xá, kẻ nuôi quỷ | Chung cư, phòng livestream | Oán hồn | 4 | Gọi đúng hồn chủ xác trước khi hết hương. Cần Âm Trầm Mộc |
+| 6 | Quỷ Thị (53–56) | Tiểu quỷ da xanh | Chợ ma | Oán hồn | 5 | Rượt đuổi giữa chợ, dồn vào vòng Ngũ Đế Tiền. Mở cửa hàng Quỷ Thị |
+| 7 | Đao của đao phủ (57–64) | Người chết tới cầm đồ, giờ hành hình, huyết mạch áp chế | Pháp trường cổ | Khí linh | 6 | Đỡ ba nhát đúng giờ hành hình rồi tra đao vào vỏ. Cần Ngũ Đế Tiền |
+| 8 | Tân nương trong tranh (65–79) | Tranh rỉ máu, bùa mất tác dụng, nến trắng dẫn hồn | Nhà đấu giá, thế giới trong tranh | Oán hồn | 7 | Bùa vô hiệu; dẫn nàng qua lễ cưới âm. Cần nến trắng |
+| 9 | Nữ nhân buộc chỉ ở cổ (80–89) | Đôi đũa giữ phú quý, đầu lìa thân, thi hương | Dinh thự cũ | Thi | 8 | Giữ đầu và thân cách xa nhau tới sáng. Cần Tà Đao |
+| 10 | Cọc đánh hồn (91–101) | Công trường, ba đinh khóa hồn, búp bê đất, đồng nam đồng nữ | Công trường | Khí linh | 9 | Nhổ ba đinh đúng thứ tự khi bị búp bê đất săn. Cần gỗ táo sét đánh |
+| 11 | Lươn vọng nguyệt và cóc vàng (106–111) | Anh linh quấn thân, quái vật trong rừng | Rừng đêm trăng | Yêu | 10 | Chỉ hiện hình khi trăng ló; điều khiển ánh trăng bằng gương. Cần gương đồng |
+| 12 | Tam Vị Trà Lâu (112–121) | Cho cá ăn vật sống, thuật biến người thành súc vật, lươn mặt người | Trà lâu, hầm nước | Thủy túy | 11 | Tháo cạn từng bể, tránh mê hồn hương. Cần khăn tẩm giấm |
+| 13 | Quỷ lâu đại học (125–134) | Tin nhắn người chết, hai ngắn một dài, đừng mở cửa | Ký túc xá | Oán hồn | 12 | Phân biệt tiếng gõ cửa người và quỷ, xóa niệm linh. Cần điện thoại nhiễm âm |
+| 14 | Quỷ da người (135–141) | Dao lột da, giả thành thật | Phim trường | Thi | 13 | Tìm kẻ giả trong nhóm người sống nhờ bóng và hơi thở. Cần dao lột da |
+| 15 | Âm khuyển (145–157) | Lời nguyền kẻ buôn chó, chó mắt đỏ, phù văn trong Hắc Tán | Làng quê, trường đấu chó | Yêu | 14 | Phá lồng, phóng sinh đàn chó để tan oán. Cần Hắc Tán |
+| 16 | Tòa nhà nhảy lầu (158–170) | Tóc dài, bóng quỷ trong máy ảnh, quỷ che mắt | Cao ốc bỏ hoang | Sát | 15 | Hành lang lặp vô tận; chỉ thấy lối thật qua máy ảnh. Cần máy ảnh |
+| 17 | Mộ quỷ cờ bạc (175–182) | Sao chổi, quỷ vỗ vai, Côn Luân Thai | Loạn táng cương | Khí linh | 16 | Đánh bạc với quỷ, bắt quả tang nó gian lận. Cần ngọc Tỳ Hưu |
+| 18 | Hồ người chết (183–194) | Bé gái váy đỏ, mặt dưới nước, cóc thành tinh, ngư yêu, đá cầu mưa | Hồ câu | Thủy túy | 17 | Trận trùm trên thuyền giữa bão. Cần bùa lôi |
+| 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Lạy ngược để phá thần uy, rồi hạ cương thi giữ miếu. Cần gỗ táo sét đánh |
+| 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Lạc Long Địa, linh đường | Sát | 20 | Trùm ba giai đoạn: kiệu đỏ, quan tài trắng, oán niệm hợp thể. Cần nến trắng và 4 nhân viên |
+
+**Dành cho bản mở rộng:** Tỏa Hồn Mộ (299–303), Bát Long Sơn (314–332), Quỷ Văn Thân (335–343), hạn hán và giếng cổ (346–358).
+
+Nội dung và lời thoại viết lại bằng lời của game, không chép nguyên văn truyện.
+
+## 5. Tu vi và chỉ số [Đ]
+
+| Chỉ số | Cấp 1 | Mỗi cấp |
+|---|---|---|
+| Dương khí (máu) | 100 | +10 |
+| Pháp lực (năng lượng) | 100 | +12 |
+| Tâm trí (chống ảo giác) | 50 | +5 |
+
+- Mỗi cấp cần 100 điểm tu vi. Xong một màn lần đầu được 100 điểm, nên đi đúng thứ tự thì luôn vừa đủ cấp.
+- Muốn đi trước thứ tự thì phải dùng linh đan hoặc luyện hóa tà vật để tăng tu vi.
+- Tâm trí thấp thì hình ảnh méo, xuất hiện bóng giả và tiếng gọi sau lưng. Quay đầu lại sẽ mất thêm tâm trí.
+- Pháp lực hồi 1 điểm mỗi giây khi khám phá, **không tự hồi khi đấu pháp**. Trong trận chỉ hồi bằng linh đan.
+
+## 6. Túi tà vật
+
+Mỗi tà vật thu về có ba lựa chọn. Món đang giữ có thể bán hoặc luyện hóa bất cứ lúc nào ở tiệm:
+
+| Lựa chọn | Được | Mất |
+|---|---|---|
+| **Giữ** | Kỹ năng chiến đấu riêng, tăng cấp khi dùng nhiều | Tốn pháp lực mỗi lần dùng |
+| **Bán** | Tiền | Kỹ năng |
+| **Luyện hóa** | Tu vi vĩnh viễn (30–80 điểm) | Tà vật biến mất |
+
+- Mang tối đa 3 món vào màn; túi ở tiệm không giới hạn.
+- Dùng tà vật quá tay sẽ tăng **phản phệ**. Đầy 100% thì nó tấn công chính chủ trong 5 giây.
+- Bán hoặc luyện hóa món mấu chốt sẽ có cảnh báo. Món đã bán chuộc lại được với giá 130%; món đã luyện hóa thì mua bản thay thế. Nhờ vậy không bao giờ bị kẹt.
+
+Ví dụ kỹ năng:
+- **Dây chuyền xương người:** gọi ba bóng ma níu chân địch.
+- **Tà Đao:** chém mạnh, trừ dương khí của mình.
+- **Tranh tân nương:** nhốt một địch vào tranh 6 giây.
+- **Âm bài:** đổi vận, đòn kế tiếp của địch trượt.
+
+## 7. Tương khắc [Đ]
+
+Truyện có gợi ý về tương khắc, chẳng hạn gà khắc trùng (chương 27), huyết mạch áp chế (63) và lấy độc trị độc (252) **[T]**. Bảng dưới là hệ thống hóa cho game.
+
+Hệ số: ✦ gây 1,5 lần; · gây 1 lần; ✕ gây 0,5 lần.
+
+| Công cụ \ Hệ | Oán hồn | Thi | Sát | Yêu | Trùng cổ | Khí linh | Tà thần | Thủy túy |
+|---|---|---|---|---|---|---|---|---|
+| Gạo nếp | · | ✦ | · | ✕ | · | ✕ | ✕ | · |
+| Dương hỏa (nến, gà trống) | ✦ | · | · | · | ✦ | ✕ | · | ✕ |
+| Lôi (gỗ táo sét đánh, bùa lôi) | · | · | ✦ | ✦ | · | · | ✦ | ✦ |
+| Trấn (Ngũ Đế Tiền, ấn) | · | · | ✦ | ✕ | ✕ | ✦ | · | · |
+| Sát khí (đao, vật hung) | ✦ | ✦ | ✕ | ✦ | · | · | ✕ | · |
+| Độc (hùng hoàng, cổ) | ✕ | ✕ | · | ✦ | ✦ | ✕ | · | · |
+
+Tà vật cũng khắc nhau. Mỗi món trong túi thuộc một dòng công cụ ở bảng trên, ví dụ Tà Đao thuộc dòng Sát khí.
+
+## 8. Nhân viên
+
+Sáu nhân viên là theo yêu cầu **[B]**. Vai trò, cách gia nhập và linh đan là **[Đ]**, cần bạn chỉnh theo truyện.
+
+| Nhân viên | Vai trò đề xuất | Kỹ năng chính | Thể lực tốn | Gia nhập |
+|---|---|---|---|---|
+| Hổ Tử | Đỡ đòn | Khiêu khích, chắn đòn 5 giây | 25 | Sau màn 2 |
+| Hắc Tử | Trinh sát | Đánh hơi manh mối, sủa phá ẩn thân | 20 | Sau màn 4 |
+| Hắc Tán | Phòng thủ | Bung ô chặn mọi đòn 3 giây | 30 | Sau màn 7 |
+| Hồng Y | Sát thương | Lao vào địch, mạnh nhất với Oán hồn | 35 | Sau màn 10 |
+| Nê Phuộc Linh | Hỗ trợ | Hồi dương khí, trói chân bằng bùn | 30 | Sau màn 13 |
+| Hỷ (Hồng La Sát) | Tuyệt kỹ | Kiệu đỏ giáng trần, sát thương toàn vùng | 60 | Sau màn 16 |
+
+- **Hồi phục:** mỗi người có 100 thể lực. Mỗi đêm trôi qua (một lần vào màn) hồi 25; người ở nhà nghỉ hồi 50. Dưới 30 thì không triệu hồi được. Không bắt chờ theo giờ thật.
+- **Trong trận:** mỗi kỹ năng có thời gian hồi 15–60 giây.
+- **Thăng cấp:** từ cấp 1 tới 5 bằng linh đan đúng loại. Sai loại chỉ hồi 10 thể lực, không lên cấp.
+- Hắc Tử được dùng miễn phí để dò manh mối 1 lần mỗi màn.
+
+Hỷ gia nhập trước màn 20 là chủ ý, để người chơi dùng được. Nếu trong truyện nhân vật này xuất thân từ chính vụ Hồng Bạch Sát, ta đổi thành phần thưởng màn 20.
+
+## 9. Bùa chú
+
+Dùng bùa tốn cả lá bùa lẫn pháp lực **[B]**. Con số là **[Đ]**.
+
+| Bùa | Pháp lực | Tác dụng |
+|---|---|---|
+| Trừ tà | 10 | Sát thương nhỏ, đánh xa |
+| Trấn quỷ | 20 | Đứng yên 3 giây |
+| Hộ thân | 25 | Chặn một đòn |
+| Dẫn lộ | 15 | Chỉ hướng manh mối gần nhất |
+| Lôi | 40 | Sát thương hệ Lôi, diện rộng |
+
+Hết pháp lực thì có thể cắn đầu ngón tay vẽ bùa bằng máu: dùng dương khí thay pháp lực với tỉ lệ 1:1.
+
+## 10. Kinh tế
+
+**Toàn bộ giá là tạm**, để cân bằng game cho tới khi có giá trong truyện. Vốn ban đầu: 5.000.
+
+| Vật phẩm | Giá tạm | Dùng để |
+|---|---|---|
+| Gạo nếp | 50 | Rắc vòng cản, đánh hệ Thi |
+| Nến trắng | 80 | Dẫn hồn, soi bóng |
+| Giấy vàng, chu sa | 100 | Vẽ 3 lá bùa |
+| Mâm cúng | 150 | Dụ ngạ quỷ |
+| Gà trống | 200 | Phá trùng, báo sáng |
+| Hùng hoàng | 200 | Đánh Yêu, Trùng cổ |
+| Hồi Khí Đan | 500 | Hồi 50 pháp lực |
+| Ngũ Đế Tiền | 1.500 | Vòng trấn, dùng nhiều lần |
+| Linh đan nhân viên | 3.000 | Thăng cấp một nhân viên |
+| Gỗ táo sét đánh | 5.000 | Vũ khí hệ Lôi |
+
+| Bậc tà vật | Màn | Giá bán tạm |
+|---|---|---|
+| Hung | 1–5 | 3.000–8.000 |
+| Đại hung | 6–12 | 10.000–30.000 |
+| Sát | 13–18 | 40.000–80.000 |
+| Tuyệt | 19–20 | 150.000 trở lên |
+
+- Bán cho đúng người mua có nhu cầu được thêm 20–50%.
+- Phố Cổ Vật bán đồ thường. Quỷ Thị bán đồ hiếm, chỉ mở mỗi ba đêm, có hàng giả.
+- Chơi lại màn cũ cho ít tiền và vật liệu, nên không bao giờ cạn vốn hoàn toàn.
+
+## 11. Điều khiển
+
+| Phím | Tác dụng | Phím | Tác dụng |
+|---|---|---|---|
+| W A S D | Di chuyển | J | Đánh thường |
+| ← → | Xoay camera | K | Dùng bùa đang chọn |
+| Shift | Chạy | I | Đổi bùa |
+| Space | Né | F | Thu phục |
+| E | Tương tác | 1 2 3 | Dùng tà vật |
+| Q | Bật Âm Nhãn | 4 5 6 | Dùng vật phẩm |
+| Tab | Mở túi | Z X C | Gọi nhân viên |
+| M | Bản đồ | Esc | Tạm dừng |
+| R | Đổi mục tiêu | | |
+
+Chuột không bắt buộc. Có thể đổi phím trong cài đặt.
+
+```
+┌───────────────────────────────────────────────┐
+│ Dương khí ██████░░        Tà vật: ??? ███████ │
+│ Pháp lực  ████░░░░        Hệ: chưa nhận diện  │
+│ Tâm trí   ███████░                            │
+│                                  Manh mối 2/5 │
+│                  (cảnh 3D)                    │
+│                                               │
+│ [1]Dây xương [2]Tà Đao [3]—   [K] Trấn quỷ x4 │
+│ [4]Nếp x9 [5]Nến x3 [6]Đan x2  Z:Hổ X:Tán C:— │
+└───────────────────────────────────────────────┘
+```
+
+### Luật đấu pháp thời gian thực
+
+Kiểu đánh trực tiếp, góc nhìn thứ ba là bạn đã chốt **[B]**; các con số là **[Đ]**, sẽ chỉnh khi chơi thử màn 1.
+
+- **Camera** theo sau lưng, tự xoay về phía tà vật khi vào trận, nên không cần chuột. Phím ← → để xoay tay.
+- **Tự ngắm:** đòn đánh và bùa hướng vào địch gần nhất trước mặt. Phím R đổi mục tiêu.
+- **Báo trước:** mọi đòn nặng của địch có dấu hiệu bằng cả hình và tiếng, từ 0,6 đến 1,2 giây trước khi trúng.
+- **Né:** miễn sát thương 0,3 giây, chờ 1 giây mới né tiếp. Né tốn thời gian chứ không tốn pháp lực.
+- **Đánh thường** không tốn pháp lực nhưng yếu, nên hết pháp lực vẫn còn đường xoay xở.
+- **Dùng vật phẩm** mất 0,5–1 giây và bị ngắt nếu trúng đòn. Trận đấu không dừng khi mở túi; chỉ Esc mới tạm dừng.
+- **Nhân viên** tự đánh theo kỹ năng rồi rút lui, người chơi chỉ chọn lúc gọi. Mỗi lúc có tối đa một người trên sân.
+- **Thu phục:** khi sát khí dưới 20%, nhấn F để bắt đầu nghi thức. Thất bại thì tà vật hồi lại 40% sát khí.
+- **Nhịp trận:** 1–3 phút với màn thường, 4–6 phút với màn trùm (18–20).
+- **Độ khó:** ba mức, chỉ đổi sát thương nhận vào và thời gian báo trước, không đổi luật tương khắc.
+
+## 12. Hình ảnh và âm thanh
+
+**Phong cách:** 3D cách điệu, ít đa giác, tối và nhiều sương; điểm nhấn là đỏ cưới, trắng tang, vàng bùa, xanh quỷ hỏa. Cách này hợp với web và vẫn đẹp, trong khi 3D tả thực cho 20 màn sẽ nặng và tốn kém.
+
+**Hiệu ứng chính:** bùa cháy thành tro bay, sét đánh sáng cả cảnh, giấy tiền rơi, bóng tách khỏi người, tranh rỉ máu, màn hình méo khi tâm trí thấp.
+
+| Hệ | Âm thanh |
+|---|---|
+| Oán hồn | Tiếng khóc xa, thì thầm lệch tai trái phải |
+| Thi | Khớp xương, tiếng nhảy nặng, thở khò khè |
+| Sát | Kèn đám, chiêng trống sai nhịp |
+| Yêu | Tiếng thú, bụi cây động, tiếng trẻ con giả |
+| Trùng cổ | Rào rạo, vỗ cánh dày đặc |
+| Khí linh | Kim loại rít, gỗ kẽo kẹt |
+| Tà thần | Tụng kinh ngược, chuông trầm |
+| Thủy túy | Nước nhỏ giọt, bong bóng, tiếng gọi dưới nước |
+
+Âm lượng căng dần theo khoảng cách tới tà vật. Có tùy chọn giảm hù dọa bất ngờ và cảnh báo nhấp nháy.
+
+## 13. Cách xây dựng
+
+| Cách | Ưu điểm | Nhược điểm |
+|---|---|---|
+| **A. Three.js + TypeScript (khuyên dùng)** | Nhẹ, mở là chơi, Agent lập trình sửa dễ vì tất cả là mã | Phải tự viết va chạm và công cụ dựng cảnh |
+| B. Babylon.js | Có sẵn vật lý, giao diện, công cụ kiểm tra | Nặng hơn, ít mẫu tham khảo hơn |
+| C. Unity hoặc Godot xuất ra web | Công cụ dựng cảnh trực quan | Tải lâu, Agent khó thao tác trong trình biên tập |
+
+Quyết định đi kèm cách A:
+- 20 màn dùng chung một bộ máy; mỗi màn là một tệp dữ liệu cộng một đoạn mã cho nghi thức riêng.
+- Sáu bộ bối cảnh tái sử dụng: phố và tiệm, làng quê, nhà ở, công trình lớn, sông hồ, núi và mộ.
+- Lưu tiến trình trong trình duyệt, có xuất và nhập tệp lưu. Không cần máy chủ hay tài khoản.
+- Chỉ dùng mô hình và âm thanh tự tạo hoặc có giấy phép tự do.
+- Mục tiêu: 60 khung hình/giây trên máy có card rời, 30 trên máy card tích hợp; mỗi màn tải dưới 15 MB.
+
+**Thứ tự làm:**
+1. Màn 1 và tiệm, chơi trọn vòng, để chốt cảm giác chơi.
+2. Màn 2–6, đủ mọi hệ thống: túi, bán, nhân viên, Quỷ Thị.
+3. Màn 7–13.
+4. Màn 14–20 và cân bằng toàn game.
+
+## 14. Tiêu chí hoàn thành
+
+- Mở bằng Chrome, Edge hoặc Firefox là chơi được, chỉ dùng bàn phím.
+- Chơi được đủ 20 màn từ đầu tới cuối, không có chỗ kẹt.
+- Mỗi màn có nghi thức thu phục khác nhau.
+- Vào màn 20 từ đầu game thì khám phá được nhưng không thu phục được, và biết rõ thiếu gì.
+- Bán, chuộc, luyện hóa, thăng cấp nhân viên đều được lưu sau khi tải lại trang.
+- Mỗi hệ tà vật nhận ra được chỉ bằng âm thanh.
+
+## 15. Cần bạn quyết định hoặc bổ sung
+
+**Đã chốt (26/12/2026):** đánh trực tiếp thời gian thực, góc nhìn thứ ba. Luật chi tiết ở mục 11.
+
+**Còn mở:**
+
+1. **Dữ liệu truyện:** giá bán, cách thu phục, thông tin sáu nhân viên. Chưa có thì dùng giá trị tạm, không cản việc lập trình.
+2. **Phạm vi phát hành:** nếu công khai hoặc thu tiền, cần xin phép tác giả Trùng Hạ Nguyệt Bán; hoặc đổi tên nhân vật và cốt truyện.
