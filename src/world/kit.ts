@@ -29,7 +29,7 @@ export function makeMaterials() {
     brass: std(null, { color: 0xb08a3e, metalness: 0.7, roughness: 0.35 }),
     black: std(null, { color: 0x0d0a09, roughness: 0.6 }),
     ceramic: std(null, { color: 0x49625c, roughness: 0.3 }),
-    flame: new THREE.MeshBasicMaterial({ color: 0xffb65c }),
+    flame: new THREE.MeshBasicMaterial({ color: 0xff8a2c }),
     coldFlame: new THREE.MeshBasicMaterial({ color: 0x8fd8c8 }),
   };
 }

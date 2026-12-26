@@ -40,9 +40,9 @@ export function createHuman(o: HumanOpts): Actor {
   const torso = pivot(body, 0, 0.92);
   part(torso, new THREE.CylinderGeometry(0.21, 0.17, 0.56, 8), coat, 0, 0.3).scale.z = 0.68;
   part(torso, new THREE.CylinderGeometry(0.19, o.dress ? 0.38 : 0.27, o.dress ? 0.72 : 0.42, 9), coat, 0, o.dress ? -0.3 : -0.15).scale.z = 0.72;
-  if (!o.dress) part(torso, new THREE.BoxGeometry(0.4, 0.05, 0.29), mat(0x8a2318), 0, 0.03);
+  if (!o.dress) part(torso, new THREE.CylinderGeometry(0.195, 0.2, 0.06, 8).scale(1, 1, 0.74), mat(0x8a2318), 0, 0.03);
   part(torso, new THREE.CylinderGeometry(0.055, 0.065, 0.12, 7), skin, 0, 0.63);
-  const head = pivot(torso, 0, 0.68);
+  const head = pivot(torso, 0, 0.62);
   part(head, new THREE.IcosahedronGeometry(0.135, 1), skin, 0, 0.12).scale.set(0.88, 1.12, 0.95);
   part(head, new THREE.SphereGeometry(0.15, 9, 6, 0, Math.PI * 2, 0, Math.PI * 0.55), hair, 0, 0.145, -0.018);
   if (o.dress) part(head, new THREE.BoxGeometry(0.25, 0.42, 0.07), hair, 0, -0.03, -0.12);

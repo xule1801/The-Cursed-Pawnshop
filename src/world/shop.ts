@@ -98,11 +98,11 @@ export function createShop(): Shop {
     b.cylinder('redWood', x, y - 0.05, z, 0.16, 0.1, 0.05, false, 10);
     lamps.push({ l: b.light(0xffa45a, power, range, x, y, z), p: power, k: lamps.length * 1.7 });
   };
-  lantern(-2.9, 2.2, -0.9, 9);
-  lantern(2.9, 2.2, -0.9, 9);
-  lantern(-4.3, 1.9, 2.9, 6, 6);
-  lantern(4.4, 2, 2.1, 6, 6);
-  scene.add(new THREE.HemisphereLight(0x8f7a66, 0x1c120c, 0.75));
+  lantern(-2.9, 2.2, -0.9, 17);
+  lantern(2.9, 2.2, -0.9, 17);
+  lantern(-4.3, 1.9, 2.9, 11, 7);
+  lantern(4.4, 2, 2.1, 11, 7);
+  scene.add(new THREE.HemisphereLight(0x8f7a66, 0x2a1c12, 1.25));
   const moon = new THREE.DirectionalLight(0x7f9cc8, 1.1);
   moon.position.set(-3, 6, 12);
   moon.target.position.set(1, 0, 6);

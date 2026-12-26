@@ -1,0 +1,250 @@
+import { SCARY, THEMES, type SfxName, type ThemeEvent, type ThemeName } from './themes';
+
+interface Graph {
+  ctx: AudioContext; master: GainNode; dry: GainNode; wet: GainNode; music: GainNode; noise: AudioBuffer;
+}
+interface Running { gain: GainNode; filter: BiquadFilterNode; nodes: AudioScheduledSourceNode[]; timers: Set<number> }
+
+/** Toàn bộ âm thanh tổng hợp bằng Web Audio. Không có AudioContext thì mọi lệnh là không làm gì. */
+export class AudioEngine {
+  private g: Graph | null = null;
+  private theme: ThemeName = 'im-lang';
+  private running: Running | null = null;
+  private volume = 0.8;
+  private tension = 0;
+  private paused = false;
+  private scare = 1;
+
+  async unlock(): Promise<void> {
+    if (this.g) { if (this.g.ctx.state === 'suspended') await this.g.ctx.resume(); return; }
+    const Ctor = (globalThis as { AudioContext?: typeof AudioContext }).AudioContext;
+    if (!Ctor) return;
+    try {
+      const ctx = new Ctor();
+      const master = ctx.createGain();
+      master.gain.value = this.volume;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -16;
+      comp.ratio.value = 8;
+      master.connect(comp).connect(ctx.destination);
+      const dry = ctx.createGain();
+      dry.connect(master);
+      const wet = ctx.createGain();
+      wet.gain.value = 0.55;
+      const conv = ctx.createConvolver();
+      conv.buffer = this.impulse(ctx);
+      wet.connect(conv).connect(master);
+      const music = ctx.createGain();
+      music.connect(dry);
+      music.connect(wet);
+      const noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      this.g = { ctx, master, dry, wet, music, noise };
+      const t = this.theme;
+      this.theme = 'im-lang';
+      this.setTheme(t);
+      if (ctx.state === 'suspended') await ctx.resume();
+    } catch { this.g = null; }
+  }
+
+  setVolume(v: number): void {
+    this.volume = v;
+    if (this.g) this.g.master.gain.setTargetAtTime(v, this.g.ctx.currentTime, 0.05);
+  }
+  setReduceScare(on: boolean): void { this.scare = on ? 0.5 : 1; }
+  setPaused(p: boolean): void {
+    if (p === this.paused) return;
+    this.paused = p;
+    if (this.g) this.g.music.gain.setTargetAtTime(p ? 0.15 : 1, this.g.ctx.currentTime, 0.3);
+  }
+  setTension(v: number): void {
+    this.tension = v;
+    if (!this.g || !this.running) return;
+    const base = THEMES[this.theme].cutoff;
+    this.running.filter.frequency.setTargetAtTime(base * (1 + v * 2.2), this.g.ctx.currentTime, 0.4);
+  }
+
+  setTheme(name: ThemeName): void {
+    if (name === this.theme) return;
+    this.theme = name;
+    if (!this.g) return;
+    this.stopTheme();
+    const def = THEMES[name];
+    if (!def.notes.length) return;
+    const { ctx, music, noise } = this.g;
+    const now = ctx.currentTime;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(1, now + 2);
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = def.cutoff;
+    gain.connect(music);
+    filter.connect(gain);
+    const nodes: AudioScheduledSourceNode[] = [];
+    def.notes.forEach((f, i) => {
+      const o = ctx.createOscillator();
+      o.type = def.type;
+      o.frequency.value = f;
+      o.detune.value = i * 5 - 5;
+      const v = ctx.createGain();
+      v.gain.value = def.drone;
+      const lfo = ctx.createOscillator();
+      lfo.frequency.value = 0.07 + i * 0.045;
+      const depth = ctx.createGain();
+      depth.gain.value = def.drone * 0.6;
+      lfo.connect(depth).connect(v.gain);
+      o.connect(v).connect(filter);
+      o.start();
+      lfo.start();
+      nodes.push(o, lfo);
+    });
+    const w = ctx.createBufferSource();
+    w.buffer = noise;
+    w.loop = true;
+    const wf = ctx.createBiquadFilter();
+    wf.type = 'bandpass';
+    wf.frequency.value = 420;
+    wf.Q.value = 1.4;
+    const wg = ctx.createGain();
+    wg.gain.value = def.wind;
+    w.connect(wf).connect(wg).connect(gain);
+    w.start();
+    nodes.push(w);
+    const timers = new Set<number>();
+    this.running = { gain, filter, nodes, timers };
+    for (const [ev, every] of def.events) this.schedule(timers, ev, every);
+  }
+
+  sfx(name: SfxName, pan = 0): void {
+    if (!this.g) return;
+    const k = SCARY.has(name) ? this.scare : 1;
+    const n = (dur: number, f0: number, f1: number, q: number, v: number, type: BiquadFilterType = 'bandpass', at = 0) =>
+      this.noise(dur, f0, f1, q, v * k, pan, type, at);
+    const t = (f0: number, f1: number, dur: number, v: number, type: OscillatorType = 'sine', at = 0, vib = 0) =>
+      this.tone(f0, f1, dur, v * k, pan, type, at, vib);
+    switch (name) {
+      case 'buoc-chan': n(0.07, 260, 120, 1, 0.16, 'lowpass'); break;
+      case 'danh': n(0.16, 900, 2600, 1.5, 0.25); break;
+      case 'trung-dich': n(0.12, 1400, 300, 1, 0.35); t(190, 80, 0.16, 0.25, 'triangle'); break;
+      case 'bua': n(0.5, 600, 4200, 0.8, 0.3); t(520, 1040, 0.35, 0.09, 'triangle'); break;
+      case 'nep': for (let i = 0; i < 7; i++) n(0.03, 3500 + i * 300, 3000, 4, 0.22, 'bandpass', i * 0.025); break;
+      case 'nen': n(0.45, 300, 1100, 0.7, 0.32); break;
+      case 'trung-don': t(120, 42, 0.35, 0.55, 'sine'); n(0.2, 700, 150, 0.8, 0.4, 'lowpass'); break;
+      case 'bao-vuot': n(0.55, 1800, 6500, 7, 0.45); break;
+      case 'bao-keo': t(95, 48, 0.95, 0.4, 'sawtooth', 0, 9); n(0.9, 200, 90, 1, 0.35, 'lowpass'); break;
+      case 'bao-khoc': t(620, 940, 0.6, 0.17, 'sine', 0, 6); t(930, 430, 0.75, 0.17, 'sine', 0.5, 7); break;
+      case 'goi-sau-lung': for (let i = 0; i < 3; i++) n(0.26, 1500 + i * 500, 2200, 5, 0.4, 'bandpass', i * 0.24); break;
+      case 'manh-moi': t(440, 440, 0.5, 0.12, 'triangle'); t(659, 659, 0.8, 0.1, 'triangle', 0.14); break;
+      case 'khoa-bong': t(330, 330, 1.4, 0.2, 'triangle'); t(831, 829, 1.6, 0.07, 'sine'); n(0.25, 4000, 900, 1, 0.3); break;
+      case 'thoat-bong': n(0.7, 2400, 300, 2, 0.32); break;
+      case 'thu-phuc': [196, 294, 392, 587].forEach((f, i) => t(f, f, 3, 0.13, 'triangle', 1 + i * 0.16)); n(0.9, 5000, 120, 1, 0.4); break;
+      case 'hien-hinh': t(58, 233, 1.3, 0.35, 'sawtooth', 0, 13); n(1.3, 300, 5200, 2, 0.5); break;
+      case 'menu': t(520, 500, 0.05, 0.07, 'triangle'); break;
+      case 'tu-choi': t(150, 118, 0.16, 0.18, 'square'); break;
+    }
+  }
+
+  private schedule(timers: Set<number>, ev: ThemeEvent, every: number): void {
+    const steady = ev === 'trong';
+    const wait = steady ? every * (1 - this.tension * 0.3) : every * (0.5 + Math.random());
+    const id = window.setTimeout(() => {
+      timers.delete(id);
+      if (this.running?.timers !== timers) return;
+      if (!this.paused) this.ambient(ev);
+      this.schedule(timers, ev, every);
+    }, wait * 1000);
+    timers.add(id);
+  }
+
+  private ambient(ev: ThemeEvent): void {
+    const pan = Math.random() * 1.8 - 0.9;
+    switch (ev) {
+      case 'chuong-gio':
+        [1046, 1318, 1568].forEach((f, i) => this.tone(f, f * 0.998, 2.4, 0.022, pan, 'sine', i * (0.1 + Math.random() * 0.25))); break;
+      case 'go-keu': this.tone(82, 118, 0.5, 0.05, pan, 'sawtooth', 0, 22); break;
+      case 'lach-tach': this.noise(0.02, 2800, 1600, 3, 0.05, pan); break;
+      case 'khoc-xa':
+        for (let i = 0; i < 3; i++) this.tone(520 - i * 45, 370 - i * 30, 0.75, 0.032 + this.tension * 0.03, pan, 'sine', i * 0.7, 6); break;
+      case 'thi-tham':
+        for (let i = 0; i < 5; i++) this.noise(0.13, 1500 + Math.random() * 1500, 1900, 5, 0.09 + this.tension * 0.08, pan, 'bandpass', i * 0.17); break;
+      case 'trong': this.tone(74, 38, 0.32, 0.2 + this.tension * 0.2, 0, 'sine'); break;
+    }
+  }
+
+  private stopTheme(): void {
+    const r = this.running;
+    if (!r || !this.g) return;
+    this.running = null;
+    r.timers.forEach((id) => clearTimeout(id));
+    r.timers.clear();
+    const now = this.g.ctx.currentTime;
+    r.gain.gain.cancelScheduledValues(now);
+    r.gain.gain.setTargetAtTime(0, now, 0.25);
+    r.nodes.forEach((n) => n.stop(now + 1.5));
+    window.setTimeout(() => r.gain.disconnect(), 1700);
+  }
+
+  private out(pan: number, v: number, dur: number, at: number): GainNode {
+    const { ctx, dry, wet } = this.g!;
+    const t0 = ctx.currentTime + at;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v), t0 + Math.min(0.02, dur * 0.2));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    const p = ctx.createStereoPanner();
+    p.pan.value = Math.max(-1, Math.min(1, pan));
+    g.connect(p);
+    p.connect(dry);
+    p.connect(wet);
+    return g;
+  }
+
+  private tone(f0: number, f1: number, dur: number, v: number, pan: number, type: OscillatorType, at = 0, vib = 0): void {
+    const { ctx } = this.g!;
+    const t0 = ctx.currentTime + at;
+    const o = ctx.createOscillator();
+    o.type = type;
+    o.frequency.setValueAtTime(f0, t0);
+    o.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+    if (vib) {
+      const l = ctx.createOscillator();
+      l.frequency.value = vib;
+      const d = ctx.createGain();
+      d.gain.value = 45;
+      l.connect(d).connect(o.detune);
+      l.start(t0);
+      l.stop(t0 + dur);
+    }
+    o.connect(this.out(pan, v, dur, at));
+    o.start(t0);
+    o.stop(t0 + dur + 0.02);
+  }
+
+  private noise(dur: number, f0: number, f1: number, q: number, v: number, pan: number, type: BiquadFilterType = 'bandpass', at = 0): void {
+    const { ctx, noise } = this.g!;
+    const t0 = ctx.currentTime + at;
+    const s = ctx.createBufferSource();
+    s.buffer = noise;
+    s.loop = true;
+    const f = ctx.createBiquadFilter();
+    f.type = type;
+    f.Q.value = q;
+    f.frequency.setValueAtTime(f0, t0);
+    f.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+    s.connect(f).connect(this.out(pan, v, dur, at));
+    s.start(t0, Math.random());
+    s.stop(t0 + dur + 0.02);
+  }
+
+  private impulse(ctx: AudioContext): AudioBuffer {
+    const len = Math.floor(ctx.sampleRate * 2.2);
+    const b = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = b.getChannelData(c);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3.2;
+    }
+    return b;
+  }
+}

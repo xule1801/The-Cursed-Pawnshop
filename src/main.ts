@@ -1,27 +1,51 @@
-import * as THREE from 'three';
+import type { KeyValueStore } from './core/save';
+import { Game } from './game/Game';
+import { el } from './ui/menu';
+import './ui/styles.css';
 
 const root = document.getElementById('app')!;
 
 function hasWebGL2(): boolean {
   try {
-    return !!document.createElement('canvas').getContext('webgl2');
-  } catch {
-    return false;
-  }
+    const gl = document.createElement('canvas').getContext('webgl2');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return !!gl;
+  } catch { return false; }
 }
 
+// Đọc localStorage có thể ném lỗi ngay khi trình duyệt cấm; để save.ts xử lý.
+const store: KeyValueStore = {
+  getItem: (k) => localStorage.getItem(k),
+  setItem: (k, v) => localStorage.setItem(k, v),
+};
+
 if (!hasWebGL2()) {
-  root.textContent =
-    'Trình duyệt chưa bật WebGL2. Hãy cập nhật trình duyệt hoặc bật tăng tốc phần cứng.';
+  root.append(el('p', 'fatal', 'Trình duyệt chưa bật WebGL2. Hãy cập nhật trình duyệt hoặc bật tăng tốc phần cứng.'));
 } else {
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setSize(innerWidth, innerHeight);
-  root.append(renderer.domElement);
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 50);
-  camera.position.set(2, 2, 3);
-  camera.lookAt(0, 0, 0);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x222222, 2));
-  scene.add(new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ color: 0xc0341d })));
-  renderer.render(scene, camera);
+  const game = new Game(root, store);
+  game.loop.start();
+  const debug = new URLSearchParams(location.search).has('debug');
+  const box = debug ? el('div', 'debug') : null;
+  if (box) { root.append(box); Object.assign(window, { game }); }
+
+  let frames = 0;
+  let since = performance.now();
+  let slow = 0;
+  let told = false;
+  const count = (now: number) => {
+    requestAnimationFrame(count);
+    frames++;
+    if (now - since < 1000) return;
+    const fps = (frames * 1000) / (now - since);
+    // Khung đếm dài bất thường nghĩa là tab vừa bị ẩn, không phải máy yếu.
+    slow = now - since < 2000 && fps < 28 && !game.paused && game.settings.quality === 'cao' ? slow + 1 : 0;
+    if (slow >= 5 && !told) { told = true; game.hud.toast('Hình hơi giật. Vào Cài đặt, chuyển Hình ảnh sang Thấp.'); }
+    if (box) {
+      const { render, memory } = game.view.renderer.info;
+      box.textContent = `${fps.toFixed(0)} FPS\n${render.calls} lần vẽ\n${(render.triangles / 1000).toFixed(0)}k tam giác\n${memory.geometries} geo ${memory.textures} tex`;
+    }
+    frames = 0;
+    since = now;
+  };
+  requestAnimationFrame(count);
 }

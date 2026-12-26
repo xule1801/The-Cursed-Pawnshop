@@ -1,0 +1,440 @@
+import { HE_LIST } from '../core/affinity';
+import { canGuess, guess } from '../core/investigation';
+import { exportSave, importSave } from '../core/save';
+import { DEFAULT_SETTINGS, FIXED_ACTIONS, rebind, type Settings } from '../core/settings';
+import {
+  buyBackPrice, buyBackRelic, buyItem, drawTalismans, equip, progressOf, refineRelic, sellRelic, vnd,
+  type Result,
+} from '../core/state';
+import { levelOf } from '../core/stats';
+import type { ItemId, RelicId } from '../core/types';
+import { CASES, caseById } from '../data/cases';
+import { ITEMS } from '../data/items';
+import { RELICS } from '../data/relics';
+import { TALISMANS, TALISMAN_IDS } from '../data/talismans';
+import { DEFAULT_BINDINGS, keyName, type Action, type Input } from '../engine/input';
+import { hasNeed, lanternOf } from '../game/flow';
+import type { Game } from '../game/Game';
+import { el, MenuView, type MenuItem, type MenuOptions } from './menu';
+
+export interface Screen {
+  root: HTMLElement;
+  handle(input: Input, dt: number): void;
+  /** false: thế giới vẫn chạy phía sau (sổ tay khi đang đấu). */
+  pauses?: boolean;
+}
+
+function menu(g: Game, opt: MenuOptions, index = 0): Screen {
+  return new MenuView({
+    onBack: () => g.close(), onMove: () => g.audio.sfx('menu'), onChoose: () => g.audio.sfx('menu'),
+    onDenied: () => g.audio.sfx('tu-choi'), ...opt,
+  }, index);
+}
+
+export function confirm(g: Game, title: string, intro: string, yes: string, act: () => void): Screen {
+  return menu(g, {
+    title, intro,
+    items: [{ label: 'Không, quay lại', action: () => g.close() }, { label: yes, action: () => { g.close(); act(); } }],
+  });
+}
+
+export function message(g: Game, title: string, intro: string, then: () => void = () => {}): Screen {
+  const done = () => { g.close(); then(); };
+  return menu(g, { title, intro, items: [{ label: 'Tiếp tục', action: done }], onBack: done, foot: 'E tiếp tục' });
+}
+
+/* ---------- Tiêu đề ---------- */
+
+export function titleGate(g: Game): Screen {
+  const root = el('div', 'title');
+  root.append(el('h1', '', 'Tiệm Cầm Đồ\nTà Vật'), el('p', '', 'Chỉ nhận hung vật. Không nhận vàng bạc.'), el('div', 'press', 'Nhấn phím bất kỳ'));
+  (root.firstElementChild as HTMLElement).style.whiteSpace = 'pre-line';
+  return {
+    root,
+    handle(input) {
+      if (!input.anyPressed()) return;
+      void g.audio.unlock();
+      g.close();
+      g.open(g.settings.seenWarning ? mainMenu(g) : warning(g));
+    },
+  };
+}
+
+function warning(g: Game): Screen {
+  const go = (reduceFlash: boolean) => {
+    g.setSettings({ ...g.settings, reduceFlash, reduceJumpScare: reduceFlash, seenWarning: true });
+    g.close();
+    g.open(mainMenu(g));
+  };
+  return menu(g, {
+    title: 'Trước khi vào tiệm',
+    intro: 'Game có ánh sáng nhấp nháy, tiếng động bất ngờ và cảnh kinh dị. Nên chơi bằng tai nghe.',
+    items: [
+      { label: 'Bật đủ hiệu ứng', action: () => go(false) },
+      { label: 'Giảm nhấp nháy và hù dọa', action: () => go(true) },
+    ],
+    onBack: () => {}, foot: 'W S chọn · E xác nhận. Đổi lại được trong Cài đặt.',
+  });
+}
+
+export function mainMenu(g: Game): Screen {
+  const items: MenuItem[] = [];
+  if (g.hasSave) items.push({ label: 'Chơi tiếp', note: `Cấp ${levelOf(g.state.tuVi)} · đêm ${g.state.night}`, action: () => g.startShop() });
+  items.push(
+    {
+      label: 'Chơi mới',
+      action: () => (g.hasSave
+        ? g.open(confirm(g, 'Chơi lại từ đầu?', 'Bản lưu hiện tại sẽ mất. Muốn giữ thì xuất tệp lưu trong Cài đặt trước.', 'Chơi lại từ đầu', () => g.startNew()))
+        : g.startNew()),
+    },
+    { label: 'Cài đặt', action: () => g.open(settingsMenu(g)) },
+    { label: 'Phím điều khiển', action: () => g.open(controls(g)) },
+  );
+  return menu(g, { title: 'Tiệm Cầm Đồ Tà Vật', items, onBack: () => {}, className: 'side', foot: 'W S chọn · E xác nhận' });
+}
+
+/* ---------- Hội thoại ---------- */
+
+export function dialogue(g: Game, lines: { who: string; say: string }[], then: () => void): Screen {
+  const root = el('div', 'dialogue');
+  const who = el('div', 'who');
+  const say = el('div', 'say');
+  root.append(who, say, el('p', 'foot', 'E đọc tiếp · giữ Esc để bỏ qua'));
+  let i = 0;
+  let hold = 0;
+  const show = () => { who.textContent = lines[i]!.who; say.textContent = lines[i]!.say; };
+  show();
+  return {
+    root, pauses: false,
+    handle(input, dt) {
+      hold = input.held('pause') ? hold + dt : 0;
+      const next = input.pressed('interact') || input.pressed('confirm');
+      if (next) { i++; g.audio.sfx('menu'); }
+      if (hold >= 1 || i >= lines.length) { g.close(); then(); } else if (next) show();
+    },
+  };
+}
+
+export const LETTER = 'Phi, ba năm nay con sống yên ổn, ông mừng.\nTiệm này nuôi cả họ ta, cũng lấy đi không ít người. Gom đủ ba món tà vật trong một tháng thì hãy mở cửa làm nghề. Không đủ thì đóng cửa, đi cho xa.\nĐừng tìm ông.';
+
+export const INTRO = [
+  { who: 'Tạ Dao', say: 'Xin hỏi... đây là Tà Tự Hào phải không? Tôi muốn cầm một món đồ. Càng nhanh càng tốt.' },
+  { who: 'Lục Phi', say: 'Cô ngồi đi. Tay cô lạnh quá. Mà dưới chân cô... sao nhiều bóng vậy?' },
+  { who: 'Tạ Dao', say: 'Anh cũng thấy sao? Từ hôm đeo sợi dây chuyền ấy, mỗi đêm lại thêm một cái. Tôi đếm rồi. Mười hai.' },
+  { who: 'Lục Phi', say: 'Món đồ đang ở đâu?' },
+  { who: 'Tạ Dao', say: 'Ở nhà tôi. Tôi tháo nó ra, cất vào hộp trong phòng ngủ. Sáng ra hộp trống không. Nhưng nó vẫn còn trong nhà.' },
+  { who: 'Lục Phi', say: 'Được, vụ này tôi nhận. Trước khi biết nó là thứ gì thì chưa động vào được. Cô đưa chìa khóa đây.' },
+];
+
+/* ---------- Tiệm ---------- */
+
+function apply(g: Game, r: Result, good: string): void {
+  if (r.ok) { g.commit(r.state); g.hud.toast(good, 'good'); } else { g.hud.toast(r.reason, 'bad'); g.audio.sfx('tu-choi'); }
+}
+
+export function counter(g: Game, index = 0): Screen {
+  const s = g.state;
+  const again = (i: number) => g.replace(counter(g, i));
+  const items: MenuItem[] = Object.values(ITEMS).map((it, i) => ({
+    label: it.name,
+    note: s.money < it.price ? undefined : `${vnd(it.price)} · đang có ${s.items[it.id]}`,
+    disabled: s.money < it.price ? `Thiếu ${vnd(it.price - s.money)}` : undefined,
+    detail: it.desc,
+    action: () => { apply(g, buyItem(g.state, it.id, 1), `Đã mua ${it.name.toLowerCase()}`); again(i); },
+  }));
+  for (const id of s.relics) {
+    const r = RELICS[id];
+    const i = items.length;
+    items.push({
+      label: `Bán: ${r.name}`, note: `+${vnd(r.price)}`, detail: `${r.desc}\nChuộc lại được với giá ${vnd(buyBackPrice(id))}.`,
+      action: () => g.open(confirm(g, `Bán ${r.name}?`, `Nhận ${vnd(r.price)}. Mất kỹ năng: ${r.skill}\nMuốn lấy lại phải trả ${vnd(buyBackPrice(id))}.`, `Bán lấy ${vnd(r.price)}`,
+        () => { apply(g, sellRelic(g.state, id), `Đã bán ${r.name}`); g.refreshShop(); again(i); })),
+    });
+  }
+  for (const id of s.soldRelics) {
+    const r = RELICS[id];
+    const cost = buyBackPrice(id);
+    const i = items.length;
+    items.push({
+      label: `Chuộc: ${r.name}`, note: vnd(cost), disabled: s.money < cost ? `Thiếu ${vnd(cost - s.money)}` : undefined, detail: r.skill,
+      action: () => { apply(g, buyBackRelic(g.state, id), `Đã chuộc ${r.name}`); g.refreshShop(); again(i); },
+    });
+  }
+  return menu(g, { title: 'Quầy', intro: `Tiền: ${vnd(s.money)}`, items }, index);
+}
+
+export function desk(g: Game, index = 0): Screen {
+  const s = g.state;
+  const none = s.items['giay-chu-sa'] < 1;
+  return menu(g, {
+    title: 'Bàn vẽ bùa', intro: `Giấy vàng, chu sa: ${s.items['giay-chu-sa']} bộ. Mỗi bộ vẽ được 3 lá.`,
+    items: TALISMAN_IDS.map((id, i) => {
+      const t = TALISMANS[id];
+      return {
+        label: `Bùa ${t.name.toLowerCase()}`, note: `đang có ${s.talismans[id]}`,
+        disabled: t.locked ? 'Chưa học được' : none ? 'Hết giấy, mua ở quầy' : undefined,
+        detail: `${t.desc} Tốn ${t.mana} pháp lực khi dùng.`,
+        action: () => { apply(g, drawTalismans(g.state, id), `Vẽ xong 3 lá ${t.name.toLowerCase()}`); g.audio.sfx('bua'); g.replace(desk(g, i)); },
+      };
+    }),
+  }, index);
+}
+
+export function shelf(g: Game, index = 0): Screen {
+  const s = g.state;
+  const again = (i: number) => g.replace(shelf(g, i));
+  const items: MenuItem[] = [];
+  if (!s.relics.length) items.push({ label: 'Kệ còn trống', disabled: 'Thu phục tà vật để có' });
+  for (const id of s.relics) {
+    const r = RELICS[id];
+    const slot = s.loadout.relics.indexOf(id);
+    const i = items.length;
+    items.push({
+      label: r.name, note: slot >= 0 ? `Đang mang, phím ${slot + 1}` : 'Để trên kệ',
+      detail: `${r.skill} Tốn ${r.mana} pháp lực, phản phệ +${r.backlash}%.\nE để ${slot >= 0 ? 'cất lên kệ' : 'mang theo'}.`,
+      action: () => {
+        const free = s.loadout.relics.indexOf(null);
+        apply(g, slot >= 0 ? equip(g.state, 'relic', slot, null) : equip(g.state, 'relic', Math.max(0, free), id), slot >= 0 ? 'Đã cất lên kệ' : 'Đã mang theo');
+        again(i);
+      },
+    });
+    items.push({
+      label: `Luyện hóa: ${r.name}`, note: `+${r.refine} tu vi`, detail: 'Tà vật tan thành tu vi, mất vĩnh viễn, không chuộc lại được.',
+      action: () => g.open(confirm(g, `Luyện hóa ${r.name}?`, `Nhận ${r.refine} tu vi. Tà vật biến mất vĩnh viễn, không chuộc lại được.`, 'Luyện hóa',
+        () => { apply(g, refineRelic(g.state, id), `Tu vi +${r.refine}`); g.audio.sfx('khoa-bong'); g.refreshShop(); again(0); })),
+    });
+  }
+  s.loadout.items.forEach((cur, slot) => {
+    const i = items.length;
+    items.push({
+      label: `Ô vật phẩm, phím ${slot + 4}`, note: cur ? `${ITEMS[cur].name} ×${s.items[cur]}` : 'Trống', detail: 'E để đổi món khác.',
+      action: () => g.open(pickItem(g, slot, () => again(i))),
+    });
+  });
+  return menu(g, { title: 'Kệ tà vật và hành trang', intro: `Cấp ${levelOf(s.tuVi)} · tu vi ${s.tuVi}`, items }, index);
+}
+
+function pickItem(g: Game, slot: number, done: () => void): Screen {
+  const ids = (Object.keys(ITEMS) as ItemId[]).filter((id) => ITEMS[id].usable);
+  const set = (id: ItemId | null) => { apply(g, equip(g.state, 'item', slot, id), 'Đã xếp lại hành trang'); g.close(); done(); };
+  return menu(g, {
+    title: `Ô vật phẩm, phím ${slot + 4}`,
+    items: [
+      ...ids.map((id) => ({ label: ITEMS[id].name, note: `đang có ${g.state.items[id]}`, detail: ITEMS[id].desc, action: () => set(id) })),
+      { label: 'Để trống', action: () => set(null) },
+    ],
+  });
+}
+
+/* ---------- Bản đồ ---------- */
+
+export function worldMap(g: Game): Screen {
+  const root = el('div', 'map');
+  const grid = el('div', 'grid');
+  grid.append(el('h2', '', 'Bản đồ các vụ tà vật'));
+  const side = el('aside');
+  root.append(grid, side);
+  const cells = CASES.map((c) => {
+    const e = el('div', `lamp ${lanternOf(g.state, c)}`);
+    e.append(el('i'), el('span', '', `${c.id}. ${c.name}`));
+    grid.append(e);
+    return e;
+  });
+  let i = 0;
+  const show = () => {
+    const c = CASES[i]!;
+    cells.forEach((e, k) => e.classList.toggle('on', k === i));
+    const lv = levelOf(g.state.tuVi) >= c.level;
+    const need = hasNeed(g.state, c);
+    const p = progressOf(g.state, c.id);
+    side.replaceChildren(
+      el('h3', '', c.name), el('p', '', c.place),
+      el('p', lv ? 'ok' : 'bad', `Cấp cần: ${c.level} (đang có ${levelOf(g.state.tuVi)})`),
+      el('p', need ? 'ok' : 'bad', `Cần mang: ${c.need} (${need ? 'đã có' : 'chưa có'})`),
+    );
+    if (c.playable) side.append(el('p', '', p.cleared ? 'Đã thu phục. Vào lại để kiếm thêm tiền.' : `Manh mối: ${p.clues.length}/${c.clues.length}`));
+    else side.append(el('p', 'bad', 'Chưa mở trong bản này.'));
+    side.append(el('p', 'foot', `${c.playable ? 'E vào màn · ' : ''}W A S D chọn · Esc quay lại`));
+  };
+  show();
+  return {
+    root,
+    handle(input) {
+      const go = (a: Action, arrow: string) => input.pressed(a) || input.pressedCode(arrow);
+      const d = go('left', 'ArrowLeft') ? -1 : go('right', 'ArrowRight') ? 1 : go('up', 'ArrowUp') ? -5 : go('down', 'ArrowDown') ? 5 : 0;
+      if (d) { i = (i + d + CASES.length) % CASES.length; g.audio.sfx('menu'); show(); }
+      if (input.pressed('interact') || input.pressed('confirm')) {
+        const c = CASES[i]!;
+        if (!c.playable) { g.audio.sfx('tu-choi'); g.hud.toast('Vụ này chưa mở trong bản này.', 'bad'); return; }
+        g.close();
+        g.startCase(c.id);
+      } else if (input.pressed('pause') || input.pressed('map')) g.close();
+    },
+  };
+}
+
+/* ---------- Trong màn ---------- */
+
+export function notebook(g: Game, caseId: number, fighting: boolean): Screen {
+  const root = el('div', 'panel wide');
+  const body = el('div', 'book');
+  const left = el('div');
+  const right = el('div');
+  body.append(left, right);
+  root.append(el('h2', '', 'Sổ tay'), body, el('p', 'foot', fighting ? 'Trận đấu KHÔNG dừng · E nhận diện · Tab đóng' : 'W S chọn · E nhận diện · Tab đóng'));
+  let list: MenuView;
+  const draw = (index = 0) => {
+    const p = progressOf(g.state, caseId);
+    const def = caseById(caseId);
+    const ol = el('ol');
+    for (const c of def.clues) {
+      const li = el('li');
+      if (p.clues.includes(c.id)) li.append(el('b', '', `${c.title}. `), document.createTextNode(c.text));
+      else { li.className = 'none'; li.textContent = 'Chưa tìm thấy'; }
+      ol.append(li);
+    }
+    left.replaceChildren(el('h3', '', `Manh mối ${p.clues.length}/${def.clues.length}`), ol);
+    const can = canGuess(g.state, caseId);
+    list = new MenuView({
+      title: '', foot: '',
+      items: HE_LIST.map((h) => ({
+        label: h.name, detail: h.hint, note: p.identified && h.id === def.he ? 'Đúng' : '', disabled: undefined,
+        action: () => {
+          const now = canGuess(g.state, caseId);
+          if (!now.ok) { g.hud.toast(now.reason!, 'bad'); g.audio.sfx('tu-choi'); return; }
+          const r = guess(g.state, caseId, h.id);
+          g.commit(r.state);
+          if (r.correct) { g.audio.sfx('khoa-bong'); g.hud.toast('Đúng rồi. Lửa dương khắc nó: dùng nến trắng.', 'good'); }
+          else { g.audio.sfx('hien-hinh'); g.hud.toast('Sai. Nó nổi giận, mạnh hơn trước.', 'bad'); }
+          draw(list.model.index);
+        },
+      })),
+    }, index);
+    const why = el('p', 'intro', p.identified ? 'Đã nhận diện. Điểm yếu: dương hỏa (nến trắng).' : can.ok ? 'Nó thuộc hệ nào?' : can.reason!);
+    right.replaceChildren(el('h3', '', 'Nhận diện'), why, ...[...list.root.children].slice(1, 3));
+  };
+  draw();
+  return {
+    root, pauses: !fighting,
+    handle(input) {
+      if (input.pressed('bag') || input.pressed('pause')) { g.close(); return; }
+      list.handle(input);
+    },
+  };
+}
+
+export function pauseMenu(g: Game): Screen {
+  const items: MenuItem[] = [{ label: 'Chơi tiếp', action: () => g.close() }];
+  if (g.mode === 'case') {
+    items.push({
+      label: 'Rút lui về tiệm', detail: 'Giữ nguyên manh mối. Chỉ mất vật phẩm đã dùng.',
+      action: () => g.leaveCase('Bạn đã rút lui. Manh mối vẫn còn trong sổ tay.'),
+    });
+  }
+  items.push(
+    { label: 'Phím điều khiển', action: () => g.open(controls(g)) },
+    { label: 'Cài đặt', action: () => g.open(settingsMenu(g)) },
+    { label: 'Về màn tiêu đề', detail: 'Tiến trình đã được lưu.', action: () => g.startTitle(true) },
+  );
+  return menu(g, { title: 'Tạm dừng', items });
+}
+
+export function resultScreen(g: Game, firstTime: boolean, caseId: number, levels: [number, number], then: () => void): Screen {
+  const { reward } = caseById(caseId);
+  const lines = firstTime
+    ? [`Tà vật: ${RELICS[reward.relic as RelicId].name}`, `Tu vi +${reward.tuVi}`, `Tạ Dao trả công: +${vnd(reward.money)}`,
+      ...(levels[1] > levels[0] ? [`Lên cấp ${levels[1]}. Dương khí, pháp lực, tâm trí đều tăng.`] : []), '',
+      'Món này giờ là của tiệm. Mang theo để chiến đấu, bán ở quầy, hoặc luyện hóa ở kệ tà vật.']
+    : [`Tàn dư đã tan. Tiền công: +${vnd(reward.replayMoney)}`];
+  return menu(g, { title: 'Thu phục thành công', intro: lines.join('\n'), items: [{ label: 'Về tiệm', action: then }], onBack: then, foot: 'E về tiệm' });
+}
+
+/* ---------- Cài đặt ---------- */
+
+const ACTION_NAMES: Record<Action, string> = {
+  up: 'Tiến', down: 'Lùi', left: 'Sang trái', right: 'Sang phải', camLeft: 'Xoay camera trái', camRight: 'Xoay camera phải',
+  run: 'Chạy', dodge: 'Né', interact: 'Tương tác', amNhan: 'Âm Nhãn', attack: 'Đánh thường', talisman: 'Dùng bùa',
+  nextTalisman: 'Đổi bùa', capture: 'Thu phục', target: 'Khóa hoặc thả mục tiêu', relic1: 'Tà vật 1', relic2: 'Tà vật 2', relic3: 'Tà vật 3',
+  item1: 'Vật phẩm 1', item2: 'Vật phẩm 2', item3: 'Vật phẩm 3', staff1: 'Nhân viên 1', staff2: 'Nhân viên 2', staff3: 'Nhân viên 3',
+  bag: 'Sổ tay', map: 'Bản đồ (ở tiệm)', pause: 'Tạm dừng', confirm: 'Xác nhận',
+};
+
+function controls(g: Game): Screen {
+  const root = el('div', 'panel wide');
+  const dl = el('div', 'keys');
+  for (const a of Object.keys(ACTION_NAMES) as Action[]) {
+    const row = el('div');
+    row.append(el('span', '', ACTION_NAMES[a]), el('b', '', keyName(g.input.codeOf(a))));
+    dl.append(row);
+  }
+  root.append(el('h2', '', 'Phím điều khiển'), dl, el('p', 'foot', 'E hoặc Esc quay lại'));
+  return { root, handle(input) { if (['pause', 'interact', 'confirm'].some((a) => input.pressed(a as Action))) g.close(); } };
+}
+
+export function settingsMenu(g: Game, index = 0): Screen {
+  const s = g.settings;
+  const set = (i: number, p: Partial<Settings>) => { g.setSettings({ ...g.settings, ...p }); g.replace(settingsMenu(g, i)); };
+  const onOff = (v: boolean) => (v ? 'Bật' : 'Tắt');
+  const diff = { de: 'Dễ', thuong: 'Thường', kho: 'Khó' } as const;
+  const next = { de: 'thuong', thuong: 'kho', kho: 'de' } as const;
+  return menu(g, {
+    title: 'Cài đặt',
+    items: [
+      { label: 'Độ khó', note: diff[s.difficulty], detail: 'Đổi sát thương nhận vào và thời gian báo đòn. Áp dụng từ trận sau.', action: () => set(0, { difficulty: next[s.difficulty] }) },
+      { label: 'Hình ảnh', note: s.quality === 'cao' ? 'Cao' : 'Thấp', detail: 'Mức thấp tắt đổ bóng và quầng sáng, hợp máy card tích hợp.', action: () => set(1, { quality: s.quality === 'cao' ? 'thap' : 'cao' }) },
+      { label: 'Âm lượng', note: `${Math.round(s.volume * 100)}%`, detail: 'Mỗi lần nhấn tăng 20%, quá 100% thì về 0.', action: () => set(2, { volume: s.volume >= 0.99 ? 0 : Math.min(1, Math.round((s.volume + 0.2) * 5) / 5) }) },
+      { label: 'Giảm hù dọa', note: onOff(s.reduceJumpScare), detail: 'Tà vật hiện ra từ từ, tiếng giật mình nhỏ đi một nửa.', action: () => set(3, { reduceJumpScare: !s.reduceJumpScare }) },
+      { label: 'Giảm nhấp nháy', note: onOff(s.reduceFlash), detail: 'Bỏ lóe sáng và đèn chập chờn.', action: () => set(4, { reduceFlash: !s.reduceFlash }) },
+      { label: 'Đổi phím', action: () => g.open(bindingsMenu(g)) },
+      { label: 'Xuất tệp lưu', detail: 'Tải bản lưu về máy để cất hoặc mang sang máy khác.', action: () => download(exportSave(g.state)) },
+      { label: 'Nhập tệp lưu', detail: 'Thay bản lưu hiện tại bằng tệp đã xuất.', action: () => upload(g) },
+    ],
+  }, index);
+}
+
+function bindingsMenu(g: Game, index = 0): Screen {
+  const acts = (Object.keys(DEFAULT_BINDINGS) as Action[]).filter((a) => !FIXED_ACTIONS.includes(a));
+  const back = () => { g.input.onKey = null; g.close(); };
+  return menu(g, {
+    title: 'Đổi phím', onBack: back, foot: 'E rồi nhấn phím mới · Esc quay lại',
+    items: [
+      ...acts.map((a, i) => ({
+        label: ACTION_NAMES[a], note: keyName(g.input.codeOf(a)),
+        action: () => {
+          g.hud.toast(`Nhấn phím mới cho: ${ACTION_NAMES[a]} (Esc để thôi)`);
+          g.input.onKey = (code) => {
+            g.input.onKey = null;
+            if (code === 'Escape') { g.hud.toast('Giữ phím cũ'); return true; }
+            const r = rebind(g.settings, a, code);
+            if (r.ok) { g.setSettings(r.settings); g.hud.toast(`${ACTION_NAMES[a]}: phím ${keyName(code)}`, 'good'); g.replace(bindingsMenu(g, i)); }
+            else g.hud.toast(r.conflict ? `Phím ${keyName(code)} đang dùng cho: ${ACTION_NAMES[r.conflict]}` : 'Phím này được giữ riêng cho menu', 'bad');
+            return true;
+          };
+        },
+      })),
+      { label: 'Trả về mặc định', action: () => { g.setSettings({ ...g.settings, bindings: { ...DEFAULT_SETTINGS.bindings } }); g.replace(bindingsMenu(g, 0)); } },
+    ],
+  }, index);
+}
+
+function download(text: string): void {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = 'tiem-cam-do-ta-vat.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function upload(g: Game): void {
+  const f = document.createElement('input');
+  f.type = 'file';
+  f.accept = 'application/json,.json';
+  f.onchange = async () => {
+    const file = f.files?.[0];
+    if (!file) return;
+    const s = importSave(await file.text());
+    if (!s) { g.hud.toast('Tệp này không phải bản lưu của game.', 'bad'); return; }
+    g.open(confirm(g, 'Dùng bản lưu này?', `Cấp ${levelOf(s.tuVi)}, tiền ${vnd(s.money)}, đêm ${s.night}. Bản lưu hiện tại sẽ bị thay.`, 'Thay bản lưu', () => { g.commit(s); g.startShop(); }));
+  };
+  f.click();
+}

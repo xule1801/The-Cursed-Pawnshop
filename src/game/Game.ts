@@ -1,0 +1,770 @@
+import * as THREE from 'three';
+import { AudioEngine } from '../audio/engine';
+import { tensionFor, type SfxName } from '../audio/themes';
+import { addClue, CAPTURE_RATIO, RICE_NEEDED, type Blocker } from '../core/investigation';
+import { LIGHT_RANGE, THROW_RANGE } from '../core/ritual';
+import { loadGame, saveGame, type KeyValueStore } from '../core/save';
+import { loadSettings, saveSettings, type Settings } from '../core/settings';
+import { consume, newGame, progressOf, type GameState } from '../core/state';
+import { levelOf, payMana, statsAt } from '../core/stats';
+import { dist, type Stats, type TalismanId, type Vec2 } from '../core/types';
+import { HE_LIST } from '../core/affinity';
+import { caseById } from '../data/cases';
+import { QUY_DA_ANH } from '../data/enemies';
+import { ITEMS } from '../data/items';
+import { RELICS } from '../data/relics';
+import { TALISMANS, TALISMAN_IDS } from '../data/talismans';
+import { FollowCamera, wrapAngle } from '../engine/camera';
+import { moveCircle, type Box } from '../engine/collision';
+import { Input, keyName } from '../engine/input';
+import { FixedLoop } from '../engine/loop';
+import { View } from '../engine/view';
+import { Hud, type HudView, type Slot } from '../ui/hud';
+import * as screens from '../ui/screens';
+import type { Screen } from '../ui/screens';
+import { createGhost, createHuman, type Actor, type ActorState, type Ghost } from '../world/actors';
+import { createShadowFan, Effects } from '../world/effects';
+import type { Interactable, World } from '../world/kit';
+import { createShop, type Shop } from '../world/shop';
+import { createTaDaoHouse, type TaDaoHouse } from '../world/taDaoHouse';
+import { CaseFight, type FightEvent } from './caseFight';
+import { resolveFight } from './flow';
+
+export type Mode = 'title' | 'shop' | 'case' | 'result';
+const RADIUS = 0.35;
+const WALK = 3;
+const RUN = 5.5;
+const DASH = 7;
+const OUTRO = 3.6;
+
+const BLOCKER_TEXT: Record<Blocker, string> = {
+  'chua-nhan-dien': 'Chưa biết nó là gì. Mở sổ tay (Tab).',
+  'thieu-cap': 'Tu vi chưa đủ. Cần cấp {n}.',
+  'thieu-gao-nep': `Cần ${RICE_NEEDED} gạo nếp. Trong bếp có hũ gạo.`,
+  'sat-khi-con-cao': 'Sát khí còn mạnh. Đánh tiếp.',
+};
+
+interface Player { actor: Actor; pos: Vec2; yaw: number; state: ActorState; hold: number; dash: Vec2; dashLeft: number; dashCd: number; step: number; light: THREE.PointLight; key: THREE.SpotLight }
+
+export class Game {
+  mode: Mode = 'title';
+  state: GameState;
+  settings: Settings;
+  hasSave: boolean;
+  readonly input: Input;
+  readonly audio = new AudioEngine();
+  readonly hud = new Hud();
+  readonly view: View;
+  readonly loop: FixedLoop;
+
+  private stack: Screen[] = [];
+  private screenBox = document.createElement('div');
+  private world!: World;
+  private shop: Shop | null = null;
+  private house: TaDaoHouse | null = null;
+  private player!: Player;
+  private fx!: Effects;
+  private cam: FollowCamera;
+  private guest: { actor: Actor; fan: ReturnType<typeof createShadowFan>; leaving: boolean } | null = null;
+
+  private caseId = 1;
+  private stats: Stats = statsAt(1);
+  private fight: CaseFight | null = null;
+  private ghost: Ghost | null = null;
+  private lockOn = true;
+  private amNhan = false;
+  private talisman: TalismanId = 'tru-ta';
+  private whisper = { next: 25, left: 0, yaw: 0 };
+  private outro = -1;
+  private presence = 0;
+  private outcome: { firstTime: boolean; levels: [number, number] } | null = null;
+  private time = 0;
+  private saveWarned = false;
+
+  constructor(root: HTMLElement, private store: KeyValueStore) {
+    this.settings = loadSettings(store);
+    const loaded = loadGame(store);
+    this.state = loaded.state;
+    this.hasSave = loaded.status === 'ok';
+    this.input = new Input(this.settings.bindings);
+    this.input.attach(window);
+    this.view = new View(root, this.settings.quality);
+    this.cam = new FollowCamera(this.view.camera);
+    this.screenBox.className = 'screens';
+    root.append(this.hud.root, this.screenBox);
+    this.applySettings();
+    this.loop = new FixedLoop((dt) => this.step(dt), () => this.render());
+    addEventListener('blur', () => this.autoPause());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.autoPause(); });
+    this.startTitle(false);
+    if (loaded.status === 'corrupt') this.open(screens.message(this, 'Bản lưu bị hỏng', 'Đã cất bản cũ và bắt đầu lại.'));
+    if (loaded.status === 'unavailable') { this.saveWarned = true; this.open(screens.message(this, 'Không lưu được', 'Trình duyệt không cho lưu. Tiến trình sẽ mất khi đóng trang.')); }
+  }
+
+  get paused(): boolean { return this.stack.some((s) => s.pauses !== false); }
+
+  /* ---------- Màn hình phủ ---------- */
+
+  open(s: Screen): void { this.stack.push(s); this.syncScreens(); }
+  close(): void { this.stack.pop(); this.syncScreens(); }
+  replace(s: Screen): void { this.stack.pop(); this.open(s); }
+  private clearScreens(): void { this.stack = []; this.syncScreens(); }
+  private syncScreens(): void {
+    const top = this.stack.at(-1);
+    this.screenBox.replaceChildren(...(top ? [top.root] : []));
+  }
+
+  private autoPause(): void {
+    if ((this.mode === 'shop' || this.mode === 'case') && !this.paused && this.outro < 0) this.open(screens.pauseMenu(this));
+    this.audio.setPaused(this.paused);
+  }
+
+  commit(s: GameState): void {
+    this.state = s;
+    this.hasSave = true;
+    if (!saveGame(this.store, s) && !this.saveWarned) {
+      this.saveWarned = true;
+      this.hud.toast('Không lưu được. Tiến trình sẽ mất khi đóng trang.', 'bad');
+    }
+  }
+
+  setSettings(s: Settings): void {
+    const quality = s.quality !== this.settings.quality;
+    this.settings = s;
+    saveSettings(this.store, s);
+    this.applySettings();
+    if (quality && this.player) this.player.key.castShadow = s.quality === 'cao';
+  }
+  private applySettings(): void {
+    const s = this.settings;
+    this.input.setBindings(s.bindings);
+    this.audio.setVolume(s.volume);
+    this.audio.setReduceScare(s.reduceJumpScare);
+    this.view.reduceFlash = s.reduceFlash;
+    this.view.setQuality(s.quality);
+  }
+
+  /* ---------- Chuyển cảnh ---------- */
+
+  startTitle(skipGate: boolean): void {
+    this.enterWorld(createShop());
+    this.mode = 'title';
+    this.clearScreens();
+    this.open(skipGate ? screens.mainMenu(this) : screens.titleGate(this));
+    this.audio.setTheme('tiem');
+  }
+
+  startNew(): void {
+    this.commit(newGame());
+    this.startShop();
+    this.player.pos = { x: -1.5, z: 0.9 };
+    const actor = createHuman({ coat: 0xe9e4dc, trousers: 0xd8cfc4, skin: 0xe3d6cd, dress: true });
+    const fan = createShadowFan(12);
+    const { x, z } = this.shop!.taDaoSpot;
+    actor.object.position.set(x, 0, z);
+    fan.object.position.set(x, 0, z);
+    actor.object.rotation.y = Math.atan2(this.player.pos.x - x, this.player.pos.z - z);
+    this.player.yaw = actor.object.rotation.y + Math.PI;
+    this.cam.snap(this.player.yaw + 0.45);
+    this.world.scene.add(actor.object, fan.object);
+    this.guest = { actor, fan, leaving: false };
+    this.open(screens.dialogue(this, screens.INTRO, () => {
+      if (this.guest) this.guest.leaving = true;
+      this.hud.toast('Mua đồ ở quầy, rồi chọn vụ ở tranh cuộn bên trái.', 'good');
+    }));
+    this.open(screens.message(this, 'Thư ông nội', screens.LETTER));
+  }
+
+  startShop(): void {
+    this.shop = createShop();
+    this.enterWorld(this.shop);
+    this.mode = 'shop';
+    this.clearScreens();
+    this.refreshShop();
+    this.audio.setTheme('tiem');
+  }
+  refreshShop(): void { this.shop?.setRelicShown(this.state.relics.length > 0); }
+
+  startCase(caseId: number): void {
+    this.caseId = caseId;
+    this.commit({ ...this.state, night: this.state.night + 1 });
+    this.house = createTaDaoHouse();
+    this.enterWorld(this.house);
+    this.mode = 'case';
+    this.clearScreens();
+    this.stats = statsAt(levelOf(this.state.tuVi));
+    this.lockOn = true;
+    this.whisper = { next: 25, left: 0, yaw: 0 };
+    this.outro = -1;
+    this.outcome = null;
+    for (const c of progressOf(this.state, caseId).clues) this.house.setFound(c);
+    this.audio.setTheme('nha-ta-dao');
+    this.hud.toast('Tìm manh mối. Nhấn Q bật Âm Nhãn để thấy thứ mắt thường không thấy.');
+  }
+
+  leaveCase(msg: string): void {
+    this.startShop();
+    this.hud.toast(msg);
+  }
+
+  private enterWorld(w: World): void {
+    this.leaveWorld();
+    this.world = w;
+    this.view.setScene(w.scene);
+    this.view.blackNow();
+    this.view.fadeTo = 0;
+    this.view.warm = w === this.house ? 0 : 1;
+    const actor = createHuman({ coat: 0x2b3040, trousers: 0x17181d, lantern: true });
+    const light = new THREE.PointLight(0xffa552, 3.6, 7.5, 1.5);
+    const key = new THREE.SpotLight(0xffc18a, 46, 13, 0.6, 0.8, 1.5);
+    key.castShadow = this.settings.quality === 'cao';
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.bias = -0.0015;
+    key.shadow.normalBias = 0.03;
+    key.shadow.camera.near = 2.7; // bỏ qua xà trần nằm giữa đèn và phòng
+    w.scene.add(actor.object, light, key, key.target);
+    this.player = { actor, pos: { ...w.spawn }, yaw: w.spawnYaw, state: 'idle', hold: 0, dash: { x: 0, z: 0 }, dashLeft: 0, dashCd: 0, step: 0, light, key };
+    this.fx = new Effects(w.scene, this.settings.quality, w === this.house ? 0x5a7a80 : 0xb08850);
+    this.cam.snap(w.spawnYaw);
+  }
+
+  private leaveWorld(): void {
+    if (!this.world) return;
+    this.fx.dispose();
+    this.guest?.actor.dispose();
+    this.guest?.fan.dispose();
+    this.guest = null;
+    this.ghost?.dispose();
+    this.ghost = null;
+    this.fight = null;
+    this.player.actor.dispose();
+    this.player.key.dispose();
+    this.player.light.dispose();
+    this.world.dispose();
+    if (this.world === this.house) this.house = null;
+    if (this.world === this.shop) this.shop = null;
+    this.amNhan = false;
+    this.view.mad = 0;
+    this.view.eye = 0;
+  }
+
+  /* ---------- Vòng mô phỏng ---------- */
+
+  private step(dt: number): void {
+    this.time += dt;
+    const top = this.stack.at(-1);
+    const wasPaused = this.paused;
+    if (top) top.handle(this.input, dt);
+    if (!wasPaused && !this.paused) {
+      if (this.mode === 'shop') this.stepShop(dt, !top);
+      else if (this.mode === 'case') this.stepCase(dt, !top);
+    } else if (this.mode === 'title') this.stepTitle(dt);
+    this.audio.setPaused(this.paused && this.mode !== 'title');
+    this.view.update(dt);
+    this.hud.tick(dt);
+    this.input.endFrame();
+  }
+
+  private stepTitle(dt: number): void {
+    this.world.update(dt);
+    this.fx.update(dt, { x: 0, z: 1 });
+    this.player.actor.object.visible = false;
+    this.player.key.position.set(1, 2.8, 2);
+    this.player.key.target.position.set(1.5, 0, -2);
+    this.player.light.position.set(2.5, 1.6, 0.5);
+    const a = Math.sin(this.time * 0.1) * 0.22;
+    this.view.camera.position.set(-1.2 + a * 3, 1.75, 3.9);
+    this.view.camera.lookAt(0.6 + a, 1.45, -2);
+  }
+
+  private stepShop(dt: number, active: boolean): void {
+    this.world.update(dt);
+    this.movePlayer(dt, active, WALK, null);
+    const near = this.nearest();
+    if (active) {
+      if (this.input.pressed('pause')) this.open(screens.pauseMenu(this));
+      else if (this.input.pressed('map')) this.open(screens.worldMap(this));
+      else if (this.input.pressed('interact') && near) {
+        this.audio.sfx('menu');
+        this.open({ quay: screens.counter, ke: screens.shelf, 'ban-bua': screens.desk, 'ban-do': screens.worldMap }[near.id]!(this));
+      }
+    }
+    if (this.guest) this.stepGuest(dt);
+  }
+
+  private stepGuest(dt: number): void {
+    const { actor, fan, leaving } = this.guest!;
+    const p = actor.object.position;
+    if (leaving) {
+      const to = p.z < 2.6 && Math.abs(p.x) > 0.1 ? { x: 0, z: 2.8 } : { x: 0, z: 8 };
+      const d = Math.hypot(to.x - p.x, to.z - p.z) || 1;
+      p.x += ((to.x - p.x) / d) * 1.7 * dt;
+      p.z += ((to.z - p.z) / d) * 1.7 * dt;
+      actor.object.rotation.y = Math.atan2(to.x - p.x, to.z - p.z);
+      if (p.z > 7) {
+        this.world.scene.remove(actor.object, fan.object);
+        actor.dispose();
+        fan.dispose();
+        this.guest = null;
+        return;
+      }
+    }
+    actor.animate(dt, { speed: leaving ? 1.7 : 0, state: leaving ? 'walk' : 'idle' });
+    fan.object.position.set(p.x, 0, p.z);
+    fan.object.rotation.y = actor.object.rotation.y;
+    fan.update(this.time);
+  }
+
+  private stepCase(dt: number, active: boolean): void {
+    const house = this.house!;
+    house.update(dt);
+    if (this.outro >= 0) { this.stepOutro(dt); return; }
+    const p = this.player;
+    const i = this.input;
+    if (active && i.pressed('pause')) { this.open(screens.pauseMenu(this)); return; }
+    if (active && i.pressed('bag')) { this.open(screens.notebook(this, this.caseId, !!this.fight)); return; }
+    if (active && i.pressed('nextTalisman')) this.cycleTalisman();
+    if (active && i.pressed('amNhan')) this.toggleEye();
+    if (active && i.pressed('staff1') || active && i.pressed('staff2') || active && i.pressed('staff3')) this.refuse('Tiệm chưa có nhân viên. Người đầu tiên gia nhập ở các màn sau.');
+    this.stepEye(dt);
+    if (this.fight) this.stepFight(dt, active);
+    else this.stepExplore(dt, active);
+    if (this.mode !== 'case' || !this.house) return;
+    this.stepMind(dt);
+    const enemyAt = this.ghost ? this.ghost.object.position : house.mirror;
+    const d = dist(p.pos, enemyAt);
+    this.audio.setTension(tensionFor(d));
+    house.setDread(this.settings.reduceFlash ? 0 : this.fight ? 0.8 : tensionFor(d) * 0.35);
+  }
+
+  private stepExplore(dt: number, active: boolean): void {
+    const house = this.house!;
+    const i = this.input;
+    this.movePlayer(dt, active, WALK, null);
+    const max = statsAt(levelOf(this.state.tuVi));
+    if (!this.amNhan) this.stats.phapLuc = Math.min(max.phapLuc, this.stats.phapLuc + dt);
+    if (!active) return;
+    const near = this.nearest();
+    if (i.pressed('interact') && near) this.useSpot(near);
+    if (!this.house || this.fight) return;
+    if (i.pressed('capture')) this.refuse('Chưa thấy nó đâu. Tìm cách gọi nó ra.');
+    if (i.pressed('talisman')) this.exploreTalisman(house);
+    ([0, 1, 2] as const).forEach((k) => {
+      if (i.pressed(`relic${k + 1}` as 'relic1')) this.refuse('Tà vật chỉ dùng khi đấu pháp.');
+      if (!i.pressed(`item${k + 1}` as 'item1')) return;
+      const id = this.state.loadout.items[k];
+      if (!id) return;
+      if (!ITEMS[id].mana) this.refuse(`${ITEMS[id].name} chỉ dùng khi đấu pháp.`);
+      else if (this.state.items[id] < 1) this.refuse(`Hết ${ITEMS[id].name}`);
+      else if (this.stats.phapLuc >= max.phapLuc) this.refuse('Pháp lực đang đầy.');
+      else {
+        this.commit(consume(this.state, 'item', id));
+        this.stats.phapLuc = Math.min(max.phapLuc, this.stats.phapLuc + ITEMS[id].mana);
+        this.audio.sfx('manh-moi');
+      }
+    });
+  }
+
+  private exploreTalisman(house: TaDaoHouse): void {
+    const t = TALISMANS[this.talisman];
+    if (!t.guide) return this.refuse(`Bùa ${t.name.toLowerCase()} chỉ dùng khi đấu pháp.`);
+    if (this.state.talismans[this.talisman] < 1) return this.refuse('Hết bùa dẫn lộ');
+    const found = progressOf(this.state, this.caseId).clues;
+    const left = house.interactables.filter((x) => caseById(this.caseId).clues.some((c) => c.id === x.id) && !found.includes(x.id));
+    const to = left.sort((a, b) => dist(a.pos, this.player.pos) - dist(b.pos, this.player.pos))[0];
+    if (!to) return this.refuse('Không còn manh mối nào để tìm.');
+    const paid = payMana(this.stats, t.mana);
+    if (!paid) return this.refuse('Không đủ pháp lực');
+    this.stats = paid;
+    this.commit(consume(this.state, 'talisman', this.talisman));
+    this.guide = { to: to.pos, left: t.guide, tick: 0 };
+    this.pose('cast', 0.4);
+    this.audio.sfx('bua');
+    if (to.needsAmNhan) this.hud.toast('Vệt sáng dẫn tới chỗ phải nhìn bằng Âm Nhãn (Q).');
+  }
+  private guide: { to: Vec2; left: number; tick: number } | null = null;
+
+  private useSpot(s: Interactable): void {
+    const house = this.house!;
+    if (s.id === 'cua-ra') { this.open(screens.confirm(this, 'Rút lui về tiệm?', 'Giữ nguyên manh mối. Chỉ mất vật phẩm đã dùng.', 'Rút lui', () => this.leaveCase('Bạn đã rút lui. Manh mối vẫn còn trong sổ tay.'))); return; }
+    if (s.id === 'hu-gao') {
+      this.commit({ ...this.state, items: { ...this.state.items, 'gao-nep': this.state.items['gao-nep'] + RICE_NEEDED } });
+      house.setRiceTaken();
+      this.audio.sfx('nep');
+      this.hud.toast(`Lấy được ${RICE_NEEDED} gạo nếp.`, 'good');
+      return;
+    }
+    if (s.id === 'guong-lon') { this.startFight(); return; }
+    const clue = caseById(this.caseId).clues.find((c) => c.id === s.id)!;
+    if (progressOf(this.state, this.caseId).clues.includes(s.id)) { this.hud.toast(clue.text); return; }
+    if (s.needsAmNhan && !this.amNhan) { this.refuse('Lạnh gáy, nhưng không thấy gì. Thử Âm Nhãn (Q).'); return; }
+    this.commit(addClue(this.state, this.caseId, s.id));
+    house.setFound(s.id);
+    this.audio.sfx('manh-moi');
+    if (s.id === 'guong-phu-vai') { this.stats.tamTri = Math.max(1, this.stats.tamTri - 10); this.audio.sfx('goi-sau-lung'); this.view.hurtPulse(0.4); }
+    this.hud.toast(`${clue.title}: ${clue.text}`, 'good');
+    if (progressOf(this.state, this.caseId).clues.length === 3) this.hud.toast('Đủ để đoán rồi. Mở sổ tay (Tab).');
+  }
+
+  private startFight(): void {
+    const house = this.house!;
+    this.fight = new CaseFight(() => this.state, (s) => this.commit(s), {
+      caseId: this.caseId, stats: this.stats, difficulty: this.settings.difficulty,
+      lamps: house.lamps, enemyPos: { x: 0, z: -4.9 }, rng: Math.random,
+    });
+    this.stats = this.fight.combat.stats;
+    house.walls.push(house.bedroomDoor);
+    house.setDoor(true);
+    this.guide = null;
+    this.ghost = createGhost();
+    this.presence = 0;
+    this.world.scene.add(this.ghost.object);
+    this.fx.play('hien-hinh', { x: 0, z: -4.9 });
+    this.audio.sfx('hien-hinh');
+    this.audio.setTheme('dau-phap');
+    this.view.flashPulse(0.35);
+    if (!this.settings.reduceJumpScare) this.cam.addShake(0.2);
+    // Đẩy người chơi lùi khỏi gương để không bị đánh ngay.
+    this.player.pos = { x: 0, z: Math.max(this.player.pos.z, -2.6) };
+  }
+
+  private stepFight(dt: number, active: boolean): void {
+    const f = this.fight!;
+    const i = this.input;
+    const p = this.player;
+    const enemy = f.combat.enemyPos;
+    const ritual = f.phase === 'ritual';
+    if (active && i.pressed('target')) this.lockOn = !this.lockOn;
+    const dashReady = !f.combat.dodging;
+    const attack = active && !ritual && i.held('attack');
+    if (attack && dist(p.pos, enemy) < 3.2) p.yaw = Math.atan2(enemy.x - p.pos.x, enemy.z - p.pos.z);
+    const k = active ? ([0, 1, 2] as const) : [];
+    const item = k.map((n) => (i.pressed(`item${n + 1}` as 'item1') ? this.state.loadout.items[n] : null)).find(Boolean) ?? undefined;
+    const relic = k.map((n) => (i.pressed(`relic${n + 1}` as 'relic1') ? this.state.loadout.relics[n] : null)).find(Boolean) ?? undefined;
+    const events = f.step(dt, {
+      playerPos: p.pos, facing: p.yaw, attack, dodge: active && !ritual && i.pressed('dodge'), item, relic,
+      talisman: active && i.pressed('talisman') ? this.talisman : undefined,
+      capture: active && i.pressed('capture'), interact: active && i.pressed('interact'),
+    });
+    this.stats = f.combat.stats;
+    if (dashReady && f.combat.dodging) this.startDash();
+    this.movePlayer(dt, active, f.combat.casting ? 1.4 : WALK, this.lockOn && !ritual ? enemy : null);
+    this.showFight(events);
+    if (f.phase === 'won' || f.phase === 'lost') this.finishFight(f.phase);
+    else this.animateGhost(dt);
+  }
+
+  private animateGhost(dt: number): void {
+    const f = this.fight!;
+    const g = this.ghost!;
+    const c = f.combat;
+    this.presence = Math.min(1, this.presence + dt / (this.settings.reduceJumpScare ? 2.2 : 0.7));
+    g.setPresence(this.presence);
+    g.object.position.set(c.enemyPos.x, 0, c.enemyPos.z);
+    g.object.rotation.y = Math.atan2(this.player.pos.x - c.enemyPos.x, this.player.pos.z - c.enemyPos.z);
+    const tg = c.telegraph;
+    const wind = tg ? 1 - tg.left / tg.total : 0;
+    g.setMood({ rooted: c.root > 0, stunned: c.stun > 0 || f.phase === 'ritual', angry: c.satKhiMax > QUY_DA_ANH.satKhi, windup: wind });
+    g.setShadows(f.ritual ? f.ritual.lamps.filter((l) => l.state !== 'sealed').length / 3 : 1);
+    g.animate(dt, { speed: 0, state: 'idle' });
+    this.fx.telegraph(tg ? c.enemyPos : null, tg?.def.range, wind);
+    this.fx.shield(c.shield > 0 ? this.player.pos : null);
+    if (f.ritual) f.ritual.lamps.forEach((l, n) => this.house!.setLamp(n, l.state));
+  }
+
+  private showFight(events: FightEvent[]): void {
+    const f = this.fight!;
+    const enemy = f.combat.enemyPos;
+    const p = this.player.pos;
+    const pan = this.panTo(enemy);
+    const sfx = (n: SfxName) => this.audio.sfx(n, pan);
+    for (const e of events) {
+      switch (e.type) {
+        case 'swing': this.pose('attack', 0.32); this.audio.sfx('danh'); break;
+        case 'enemyHit': {
+          const show = () => {
+            if (!this.ghost) return;
+            const kind = e.factor > 1 ? 'strong' : e.factor < 1 ? 'weak' : 'normal';
+            this.hud.number(`${Math.round(e.amount * 10) / 10}`, kind, () => this.project({ ...enemy }, 1.9));
+            if (!this.settings.reduceFlash) this.ghost.flash();
+            this.fx.play(e.source === 'gao-nep' ? 'nep-vang' : e.source === 'nen-trang' ? 'lua-nen' : e.source === 'tru-ta' ? 'bua-chay' : 'trung-don', { ...enemy });
+            sfx(e.source === 'gao-nep' ? 'nep' : e.source === 'nen-trang' ? 'nen' : 'trung-dich');
+          };
+          if (e.source === 'tru-ta') this.fx.throwPaper(p, { ...enemy }, show);
+          else show();
+          break;
+        }
+        case 'talismanUsed':
+          this.pose('cast', 0.35);
+          this.audio.sfx('bua');
+          if (e.id === 'ho-than') this.fx.play('lo-ho-than', p);
+          if (e.id === 'tran-quy') this.fx.throwPaper(p, { ...enemy }, () => this.fx.play('bua-chay', { ...enemy }));
+          break;
+        case 'relicUsed': this.pose('cast', 0.5); this.audio.sfx('goi-sau-lung'); this.fx.play('xiem-xich', { ...enemy }); break;
+        case 'castStart': this.pose('cast', e.seconds); break;
+        case 'interrupted': this.hud.toast('Bị ngắt giữa chừng', 'bad'); break;
+        case 'refused': this.refuse(e.reason); break;
+        case 'telegraph': sfx(({ 'vuot-bong': 'bao-vuot', 'keo-chan': 'bao-keo', 'tieng-khoc': 'bao-khoc' } as Record<string, SfxName>)[e.attack] ?? 'bao-vuot'); break;
+        case 'playerHit': this.audio.sfx('trung-don'); this.view.hurtPulse(e.attack === 'tieng-khoc' ? 0.45 : 0.9); this.cam.addShake(0.16); break;
+        case 'dodged': this.hud.number('Né', 'miss', () => this.project(p, 2)); break;
+        case 'blocked': this.hud.number('Chặn', 'miss', () => this.project(p, 2)); this.audio.sfx('khoa-bong'); this.fx.play('lo-ho-than', p); break;
+        case 'backlashStart': this.hud.toast('Tà vật phản phệ! Dương khí đang bị rút.', 'bad'); this.view.hurtPulse(1); this.audio.sfx('goi-sau-lung'); break;
+        case 'backlashEnd': this.hud.toast('Phản phệ đã lắng.'); break;
+        case 'captureRefused':
+          this.refuse(BLOCKER_TEXT[e.blockers[0]!].replace('{n}', String(caseById(this.caseId).level))); break;
+        case 'ritualStart':
+          this.audio.sfx('khoa-bong');
+          this.view.flashPulse(0.25);
+          this.hud.toast('Thắp đèn bằng E để tách bóng, rồi ném gạo nếp bằng F để khóa.', 'good');
+          break;
+        case 'lampLit': this.audio.sfx('nen'); this.fx.play('lua-nen', this.house!.lamps[e.index]!); break;
+        case 'shadowSealed': this.pose('attack', 0.32); this.audio.sfx('khoa-bong'); this.audio.sfx('nep'); this.fx.play('khoa-bong', this.house!.lamps[e.index]!); this.fx.play('nep-vang', this.house!.lamps[e.index]!); break;
+        case 'shadowEscaped': this.audio.sfx('thoat-bong'); this.hud.toast(`Bóng ở đèn ${e.index + 1} thoát rồi. Thắp lại.`, 'bad'); break;
+        case 'fail':
+          this.house!.lamps.forEach((_, n) => this.house!.setLamp(n, 'off'));
+          this.audio.sfx('hien-hinh');
+          this.hud.toast('Nghi thức vỡ. Nó lấy lại sát khí.', 'bad');
+          break;
+        case 'playerDown': case 'success': case 'missed': case 'itemUsed': break;
+      }
+    }
+  }
+
+  private finishFight(phase: 'won' | 'lost'): void {
+    const before = levelOf(this.state.tuVi);
+    const r = resolveFight(this.state, this.caseId, phase);
+    this.commit(r.state); // lưu thưởng trước khi trình bày
+    this.outcome = phase === 'won' ? { firstTime: r.firstTime, levels: [before, levelOf(r.state.tuVi)] } : null;
+    this.outro = 0;
+    this.stack = [];
+    this.syncScreens();
+    this.fx.telegraph(null);
+    this.fx.shield(null);
+    this.amNhan = false;
+    this.house!.setAmNhan(false);
+    this.view.eye = 0;
+    this.audio.setTheme('im-lang');
+    if (phase === 'won') {
+      this.fight!.combat.enemyPos.x = this.ghost!.object.position.x;
+      this.house!.lamps.forEach((_, n) => this.house!.setLamp(n, 'sealed'));
+      this.audio.sfx('thu-phuc');
+      this.fx.play('thu-phuc', this.ghost!.object.position);
+      this.view.flashPulse(0.5);
+      this.view.warm = 1;
+      this.house!.setDread(0);
+    } else this.view.hurtPulse(1);
+  }
+
+  private stepOutro(dt: number): void {
+    this.outro += dt;
+    const won = !!this.outcome;
+    const g = this.ghost!;
+    if (won) {
+      const k = Math.max(0, 1 - this.outro / 2.2);
+      g.setPresence(k);
+      g.setShadows(k * 0.99);
+      g.object.scale.setScalar(0.3 + 0.7 * k);
+      g.setMood({ rooted: false, stunned: false, angry: false, windup: 1 });
+    }
+    g.animate(dt, { speed: 0, state: 'idle' });
+    const p = this.player;
+    p.actor.animate(dt, { speed: 0, state: won ? 'cast' : 'down' });
+    this.fx.update(dt, p.pos);
+    this.cam.update(dt, p.pos, won ? { x: g.object.position.x, z: g.object.position.z } : null, 0, this.world.walls);
+    this.view.fadeTo = this.outro > OUTRO - 0.8 ? 1 : 0;
+    if (this.outro < OUTRO) return;
+    this.outro = -1;
+    if (!won) {
+      this.startShop();
+      this.open(screens.message(this, 'Bạn tỉnh lại ở tiệm', 'Sổ tay vẫn còn. Vật phẩm đã dùng thì mất.'));
+      return;
+    }
+    const { firstTime, levels } = this.outcome!;
+    this.startShop();
+    this.mode = 'result';
+    this.open(screens.resultScreen(this, firstTime, this.caseId, levels, () => {
+      this.close();
+      this.mode = 'shop';
+      if (firstTime) this.hud.toast('Dây chuyền đã nằm trên kệ tà vật, bên phải.', 'good');
+    }));
+  }
+
+  /* ---------- Phần nhỏ dùng chung ---------- */
+
+  private refuse(msg: string): void { this.hud.toast(msg, 'bad'); this.audio.sfx('tu-choi'); }
+
+  private pose(state: ActorState, hold: number): void { this.player.state = state; this.player.hold = hold; }
+
+  private startDash(): void {
+    const p = this.player;
+    const d = this.wish();
+    const l = Math.hypot(d.x, d.z);
+    p.dash = l > 0 ? { x: d.x / l, z: d.z / l } : { x: -Math.sin(p.yaw), z: -Math.cos(p.yaw) };
+    p.dashLeft = 0.3;
+    this.pose('dodge', 0.3);
+    this.audio.sfx('danh');
+  }
+
+  /** Hướng muốn đi theo camera. */
+  private wish(): Vec2 {
+    const i = this.input;
+    const f = Number(i.held('up')) - Number(i.held('down'));
+    const r = Number(i.held('right')) - Number(i.held('left'));
+    const s = Math.sin(this.cam.yaw);
+    const c = Math.cos(this.cam.yaw);
+    return { x: s * f - c * r, z: c * f + s * r };
+  }
+
+  private movePlayer(dt: number, active: boolean, walk: number, lookAt: Vec2 | null): void {
+    const p = this.player;
+    const i = this.input;
+    const w = active ? this.wish() : { x: 0, z: 0 };
+    const l = Math.hypot(w.x, w.z);
+    p.dashCd = Math.max(0, p.dashCd - dt);
+    if (active && !this.fight && i.pressed('dodge') && p.dashCd <= 0) { this.startDash(); p.dashCd = 1; }
+    let speed = 0;
+    let dir = w;
+    if (p.dashLeft > 0) { p.dashLeft -= dt; dir = p.dash; speed = DASH; }
+    else if (l > 0) {
+      speed = i.held('run') && walk === WALK ? RUN : walk;
+      dir = { x: w.x / l, z: w.z / l };
+      if (p.state !== 'attack') p.yaw = wrapAngle(p.yaw + wrapAngle(Math.atan2(dir.x, dir.z) - p.yaw) * Math.min(1, dt * 13));
+    }
+    if (speed > 0) p.pos = moveCircle(p.pos, { x: dir.x * speed * dt, z: dir.z * speed * dt }, RADIUS, this.world.walls as Box[]);
+    p.hold = Math.max(0, p.hold - dt);
+    if (p.hold <= 0) p.state = speed > 4 ? 'run' : speed > 0 ? 'walk' : 'idle';
+    if (speed > 0 && p.dashLeft <= 0) {
+      p.step += speed * dt;
+      if (p.step > (speed > 4 ? 1.5 : 1.05)) { p.step = 0; this.audio.sfx('buoc-chan'); }
+    }
+    const o = p.actor.object;
+    o.visible = true;
+    o.position.set(p.pos.x, 0, p.pos.z);
+    o.rotation.y = p.yaw;
+    p.actor.animate(dt, { speed, state: p.state });
+    p.light.position.set(p.pos.x + Math.sin(p.yaw + 0.5) * 0.45, 1.15, p.pos.z + Math.cos(p.yaw + 0.5) * 0.45);
+    p.light.intensity = 3.6 + Math.sin(this.time * 9) * Math.sin(this.time * 4.3) * 0.5;
+    const s = Math.sin(this.cam.yaw);
+    const c = Math.cos(this.cam.yaw);
+    p.key.position.set(p.pos.x - s * 1.2 + c * 0.9, 5.6, p.pos.z - c * 1.2 - s * 0.9);
+    p.key.target.position.set(p.pos.x + s * 1.3, 0.4, p.pos.z + c * 1.3);
+    const turn = active ? Number(i.held('camLeft')) - Number(i.held('camRight')) : 0;
+    this.cam.update(dt, p.pos, lookAt, turn, this.world.walls);
+    if (this.guide) {
+      this.guide.left -= dt;
+      this.guide.tick -= dt;
+      if (this.guide.tick <= 0) { this.guide.tick = 0.35; this.fx.play('vet-dan-lo', p.pos, this.guide.to); }
+      if (this.guide.left <= 0) this.guide = null;
+    }
+    this.fx.update(dt, p.pos);
+  }
+
+  private nearest(): Interactable | null {
+    const p = this.player.pos;
+    return this.world.interactables
+      .filter((s) => dist(s.pos, p) <= s.radius)
+      .sort((a, b) => dist(a.pos, p) - dist(b.pos, p))[0] ?? null;
+  }
+
+  private toggleEye(): void {
+    if (!this.amNhan && this.stats.phapLuc < 5) return this.refuse('Không đủ pháp lực để mở Âm Nhãn.');
+    this.setEye(!this.amNhan);
+  }
+  private setEye(on: boolean): void {
+    this.amNhan = on;
+    this.house!.setAmNhan(on);
+    this.view.eye = on ? 1 : 0;
+    this.audio.sfx(on ? 'thoat-bong' : 'menu');
+  }
+  private stepEye(dt: number): void {
+    if (!this.amNhan) return;
+    this.stats.phapLuc = Math.max(0, this.stats.phapLuc - 2 * dt);
+    if (this.stats.phapLuc <= 0) { this.setEye(false); this.hud.toast('Cạn pháp lực, Âm Nhãn khép lại.', 'bad'); }
+  }
+
+  private stepMind(dt: number): void {
+    const max = statsAt(levelOf(this.state.tuVi)).tamTri;
+    const r = this.stats.tamTri / max;
+    this.view.mad = r < 0.4 ? 0.35 + (0.4 - r) * 1.6 : 0;
+    const w = this.whisper;
+    if (w.left > 0) {
+      w.left -= dt;
+      if (Math.abs(wrapAngle(this.cam.yaw - w.yaw)) > (Math.PI * 2) / 3) {
+        w.left = 0;
+        this.stats.tamTri = Math.max(0, this.stats.tamTri - 5);
+        this.view.hurtPulse(0.5);
+        this.hud.toast('Đừng quay đầu lại khi nghe gọi tên.', 'bad');
+      }
+      return;
+    }
+    if (r >= 0.4) return;
+    w.next -= dt;
+    if (w.next <= 0) {
+      w.next = 20 + Math.random() * 20;
+      w.left = 2;
+      w.yaw = this.cam.yaw;
+      this.audio.sfx('goi-sau-lung', Math.random() > 0.5 ? 0.8 : -0.8);
+      this.hud.toast('Có tiếng gọi tên bạn sau lưng...');
+    }
+  }
+
+  private cycleTalisman(): void {
+    const ids = TALISMAN_IDS.filter((t) => !TALISMANS[t].locked);
+    this.talisman = ids[(ids.indexOf(this.talisman) + 1) % ids.length]!;
+    this.audio.sfx('menu');
+  }
+
+  private panTo(at: Vec2): number {
+    const a = Math.atan2(at.x - this.player.pos.x, at.z - this.player.pos.z) - this.cam.yaw;
+    return -Math.sin(a) * 0.8;
+  }
+
+  private project(at: Vec2, y: number): { x: number; y: number } | null {
+    const v = new THREE.Vector3(at.x, y, at.z).project(this.view.camera);
+    return v.z > 1 ? null : { x: ((v.x + 1) / 2) * innerWidth, y: ((1 - v.y) / 2) * innerHeight };
+  }
+
+  /* ---------- Hiển thị ---------- */
+
+  private render(): void {
+    const play = this.mode === 'shop' || this.mode === 'case';
+    this.hud.root.classList.toggle('bare', !play || (this.stack.length > 0 && !this.fight));
+    this.hud.update(this.hudView(play));
+    this.view.render();
+  }
+
+  private hudView(play: boolean): HudView {
+    const s = this.state;
+    const inCase = this.mode === 'case' && this.outro < 0;
+    const max = statsAt(levelOf(s.tuVi));
+    const cur = this.mode === 'case' ? this.stats : max;
+    const f = this.fight;
+    const c = f?.combat;
+    const prog = progressOf(s, this.caseId);
+    const def = caseById(this.caseId);
+    const k = (a: Parameters<Input['codeOf']>[0]) => keyName(this.input.codeOf(a));
+    const near = play && !this.stack.length && this.outro < 0 && !f ? this.nearest() : null;
+    let prompt = near ? `${k('interact')}  ${near.label}` : '';
+    if (f?.ritual) {
+      if (f.ritual.nearest(this.player.pos, 'lit', THROW_RANGE) >= 0) prompt = `${k('capture')}  Ném gạo nếp`;
+      else if (f.ritual.nearest(this.player.pos, 'off', LIGHT_RANGE) >= 0) prompt = `${k('interact')}  Thắp đèn`;
+    } else if (c && c.satKhi / c.satKhiMax < CAPTURE_RATIO && !this.stack.length && this.outro < 0) prompt = `${k('capture')}  Thu phục`;
+    const none = (key: string): Slot => ({ key, name: 'Trống', empty: true });
+    let note = '';
+    if (this.mode === 'shop') note = s.night === 0 ? 'Chuẩn bị rồi chọn vụ ở tranh cuộn' : `Tiền ${s.money.toLocaleString('vi-VN')} · cấp ${levelOf(s.tuVi)}`;
+    else if (inCase && !f) note = prog.identified ? 'Tới gương lớn trong phòng ngủ để gọi nó ra' : prog.clues.length >= 3 ? 'Mở sổ tay (Tab) để nhận diện' : 'Tìm ít nhất 3 manh mối';
+    return {
+      hp: [cur.duongKhi, max.duongKhi], mana: [cur.phapLuc, max.phapLuc], mind: [cur.tamTri, max.tamTri],
+      enemy: c && inCase ? { name: QUY_DA_ANH.name, he: prog.identified ? HE_LIST.find((h) => h.id === def.he)!.name : 'chưa nhận diện', ratio: c.satKhi / c.satKhiMax, mark: CAPTURE_RATIO } : null,
+      clues: inCase ? `Manh mối ${prog.clues.length}/${def.clues.length}` : '',
+      prompt, note,
+      relics: s.loadout.relics.map((id, n) => (id ? { key: k(`relic${n + 1}` as 'relic1'), name: RELICS[id].name.split(' ').slice(0, 2).join(' '), cooldown: (c?.relicCooldown(id) ?? 0) / RELICS[id].cooldown } : none(k(`relic${n + 1}` as 'relic1')))),
+      items: s.loadout.items.map((id, n) => (id ? { key: k(`item${n + 1}` as 'item1'), name: ITEMS[id].name, count: s.items[id] } : none(k(`item${n + 1}` as 'item1')))),
+      staff: (['staff1', 'staff2', 'staff3'] as const).map((a) => none(k(a))),
+      talisman: { key: k('talisman'), name: `Bùa ${TALISMANS[this.talisman].name.toLowerCase()}`, count: s.talismans[this.talisman] },
+      casting: c?.casting ? 1 - c.casting.left / c.casting.total : null,
+      ritual: f?.ritual && this.outro < 0 ? { time: f.ritual.timeLeft, lamps: f.ritual.lamps } : null,
+      backlash: c?.backlash ?? 0,
+    };
+  }
+}

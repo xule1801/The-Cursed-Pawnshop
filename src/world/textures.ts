@@ -112,7 +112,7 @@ export const sign = (text: string, bg: string, fg: string, w = 512, h = 128): TH
     g.lineWidth = 5;
     g.strokeRect(10, 10, cw - 20, ch - 20);
     g.fillStyle = fg;
-    g.font = `700 ${Math.round(ch * 0.46)}px Georgia, "Times New Roman", serif`;
+    g.font = `700 ${Math.round(ch * 0.46)}px "Palatino Linotype", Palatino, Cambria, "Times New Roman", serif`;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillText(text, cw / 2, ch / 2 + 4, cw - 50);
