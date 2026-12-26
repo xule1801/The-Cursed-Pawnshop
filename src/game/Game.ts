@@ -449,6 +449,12 @@ export class Game {
     this.stats = f.combat.stats;
     if (dashReady && f.combat.dodging) this.startDash();
     this.movePlayer(dt, active, f.combat.casting ? 1.4 : WALK, this.lockOn && !ritual ? enemy : null);
+    // Không cho hai bên đứng xuyên vào nhau, nếu không camera chỉ thấy áo của nó.
+    const gap = dist(p.pos, enemy);
+    if (!ritual && gap < 1.15 && gap > 1e-4) {
+      const k = (1.15 - gap) / gap;
+      p.pos = moveCircle(p.pos, { x: (p.pos.x - enemy.x) * k, z: (p.pos.z - enemy.z) * k }, RADIUS, this.world.walls as Box[]);
+    }
     this.showFight(events);
     if (f.phase === 'won' || f.phase === 'lost') this.finishFight(f.phase);
     else this.animateGhost(dt);
@@ -728,7 +734,7 @@ export class Game {
 
   private render(): void {
     const play = this.mode === 'shop' || this.mode === 'case';
-    this.hud.root.classList.toggle('bare', !play || (this.stack.length > 0 && !this.fight));
+    this.hud.root.classList.toggle('bare', !play || this.outro >= 0 || (this.stack.length > 0 && !this.fight));
     this.hud.update(this.hudView(play));
     this.view.render();
   }

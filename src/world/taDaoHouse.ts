@@ -80,7 +80,7 @@ export function createTaDaoHouse(): TaDaoHouse {
   b.block('black', -3.6, 0.78, -2.85, 0.24, 0.1, 0.34, { solid: false });
   b.block('redCloth', -3.6, 0.88, -2.85, 0.2, 0.015, 0.3, { solid: false });
   b.block('redWood', 0, 0, -5.82, 1.7, 2.45, 0.12, { solid: false });
-  const mirrorMat = new THREE.MeshStandardMaterial({ color: 0x18262a, metalness: 0.9, roughness: 0.18, emissive: 0x0c2a2a });
+  const mirrorMat = new THREE.MeshStandardMaterial({ color: 0x18262a, metalness: 0.9, roughness: 0.18, emissive: 0x061616 });
   const mirrorMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.1), mirrorMat);
   mirrorMesh.position.set(0, 1.25, -5.74);
   scene.add(mirrorMesh);

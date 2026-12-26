@@ -5,6 +5,7 @@ import { inBox, type Box } from './collision';
 const DISTANCE = 3.9;
 const HEIGHT = 2.25;
 const LOOK_HEIGHT = 1.35;
+const SHOULDER = 1.2;
 
 export const wrapAngle = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -13,10 +14,11 @@ export class FollowCamera {
   yaw = 0;
   private d = DISTANCE;
   private shake = 0;
+  private side = 0;
 
   constructor(private cam: PerspectiveCamera) {}
 
-  snap(yaw: number): void { this.yaw = yaw; this.d = DISTANCE; }
+  snap(yaw: number): void { this.yaw = yaw; this.d = DISTANCE; this.side = 0; }
   addShake(v: number): void { this.shake = Math.min(0.35, this.shake + v); }
 
   update(dt: number, player: Vec2, lookAt: Vec2 | null, turn: number, walls: Box[]): void {
@@ -38,10 +40,16 @@ export class FollowCamera {
     }
     // Vướng tường thì thu vào ngay; thoáng thì giãn ra từ từ.
     this.d = free < this.d ? free : this.d + (free - this.d) * Math.min(1, dt * 4);
+    // Khi khóa mục tiêu, camera lệch qua vai phải để nhân vật không che địch.
+    const back = { x: player.x - sx * this.d, z: player.z - sz * this.d };
+    let side = lookAt ? SHOULDER : 0;
+    while (side > 0 && tall.some((w) => inBox({ x: back.x - sz * side, z: back.z + sx * side }, w, 0.18))) side = Math.max(0, side - 0.1);
+    this.side = side < this.side && lookAt ? side : this.side + (side - this.side) * Math.min(1, dt * 4);
+    const ahead = 1.2 + this.side * 1.4;
     this.shake = Math.max(0, this.shake - dt * 0.9);
     const j = () => (Math.random() - 0.5) * this.shake;
     const near = 1 - this.d / DISTANCE;
-    this.cam.position.set(player.x - sx * this.d + j(), HEIGHT + near * 0.35 + j(), player.z - sz * this.d + j());
-    this.cam.lookAt(player.x + sx * 1.2, LOOK_HEIGHT - near * 0.15, player.z + sz * 1.2);
+    this.cam.position.set(back.x - sz * this.side + j(), HEIGHT + near * 0.35 + j(), back.z + sx * this.side + j());
+    this.cam.lookAt(player.x + sx * ahead, LOOK_HEIGHT - near * 0.15, player.z + sz * ahead);
   }
 }

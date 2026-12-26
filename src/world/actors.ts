@@ -202,7 +202,7 @@ export function createGhost(): Ghost {
       const reach = -0.55 - mood.windup * 1.9;
       armL.rotation.x = approach(armL.rotation.x, reach + Math.sin(t * 1.9) * 0.08, dt * 12);
       armR.rotation.x = approach(armR.rotation.x, reach - Math.sin(t * 1.9) * 0.08, dt * 12);
-      robe.emissive.setHex(mood.angry ? 0x4a120c : 0x1d3430).lerp(new THREE.Color(0xffffff), hit * 0.85);
+      robe.emissive.setHex(mood.angry ? 0x4a120c : 0x1d3430).lerp(new THREE.Color(0xffffff), hit * 0.32);
       for (const m of mats) m.opacity = presence * (m === robe ? 0.86 : 1);
       eyes.forEach((e) => { e.visible = presence > 0.6; e.scale.setScalar(1 + mood.windup); });
       floorMat.opacity = 0.72 * presence;

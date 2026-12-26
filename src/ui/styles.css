@@ -21,7 +21,7 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--text); font
 .num { font-variant-numeric: tabular-nums; text-align: right; }
 .backlash { font-size: 14px; color: var(--gold); }
 .backlash.danger { color: #ff7a5c; font-weight: 700; }
-.enemy { position: absolute; top: 22px; left: 50%; width: min(520px, 42vw); transform: translateX(-50%); text-align: center; }
+.enemy { position: absolute; top: 22px; left: 50%; width: min(520px, 100vw - 720px); min-width: 240px; transform: translateX(-50%); text-align: center; }
 .enemy-name { font: 600 18px var(--serif); margin-bottom: 5px; }
 .enemy .track { height: 13px; }
 .enemy .track i { background: linear-gradient(90deg, #7d1a12, #d8432a); }
@@ -34,7 +34,7 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--text); font
 .prompt { position: absolute; left: 50%; bottom: 168px; transform: translateX(-50%); padding: 7px 18px; background: rgba(12, 7, 5, .82); border: 1px solid var(--line); font-size: 17px; }
 .cast { position: absolute; left: 50%; bottom: 148px; width: 170px; height: 7px; transform: translateX(-50%); background: rgba(0, 0, 0, .7); overflow: hidden; }
 .cast i { position: absolute; inset: 0; background: var(--gold); transform-origin: left; }
-.toasts { z-index: 5; position: absolute; left: 50%; bottom: 222px; transform: translateX(-50%); display: grid; gap: 6px; justify-items: center; width: max-content; max-width: 70vw; }
+.toasts { z-index: 5; position: absolute; left: 24px; top: 128px; display: grid; gap: 6px; justify-items: start; width: max-content; max-width: 330px; }
 .toast { padding: 6px 16px; background: rgba(12, 7, 5, .86); border-left: 3px solid var(--gold); transition: opacity .4s; }
 .toast.bad { border-color: var(--red); }
 .toast.good { border-color: var(--jade); }
@@ -105,5 +105,5 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--text); font
 .keys div { display: flex; justify-content: space-between; border-bottom: 1px dotted #4a3420; }
 .debug { position: absolute; right: 8px; bottom: 8px; font: 12px monospace; white-space: pre; color: #9f9; text-align: right; }
 @media (max-width: 1150px) { .slot { width: 72px; font-size: 12px; } }
-@media (max-height: 700px) { .lamp i { width: 20px; height: 24px; } .map { inset: 2vh 3vw; padding: 14px 20px; } .prompt { bottom: 100px; } .cast { bottom: 90px; } .toasts { bottom: 150px; } }
+@media (max-height: 700px) { .lamp i { width: 20px; height: 24px; } .map { inset: 2vh 3vw; padding: 14px 20px; } .prompt { bottom: 100px; } .cast { bottom: 90px; } }
 .hud.bare > :not(.toasts) { display: none; }

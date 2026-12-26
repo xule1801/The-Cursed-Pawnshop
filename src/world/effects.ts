@@ -148,7 +148,7 @@ export class Effects {
     });
     this.geo.setDrawRange(0, this.ps.length);
     for (const k of ['position', 'tint', 'size']) this.geo.attributes[k]!.needsUpdate = true;
-    this.disc.material.opacity = 0.24 + this.windup * 0.3;
+    this.disc.material.opacity = 0.1 + this.windup * 0.16;
     if (this.shieldMesh.visible) this.shieldMesh.rotation.y += dt * 0.7;
     this.papers = this.papers.filter((q) => {
       q.t += dt / 0.22;
