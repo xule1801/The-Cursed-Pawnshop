@@ -244,6 +244,7 @@ export class Game {
     if (this.world === this.house) this.house = null;
     if (this.world === this.shop) this.shop = null;
     this.amNhan = false;
+    this.view.room = null;
     this.view.mad = 0;
     this.view.eye = 0;
   }
@@ -415,6 +416,7 @@ export class Game {
     this.stats = this.fight.combat.stats;
     house.walls.push(house.bedroomDoor);
     house.setDoor(true);
+    this.view.room = house.arena;
     this.guide = null;
     this.ghost = createGhost();
     this.presence = 0;
@@ -576,7 +578,7 @@ export class Game {
     const p = this.player;
     p.actor.animate(dt, { speed: 0, state: won ? 'cast' : 'down' });
     this.fx.update(dt, p.pos);
-    this.cam.update(dt, p.pos, won ? { x: g.object.position.x, z: g.object.position.z } : null, 0, this.world.walls);
+    this.cam.update(dt, p.pos, won ? { x: g.object.position.x, z: g.object.position.z } : null, 0, []);
     this.view.fadeTo = this.outro > OUTRO - 0.8 ? 1 : 0;
     if (this.outro < OUTRO) return;
     this.outro = -1;
@@ -655,7 +657,7 @@ export class Game {
     p.key.position.set(p.pos.x - s * 1.2 + c * 0.9, 5.6, p.pos.z - c * 1.2 - s * 0.9);
     p.key.target.position.set(p.pos.x + s * 1.3, 0.4, p.pos.z + c * 1.3);
     const turn = active ? Number(i.held('camLeft')) - Number(i.held('camRight')) : 0;
-    this.cam.update(dt, p.pos, lookAt, turn, this.world.walls);
+    this.cam.update(dt, p.pos, lookAt, turn, this.fight ? [] : this.world.walls);
     if (this.guide) {
       this.guide.left -= dt;
       this.guide.tick -= dt;

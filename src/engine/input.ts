@@ -13,12 +13,32 @@ export const DEFAULT_BINDINGS: Record<Action, string> = {
 
 const ALWAYS_BLOCK = new Set(['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 
+const TONES: Record<string, string> = { '\u0301': 'KeyS', '\u0300': 'KeyF', '\u0309': 'KeyR', '\u0303': 'KeyX', '\u0323': 'KeyJ' };
+const parts = (ch: string) => {
+  const d = ch.toLowerCase().normalize('NFD');
+  const tone = [...d].find((c) => c in TONES) ?? '';
+  return { tone, shape: [...d].filter((c) => c !== tone).join('') };
+};
+/**
+ * Bộ gõ Telex nuốt phím vật lý rồi gửi chữ đã biến đổi, không kèm mã phím.
+ * Suy ngược phím vừa nhấn từ chỗ khác nhau giữa chữ trước và chữ này.
+ */
+function telexCode(ch: string, prev: string): string | null {
+  const now = parts(ch);
+  const old = parts(prev);
+  if (now.tone && now.tone !== old.tone) return TONES[now.tone]!;
+  if (now.shape === '\u0111') return 'KeyD';
+  if (now.shape.length === 2) return now.shape[1] === '\u0302' ? `Key${now.shape[0]!.toUpperCase()}` : 'KeyW';
+  return /^[a-z]$/.test(now.shape) ? `Key${now.shape.toUpperCase()}` : null;
+}
+
 /** Bàn phím theo vị trí phím (event.code), nên bộ gõ tiếng Việt không ảnh hưởng. */
 export class Input {
   onKey: ((code: string) => boolean) | null = null;
   private bindings: Record<Action, string>;
   private down = new Set<string>();
   private fresh = new Set<string>();
+  private lastChar = '';
 
   constructor(bindings: Partial<Record<Action, string>> = {}) {
     this.bindings = { ...DEFAULT_BINDINGS, ...bindings };
@@ -34,13 +54,16 @@ export class Input {
   attach(target: EventTarget): void {
     target.addEventListener('keydown', (ev) => {
       const e = ev as KeyboardEvent;
-      if (!e.code || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
       if (ALWAYS_BLOCK.has(e.code)) e.preventDefault();
       if (e.repeat) return;
+      const code = e.code || (e.key?.length === 1 ? telexCode(e.key, this.lastChar) : null);
+      if (e.key?.length === 1) this.lastChar = e.key;
+      if (!code) return;
       // Màn đổi phím bắt trọn phím này trước khi nó thành hành động.
-      if (this.onKey?.(e.code)) { e.preventDefault(); return; }
-      this.down.add(e.code);
-      this.fresh.add(e.code);
+      if (this.onKey?.(code)) { e.preventDefault(); return; }
+      this.down.add(code);
+      this.fresh.add(code);
     });
     target.addEventListener('keyup', (ev) => { this.down.delete((ev as KeyboardEvent).code); });
     target.addEventListener('blur', () => this.releaseAll());

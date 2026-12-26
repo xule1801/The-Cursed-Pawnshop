@@ -149,7 +149,7 @@ export function createGhost(): Ghost {
     strands.push(part(head, g, hair, Math.sin(a) * 0.115, 0.2, Math.cos(a) * 0.105));
   }
   const eyes = [-1, 1].map((s) => part(head, new THREE.SphereGeometry(0.014, 6, 4),
-    new THREE.MeshBasicMaterial({ color: 0xff3a20 }), 0.045 * s, 0.13, 0.155));
+    new THREE.MeshBasicMaterial({ color: 0xff3a20 }), 0.045 * s, 0.13, 0.124));
   const arm = (s: number) => {
     const a = pivot(body, 0.2 * s, 1.48);
     part(a, new THREE.CylinderGeometry(0.05, 0.1, 0.5, 8), robe, 0, -0.25);

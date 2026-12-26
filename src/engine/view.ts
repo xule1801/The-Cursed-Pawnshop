@@ -5,6 +5,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import type { Quality } from '../core/settings';
+import type { Box } from './collision';
+import { cutPlanes, updateCut } from './cutaway';
 
 const MOOD = {
   uniforms: {
@@ -47,6 +49,9 @@ export class View {
   eye = 0;
   warm = 0;
   fadeTo = 0;
+  /** Phòng đang đấu: tường chắn giữa camera và phòng bị cắt khỏi hình. */
+  room: Box | null = null;
+  private cut = cutPlanes();
   private fade = 1;
   private hurt = 0;
   private flash = 0;
@@ -61,6 +66,7 @@ export class View {
     this.renderer.toneMappingExposure = 1.5;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.info.autoReset = false;
+    this.renderer.clippingPlanes = this.cut;
     this.root.prepend(this.renderer.domElement);
     addEventListener('resize', () => this.resize());
     this.build();
@@ -86,7 +92,7 @@ export class View {
   resize(): void {
     const w = Math.max(1, innerWidth);
     const h = Math.max(1, innerHeight);
-    const ratio = Math.min(devicePixelRatio || 1, this.quality === 'cao' ? 1.5 : 1);
+    const ratio = Math.min(devicePixelRatio || 1, this.quality === 'cao' ? 1.5 : 1) * (this.quality === 'cao' ? 1 : 0.85);
     this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h);
     this.composer!.setPixelRatio(ratio);
@@ -118,6 +124,7 @@ export class View {
   render(): void {
     if (!this.scene) return;
     this.renderer.info.reset();
+    updateCut(this.cut, this.camera.position, this.room);
     this.composer!.render();
   }
 }
