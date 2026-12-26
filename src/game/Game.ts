@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { AudioEngine } from '../audio/engine';
 import { tensionFor, type SfxName } from '../audio/themes';
-import { addClue, CAPTURE_RATIO, RICE_NEEDED, type Blocker } from '../core/investigation';
+import { addClue, canGuess, CAPTURE_RATIO, RICE_NEEDED, type Blocker } from '../core/investigation';
 import { LIGHT_RANGE, THROW_RANGE } from '../core/ritual';
 import { loadGame, saveGame, type KeyValueStore } from '../core/save';
 import { loadSettings, saveSettings, type Settings } from '../core/settings';
@@ -39,8 +39,9 @@ const OUTRO = 3.6;
 
 const BLOCKER_TEXT: Record<Blocker, string> = {
   'chua-nhan-dien': 'Chưa biết nó là gì. Mở sổ tay (Tab).',
+  // Cửa phòng ngủ đã đóng, nên lời nhắc phải chỉ đúng đường ra.
   'thieu-cap': 'Tu vi chưa đủ. Cần cấp {n}.',
-  'thieu-gao-nep': `Cần ${RICE_NEEDED} gạo nếp. Trong bếp có hũ gạo.`,
+  'thieu-gao-nep': `Cần ${RICE_NEEDED} gạo nếp. Rút lui (Esc) rồi lấy ở bếp hoặc mua ở quầy.`,
   'sat-khi-con-cao': 'Sát khí còn mạnh. Đánh tiếp.',
 };
 
@@ -438,7 +439,7 @@ export class Game {
     const ritual = f.phase === 'ritual';
     if (active && i.pressed('target')) this.lockOn = !this.lockOn;
     const dashReady = !f.combat.dodging;
-    const attack = active && !ritual && i.held('attack');
+    const attack = active && !ritual && (i.held('attack') || i.pressed('attack'));
     if (attack && dist(p.pos, enemy) < 3.2) p.yaw = Math.atan2(enemy.x - p.pos.x, enemy.z - p.pos.z);
     const k = active ? ([0, 1, 2] as const) : [];
     const item = k.map((n) => (i.pressed(`item${n + 1}` as 'item1') ? this.state.loadout.items[n] : null)).find(Boolean) ?? undefined;
@@ -519,7 +520,9 @@ export class Game {
         case 'backlashStart': this.hud.toast('Tà vật phản phệ! Dương khí đang bị rút.', 'bad'); this.view.hurtPulse(1); this.audio.sfx('goi-sau-lung'); break;
         case 'backlashEnd': this.hud.toast('Phản phệ đã lắng.'); break;
         case 'captureRefused':
-          this.refuse(BLOCKER_TEXT[e.blockers[0]!].replace('{n}', String(caseById(this.caseId).level))); break;
+          if (e.blockers[0] === 'chua-nhan-dien' && !canGuess(this.state, this.caseId).ok) {
+            this.refuse('Chưa biết nó là gì và chưa đủ manh mối. Rút lui (Esc) để tìm thêm.');
+          } else this.refuse(BLOCKER_TEXT[e.blockers[0]!].replace('{n}', String(caseById(this.caseId).level))); break;
         case 'ritualStart':
           this.audio.sfx('khoa-bong');
           this.view.flashPulse(0.25);

@@ -144,11 +144,10 @@ export function counter(g: Game, index = 0): Screen {
   }));
   for (const id of s.relics) {
     const r = RELICS[id];
-    const i = items.length;
     items.push({
       label: `Bán: ${r.name}`, note: `+${vnd(r.price)}`, detail: `${r.desc}\nChuộc lại được với giá ${vnd(buyBackPrice(id))}.`,
       action: () => g.open(confirm(g, `Bán ${r.name}?`, `Nhận ${vnd(r.price)}. Mất kỹ năng: ${r.skill}\nMuốn lấy lại phải trả ${vnd(buyBackPrice(id))}.`, `Bán lấy ${vnd(r.price)}`,
-        () => { apply(g, sellRelic(g.state, id), `Đã bán ${r.name}`); g.refreshShop(); again(i); })),
+        () => { apply(g, sellRelic(g.state, id), `Đã bán ${r.name}`); g.refreshShop(); again(0); })),
     });
   }
   for (const id of s.soldRelics) {
@@ -297,7 +296,8 @@ export function notebook(g: Game, caseId: number, fighting: boolean): Screen {
     const can = canGuess(g.state, caseId);
     list = new MenuView({
       title: '', foot: '',
-      items: HE_LIST.map((h) => ({
+      // Dòng đầu chỉ là lời mời, để không hệ nào được chọn sẵn.
+      items: [{ label: 'Chọn một hệ', disabled: 'W S để chọn' }, ...HE_LIST.map((h) => ({
         label: h.name, detail: h.hint, note: p.identified && h.id === def.he ? 'Đúng' : '', disabled: undefined,
         action: () => {
           const now = canGuess(g.state, caseId);
@@ -308,7 +308,7 @@ export function notebook(g: Game, caseId: number, fighting: boolean): Screen {
           else { g.audio.sfx('hien-hinh'); g.hud.toast('Sai. Nó nổi giận, mạnh hơn trước.', 'bad'); }
           draw(list.model.index);
         },
-      })),
+      }))],
     }, index);
     const why = el('p', 'intro', p.identified ? 'Đã nhận diện. Điểm yếu: dương hỏa (nến trắng).' : can.ok ? 'Nó thuộc hệ nào?' : can.reason!);
     right.replaceChildren(el('h3', '', 'Nhận diện'), why, ...[...list.root.children].slice(1, 3));

@@ -43,7 +43,42 @@ test('đã có dấu rồi thêm mũ: á + a thành ấ là phím A', () => {
   const { input, packet } = setup();
   packet('á');
   input.releaseAll();
+  packet('Backspace');
   packet('ấ');
   expect(input.pressed('left')).toBe(true);
   expect(input.pressed('down')).toBe(false);
+});test('W A S liền nhau: ưa thành ứa, nhả hết thì không phím nào còn giữ', () => {
+  const { input, send, packet } = setup();
+  packet('ư');
+  send('keyup', 'KeyW', 'w');
+  send('keydown', 'KeyA', 'a');
+  send('keyup', 'KeyA', 'a');
+  input.endFrame();
+  packet('Backspace');
+  packet('Backspace');
+  packet('ứ');
+  packet('a');
+  expect(input.pressed('down')).toBe(true);
+  expect(input.pressed('left')).toBe(false);
+  send('keyup', 'KeyS', 's');
+  for (const a of ['up', 'down', 'left', 'right'] as const) expect(input.held(a)).toBe(false);
+});
+test('A S S: á trở lại as, vẫn là S và không kẹt A', () => {
+  const { input, send, packet } = setup();
+  packet('á');
+  send('keyup', 'KeyS', 's');
+  input.endFrame();
+  packet('Backspace');
+  packet('a');
+  packet('s');
+  expect(input.pressed('left')).toBe(false);
+  expect(input.held('down')).toBe(true);
+  send('keyup', 'KeyS', 's');
+  expect(input.held('down')).toBe(false);
+});
+test('đoán nhầm phím thì keyup thật gỡ kẹt', () => {
+  const { input, send, packet } = setup();
+  packet('ư');
+  send('keyup', 'KeyL', 'l');
+  expect(input.held('up')).toBe(false);
 });

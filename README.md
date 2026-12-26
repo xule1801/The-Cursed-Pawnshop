@@ -49,8 +49,8 @@ Bản build, 1920×1080, Edge chạy ẩn cửa sổ, đang trong trận:
 | Card | Hình ảnh | Khung hình/giây |
 |---|---|---|
 | Radeon RX 560X | Cao | 60 (giới hạn màn hình) |
-| Radeon Vega 8 (tích hợp) | Cao | 22 |
-| Radeon Vega 8 (tích hợp) | Thấp | 32, đo trước khi hạ độ phân giải mức Thấp còn 85% |
+| Radeon Vega 8 (tích hợp) | Cao | 27 |
+| Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 |
 
 `dist/` nặng 0,66 MB.
 
