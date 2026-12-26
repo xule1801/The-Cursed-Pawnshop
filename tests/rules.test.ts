@@ -1,0 +1,37 @@
+import { expect, test } from 'vitest';
+import { affinity } from '../src/core/affinity';
+import { levelOf, payMana, statsAt } from '../src/core/stats';
+import { CASES } from '../src/data/cases';
+
+test('gạo nếp trung tính với oán hồn, khắc thi', () => {
+  expect(affinity('gao-nep', 'oan-hon')).toBe(1);
+  expect(affinity('gao-nep', 'thi')).toBe(1.5);
+  expect(affinity('duong-hoa', 'oan-hon')).toBe(1.5);
+  expect(affinity('doc', 'khi-linh')).toBe(0.5);
+  expect(affinity(null, 'sat')).toBe(1);
+});
+
+test('chỉ số theo cấp', () => {
+  expect(levelOf(99)).toBe(1);
+  expect(levelOf(100)).toBe(2);
+  expect(statsAt(1)).toEqual({ duongKhi: 100, phapLuc: 100, tamTri: 50 });
+  expect(statsAt(20)).toEqual({ duongKhi: 290, phapLuc: 328, tamTri: 145 });
+});
+
+test('đủ pháp lực thì không mất máu', () => {
+  expect(payMana({ duongKhi: 50, phapLuc: 30, tamTri: 50 }, 20)).toEqual({
+    duongKhi: 50, phapLuc: 10, tamTri: 50,
+  });
+});
+
+test('thiếu pháp lực thì dùng máu, không tự sát', () => {
+  expect(payMana({ duongKhi: 50, phapLuc: 5, tamTri: 50 }, 20)).toEqual({
+    duongKhi: 35, phapLuc: 0, tamTri: 50,
+  });
+  expect(payMana({ duongKhi: 15, phapLuc: 5, tamTri: 50 }, 20)).toBeNull();
+});
+
+test('đủ 20 vụ, chỉ vụ 1 chơi được', () => {
+  expect(CASES.map((c) => c.id)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+  expect(CASES.filter((c) => c.playable).map((c) => c.id)).toEqual([1]);
+});
