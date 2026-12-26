@@ -1,0 +1,262 @@
+import { ITEMS } from '../data/items';
+import { RELICS } from '../data/relics';
+import { TALISMANS } from '../data/talismans';
+import { affinity } from './affinity';
+import { payMana } from './stats';
+import {
+  dist, type AttackDef, type Difficulty, type Dong, type EnemyDef, type ItemId, type RelicId,
+  type Stats, type TalismanId, type Vec2,
+} from './types';
+
+export interface CombatConfig {
+  stats: Stats; max: Stats; enemy: EnemyDef; enemyPos: Vec2; difficulty: Difficulty; angry: boolean;
+  count: (id: ItemId | TalismanId) => number; rng: () => number; relicCooldownScale?: number;
+}
+/** facing: góc yaw, hướng nhìn = (sin, cos) trên mặt phẳng x, z. */
+export interface CombatInput {
+  playerPos: Vec2; facing: number; attack: boolean; dodge: boolean;
+  talisman?: TalismanId; item?: ItemId; relic?: RelicId;
+}
+export type CombatEvent =
+  | { type: 'telegraph'; attack: string; seconds: number; range: number }
+  | { type: 'swing' }
+  | { type: 'playerHit'; attack: string } | { type: 'blocked' } | { type: 'dodged' } | { type: 'missed' }
+  | { type: 'enemyHit'; amount: number; source: string; factor: number }
+  | { type: 'itemUsed'; id: ItemId } | { type: 'talismanUsed'; id: TalismanId } | { type: 'relicUsed'; id: RelicId }
+  | { type: 'castStart'; seconds: number } | { type: 'interrupted' } | { type: 'refused'; reason: string }
+  | { type: 'backlashStart' } | { type: 'backlashEnd' } | { type: 'playerDown' };
+
+const DAMAGE_TAKEN: Record<Difficulty, number> = { de: 0.7, thuong: 1, kho: 1.3 };
+const TELEGRAPH: Record<Difficulty, number> = { de: 1.3, thuong: 1, kho: 0.85 };
+const ANGRY = 1.25;
+export const ATTACK = { damage: 6, range: 2, halfAngle: Math.PI / 3, interval: 0.6 };
+export const DODGE = { iframe: 0.3, cooldown: 1 };
+const BACKLASH = { decay: 2, decayDelay: 3, duration: 5, dps: 4 };
+const MADNESS_DPS = 2;
+const ENEMY_STOP = 1.3;
+const ENEMY_RECOVER = 0.6;
+const EPS = 1e-9;
+
+export class CombatSim {
+  stats: Stats;
+  readonly enemyPos: Vec2;
+  satKhi: number;
+  satKhiMax: number;
+  backlash = 0;
+  shield = 0;
+  casting: { id: ItemId; left: number; total: number } | null = null;
+  telegraph: { def: AttackDef; left: number; total: number } | null = null;
+  stun = 0;
+  root = 0;
+
+  private angry: boolean;
+  private attackCd = 0;
+  private dodgeCd = 0;
+  private iframe = 0;
+  private recover = 1;
+  private backlashLeft = 0;
+  private sinceRelic = Infinity;
+  private relicCd = new Map<RelicId, number>();
+  private enemyCd = new Map<string, number>();
+  private down = false;
+  private out: CombatEvent[] = [];
+
+  constructor(private cfg: CombatConfig) {
+    this.stats = { ...cfg.stats };
+    this.enemyPos = { ...cfg.enemyPos };
+    this.angry = cfg.angry;
+    this.satKhiMax = cfg.enemy.satKhi * (cfg.angry ? ANGRY : 1);
+    this.satKhi = this.satKhiMax;
+  }
+
+  get dodging(): boolean { return this.iframe > EPS; }
+  get backlashing(): boolean { return this.backlashLeft > 0; }
+  relicCooldown(id: RelicId): number { return this.relicCd.get(id) ?? 0; }
+
+  setAngry(v: boolean): void {
+    if (v === this.angry) return;
+    const ratio = this.satKhi / this.satKhiMax;
+    this.angry = v;
+    this.satKhiMax = this.cfg.enemy.satKhi * (v ? ANGRY : 1);
+    this.satKhi = Math.max(1, ratio * this.satKhiMax);
+  }
+
+  restoreSatKhi(ratio: number): void {
+    this.satKhi = Math.min(this.satKhiMax, this.satKhi + ratio * this.satKhiMax);
+  }
+
+  step(dt: number, input: CombatInput): CombatEvent[] {
+    if (this.down) return [];
+    this.out = [];
+    this.tick(dt);
+    this.player(dt, input);
+    this.enemy(dt, input.playerPos);
+    if (this.stats.duongKhi <= 0) {
+      this.stats.duongKhi = 0;
+      this.down = true;
+      this.out.push({ type: 'playerDown' });
+    }
+    return this.out;
+  }
+
+  private tick(dt: number): void {
+    const dec = (v: number) => Math.max(0, v - dt);
+    this.attackCd = dec(this.attackCd);
+    this.dodgeCd = dec(this.dodgeCd);
+    this.iframe = dec(this.iframe);
+    this.shield = dec(this.shield);
+    this.stun = dec(this.stun);
+    this.root = dec(this.root);
+    this.recover = dec(this.recover);
+    for (const [k, v] of this.relicCd) this.relicCd.set(k, dec(v));
+    for (const [k, v] of this.enemyCd) this.enemyCd.set(k, dec(v));
+
+    if (this.stats.tamTri <= 0) this.stats.duongKhi -= MADNESS_DPS * dt;
+    this.sinceRelic += dt;
+    if (this.backlashLeft > 0) {
+      this.stats.duongKhi -= BACKLASH.dps * Math.min(dt, this.backlashLeft);
+      this.backlashLeft = dec(this.backlashLeft);
+      if (this.backlashLeft <= EPS) {
+        this.backlashLeft = 0;
+        this.backlash = 0;
+        this.out.push({ type: 'backlashEnd' });
+      }
+    } else if (this.sinceRelic > BACKLASH.decayDelay) {
+      this.backlash = Math.max(0, this.backlash - BACKLASH.decay * dt);
+    }
+  }
+
+  private player(dt: number, input: CombatInput): void {
+    if (input.dodge && this.dodgeCd <= EPS) {
+      this.iframe = DODGE.iframe;
+      this.dodgeCd = DODGE.cooldown;
+      if (this.casting) { this.casting = null; this.out.push({ type: 'interrupted' }); }
+    }
+    if (this.casting) {
+      this.casting.left -= dt;
+      if (this.casting.left <= EPS) {
+        const { id } = this.casting;
+        this.casting = null;
+        this.finishItem(id);
+      }
+      return;
+    }
+    if (input.talisman) this.castTalisman(input.talisman, input.playerPos);
+    if (input.relic) this.useRelic(input.relic);
+    if (input.item) this.startItem(input.item);
+    if (input.attack && !this.casting && this.attackCd <= EPS) {
+      this.attackCd = ATTACK.interval;
+      this.out.push({ type: 'swing' });
+      if (this.inCone(input)) this.damage(ATTACK.damage, null, 'danh-thuong');
+    }
+  }
+
+  private inCone({ playerPos, facing }: CombatInput): boolean {
+    const dx = this.enemyPos.x - playerPos.x;
+    const dz = this.enemyPos.z - playerPos.z;
+    const d = Math.hypot(dx, dz);
+    if (d > ATTACK.range) return false;
+    if (d < 0.2) return true;
+    return (dx * Math.sin(facing) + dz * Math.cos(facing)) / d >= Math.cos(ATTACK.halfAngle);
+  }
+
+  private refuse(reason: string): void { this.out.push({ type: 'refused', reason }); }
+
+  private castTalisman(id: TalismanId, from: Vec2): void {
+    const t = TALISMANS[id];
+    if (t.locked) return this.refuse('Chưa học được bùa này');
+    if (t.guide) return this.refuse('Bùa dẫn lộ không dùng khi đấu pháp');
+    if (this.cfg.count(id) < 1) return this.refuse(`Hết bùa ${t.name.toLowerCase()}`);
+    if (t.range && dist(from, this.enemyPos) > t.range) return this.refuse('Tà vật ở quá xa');
+    const paid = payMana(this.stats, t.mana);
+    if (!paid) return this.refuse('Không đủ pháp lực, dương khí quá thấp');
+    this.stats = paid;
+    this.out.push({ type: 'talismanUsed', id });
+    if (t.stun) { this.stun = t.stun; this.telegraph = null; }
+    if (t.shield) this.shield = t.shield;
+    if (t.damage) this.damage(t.damage, t.dong, id);
+  }
+
+  private useRelic(id: RelicId): void {
+    const r = RELICS[id];
+    if (this.backlashLeft > 0) return this.refuse('Tà vật đang phản phệ');
+    if (this.relicCooldown(id) > EPS) return this.refuse('Tà vật chưa hồi');
+    const paid = payMana(this.stats, r.mana);
+    if (!paid) return this.refuse('Không đủ pháp lực, dương khí quá thấp');
+    this.stats = paid;
+    this.relicCd.set(id, r.cooldown * (this.cfg.relicCooldownScale ?? 1));
+    this.root = r.root;
+    this.sinceRelic = 0;
+    this.out.push({ type: 'relicUsed', id });
+    this.backlash = Math.min(100, this.backlash + r.backlash);
+    if (this.backlash >= 100) {
+      this.backlashLeft = BACKLASH.duration;
+      this.out.push({ type: 'backlashStart' });
+    }
+  }
+
+  private startItem(id: ItemId): void {
+    const it = ITEMS[id];
+    if (!it.usable) return this.refuse('Món này không dùng trong trận');
+    if (this.cfg.count(id) < 1) return this.refuse(`Hết ${it.name.toLowerCase()}`);
+    this.casting = { id, left: it.castTime, total: it.castTime };
+    this.out.push({ type: 'castStart', seconds: it.castTime });
+  }
+
+  private finishItem(id: ItemId): void {
+    const it = ITEMS[id];
+    this.out.push({ type: 'itemUsed', id });
+    if (it.mana) this.stats.phapLuc = Math.min(this.cfg.max.phapLuc, this.stats.phapLuc + it.mana);
+    if (it.damage) this.damage(it.damage, it.dong, id);
+  }
+
+  private damage(base: number, dong: Dong | null, source: string): void {
+    const factor = affinity(dong, this.cfg.enemy.he);
+    const amount = base * factor;
+    this.satKhi = Math.max(1, this.satKhi - amount);
+    this.out.push({ type: 'enemyHit', amount, source, factor });
+  }
+
+  private enemy(dt: number, player: Vec2): void {
+    if (this.stun > EPS) return;
+    if (this.telegraph) {
+      this.telegraph.left -= dt;
+      if (this.telegraph.left <= EPS) {
+        const { def } = this.telegraph;
+        this.telegraph = null;
+        this.recover = ENEMY_RECOVER;
+        this.strike(def, player);
+      }
+      return;
+    }
+    const d = dist(player, this.enemyPos);
+    if (this.recover <= EPS) {
+      const ready = this.cfg.enemy.attacks.filter((a) => d <= a.range && (this.enemyCd.get(a.id) ?? 0) <= EPS);
+      const pick = ready.sort((a, b) => b.cooldown - a.cooldown)[0];
+      if (pick) {
+        const seconds = pick.telegraph * TELEGRAPH[this.cfg.difficulty];
+        this.telegraph = { def: pick, left: seconds, total: seconds };
+        // Thời gian chờ lệch ±15% để nhịp đòn không đều như máy.
+        this.enemyCd.set(pick.id, seconds + pick.cooldown * (0.85 + 0.3 * this.cfg.rng()));
+        this.out.push({ type: 'telegraph', attack: pick.id, seconds, range: pick.range });
+        return;
+      }
+    }
+    if (this.root <= EPS && d > ENEMY_STOP) {
+      const move = Math.min(this.cfg.enemy.speed * dt, d - ENEMY_STOP);
+      this.enemyPos.x += ((player.x - this.enemyPos.x) / d) * move;
+      this.enemyPos.z += ((player.z - this.enemyPos.z) / d) * move;
+    }
+  }
+
+  private strike(def: AttackDef, player: Vec2): void {
+    if (dist(player, this.enemyPos) > def.range) { this.out.push({ type: 'missed' }); return; }
+    if (this.dodging) { this.out.push({ type: 'dodged' }); return; }
+    if (this.shield > 0) { this.shield = 0; this.out.push({ type: 'blocked' }); return; }
+    const k = DAMAGE_TAKEN[this.cfg.difficulty] * (this.angry ? ANGRY : 1);
+    this.stats.duongKhi -= def.duongKhi * k;
+    this.stats.tamTri = Math.max(0, this.stats.tamTri - def.tamTri * k);
+    this.out.push({ type: 'playerHit', attack: def.id });
+    if (this.casting) { this.casting = null; this.out.push({ type: 'interrupted' }); }
+  }
+}
