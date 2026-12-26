@@ -1,0 +1,164 @@
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { Vec2 } from '../core/types';
+import type { Box } from '../engine/collision';
+import * as tex from './textures';
+
+export interface Interactable { id: string; pos: Vec2; radius: number; label: string; needsAmNhan?: boolean }
+export interface World {
+  scene: THREE.Scene; walls: Box[]; spawn: Vec2; spawnYaw: number; interactables: Interactable[];
+  update(dt: number): void; dispose(): void;
+}
+
+const std = (map: THREE.Texture | null, o: THREE.MeshStandardMaterialParameters = {}) =>
+  new THREE.MeshStandardMaterial({ roughness: 0.85, ...(map ? { map } : {}), ...o });
+
+export function makeMaterials() {
+  return {
+    floorWood: std(tex.wood('#5a3b22', '#1f0f06', 5)),
+    darkWood: std(tex.wood('#3a2114', '#120804', 3), { roughness: 0.6 }),
+    redWood: std(tex.wood('#5c1d14', '#1d0603', 3), { roughness: 0.5 }),
+    wallWarm: std(tex.plaster('#8d7452', '#3a2410')),
+    wallCold: std(tex.plaster('#6d7470', '#1d2a26')),
+    ceiling: std(tex.wood('#2a1a10', '#0c0502', 4)),
+    tile: std(tex.tiles('#7c8a86', '#525f5c'), { roughness: 0.35 }),
+    stone: std(tex.tiles('#57534c', '#45413b')),
+    cloth: std(null, { color: 0x8c8374, roughness: 1 }),
+    redCloth: std(null, { color: 0x7a1712, roughness: 1 }),
+    paper: std(null, { color: 0xd9c79a }),
+    brass: std(null, { color: 0xb08a3e, metalness: 0.7, roughness: 0.35 }),
+    black: std(null, { color: 0x0d0a09, roughness: 0.6 }),
+    ceramic: std(null, { color: 0x49625c, roughness: 0.3 }),
+    flame: new THREE.MeshBasicMaterial({ color: 0xffb65c }),
+    coldFlame: new THREE.MeshBasicMaterial({ color: 0x8fd8c8 }),
+  };
+}
+export type Mats = ReturnType<typeof makeMaterials>;
+type MatName = keyof Mats;
+
+interface BlockOpts { solid?: boolean; low?: boolean; rotY?: number; tile?: number }
+
+export const WALL_H = 3;
+const WALL_T = 0.2;
+
+/** Gom khối tĩnh theo vật liệu rồi ghép thành một lưới mỗi loại, để số lần vẽ luôn thấp. */
+export class WorldBuilder {
+  readonly scene = new THREE.Scene();
+  readonly walls: Box[] = [];
+  readonly interactables: Interactable[] = [];
+  readonly mats = makeMaterials();
+  private buckets = new Map<MatName, THREE.BufferGeometry[]>();
+
+  /** Khối hộp: x, z là tâm; y là đáy. */
+  block(mat: MatName, x: number, y: number, z: number, w: number, h: number, d: number, o: BlockOpts = {}): void {
+    const g = new THREE.BoxGeometry(w, h, d);
+    const uv = g.attributes.uv as THREE.BufferAttribute;
+    const t = o.tile ?? 1.6;
+    const sizes = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]] as const;
+    for (let i = 0; i < uv.count; i++) {
+      const [su, sv] = sizes[Math.floor(i / 4)]!;
+      uv.setXY(i, (uv.getX(i) * su) / t, (uv.getY(i) * sv) / t);
+    }
+    if (o.rotY) g.rotateY(o.rotY);
+    g.translate(x, y + h / 2, z);
+    this.add(mat, g);
+    if (o.solid !== false) {
+      const c = Math.abs(Math.cos(o.rotY ?? 0));
+      const s = Math.abs(Math.sin(o.rotY ?? 0));
+      const hw = (w * c + d * s) / 2;
+      const hd = (w * s + d * c) / 2;
+      this.walls.push({ minX: x - hw, maxX: x + hw, minZ: z - hd, maxZ: z + hd, low: o.low ?? h + y < 1.7 });
+    }
+  }
+
+  cylinder(mat: MatName, x: number, y: number, z: number, rTop: number, rBot: number, h: number, solid = false, seg = 12): void {
+    const g = new THREE.CylinderGeometry(rTop, rBot, h, seg);
+    g.translate(x, y + h / 2, z);
+    this.add(mat, g);
+    const r = Math.max(rTop, rBot);
+    if (solid) this.walls.push({ minX: x - r, maxX: x + r, minZ: z - r, maxZ: z + r, low: true });
+  }
+
+  /** Tường dọc trục x hoặc z tại tọa độ `at`, chừa các khoảng cửa [tâm, rộng]. */
+  wall(mat: MatName, axis: 'x' | 'z', at: number, from: number, to: number, gaps: [number, number][] = []): void {
+    const put = (a: number, b: number, y: number, h: number, solid: boolean) => {
+      if (b - a < 0.01) return;
+      const mid = (a + b) / 2;
+      if (axis === 'x') this.block(mat, mid, y, at, b - a, h, WALL_T, { solid });
+      else this.block(mat, at, y, mid, WALL_T, h, b - a, { solid });
+    };
+    let cur = from;
+    for (const [c, w] of [...gaps].sort((p, q) => p[0] - q[0])) {
+      put(cur, c - w / 2, 0, WALL_H, true);
+      put(c - w / 2, c + w / 2, 2.25, WALL_H - 2.25, false);
+      // Khung cửa gỗ
+      for (const s of [-1, 1]) {
+        const e = c + (s * w) / 2;
+        if (axis === 'x') this.block('darkWood', e, 0, at, 0.1, 2.3, WALL_T + 0.08, { solid: false });
+        else this.block('darkWood', at, 0, e, WALL_T + 0.08, 2.3, 0.1, { solid: false });
+      }
+      cur = c + w / 2;
+    }
+    put(cur, to, 0, WALL_H, true);
+  }
+
+  /** Mặt phẳng có họa tiết riêng: tranh, biển, thảm, vết trên sàn. */
+  plane(map: THREE.Texture | null, x: number, y: number, z: number, w: number, h: number,
+    o: { rotX?: number; rotY?: number; transparent?: boolean; opacity?: number; unlit?: boolean; color?: number } = {}): THREE.Mesh {
+    const p = { ...(map ? { map } : {}), color: o.color ?? 0xffffff, transparent: !!o.transparent, opacity: o.opacity ?? 1, depthWrite: !o.transparent };
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      o.unlit ? new THREE.MeshBasicMaterial(p) : new THREE.MeshStandardMaterial({ ...p, roughness: 0.9 }));
+    m.rotation.order = 'YXZ';
+    m.rotation.set(o.rotX ?? 0, o.rotY ?? 0, 0);
+    m.position.set(x, y, z);
+    m.receiveShadow = !o.unlit;
+    this.scene.add(m);
+    return m;
+  }
+
+  light(color: number, power: number, range: number, x: number, y: number, z: number): THREE.PointLight {
+    const l = new THREE.PointLight(color, power, range, 1.7);
+    l.position.set(x, y, z);
+    this.scene.add(l);
+    return l;
+  }
+
+  finish(): void {
+    for (const [name, list] of this.buckets) {
+      const g = mergeGeometries(list);
+      list.forEach((x) => x.dispose());
+      const m = new THREE.Mesh(g, this.mats[name]);
+      const glowing = name === 'flame' || name === 'coldFlame';
+      m.castShadow = !glowing && name !== 'ceiling';
+      m.receiveShadow = !glowing;
+      this.scene.add(m);
+    }
+    this.buckets.clear();
+  }
+
+  dispose(): void {
+    disposeTree(this.scene);
+    Object.values(this.mats).forEach(disposeMaterial);
+  }
+
+  private add(mat: MatName, g: THREE.BufferGeometry): void {
+    const l = this.buckets.get(mat);
+    if (l) l.push(g);
+    else this.buckets.set(mat, [g]);
+  }
+}
+
+function disposeMaterial(m: THREE.Material): void {
+  (m as THREE.MeshStandardMaterial).map?.dispose();
+  m.dispose();
+}
+
+export function disposeTree(root: THREE.Object3D): void {
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    m.geometry?.dispose();
+    if (m.material) (Array.isArray(m.material) ? m.material : [m.material]).forEach(disposeMaterial);
+    if (o instanceof THREE.Light) o.dispose();
+    if (o instanceof THREE.InstancedMesh) o.dispose();
+  });
+}
