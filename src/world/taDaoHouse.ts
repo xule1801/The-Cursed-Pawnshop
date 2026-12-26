@@ -104,7 +104,7 @@ export function createTaDaoHouse(): TaDaoHouse {
   const shade = tex.silhouette();
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2;
-    const m = b.plane(shade, -7 + Math.sin(a) * 1.0, 0.02 + i * 0.001, 4.4 + Math.cos(a) * 1.0, 0.8, 1.9, { rotX: -Math.PI / 2, rotY: a, transparent: true, unlit: true, color: 0x0a1f1c, opacity: 0 });
+    const m = b.plane(shade, -7 + Math.sin(a) * 1.0, 0.02 + i * 0.001, 4.4 + Math.cos(a) * 1.0, 0.8, 1.9, { rotX: -Math.PI / 2, rotY: a, transparent: true, unlit: true, color: 0x010303, opacity: 0 });
     hidden.push(m);
   }
   for (let i = 0; i < 5; i++) {
@@ -128,10 +128,8 @@ export function createTaDaoHouse(): TaDaoHouse {
     const m = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.16, 7), new THREE.MeshBasicMaterial({ color: 0xffb65c }));
     m.position.set(x, 1.57, z);
     m.visible = false;
-    const l = new THREE.PointLight(0xffa04a, 0, 6, 1.6);
-    l.position.set(x, 1.65, z);
-    scene.add(m, l);
-    return { m, l, on: false };
+    scene.add(m);
+    return { m, x, z, on: false, color: 0xffa04a };
   });
 
   // Ánh trăng qua cửa sổ
@@ -177,7 +175,7 @@ export function createTaDaoHouse(): TaDaoHouse {
   let dread = 0;
   return {
     scene, walls: b.walls, interactables: b.interactables,
-    spawn: { x: -4.5, z: 4.9 }, spawnYaw: Math.PI,
+    spawn: { x: -3, z: 4 }, spawnYaw: -Math.PI / 2,
     lamps, arena: { minX: -3.9, maxX: 3.9, minZ: -5.9, maxZ: -0.1 },
     bedroomDoor: { minX: -0.8, maxX: 0.8, minZ: -0.1, maxZ: 0.1 }, mirror: { x: 0, z: -5.2 },
     setAmNhan(on) { eyeOn = on; },
@@ -192,7 +190,7 @@ export function createTaDaoHouse(): TaDaoHouse {
       f.m.visible = f.on;
       const c = state === 'sealed' ? 0xffe2a0 : 0xffa04a;
       f.m.material.color.setHex(c);
-      f.l.color.setHex(c);
+      f.color = c;
     },
     setRiceTaken() { const i = b.interactables.findIndex((x) => x.id === 'hu-gao'); if (i >= 0) b.interactables.splice(i, 1); },
     setDread(v) { dread = v; },
@@ -204,8 +202,15 @@ export function createTaDaoHouse(): TaDaoHouse {
         const n = Math.sin(t * 9 + k) * Math.sin(t * 5.3 + k * 3) * Math.sin(t * 2.1 + k);
         l.intensity = p * (1 - (0.12 + 0.6 * dread) * Math.max(0, n * 1.6)) * (1 - 0.35 * dread);
       }
+      // Cửa phòng ngủ đã đóng thì đèn ba phòng khác không ai thấy: mượn chúng cho ba ngọn nến,
+      // đỡ phải tính thêm ba nguồn sáng trên mọi điểm ảnh.
       flames.forEach((f, i) => {
-        f.l.intensity = f.on ? 9 + Math.sin(t * 11 + i) * 1.2 : 0;
+        if (door.visible) {
+          const { l } = bulbs[[0, 3, 4][i]!]!;
+          l.position.set(f.x, 1.65, f.z);
+          l.color.setHex(f.color);
+          l.intensity = f.on ? 9 + Math.sin(t * 11 + i) * 1.2 : 0;
+        }
         f.m.scale.y = 1 + Math.sin(t * 13 + i) * 0.15;
       });
       mirrorMat.emissiveIntensity = 1 + Math.sin(t * 1.2) * 0.4 + dread * 2;

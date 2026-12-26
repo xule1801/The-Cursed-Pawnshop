@@ -119,7 +119,7 @@ export function createShop(): Shop {
   let t = 0;
   return {
     scene, walls: b.walls, interactables: b.interactables,
-    spawn: { x: 0, z: 3.2 }, spawnYaw: Math.PI, taDaoSpot: { x: 1.1, z: 1 },
+    spawn: { x: 0, z: 1 }, spawnYaw: Math.PI, taDaoSpot: { x: 1.1, z: 1 },
     setRelicShown(on) { relic.visible = on; },
     update(dt) {
       t += dt;

@@ -44,7 +44,7 @@ export function createHuman(o: HumanOpts): Actor {
   part(torso, new THREE.CylinderGeometry(0.055, 0.065, 0.12, 7), skin, 0, 0.63);
   const head = pivot(torso, 0, 0.62);
   part(head, new THREE.IcosahedronGeometry(0.135, 1), skin, 0, 0.12).scale.set(0.88, 1.12, 0.95);
-  part(head, new THREE.SphereGeometry(0.15, 9, 6, 0, Math.PI * 2, 0, Math.PI * 0.55), hair, 0, 0.145, -0.018);
+  part(head, new THREE.SphereGeometry(0.15, 9, 6, 0, Math.PI * 2, 0, Math.PI * 0.52), hair, 0, 0.14, -0.022).rotation.x = -0.5;
   if (o.dress) part(head, new THREE.BoxGeometry(0.25, 0.42, 0.07), hair, 0, -0.03, -0.12);
   for (const s of [-1, 1]) part(head, new THREE.BoxGeometry(0.025, 0.014, 0.01), hair, 0.045 * s, 0.135, 0.127);
 
