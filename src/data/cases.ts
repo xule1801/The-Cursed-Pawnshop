@@ -1,0 +1,45 @@
+import type { CaseDef, He } from '../core/types';
+
+const later = (id: number, name: string, place: string, he: He, level: number, need: string): CaseDef => ({
+  id, name, place, he, level, need, playable: false, clues: [],
+  reward: { tuVi: 100, money: 0, replayMoney: 0, relic: null },
+});
+
+export const CASES: CaseDef[] = [
+  {
+    id: 1, name: 'Dây chuyền xương người', place: 'Nhà Tạ Dao', he: 'oan-hon', level: 1, need: '3 gạo nếp', playable: true,
+    reward: { tuVi: 100, money: 1000, replayMoney: 300, relic: 'day-chuyen-xuong' },
+    clues: [
+      { id: 'bong-thua', title: 'Bóng thừa', text: 'Dưới đèn, chân ghế trống mà có hơn mười cái bóng người.' },
+      { id: 'dau-got', title: 'Dấu chân kiễng', text: 'Dấu chân trên bụi chỉ in mũi bàn chân. Ai đó đi mà gót không chạm đất.' },
+      { id: 'hop-trang-suc', title: 'Hộp trang sức', text: 'Hộp lót nhung có vết lõm hình chuỗi hạt. Lót hộp lạnh như đá.' },
+      { id: 'bang-bien-nhan', title: 'Biên nhận mua hàng', text: "Biên nhận mua dây chuyền 'ngà cổ'. Chữ 'ngà' bị tẩy đi viết lại." },
+      { id: 'guong-phu-vai', title: 'Tấm gương phủ vải', text: 'Trong gương, từng bóng người xếp hàng sau lưng mình, miệng gọi tên người đã chết.' },
+    ],
+  },
+  later(2, 'Tiền ngậm miệng người chết', 'Làng hoang, mộ cổ', 'sat', 1, 'Mâm cúng'),
+  later(3, 'Bão Tài Phật Mẫu', 'Phố Cổ Vật ban đêm', 'trung-co', 2, 'Chân Dương Tiên'),
+  later(4, 'Tử Mẫu Xà Thuế', 'Biệt thự', 'yeu', 3, 'Hùng hoàng'),
+  later(5, 'Âm bài chuyển vận', 'Chung cư', 'oan-hon', 4, 'Âm Trầm Mộc'),
+  later(6, 'Quỷ Thị', 'Chợ ma', 'oan-hon', 5, 'Ngũ Đế Tiền'),
+  later(7, 'Đao của đao phủ', 'Pháp trường cổ', 'khi-linh', 6, 'Ngũ Đế Tiền'),
+  later(8, 'Tân nương trong tranh', 'Nhà đấu giá', 'oan-hon', 7, 'Nến trắng'),
+  later(9, 'Nữ nhân buộc chỉ ở cổ', 'Dinh thự cũ', 'thi', 8, 'Tà Đao'),
+  later(10, 'Cọc đánh hồn', 'Công trường', 'khi-linh', 9, 'Gỗ táo sét đánh'),
+  later(11, 'Lươn vọng nguyệt và cóc vàng', 'Rừng đêm trăng', 'yeu', 10, 'Gương đồng'),
+  later(12, 'Tam Vị Trà Lâu', 'Trà lâu, hầm nước', 'thuy-tuy', 11, 'Khăn tẩm giấm'),
+  later(13, 'Quỷ lâu đại học', 'Ký túc xá', 'oan-hon', 12, 'Điện thoại nhiễm âm'),
+  later(14, 'Quỷ da người', 'Phim trường', 'thi', 13, 'Dao lột da'),
+  later(15, 'Âm khuyển', 'Làng quê', 'yeu', 14, 'Hắc Tán'),
+  later(16, 'Tòa nhà nhảy lầu', 'Cao ốc bỏ hoang', 'sat', 15, 'Máy ảnh'),
+  later(17, 'Mộ quỷ cờ bạc', 'Loạn táng cương', 'khi-linh', 16, 'Ngọc Tỳ Hưu'),
+  later(18, 'Hồ người chết', 'Hồ câu', 'thuy-tuy', 17, 'Bùa lôi'),
+  later(19, 'Bái Âm Miếu', 'Núi sâu, miếu cổ', 'ta-than', 18, 'Gỗ táo sét đánh'),
+  later(20, 'Hồng Bạch Sát', 'Lạc Long Địa', 'sat', 20, 'Nến trắng, 4 nhân viên'),
+];
+
+export const caseById = (id: number): CaseDef => {
+  const c = CASES.find((x) => x.id === id);
+  if (!c) throw new Error(`Không có vụ ${id}`);
+  return c;
+};
