@@ -7,21 +7,24 @@ export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | '
   | 'go-tao' | 'nuoc-bua' | 'album-anh' | 'muoi'
   | 'phieu-cam' | 'hop-dao' | 'bot-tieu'
   | 'may-anh' | 'xuc-xac-vo' | 'moc-cau'
-  | 'dui-go-tao' | 'tien-giay';
+  | 'dui-go-tao' | 'tien-giay'
+  | 'bot-xuong' | 'keo-cu' | 'toi';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
   | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau'
   | 'tieu-quan-tai' | 'thach-cam-duong' | 'yeu-dan'
   | 'dien-thoai-am' | 'dao-lot-da' | 'hac-tan'
   | 'hop-nhan' | 'xuc-xac-xuong' | 'ngu-kinh-thach'
-  | 'nguyen-luc-thach' | 'chu-hy-chay';
+  | 'nguyen-luc-thach' | 'chu-hy-chay'
+  | 'tim-linh-chi' | 'giay-uyen-uong' | 'lo-phong-hon';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
   | 'bup-be-bun' | 'huyet-thuy-quy' | 'luon-mat-nguoi'
   | 'niem-linh' | 'quy-da-nguoi' | 'am-khuyen'
   | 'to-mau-am-thai' | 'quy-co-bac' | 'ngu-yeu'
-  | 'bach-mao-cuong' | 'hong-bach-sat';
+  | 'bach-mao-cuong' | 'hong-bach-sat'
+  | 'linh-chi' | 'uyen-uong' | 'tinh-sat';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }
@@ -64,6 +67,10 @@ export interface AttackDef {
   again?: number;
   /** Câu hỏi: ai đánh trả hay dùng đồ trong lúc nó hỏi thì trúng đòn, im lặng thì thoát. */
   hush?: boolean;
+  /** Trúng đòn này thì chân nặng, bước chậm từng này giây. */
+  pinch?: number;
+  /** Lúc vòng đỏ đang đầy thì hút người chơi về phía nó, mét mỗi giây. */
+  pull?: number;
 }
 export interface EnemyDef {
   id: EnemyId; name: string; he: He; satKhi: number; speed: number; attacks: AttackDef[];
@@ -77,6 +84,8 @@ export interface EnemyDef {
   bareSkin?: boolean;
   /** Săn theo hơi thở: đứng yên `still` giây thì nó mất dấu `hold` giây, quất lúc ấy thì nó hở `open` giây. `rest` giây sau mới lừa được nữa. */
   breath?: { still: number; hold: number; rest: number; open: number };
+  /** Không trúng đòn nào trong after giây thì vết thương tự khép, mỗi giây lại rate sát khí. */
+  mend?: { after: number; rate: number };
   /** Sát khí xuống dưới từng mốc thì đổi bộ đòn và tốc độ. */
   phases?: { below: number; speed: number; attacks: AttackDef[] }[];
 }

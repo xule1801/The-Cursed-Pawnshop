@@ -16,6 +16,9 @@ import type { DiceRitual } from '../core/diceRitual';
 import type { FishRitual } from '../core/fishRitual';
 import type { BowRitual } from '../core/bowRitual';
 import type { VigilRitual } from '../core/vigilRitual';
+import type { EmberRitual } from '../core/emberRitual';
+import type { ShoeRitual } from '../core/shoeRitual';
+import type { WellRitual } from '../core/wellRitual';
 import type { TideRitual } from '../core/tideRitual';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
@@ -77,6 +80,16 @@ export interface CaseWorld extends World {
   bow?: { front: Vec2; statue: Vec2 };
   /** Chỗ đứng chắn bốn lối lửa, từ trái sang phải. */
   vigil?: { lanes: Vec2[] };
+  /** Chỗ hơ dao, mép bể nước, những chỗ khối thịt rơi ra. */
+  ember?: { fire: Vec2; tub: Vec2; starts: Vec2[] };
+  /** Khoảng trống đôi giày nhảy, chỗ đứng đập tảng đá khóa. */
+  shoes?: { box: Box; lock: Vec2 };
+  /** Tâm giếng, bốn mốc và tên vẹt gọi. */
+  well?: { center: Vec2; marks: Vec2[]; names: string[] };
+  /** at, yaw: người chơi, để cầm dao. */
+  setEmber?(r: EmberRitual | null, at: Vec2, yaw: number): void;
+  setShoes?(r: ShoeRitual | null): void;
+  setWell?(r: WellRitual | null, at: Vec2): void;
   setBow?(r: BowRitual | null, at: Vec2): void;
   /** at, yaw: người chơi, để cầm ô. */
   setVigil?(r: VigilRitual | null, at: Vec2, yaw: number): void;

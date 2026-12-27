@@ -106,4 +106,16 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'tien-giay', name: 'Xấp tiền giấy còn nguyên', price: 700, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Mười tám năm trong chậu than mà không cháy. Bà cụ giữ lại để trả lối cho đám tang của con mình.',
   },
+  'bot-xuong': {
+    id: 'bot-xuong', name: 'Lọ gia vị trắng', price: 800, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Tiểu Lục bảo sư phụ cấm đụng vào. Không phải muối, không phải bột nấm. Đưa lại gần bể nước thì mặt nước lặng ngắt.',
+  },
+  'keo-cu': {
+    id: 'keo-cu', name: 'Kéo cắt may cũ', price: 800, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Của người thợ may khéo nhất thôn, dùng bốn mươi năm, rỉ mà vẫn ngọt. Giày thêu sợ nhất là kéo của người biết may.',
+  },
+  toi: {
+    id: 'toi', name: 'Túi tỏi', price: 300, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Tỏi khô tám nghìn một túi. Người sống ăn được, người chết mà còn đi lại thì không.',
+  },
 };

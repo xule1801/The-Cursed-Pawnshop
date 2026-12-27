@@ -714,3 +714,49 @@ export const rankBadge = (): THREE.CanvasTexture | null =>
     g.fillStyle = '#3a0c08'; for (const x of [76, 94]) { g.beginPath(); g.arc(x, 84, 5, 0, 7); g.fill(); }
     speckle(g, w, h, rnd, 900, 0.3);
   }, false);
+
+/** Tranh tổ sư vẽ mực trên lụa ố: đạo sĩ ngồi, mặt trẻ, mắt già. */
+export const masterPainting = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 420, (g, w, h, rnd) => {
+    g.fillStyle = '#a8946a'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) blotch(g, w, h, rnd() * w, rnd() * h, 20 + rnd() * 50, i % 3 ? '#8a744a' : '#c0ac80', 0.35);
+    g.strokeStyle = '#4a2c18'; g.lineWidth = 12; g.strokeRect(6, 6, w - 12, h - 12);
+    g.fillStyle = '#55625c'; g.beginPath(); g.moveTo(128, 158); g.bezierCurveTo(60, 175, 44, 270, 34, 352); g.lineTo(222, 352); g.bezierCurveTo(212, 270, 196, 175, 128, 158); g.fill();
+    g.fillStyle = '#d8d4c2'; g.beginPath(); g.moveTo(112, 160); g.lineTo(128, 240); g.lineTo(144, 160); g.fill();
+    g.fillStyle = '#d9b490'; g.beginPath(); g.ellipse(128, 118, 31, 40, 0, 0, 7); g.fill();
+    g.fillStyle = '#14100e'; g.beginPath(); g.ellipse(128, 84, 33, 19, 0, Math.PI, 0); g.fill(); g.beginPath(); g.ellipse(128, 62, 13, 13, 0, 0, 7); g.fill();
+    for (const x of [116, 140]) { g.fillStyle = '#efe6d2'; g.beginPath(); g.ellipse(x, 116, 7, 3.6, 0, 0, 7); g.fill(); g.fillStyle = '#0c0808'; g.beginPath(); g.arc(x, 116, 3, 0, 7); g.fill(); g.strokeStyle = '#3a2418'; g.lineWidth = 1.6; g.beginPath(); g.arc(x, 121, 9, 0.5, 2.6); g.stroke(); g.lineWidth = 2.6; g.beginPath(); g.moveTo(x - 9, 105); g.lineTo(x + 9, 104); g.stroke(); }
+    g.strokeStyle = '#8a3c30'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(119, 139); g.quadraticCurveTo(128, 143, 137, 139); g.stroke();
+    g.strokeStyle = '#2c3430'; g.lineWidth = 2; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(62 + i * 17, 210 + (i % 3) * 14); g.quadraticCurveTo(56 + i * 18, 290, 48 + i * 20, 348); g.stroke(); }
+    g.fillStyle = '#9a2018'; g.fillRect(198, 372, 24, 24); g.fillStyle = '#2a1a10'; g.font = '16px "Times New Roman", serif'; g.fillText('Linh Vân quán chủ', 28, 390);
+    speckle(g, w, h, rnd, 1200, 0.2);
+  }, false);
+
+/** Bảng đen còn dòng phấn dạy chữ. */
+export const chalkBoard = (): THREE.CanvasTexture | null =>
+  canvasTexture(640, 288, (g, w, h, rnd) => {
+    g.fillStyle = '#18261f'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 24; i++) blotch(g, w, h, rnd() * w, rnd() * h, 30 + rnd() * 80, i % 2 ? '#3a4a42' : '#0e1712', 0.3);
+    g.fillStyle = 'rgba(226,228,214,.82)'; g.font = 'italic 34px "Times New Roman", serif'; g.fillText('Bài 12: Đường về nhà', 40, 58);
+    g.font = '26px "Times New Roman", serif'; ['Từ thôn ra bến xe: 11 cây số', 'Chuyến đầu tiên: 5 giờ 10', 'Nhớ mang theo quyển vở'].forEach((s, i) => g.fillText(s, 60, 112 + i * 42));
+    g.strokeStyle = 'rgba(226,228,214,.7)'; g.lineWidth = 3; g.beginPath(); g.moveTo(430, 240); g.bezierCurveTo(460, 170, 520, 230, 560, 130); g.stroke(); g.strokeRect(546, 100, 34, 26); g.beginPath(); g.moveTo(540, 102); g.lineTo(563, 80); g.lineTo(586, 102); g.stroke();
+    speckle(g, w, h, rnd, 1500, 0.16);
+  }, false);
+
+/** Trang vở tập viết, một câu lặp kín trang, lề có mực đỏ. */
+export const copyBook = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 192, (g, w, h, rnd) => {
+    g.fillStyle = '#cfc4a4'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8aa0b0'; g.lineWidth = 1;
+    for (let y = 20; y < h; y += 17) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    g.strokeStyle = '#b04a40'; g.beginPath(); g.moveTo(44, 0); g.lineTo(44, h); g.stroke();
+    g.fillStyle = '#22283a'; g.font = 'italic 14px "Times New Roman", serif'; for (let i = 0; i < 9; i++) g.fillText('Nhà con ở huyện...', 52 + (i % 2) * 3, 34 + i * 17);
+    g.fillStyle = '#b02018'; g.font = 'italic 12px "Times New Roman", serif'; g.fillText('nhớ', 12, 52); g.fillText('lấy', 12, 68);
+    speckle(g, w, h, rnd, 260, 0.2);
+  }, false);
+
+/** Bùa đỏ khắc trên gạch thành giếng. */
+export const wellRune = (): THREE.CanvasTexture | null =>
+  canvasTexture(128, 192, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.strokeStyle = '#a02418'; g.lineCap = 'round'; g.lineWidth = 9;
+    for (const s of [[[20, 24], [108, 24]], [[64, 8], [64, 60]], [[30, 60], [98, 60], [98, 96], [30, 96], [30, 60]], [[64, 60], [64, 150]], [[24, 120], [64, 132], [104, 120]], [[64, 150], [36, 184]], [[64, 150], [96, 184]]]) { g.beginPath(); s.forEach(([x, y], i) => (i ? g.lineTo(x!, y!) : g.moveTo(x!, y!))); g.stroke(); }
+  }, false);

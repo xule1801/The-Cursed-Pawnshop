@@ -11,6 +11,9 @@ import { NailRitual, type NailEvent } from '../core/nailRitual';
 import { CallRitual, type CallEvent } from '../core/callRitual';
 import { BowRitual, type BowEvent } from '../core/bowRitual';
 import { VigilRitual, type VigilEvent } from '../core/vigilRitual';
+import { EmberRitual, type EmberEvent } from '../core/emberRitual';
+import { ShoeRitual, type ShoeEvent } from '../core/shoeRitual';
+import { WellRitual, type WellEvent } from '../core/wellRitual';
 import { DiceRitual, type DiceEvent } from '../core/diceRitual';
 import { FishRitual, type FishEvent } from '../core/fishRitual';
 import { HairRitual, type HairEvent } from '../core/hairRitual';
@@ -72,6 +75,12 @@ export interface FightOptions {
   bow?: { front: Vec2; statue: Vec2 };
   /** Bốn lối lửa tràn ra cửa. */
   vigil?: { lanes: Vec2[] };
+  /** Bếp than, bể nước và những chỗ khối thịt rơi ra. */
+  ember?: { fire: Vec2; tub: Vec2; starts: Vec2[] };
+  /** Khoảng phòng đôi giày nhảy và tảng đá khóa trên mộ. */
+  shoes?: { box: Area; lock: Vec2 };
+  /** Giếng và bốn mốc kẻ quét rác mò tới. */
+  well?: { center: Vec2; marks: Vec2[] };
   /** Đoàn người giấy bước ra từ đâu, từ giai đoạn nào. */
   papers?: { doors: Vec2[]; move: (from: Vec2, d: Vec2) => Vec2; from?: number };
   /** Giữ chỗ tà vật hiện ra nằm trong phòng. */
@@ -82,7 +91,7 @@ export interface FightOptions {
 }
 export type FightInput = CombatInput & { capture: boolean; interact: boolean };
 export type FightEvent =
-  | BowEvent | VigilEvent
+  | BowEvent | VigilEvent | EmberEvent | ShoeEvent | WellEvent
   | NailEvent | TideEvent | SaltEvent | CallEvent | SkinEvent | PackEvent | HairEvent | DiceEvent | FishEvent
   | BladeEvent | CandleEvent | HeadEvent | { type: 'paperGrab'; index: number } | { type: 'paperTorn'; index: number } | { type: 'soulCut'; index: number }
   | HuntEvent | HerdEvent | MirrorEvent | CombatEvent | RitualEvent | SunEvent | RoosterEvent | { type: 'thrallGrab'; index: number } | { type: 'thrallWoken'; index: number } | { type: 'staffCalled'; id: StaffId } | { type: 'captureRefused'; blockers: Blocker[] } | { type: 'ritualStart' };
@@ -110,6 +119,9 @@ export class CaseFight {
   fish: FishRitual | null = null;
   bow: BowRitual | null = null;
   vigil: VigilRitual | null = null;
+  ember: EmberRitual | null = null;
+  shoes: ShoeRitual | null = null;
+  well: WellRitual | null = null;
   readonly papers: PaperMen | null;
   readonly thralls: Thralls | null;
   private staffCd = new Map<StaffId, number>();
@@ -191,9 +203,10 @@ export class CaseFight {
         this.combat.telegraph = null;
         this.combat.guard = null;
         this.combat.charm = 0;
+        this.combat.pinched = 0;
         this.combat.hidden = 0;
         this.papers?.clear();
-        const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil } = this.opts;
+        const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil, ember, shoes, well } = this.opts;
         if (nails) this.nails = new NailRitual(nails.coffin, nails.posts, this.opts.rng);
         else if (tide) this.tide = new TideRitual(tide.stones, tide.box, this.opts.rng);
         else if (salt) this.salt = new SaltRitual(salt.spots, this.opts.rng);
@@ -205,6 +218,9 @@ export class CaseFight {
         else if (fish) this.fish = new FishRitual(fish.shore, fish.landing, this.opts.rng);
         else if (bow) this.bow = new BowRitual(bow.front, bow.statue, this.opts.rng);
         else if (vigil) this.vigil = new VigilRitual(vigil.lanes, this.opts.rng);
+        else if (ember) this.ember = new EmberRitual(ember.fire, ember.tub, ember.starts, this.opts.rng);
+        else if (shoes) this.shoes = new ShoeRitual(shoes.box, shoes.lock, this.opts.rng);
+        else if (well) this.well = new WellRitual(well.center, well.marks, this.opts.rng);
         else if (blade) this.blade = new BladeRitual(blade.center, blade.mirrors, this.opts.rng);
         else if (souls) this.souls = new CandleRitual(souls.gate, souls.candles, souls.box, this.opts.rng);
         else if (head) this.head = new HeadRitual(head.exits, head.box, this.opts.rng);
@@ -221,7 +237,7 @@ export class CaseFight {
   }
 
   private stepRitual(dt: number, input: FightInput): FightEvent[] {
-    const own = this.rooster ?? this.hunt ?? this.herd ?? this.mirror ?? this.blade ?? this.souls ?? this.head ?? this.nails ?? this.tide ?? this.salt ?? this.calls ?? this.skin ?? this.pack ?? this.hair ?? this.dice ?? this.fish ?? this.bow ?? this.vigil;
+    const own = this.rooster ?? this.hunt ?? this.herd ?? this.mirror ?? this.blade ?? this.souls ?? this.head ?? this.nails ?? this.tide ?? this.salt ?? this.calls ?? this.skin ?? this.pack ?? this.hair ?? this.dice ?? this.fish ?? this.bow ?? this.vigil ?? this.ember ?? this.shoes ?? this.well;
     if (own || this.sun) {
       const es: FightEvent[] = own
         ? own.step(dt, { player: input.playerPos, facing: input.facing, interact: input.interact, attack: input.attack, capture: input.capture })
@@ -252,7 +268,7 @@ export class CaseFight {
     this.phase = 'combat';
     this.ritual = null;
     this.sun = null;
-    this.rooster = this.hunt = this.herd = this.mirror = this.blade = this.souls = this.head = this.nails = this.tide = this.salt = this.calls = this.skin = this.pack = this.hair = this.dice = this.fish = this.bow = this.vigil = null;
+    this.rooster = this.hunt = this.herd = this.mirror = this.blade = this.souls = this.head = this.nails = this.tide = this.salt = this.calls = this.skin = this.pack = this.hair = this.dice = this.fish = this.bow = this.vigil = this.ember = this.shoes = this.well = null;
     this.combat.restoreSatKhi(0.4);
   }
 }

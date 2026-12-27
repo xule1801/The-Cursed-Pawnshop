@@ -187,6 +187,18 @@ export class AudioEngine {
       case 'day-cau': t(210, 420, 0.35, 0.13, 'sawtooth', 0, 20); break;
       case 'day-dut': t(900, 120, 0.22, 0.3, 'sawtooth'); n(0.12, 3400, 900, 1.6, 0.6); break;
       case 'ca-quay': for (let i = 0; i < 4; i++) { n(0.09, 700, 260, 1.2, 0.55, 'lowpass', i * 0.13); t(120, 64, 0.09, 0.3, 'sine', i * 0.13); } break;
+      case 'xeo-thit': n(0.32, 5200, 2600, 1.4, 0.45); n(0.07, 900, 500, 2, 0.4); break;
+      case 'thit-khep': for (let i = 0; i < 4; i++) n(0.12, 420 + i * 90, 260, 3, 0.4, 'lowpass', i * 0.09); t(120, 190, 0.4, 0.12, 'sine'); break;
+      case 'tim-dap': t(78, 44, 0.16, 0.5, 'sine'); t(70, 40, 0.18, 0.4, 'sine', 0.2); break;
+      case 'than-hong': n(0.5, 600, 1900, 0.8, 0.3); for (let i = 0; i < 4; i++) n(0.025, 3000 - i * 300, 1500, 3, 0.25, 'bandpass', 0.08 + i * 0.1); break;
+      case 'hat-ru': [392, 349, 311, 349].forEach((f, i) => t(f, f * 0.985, 0.42, 0.1, 'sine', i * 0.3, 7)); break;
+      case 'giay-go': t(260, 120, 0.05, 0.35, 'triangle'); n(0.03, 1400, 700, 2, 0.35); t(240, 110, 0.05, 0.28, 'triangle', 0.13); break;
+      case 'keo-cat': n(0.05, 5200, 3800, 6, 0.5); n(0.06, 4200, 6200, 6, 0.5, 'bandpass', 0.06); n(0.12, 1500, 700, 1.5, 0.35, 'bandpass', 0.09); break;
+      case 'da-nut': t(110, 50, 0.16, 0.45, 'triangle'); for (let i = 0; i < 4; i++) n(0.04, 2300 - i * 350, 900, 2, 0.45, 'bandpass', i * 0.045); break;
+      case 'vet-keu': [0, 0.17, 0.3].forEach((d) => { t(1500, 2300, 0.07, 0.16, 'sawtooth', d, 30); n(0.06, 3200, 2400, 6, 0.3, 'bandpass', d); }); break;
+      case 'nem-toi': n(0.08, 1800, 800, 1.5, 0.4); for (let i = 0; i < 3; i++) n(0.03, 2600, 1500, 3, 0.3, 'bandpass', 0.12 + i * 0.06); break;
+      case 'day-ken': t(150, 210, 0.22, 0.12, 'sawtooth', 0, 14); n(0.1, 700, 1100, 4, 0.2); break;
+      case 'gieng-hut': n(1.2, 1300, 160, 1.2, 0.5, 'lowpass'); t(90, 38, 1.1, 0.28, 'sine'); break;
       case 'mo-go': t(520, 380, 0.13, 0.4, 'triangle'); t(1040, 800, 0.05, 0.14, 'sine'); n(0.03, 1600, 900, 3, 0.35); break;
       case 'chuong-xa-le': t(196, 185, 0.9, 0.08, 'sawtooth', 0, 4); t(293, 277, 0.8, 0.05, 'sawtooth', 0.1, 5); break;
       case 'mong-cao-da': for (let i = 0; i < 4; i++) n(0.22, 3400 - i * 320, 4600, 6, 0.32, 'bandpass', i * 0.05); break;

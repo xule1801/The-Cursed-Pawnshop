@@ -895,6 +895,37 @@ export const KET_CHUYEN = [
   { who: 'Lục Phi', say: 'Trong sổ của ông có một dòng không phải chữ ông. Nét nào cũng ngả ngược. Người viết thuận tay trái.' },
 ];
 
+export const INTRO_LINH_CHI = [
+  { who: 'Đổng thần bà', say: 'Lão Giả đuổi tôi sang đây. Tôi xem gạo cho người ta ba mươi năm, đêm qua nắm gạo rơi xuống chiếu, hạt nào cũng đựng đứng.' },
+  { who: 'Lục Phi', say: 'Bà hỏi gạo chuyện của ai?' },
+  { who: 'Đổng thần bà', say: 'Con trai một nhà họ hàng, mới hai mươi. Đi chơi núi Vọng Vân về là khát, uống cạn cả lu mà môi vẫn nứt. Sáng qua người ta liệm nó, người nhẹ như bó rơm.' },
+  { who: 'Hổ Tử', say: 'Nó ăn uống gì trên núi?' },
+  { who: 'Đổng thần bà', say: 'Một lát thịt. Quán chủ Linh Vân quán mời, bảo ăn vào trẻ mãi. Tôi lên hỏi thì ông ta cười. Tôi nhớ mặt ông ta từ hồi tôi còn con gái, cậu ạ.' },
+];
+
+export const INTRO_UYEN_UONG = [
+  { who: 'Hồ Tú Anh', say: 'Ở đây có nhận giày không? Chồng tôi xỏ thử một lần, giờ hai chân anh ấy co lại, không duỗi ra được nữa.' },
+  { who: 'Lục Phi', say: 'Đôi giày đỏ, mỗi chiếc thêu một con chim. Ai đưa cho nhà cô?' },
+  { who: 'Hồ Tú Anh', say: 'Chú tư bán, rẻ lắm. Đêm nó tự đi ra trường cũ của thôn, sáng lại nằm ngay ngắn trước giường. Tôi đốt ba lần rồi.' },
+  { who: 'Hổ Tử', say: 'Giày nữ mà chồng cô cũng xỏ à?' },
+  { who: 'Hồ Tú Anh', say: 'Một chiếc nhỏ, một chiếc to. Tôi cứ tưởng thợ đóng nhầm.' },
+];
+
+export const INTRO_TINH_SAT = [
+  { who: 'Giả Bán Tiên', say: 'Cậu Lục, lần này không xem quẻ, tôi nhờ cậu thật. Con vẹt tôi mua về cứ gọi tôi là ông nội.' },
+  { who: 'Hổ Tử', say: 'Thế là nó lễ phép đấy.' },
+  { who: 'Giả Bán Tiên', say: 'Đêm nào nó cũng gọi, rồi bảo tôi chạy đi. Tôi hỏi người bán, bảo bắt được trong công viên Tây Sơn, chỗ đóng cửa năm năm nay.' },
+  { who: 'Lương ca', say: 'Bảy tờ tìm người trong ngăn kéo cũ của tôi đều khoanh quanh công viên đó. Năm nào cũng một tờ, sau Thanh Minh.' },
+  { who: 'Lục Phi', say: 'Xách cả lồng theo. Ở đó chỉ có con vẹt là từng thấy mặt nó.' },
+];
+
+export const INTRO_CON_TIEP = [
+  { who: 'Giả Bán Tiên', say: 'Tôi đặt tên cho con vẹt rồi, gọi là Ồn. Nó hết bảo tôi chạy, giờ chỉ đòi kê.' },
+  { who: 'Lục Phi', say: 'Cái lọ dưới giếng, đáy có dấu triện. Người quét rác ấy không tự làm ra được thứ này.' },
+  { who: 'Giả Bán Tiên', say: 'Đưa tôi xem. Nét khắc ngả ngược thế này, người khắc thuận tay trái.' },
+  { who: 'Lục Phi', say: 'Ừ. Lần thứ hai tôi thấy nét chữ đó.' },
+];
+
 export const HET_PHAN_MOT: [string, string] = ['Hết phần một', 'Hai mươi món hung vật đã nằm yên trên kệ. Tấm thẻ hội viên đặt cạnh cuốn sổ của ông nội, dưới cùng một ngọn đèn.\nLục Phi gập sổ lại, để dấu ở trang có dòng chữ lạ. Ngoài cửa trời gần sáng. Có người vừa đi ngang, dừng một lát trước tấm biển Tiệm Cầm Đồ Tà Vật, rồi đi tiếp.\n\nCảm ơn bạn đã giữ tiệm tới đêm này. Bạn vẫn có thể chọn lại vụ cũ ở tranh cuộn.'];
 
 Object.assign(TO_GIA, {
@@ -945,3 +976,57 @@ Object.assign(TO_GIA, {
     { who: 'Lục Phi', say: 'Vậy đại sư giữ cửa thôi. Xong việc tụng cho cả hai.' },
   ],
 });
+
+Object.assign(TO_GIA, {
+  'dong-than-ba': [
+    { who: 'Đổng thần bà', say: 'Tôi không bước vào hậu điện đâu. Vừa tới cổng, gạo trong túi đã mốc hết.' },
+    { who: 'Lục Phi', say: 'Quán chủ mời thịt thì bà nói sao?' },
+    { who: 'Đổng thần bà', say: 'Tôi bảo tôi ăn chay. Ông ta nhìn cổ tôi mà nuốt nước bọt. Cậu nhớ, có khát mấy cũng đừng uống nước ở đây.' },
+  ],
+  'tieu-luc': [
+    { who: 'Tiểu Lục', say: 'Khách ăn cơm chay ạ? Muối trắng ở trên bàn. Lọ nhỏ kia không phải muối đâu, đừng nêm vào canh.' },
+    { who: 'Lục Phi', say: 'Vậy nó là gì?' },
+    { who: 'Tiểu Lục', say: 'Là thầy của con. Thầy thật. Con tìm hai năm mới thấy.' },
+    { who: 'Lục Phi', say: 'Con thịt kia sợ thứ này?' },
+    { who: 'Tiểu Lục', say: 'Dao nguội cắt nó không đứt đâu, phải hơ cho đỏ. Con thấy ông ta làm vậy, đêm nào cũng làm.' },
+  ],
+  'quan-chu': [
+    { who: 'Quán chủ', say: 'Đường núi xa, mời khách uống nước. Quán nhỏ chỉ có nước là quý.' },
+    { who: 'Lục Phi', say: 'Ông trông trẻ hơn bức tranh kia.' },
+    { who: 'Quán chủ', say: 'Tu hành thanh đạm, tâm không vướng bận thì người lâu già. Khách nếm một lát thịt nhé, loại này không phải sát sinh.' },
+    { who: 'Lục Phi', say: 'Học trò của ông đâu hết rồi?' },
+    { who: 'Quán chủ', say: 'Xuống núi cả rồi. Bọn trẻ bây giờ chẳng đứa nào chịu ở lâu.' },
+  ],
+  'ho-tu-anh': [
+    { who: 'Hồ Tú Anh', say: 'Tôi mang rổ may ra đây, lỡ cần khâu cần cắt gì. Kéo của bà thợ già cho, bà bảo kéo cũ thì ma sợ.' },
+    { who: 'Lục Phi', say: 'Trong thôn có ai kể về trường này không?' },
+    { who: 'Hồ Tú Anh', say: 'Họ bảo có cô vợ nhà nọ trốn theo thầy giáo. Mà lạ, hỏi trốn đi đâu thì ai cũng nhìn ra ngôi mộ kia.' },
+  ],
+  'huu-lai': [
+    { who: 'Hoàng Hữu Lai', say: 'Chân tôi không đau, chỉ co. Như có người ngồi trong đó, ngồi bó gối.' },
+    { who: 'Lục Phi', say: 'Lúc xỏ giày anh nghe thấy gì?' },
+    { who: 'Hoàng Hữu Lai', say: 'Tiếng phụ nữ hát, giọng vùng khác, tôi không hiểu lời. Hát hay lắm. Hát xong thì có người đàn ông hát theo.' },
+  ],
+  'hoang-lao-tu': [
+    { who: 'Hoàng lão tứ', say: 'Tôi nhặt được! Giày nằm chềnh ềnh ra đấy, không ai lấy thì tôi lấy.' },
+    { who: 'Lục Phi', say: 'Móng tay ông còn đất vàng. Đất ở đây màu đen, chỉ dưới mộ mới vàng.' },
+    { who: 'Hoàng lão tứ', say: 'Thì... tảng đá nứt sẵn một góc. Tôi chỉ thò tay vào thôi.' },
+    { who: 'Lục Phi', say: 'Ông thò tay vào đúng chỗ người ta bị nhốt. Đứng yên đây, đừng đi theo tiếng hát.' },
+  ],
+});
+// Hai người này đã có lời ở vụ 14 và 17, tới công viên thì nói chuyện khác
+export const TALK_BY_CASE: Record<number, Record<string, { who: string; say: string }[]>> = {
+  23: {
+    'gia-ban-tien': [
+      { who: 'Giả Bán Tiên', say: 'Từ lúc qua cổng nó im thin thít. Nó mà im là tôi sợ hơn nó kêu.' },
+      { who: 'Lục Phi', say: 'Ai tới gần giếng thì nó sẽ gọi tên chỗ đó. Ông xách lồng treo lên giá giếng giúp tôi.' },
+      { who: 'Giả Bán Tiên', say: 'Thế con búp bê kia chỉ đường cho ai?' },
+      { who: 'Lục Phi', say: 'Lúc thì chỉ cái lọ, lúc thì chỉ bậy. Nghe vẹt, đừng nhìn búp bê.' },
+    ],
+    'luong-ca': [
+      { who: 'Lương ca', say: 'Người quét rác tên trong sổ lương cũ, nghỉ việc đúng ngày công viên đóng cửa. Không ai trả lương mà vẫn quét.' },
+      { who: 'Lục Phi', say: 'Anh có ngửi thấy mùi không?' },
+      { who: 'Lương ca', say: 'Có. Tôi làm nghề này hai mươi năm, mùi đó không phải của người sống. Cậu cứ làm việc của cậu, tôi canh cổng.' },
+    ],
+  },
+};

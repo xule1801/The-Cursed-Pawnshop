@@ -278,6 +278,48 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Vệt nắng đầu tiên luồn qua khung cửa cháy. Lửa đỏ lửa trắng cùng tắt, khách giấy ngồi thêm một lát rồi lần lượt gục đầu xuống bàn như người say. Khăn trùm rơi xuống, bên trong chỉ có một mảnh chữ hỉ.\nCửa dưới cầu thang mở được rồi. Khổ Đăng tụng kinh cho cả hai đám, bà cụ ngồi bên chậu than gật gù theo. Thiết Thịnh Lan bảo đói. Hổ Tử bảo mười tám năm rồi mới thấy đám cưới tan tiệc đúng giờ.\nTừ Bắc ghi tên năm người qua kỳ thử thách. Lúc ký, anh ta cầm bút tay trái.',
   },
+  {
+    id: 21, name: 'Huyết Nhục Linh Chi', place: 'Linh Vân quán, núi Vọng Vân', he: 'yeu', level: 21, need: '1 lọ gia vị trắng', playable: true,
+    key: { item: 'bot-xuong', qty: 1, spot: 'gian-bep', where: 'Lấy trong gian bếp của Linh Vân quán' }, enemy: 'linh-chi',
+    summon: { spot: 'be-da', note: 'Khuấy nước trong bể đá để gọi chủ của nó tới' }, client: 'Đổng thần bà',
+    reward: { tuVi: 100, money: 2200, replayMoney: 2800, relic: 'tim-linh-chi' },
+    clues: [
+      { id: 'chum-nuoc', title: 'Bảy cái chum cạn', text: 'Bảy cái chum lớn ngoài sân đều cạn tới đáy, gáo nước mòn vẹt cán. Trong quán chỉ có ba người. Ai ở đây cũng khát, uống bao nhiêu cũng không đủ, giống hệt cậu sinh viên nhà họ Trần.' },
+      { id: 'tranh-to-su', title: 'Tranh tổ sư', text: 'Tranh vẽ quán chủ đời trước, đề năm cách đây sáu mươi năm. Gương mặt trong tranh hồng hào, không một nếp nhăn. Quán chủ bây giờ cũng đúng gương mặt ấy, chỉ có đôi mắt là già.' },
+      { id: 'giuong-dat', title: 'Dãy giường phủ đất', text: 'Mười hai chỗ nằm, chín chỗ bỏ không. Trên chiếu là đất bùn khô, nứt chân chim, còn hằn nếp áo. Sổ ghi tên đồ đệ gạch bằng mực đỏ, sau mỗi cái tên là chữ "không nghe lời".' },
+      { id: 'dao-mau', title: 'Thớt và dao thái', text: 'Thịt thái lát mỏng, hồng tươi, không gân không xương. Lát vừa cắt ra thì miếng còn lại đầy lên như cũ. Dao nguội cắt trượt như cắt vào nước, chỉ con dao gác trên bếp là còn dính nhựa đỏ.' },
+      { id: 'mach-do', title: 'Mạch đỏ dưới nền', text: 'Dưới Âm Nhãn, những sợi đỏ như rễ nấm chạy từ bể đá tới bồ đoàn, rồi chui vào chỗ quán chủ vẫn ngồi. Người nuôi nó và nó dùng chung một dòng máu. Thứ này mọc ra từ xương thịt của một người đã chết, lâu ngày thành tinh.' },
+    ],
+    after: 'Bột trắng rắc xuống, quả tim đập thêm ba nhịp rồi teo lại. Gương mặt trẻ của quán chủ nhăn đi từng nếp, tới khi chỉ còn một nắm đất trong bộ đạo bào.\nLọ bột ấy là tro xương của vị quán chủ thật, người bị chính học trò mình giấu dưới bể nước để đổi lấy tuổi trẻ. Tiểu Lục giả vờ nghe lời hai năm, chỉ để tìm cho ra cái lọ. Hai anh lớn dắt cậu xuống núi, mang theo hòm công đức, bảo để nuôi mấy đứa còn lại. Trên sườn núi có nhiều bóng áo xám đứng thành hàng, cúi đầu một cái rồi tan.',
+  },
+  {
+    id: 22, name: 'Giày uyên ương', place: 'Thôn Hoàng Miếu, trường cũ và mộ khóa đá', he: 'oan-hon', level: 22, need: '1 kéo cắt may cũ', playable: true,
+    key: { item: 'keo-cu', qty: 1, spot: 'ro-may', where: 'Mượn trong rổ may ở cổng trường' }, enemy: 'uyen-uong',
+    summon: { spot: 'ban-giao-vien', note: 'Đặt đôi giày đỏ lên bàn giáo viên, chờ tiếng hát' }, client: 'Hồ Tú Anh',
+    reward: { tuVi: 100, money: 2300, replayMoney: 2900, relic: 'giay-uyen-uong' },
+    clues: [
+      { id: 'dau-chan-tim', title: 'Dấu chân tím', text: 'Quả long não rụng đầy lối vào trường, bị giẫm nát thành vệt tím. Mỗi đêm một hàng chân trái, một hàng chân phải, đi song song như người ta nắm tay nhau. Hàng nào cũng dừng trước lớp học.' },
+      { id: 'o-khoa-ngoai', title: 'Ổ khóa bên ngoài', text: 'Lớp học mà khóa cài từ phía ngoài. Mặt trong cánh cửa có vết móng tay, thấp ngang người ngồi. Cả thôn đều kể chuyện cô ấy trốn theo trai, không ai kể chuyện cái khóa.' },
+      { id: 'vo-tap-viet', title: 'Quyển vở tập viết', text: 'Chữ người lớn mới học, nắn nót một câu lặp kín mười hai trang: tên một huyện cách đây hai nghìn cây số, tên cha, tên mẹ. Lề vở có chữ thầy giáo sửa bằng mực đỏ: "Nhớ lấy địa chỉ này. Tôi sẽ đưa cô ra bến xe."' },
+      { id: 'giay-ban', title: 'Tờ giấy bán người', text: 'Nhét trong khe tường: một tờ giấy viết tay, ba nghìn đồng, hai dấu vân tay, không có dấu nào của người bị bán. Cô không phải người thôn này. Cô bị đem tới đây.' },
+      { id: 'khoa-da', title: 'Tảng đá hình ổ khóa', text: 'Dưới Âm Nhãn, hai sợi chỉ đỏ chạy từ mũi giày ra ngôi mộ sau trường, quấn vào tảng đá tạc hình ổ khóa. Hai cái bóng ngồi dưới đó, tên không có trên bia. Có người đã trả tiền để họ không bao giờ đi được.' },
+    ],
+    after: 'Tảng đá vỡ làm đôi. Gió từ dưới mộ thổi lên, đi thẳng về phía thôn, nhà nào sáng đèn cũng thấy cửa tự mở. Sáng ra có ba ông già tự lên trụ sở xã, kể lại chuyện hai mươi sáu năm trước, vừa kể vừa nhìn xuống chân mình.\nChân Hoàng Hữu Lai duỗi ra được. Chân Hoàng lão tứ thì không, ông ta đào mộ người ta lấy giày đem bán. Lục Phi chép địa chỉ trong quyển vở tập viết, gửi đi một lá thư. Hai tuần sau có hai ông bà già ngồi tàu ba ngày tới đón con gái về.',
+  },
+  {
+    id: 23, name: 'Tỉnh Sát', place: 'Công viên Tây Sơn bỏ hoang', he: 'sat', level: 23, need: '1 túi tỏi', playable: true,
+    key: { item: 'toi', qty: 1, spot: 'quay-hang', where: 'Lấy ở quầy hàng cạnh cổng công viên' }, enemy: 'tinh-sat',
+    summon: { spot: 'mieng-gieng', note: 'Thả dây xuống giếng khô, thứ bên dưới sẽ nắm lấy' }, client: 'Giả Bán Tiên',
+    reward: { tuVi: 100, money: 2400, replayMoney: 3000, relic: 'lo-phong-hon' },
+    clues: [
+      { id: 'to-tim-nguoi', title: 'Bảy tờ tìm người', text: 'Bảy tờ giấy dán chồng lên nhau trên hàng rào, mỗi năm một tờ, tờ nào cũng ghi mất tích sau Thanh Minh. Góc dưới tờ mới nhất có người viết thêm: "Mẹ vẫn để đèn cổng."' },
+      { id: 'goc-hoe', title: 'Tổ vẹt dưới gốc hòe', text: 'Lông xanh và vỏ hạt kê. Con vẹt của Giả Bán Tiên từng trốn ở đây. Hòe là cây giữ hồn, có một đứa sợ quá đã nấp vào con chim, nên bây giờ nó cứ gọi "ông nội, chạy đi".' },
+      { id: 'xe-rac', title: 'Xe rác của ông lão', text: 'Trong thùng không có rác. Có ô tô nhựa còn nguyên tem giá, một con chó bông, bảy bao gạo nếp. Người quét công viên này đã đóng cửa năm năm mà sáng nào ông cũng đẩy xe tới.' },
+      { id: 'bua-nguoc', title: 'Bùa khắc ngược', text: 'Bùa trên thành giếng quay mặt vào trong. Người ta khắc bùa để nhốt thứ dưới giếng, đằng này là để gọi nó dậy. Giếng khô mà ghé tai vào thì nghe tiếng mình quen đang gọi.' },
+      { id: 'lo-trong-vach', title: 'Viên gạch lỏng', text: 'Dưới Âm Nhãn, lưng chừng giếng có một viên gạch sáng đỏ. Sau nó là cái lọ nhỏ trát chu sa. Khí dữ cả công viên đều dồn về cái lọ ấy, không có hình hài, chỉ có cơn giận. Con búp bê quần đỏ ngồi trên miệng giếng cứ chỉ tay vào đó.' },
+    ],
+    after: 'Lọ lên khỏi miệng giếng thì gió dưới đó tắt hẳn. Ông lão quét rác ngồi bệt xuống, đếm ngón tay, cứ đếm tới bảy lại quay về một. Ông mất cháu trong một buổi chiều, rồi bắt bảy nhà khác phải mất theo.\nLương ca gọi đồng nghiệp cũ tới. Sáng hôm sau bảy cái đèn cổng ở bảy nơi được tắt đi. Con búp bê quần đỏ không thấy đâu nữa. Giả Bán Tiên ôm lồng vẹt đi tìm người bán chim đòi lại tiền, đòi xong thì mua luôn hai cân hạt kê. Con vẹt gọi "ông nội". Ông lão mắng nó ồn, rồi quay mặt đi rất lâu.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {

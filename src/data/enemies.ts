@@ -211,11 +211,49 @@ export const HONG_BACH_SAT: EnemyDef = {
   ],
 };
 
+/** Khối thịt đỏ nuôi trong bể nước, mượn bộ mặt trẻ của quán chủ. Người và thịt là một, cắt bên này thì bên kia rỉ máu. */
+export const LINH_CHI: EnemyDef = {
+  id: 'linh-chi', name: 'Huyết Nhục Linh Chi', he: 'yeu', satKhi: 1180, speed: 2.7, mend: { after: 3.2, rate: 26 },
+  attacks: [
+    { id: 'tay-thit', name: 'Tay áo thịt', telegraph: 0.7, range: 2.8, duongKhi: 17, tamTri: 0, cooldown: 2.4 },
+    { id: 're-mau', name: 'Rễ máu quấn', telegraph: 1.1, range: 4, duongKhi: 14, tamTri: 4, cooldown: 8.5, latch: 5 },
+    { id: 'suong-mau', name: 'Sương máu', telegraph: 1.3, range: 5, duongKhi: 12, tamTri: 20, cooldown: 11 },
+  ],
+};
+
+/** Đôi giày đỏ trói hai người chết oan dưới tảng đá khóa. Bóng áo đỏ chỉ là chỗ cho đôi giày có người mà mang. */
+export const UYEN_UONG: EnemyDef = {
+  id: 'uyen-uong', name: 'Hồn Giày Uyên Ương', he: 'oan-hon', satKhi: 1210, speed: 2.8, vanish: { every: 11, gone: 1.3 },
+  attacks: [
+    { id: 'quat-tay-ao', name: 'Tay áo múa', telegraph: 0.7, range: 2.6, duongKhi: 17, tamTri: 0, cooldown: 2.4 },
+    { id: 'siet-chan', name: 'Giày siết chân', telegraph: 1.1, range: 4.2, duongKhi: 12, tamTri: 6, cooldown: 8, pinch: 3.5 },
+    { id: 'hat-ru', name: 'Hát gọi người về', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 24, cooldown: 12 },
+  ],
+  phases: [
+    { below: 0.55, speed: 3, attacks: [
+      { id: 'hai-chiec', name: 'Hai chiếc cùng giẫm', telegraph: 0.85, range: 2.9, duongKhi: 16, tamTri: 0, cooldown: 3.6, again: 1.05 },
+      { id: 'siet-chan', name: 'Giày siết chân', telegraph: 1.05, range: 4.2, duongKhi: 13, tamTri: 6, cooldown: 7.5, pinch: 3.5 },
+      { id: 'hat-doi', name: 'Hát đối', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 25, cooldown: 11 },
+    ] },
+  ],
+};
+
+/** Khí dữ dồn dưới đáy giếng khô, quanh một cái lọ dán chu sa. Nó không có hình, mượn nước đen và gạch thành giếng mà đứng lên. */
+export const TINH_SAT: EnemyDef = {
+  id: 'tinh-sat', name: 'Tỉnh Sát', he: 'sat', satKhi: 1250, speed: 2.5,
+  attacks: [
+    { id: 'tay-nuoc-den', name: 'Tay nước đen', telegraph: 0.7, range: 2.8, duongKhi: 17, tamTri: 0, cooldown: 2.4 },
+    { id: 'hut-xuong', name: 'Giếng hút', telegraph: 1.5, range: 6, duongKhi: 26, tamTri: 0, cooldown: 7.5, pull: 1.9 },
+    { id: 'ao-anh', name: 'Người quen đẩy lưng', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 25, cooldown: 12 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
   'bup-be-bun': BUP_BE_BUN, 'huyet-thuy-quy': HUYET_THUY_QUY, 'luon-mat-nguoi': LUON_MAT_NGUOI,
   'to-mau-am-thai': TO_MAU_AM_THAI, 'quy-co-bac': QUY_CO_BAC, 'ngu-yeu': NGU_YEU,
   'bach-mao-cuong': BACH_MAO_CUONG, 'hong-bach-sat': HONG_BACH_SAT,
+  'linh-chi': LINH_CHI, 'uyen-uong': UYEN_UONG, 'tinh-sat': TINH_SAT,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

@@ -27,7 +27,7 @@ export const vnd = (n: number): string => n.toLocaleString('vi-VN');
 export function newGame(): GameState {
   return {
     version: 1, money: 5000, tuVi: 0, night: 0,
-    items: { 'gao-nep': 5, 'nen-trang': 2, 'giay-chu-sa': 0, 'hoi-khi-dan': 0, 'long-ga': 0, 'dau-an': 0, 'ga-trong': 0, 'phi-dao': 0, 'tro-nhang': 0, 'bu-nhin': 0, 'kim-bac': 0, 'mau-dao-phu': 0, 'canh-du': 0, 'bua-khac-quy': 0, 'go-tao': 0, 'nuoc-bua': 0, 'album-anh': 0, muoi: 0, 'phieu-cam': 0, 'hop-dao': 0, 'bot-tieu': 0, 'may-anh': 0, 'xuc-xac-vo': 0, 'moc-cau': 0, 'dui-go-tao': 0, 'tien-giay': 0 },
+    items: { 'gao-nep': 5, 'nen-trang': 2, 'giay-chu-sa': 0, 'hoi-khi-dan': 0, 'long-ga': 0, 'dau-an': 0, 'ga-trong': 0, 'phi-dao': 0, 'tro-nhang': 0, 'bu-nhin': 0, 'kim-bac': 0, 'mau-dao-phu': 0, 'canh-du': 0, 'bua-khac-quy': 0, 'go-tao': 0, 'nuoc-bua': 0, 'album-anh': 0, muoi: 0, 'phieu-cam': 0, 'hop-dao': 0, 'bot-tieu': 0, 'may-anh': 0, 'xuc-xac-vo': 0, 'moc-cau': 0, 'dui-go-tao': 0, 'tien-giay': 0, 'bot-xuong': 0, 'keo-cu': 0, toi: 0 },
     talismans: { 'tru-ta': 5, 'tran-quy': 2, 'ho-than': 0, 'dan-lo': 0, loi: 0 },
     relics: [], soldRelics: [],
     loadout: { relics: [null, null, null], items: ['gao-nep', 'nen-trang', 'hoi-khi-dan'] },

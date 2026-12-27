@@ -124,4 +124,22 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Dán chữ hỉ: mất 90 sát khí, địch đứng yên 2 giây, hở sườn 3 giây.',
     price: 60000, refine: 100, mana: 45, root: 2, cooldown: 24, backlash: 55, bite: 90, heal: 0, expose: 3,
   },
+  'tim-linh-chi': {
+    id: 'tim-linh-chi', name: 'Tim linh chi khô',
+    desc: 'Quả tim bằng nắm tay, rắc bột trắng xong thì khô lại như miếng nấm. Thả vào nước nó còn đập ba nhịp. Đừng ăn.',
+    skill: 'Cho tim đập: hồi 60 dương khí. Phản phệ nặng.',
+    price: 52000, refine: 100, mana: 45, root: 0, cooldown: 28, backlash: 60, bite: 0, heal: 60,
+  },
+  'giay-uyen-uong': {
+    id: 'giay-uyen-uong', name: 'Giày uyên ương',
+    desc: 'Vải đỏ, thêu một đôi uyên ương, gót đã cắt rời. Trái cho nam, phải cho nữ. Mang vào rồi thì cả đời không ai bỏ được ai.',
+    skill: 'Đặt giày trước mặt nó: địch đứng yên 5 giây, hở sườn 2 giây.',
+    price: 80000, refine: 100, mana: 45, root: 5, cooldown: 26, backlash: 45, bite: 0, heal: 0, expose: 2,
+  },
+  'lo-phong-hon': {
+    id: 'lo-phong-hon', name: 'Lọ phong hồn',
+    desc: 'Lọ sành bằng bàn tay, miệng trát chu sa. Người ở trong đã được thả, cái lọ thì vẫn thèm có thứ gì chui vào.',
+    skill: 'Mở nắp lọ: hút 80 sát khí, đỡ một đòn trong 8 giây.',
+    price: 58000, refine: 100, mana: 45, root: 0, cooldown: 24, backlash: 50, bite: 80, heal: 0, shield: 8,
+  },
 };

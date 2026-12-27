@@ -93,7 +93,15 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Đứng yên cho cương thi mất dấu rồi quất. Lạy ngược sáu lượt: nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới. Cần 1 dùi gỗ táo |
 | 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Hồng Ngọc đại hạ, sảnh tiệc cháy dở | Sát | 20 | Trùm ba giai đoạn: áo cưới, áo tang, hai mặt hợp một; nó hỏi thì im lặng. Giữ cửa 48 giây: lửa đỏ mở ô, lửa trắng rải tiền. Cần 1 bó tiền giấy và bốn người giữ cửa |
 
-**Dành cho bản mở rộng:** Tỏa Hồn Mộ (299–303), Bát Long Sơn (314–332), Quỷ Văn Thân (335–343), hạn hán và giếng cổ (346–358).
+**Giai đoạn 2** (đã chơi được màn 21–23, mỗi đợt ba màn):
+
+| # | Vụ (chương) | Dấu vết trong truyện | Bối cảnh | Hệ | Cấp | Cách thu phục và món mấu chốt |
+|---|---|---|---|---|---|---|
+| 21 | Huyết Nhục Linh Chi (276–289) | Người khát nước tới chết, thịt cắt ra lại đầy, quán chủ sáu mươi năm không già | Linh Vân quán trên núi | Yêu | 21 | Đánh liên tục kẻo nó tự lành. Hơ dao cho nóng, cắt ba lớp thịt, rắc bột trắng vào tim, đủ ba lần; tránh vòng sương máu. Cần 1 lọ gia vị trắng |
+| 22 | Giày uyên ương (294–303) | Đôi giày đỏ tự đi, lớp học khóa từ bên ngoài, mộ bị đè đá hình ổ khóa | Trường cũ thôn Hoàng Miếu | Oán hồn | 22 | Chiếc đang hát thì tránh, chiếc im thì cắt gót, mỗi chiếc ba nhát, rồi ra mộ đập đá khóa. Cần 1 kéo cắt may cũ |
+| 23 | Tỉnh Sát (291–293, 304–313) | Con vẹt gọi ông nội, bảy tờ tìm người, bùa khắc ngược trên thành giếng | Công viên Tây Sơn bỏ hoang | Sát | 23 | Giữ phím kéo lọ khỏi giếng; vẹt gọi chỗ nào thì chạy tới ném tỏi, mặc kệ búp bê. Cần 1 túi tỏi |
+
+**Các đợt sau:** Bát Long Sơn (314–332), Quỷ Văn Thân (335–343), hạn hán và giếng cổ (346–358).
 
 Nội dung và lời thoại viết lại bằng lời của game, không chép nguyên văn truyện.
 

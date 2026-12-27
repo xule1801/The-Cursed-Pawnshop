@@ -33,6 +33,7 @@ export type CombatEvent =
   | { type: 'charmed'; seconds: number } | { type: 'bitten' } | { type: 'charmEnd' }
   | { type: 'vanished' } | { type: 'appeared' } | { type: 'latched'; seconds: number } | { type: 'tug'; left: number } | { type: 'shaken' }
   | { type: 'opened'; seconds: number } | { type: 'talismanSlid'; id: TalismanId }
+  | { type: 'mending' } | { type: 'pinched'; seconds: number }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'phase'; index: number } | { type: 'kept' } | { type: 'scentLost'; seconds: number } | { type: 'scentFound' }
   | { type: 'backlashStart' } | { type: 'backlashEnd' } | { type: 'playerDown' };
@@ -88,6 +89,10 @@ export class CombatSim {
   /** Số giây nó còn mất dấu, đứng ngửi quanh. */
   lost = 0;
 
+  /** Số giây chân còn nặng, bước chậm. */
+  pinched = 0;
+
+  private unhurt = 0;
   private angry: boolean;
   private attackCd = 0;
   private dodgeCd = 0;
@@ -120,6 +125,8 @@ export class CombatSim {
   /** Bộ đòn và tốc độ của giai đoạn hiện tại. */
   private get form(): { speed: number; attacks: AttackDef[] } { return this.cfg.enemy.phases?.[this.phase - 1] ?? this.cfg.enemy; }
 
+  /** Đang bị hút về phía nó bao nhiêu mét mỗi giây. */
+  get pull(): number { return this.telegraph?.def.pull ?? 0; }
   get dodging(): boolean { return this.iframe > EPS; }
   get backlashing(): boolean { return this.backlashLeft > 0; }
   relicCooldown(id: RelicId): number { return this.relicCd.get(id) ?? 0; }
@@ -144,6 +151,7 @@ export class CombatSim {
     if (this.telegraph && this.out.some((e) => e.type === 'swing' || e.type === 'talismanUsed' || e.type === 'relicUsed' || e.type === 'castStart')) this.spoke = true;
     this.sniff(dt, input.playerPos);
     if (this.guard && (this.guard.left -= dt) <= 0) this.guard = null;
+    this.heal(dt);
     if (!this.lurk(dt, input)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
     if (this.stats.duongKhi <= 0) {
       this.stats.duongKhi = 0;
@@ -151,6 +159,20 @@ export class CombatSim {
       this.out.push({ type: 'playerDown' });
     }
     return this.out;
+  }
+
+  /** Vết thương của nó đang khép lại. */
+  get mending(): boolean { const m = this.cfg.enemy.mend; return !!m && this.unhurt >= m.after; }
+  /** Vết thương tự khép khi để yên nó quá lâu. */
+  private heal(dt: number): void {
+    const m = this.cfg.enemy.mend;
+    if (!m) return;
+    if (this.stun > EPS || this.exposed > EPS || this.satKhi >= this.satKhiMax || this.satKhi < this.satKhiMax * TOO_WEAK || this.out.some((e) => e.type === 'enemyHit')) { this.unhurt = 0; return; }
+    const was = this.unhurt;
+    this.unhurt += dt;
+    if (this.unhurt < m.after) return;
+    if (was < m.after) this.out.push({ type: 'mending' });
+    this.satKhi = Math.min(this.satKhiMax, this.satKhi + m.rate * dt);
   }
 
   /** Cương thi mù, chỉ lần theo hơi thở: đứng yên đủ lâu thì nó mất dấu. */
@@ -220,6 +242,7 @@ export class CombatSim {
     this.stun = dec(this.stun);
     this.root = dec(this.root);
     this.exposed = dec(this.exposed);
+    this.pinched = dec(this.pinched);
     this.recover = dec(this.recover);
     for (const [k, v] of this.relicCd) this.relicCd.set(k, dec(v));
     for (const [k, v] of this.enemyCd) this.enemyCd.set(k, dec(v));
@@ -465,6 +488,7 @@ export class CombatSim {
     this.out.push({ type: 'playerHit', attack: def.id });
     if (def.charm) { this.charm = def.charm; this.out.push({ type: 'charmed', seconds: def.charm }); }
     if (def.latch) { this.latched = def.latch; this.tugs = TUGS; this.out.push({ type: 'latched', seconds: def.latch }); }
+    if (def.pinch) { this.pinched = def.pinch; this.out.push({ type: 'pinched', seconds: def.pinch }); }
     if (def.feed) {
       this.satKhi = Math.min(this.satKhiMax, this.satKhi + def.feed);
       this.out.push({ type: 'fed', amount: def.feed });
