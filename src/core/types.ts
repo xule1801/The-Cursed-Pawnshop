@@ -1,6 +1,6 @@
 export type He =
   | 'oan-hon' | 'thi' | 'sat' | 'yeu' | 'trung-co' | 'khi-linh' | 'ta-than' | 'thuy-tuy';
-export type Dong = 'gao-nep' | 'duong-hoa' | 'loi' | 'tran' | 'sat-khi' | 'doc';
+export type Dong = 'gao-nep' | 'duong-hoa' | 'loi' | 'tran' | 'sat-khi' | 'doc' | 'duong-moc';
 export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong';

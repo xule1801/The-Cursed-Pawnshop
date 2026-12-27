@@ -1,4 +1,5 @@
 import { HE_LIST } from '../core/affinity';
+import { treatment } from '../core/guide';
 import { canGuess, guess } from '../core/investigation';
 import { exportSave, importSave } from '../core/save';
 import { DEFAULT_SETTINGS, FIXED_ACTIONS, rebind, type Settings } from '../core/settings';
@@ -12,6 +13,7 @@ import { CASES, caseById } from '../data/cases';
 import { ITEMS } from '../data/items';
 import { RELICS } from '../data/relics';
 import { TALISMANS, TALISMAN_IDS } from '../data/talismans';
+import { ROI_LIEU } from '../data/weapons';
 import { DEFAULT_BINDINGS, keyName, type Action, type Input } from '../engine/input';
 import { hasNeed, lanternOf } from '../game/flow';
 import type { Game } from '../game/Game';
@@ -102,7 +104,7 @@ export function dialogue(g: Game, lines: { who: string; say: string }[], then: (
   root.append(who, say, el('p', 'foot', 'E đọc tiếp · giữ Esc để bỏ qua'));
   let i = 0;
   let hold = 0;
-  const show = () => { who.textContent = lines[i]!.who; say.textContent = lines[i]!.say; };
+  const show = () => { who.textContent = lines[i]!.who; g.speaker = lines[i]!.who; say.textContent = lines[i]!.say; };
   show();
   return {
     root, pauses: false,
@@ -110,12 +112,12 @@ export function dialogue(g: Game, lines: { who: string; say: string }[], then: (
       hold = input.held('pause') ? hold + dt : 0;
       const next = input.pressed('interact') || input.pressed('confirm');
       if (next) { i++; g.audio.sfx('menu'); }
-      if (hold >= 1 || i >= lines.length) { g.close(); then(); } else if (next) show();
+      if (hold >= 1 || i >= lines.length) { g.speaker = null; g.close(); then(); } else if (next) show();
     },
   };
 }
 
-export const LETTER = 'Phi, ba năm nay con sống yên ổn, ông mừng.\nTiệm này nuôi cả họ ta, cũng lấy đi không ít người. Gom đủ ba món tà vật trong một tháng thì hãy mở cửa làm nghề. Không đủ thì đóng cửa, đi cho xa.\nĐừng tìm ông.';
+export const LETTER = 'Phi, ba năm nay con sống yên ổn, ông mừng.\nTiệm này nuôi cả họ ta, cũng lấy đi không ít người. Gom đủ ba món tà vật trong một tháng thì hãy mở cửa làm nghề. Không đủ thì đóng cửa, đi cho xa.\nCây roi liễu treo sau quầy, ông để lại cho con. Oán hồn sợ nó, đừng bao giờ rời tay.\nĐừng tìm ông.';
 
 export const INTRO = [
   { who: 'Tạ Dao', say: 'Xin hỏi... đây là Tà Tự Hào phải không? Tôi muốn cầm một món đồ. Càng nhanh càng tốt.' },
@@ -183,6 +185,7 @@ export function shelf(g: Game, index = 0): Screen {
   const s = g.state;
   const again = (i: number) => g.replace(shelf(g, i));
   const items: MenuItem[] = [];
+  items.push({ label: `Vũ khí: ${ROI_LIEU.name}`, note: `phím ${keyName(g.input.codeOf('attack'))}`, detail: ROI_LIEU.desc, action: () => g.hud.toast('Roi liễu của ông luôn mang theo người.') });
   if (!s.relics.length) items.push({ label: 'Kệ còn trống', disabled: 'Thu phục tà vật để có' });
   for (const id of s.relics) {
     const r = RELICS[id];
@@ -280,8 +283,24 @@ export function notebook(g: Game, caseId: number, fighting: boolean): Screen {
   const left = el('div');
   const right = el('div');
   body.append(left, right);
-  root.append(el('h2', '', 'Sổ tay'), body, el('p', 'foot', fighting ? 'Trận đấu KHÔNG dừng · E nhận diện · Tab đóng' : 'W S chọn · E nhận diện · Tab đóng'));
-  let list: MenuView;
+  root.append(el('h2', '', 'Sổ tay'), body);
+  const foot = el('p', 'foot');
+  root.append(foot);
+  let list: MenuView | null = null;
+  const showTreatment = () => {
+    list = null;
+    const he = HE_LIST.find((h) => h.id === caseById(caseId).he)!;
+    const steps = treatment(g.state, caseId).map((s) => {
+      const li = el('li');
+      li.append(el('b', '', s.title), el('p', '', s.text));
+      if (s.have) li.append(el('span', s.short ? 'bad' : 'good', s.have));
+      return li;
+    });
+    const ul = el('ul', 'treat');
+    ul.append(...steps);
+    right.replaceChildren(el('h3', '', 'Cách trị'), el('p', 'intro', `Hệ: ${he.name}. ${he.hint}`), ul);
+    foot.textContent = fighting ? 'Trận đấu KHÔNG dừng · Tab đóng' : 'Tab đóng';
+  };
   const draw = (index = 0) => {
     const p = progressOf(g.state, caseId);
     const def = caseById(caseId);
@@ -293,32 +312,34 @@ export function notebook(g: Game, caseId: number, fighting: boolean): Screen {
       ol.append(li);
     }
     left.replaceChildren(el('h3', '', `Manh mối ${p.clues.length}/${def.clues.length}`), ol);
+    if (p.identified) { showTreatment(); return; }
     const can = canGuess(g.state, caseId);
     list = new MenuView({
       title: '', foot: '',
       // Dòng đầu chỉ là lời mời, để không hệ nào được chọn sẵn.
       items: [{ label: 'Chọn một hệ', disabled: 'W S để chọn' }, ...HE_LIST.map((h) => ({
-        label: h.name, detail: h.hint, note: p.identified && h.id === def.he ? 'Đúng' : '', disabled: undefined,
+        label: h.name, detail: h.hint, disabled: undefined,
         action: () => {
           const now = canGuess(g.state, caseId);
           if (!now.ok) { g.hud.toast(now.reason!, 'bad'); g.audio.sfx('tu-choi'); return; }
           const r = guess(g.state, caseId, h.id);
           g.commit(r.state);
-          if (r.correct) { g.audio.sfx('khoa-bong'); g.hud.toast('Đúng rồi. Lửa dương khắc nó: dùng nến trắng.', 'good'); }
+          if (r.correct) { g.audio.sfx('khoa-bong'); g.hud.toast('Đúng rồi. Cách trị đã ghi trong sổ tay.', 'good'); }
           else { g.audio.sfx('hien-hinh'); g.hud.toast('Sai. Nó nổi giận, mạnh hơn trước.', 'bad'); }
-          draw(list.model.index);
+          draw(list?.model.index);
         },
       }))],
     }, index);
-    const why = el('p', 'intro', p.identified ? 'Đã nhận diện. Điểm yếu: dương hỏa (nến trắng).' : can.ok ? 'Nó thuộc hệ nào?' : can.reason!);
+    const why = el('p', 'intro', can.ok ? 'Nó thuộc hệ nào?' : can.reason!);
     right.replaceChildren(el('h3', '', 'Nhận diện'), why, ...[...list.root.children].slice(1, 3));
+    foot.textContent = fighting ? 'Trận đấu KHÔNG dừng · W S chọn · E nhận diện · Tab đóng' : 'W S chọn · E nhận diện · Tab đóng';
   };
   draw();
   return {
     root, pauses: !fighting,
     handle(input) {
       if (input.pressed('bag') || input.pressed('pause')) { g.close(); return; }
-      list.handle(input);
+      list?.handle(input);
     },
   };
 }
@@ -353,7 +374,7 @@ export function resultScreen(g: Game, firstTime: boolean, caseId: number, levels
 
 const ACTION_NAMES: Record<Action, string> = {
   up: 'Tiến', down: 'Lùi', left: 'Sang trái', right: 'Sang phải', camLeft: 'Xoay camera trái', camRight: 'Xoay camera phải',
-  run: 'Chạy', dodge: 'Né', interact: 'Tương tác', amNhan: 'Âm Nhãn', attack: 'Đánh thường', talisman: 'Dùng bùa',
+  run: 'Chạy', dodge: 'Né', interact: 'Tương tác', amNhan: 'Âm Nhãn', attack: 'Quất roi liễu', talisman: 'Dùng bùa',
   nextTalisman: 'Đổi bùa', capture: 'Thu phục', target: 'Khóa hoặc thả mục tiêu', relic1: 'Tà vật 1', relic2: 'Tà vật 2', relic3: 'Tà vật 3',
   item1: 'Vật phẩm 1', item2: 'Vật phẩm 2', item3: 'Vật phẩm 3', staff1: 'Nhân viên 1', staff2: 'Nhân viên 2', staff3: 'Nhân viên 3',
   bag: 'Sổ tay', map: 'Bản đồ (ở tiệm)', pause: 'Tạm dừng', confirm: 'Xác nhận',

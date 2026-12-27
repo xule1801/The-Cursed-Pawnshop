@@ -30,10 +30,30 @@ function until(sim: CombatSim, type: CombatEvent['type'], input: Partial<CombatI
 const of = <T extends CombatEvent['type']>(es: CombatEvent[], t: T) =>
   es.filter((e): e is Extract<CombatEvent, { type: T }> => e.type === t);
 
-describe('đánh thường', () => {
-  test('trong tầm gây 6, ngoài 2 m gây 0', () => {
-    expect(of(make().step(DT, { ...idle, attack: true }), 'enemyHit')[0]).toMatchObject({ amount: 6, factor: 1 });
-    expect(of(make({ enemyPos: { x: 0, z: 2.5 } }).step(DT, { ...idle, attack: true }), 'enemyHit')).toEqual([]);
+describe('roi liễu', () => {
+  const calm = { ...QUY_DA_ANH, attacks: [] };
+  const whip = (sim: CombatSim) => of(sim.step(DT, { ...idle, attack: true }), 'enemyHit')[0]!;
+  test('khắc oán hồn, tầm 2,6 m', () => {
+    expect(whip(make())).toMatchObject({ amount: 6, factor: 1.5, source: 'roi-lieu' });
+    expect(whip(make({ enemyPos: { x: 0, z: 2.5 } }))).toBeDefined();
+    expect(whip(make({ enemyPos: { x: 0, z: 2.7 } }))).toBeUndefined();
+  });
+  test('đang bị trấn quỷ thì đánh gấp đôi, hết trấn thì thôi', () => {
+    const sim = make({ enemy: calm });
+    sim.step(DT, { ...idle, talisman: 'tran-quy' });
+    expect(whip(sim).amount).toBe(12);
+    run(sim, 3.1);
+    expect(whip(sim).amount).toBe(6);
+  });
+  test('nến trắng làm nó hở sườn 4 giây, gạo nếp thì không', () => {
+    const sim = make({ enemy: calm });
+    sim.step(DT, { ...idle, item: 'gao-nep' });
+    run(sim, 0.6);
+    expect(sim.exposed).toBe(0);
+    sim.step(DT, { ...idle, item: 'nen-trang' });
+    run(sim, 0.9);
+    expect(sim.exposed).toBeGreaterThan(3.8);
+    expect(whip(sim).amount).toBe(12);
   });
   test('ở sau lưng không trúng', () => {
     expect(of(make().step(DT, { ...idle, facing: Math.PI, attack: true }), 'enemyHit')).toEqual([]);

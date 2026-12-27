@@ -144,6 +144,9 @@ Hệ số: ✦ gây 1,5 lần; · gây 1 lần; ✕ gây 0,5 lần.
 | Trấn (Ngũ Đế Tiền, ấn) | · | · | ✦ | ✕ | ✕ | ✦ | · | · |
 | Sát khí (đao, vật hung) | ✦ | ✦ | ✕ | ✦ | · | · | ✕ | · |
 | Độc (hùng hoàng, cổ) | ✕ | ✕ | · | ✦ | ✦ | ✕ | · | · |
+| Dương mộc (roi liễu) | ✦ | · | · | · | ✕ | ✕ | ✕ | · |
+
+**Roi liễu** là vũ khí ông nội để lại, có sẵn từ đầu, dùng cho đòn đánh thường. Trúng món khắc hệ (hệ số 1,5) thì tà vật **hở sườn** 4 giây; bị trấn quỷ thì hở sườn suốt lúc đứng yên. Đang hở sườn, roi đánh gấp đôi.
 
 Tà vật cũng khắc nhau. Mỗi món trong túi thuộc một dòng công cụ ở bảng trên, ví dụ Tà Đao thuộc dòng Sát khí.
 

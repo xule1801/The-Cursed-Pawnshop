@@ -3,9 +3,9 @@ import { el } from './menu';
 export interface Slot { key: string; name: string; count?: number; cooldown?: number; active?: boolean; empty?: boolean }
 export interface HudView {
   hp: [number, number]; mana: [number, number]; mind: [number, number];
-  enemy: { name: string; he: string; ratio: number; mark: number } | null;
+  enemy: { name: string; he: string; ratio: number; mark: number; exposed: boolean } | null;
   clues: string; prompt: string;
-  relics: Slot[]; items: Slot[]; staff: Slot[]; talisman: Slot;
+  weapon: Slot; relics: Slot[]; items: Slot[]; staff: Slot[]; talisman: Slot;
   casting: number | null; ritual: { time: number; lamps: { state: string; window: number }[] } | null;
   backlash: number; note: string;
 }
@@ -73,7 +73,7 @@ export class Hud {
     this.backlash.classList.toggle('danger', v.backlash >= 75);
     this.show(this.enemy, !!v.enemy);
     if (v.enemy) {
-      this.text(this.enemyName, `${v.enemy.name} · Hệ: ${v.enemy.he}`);
+      this.text(this.enemyName, `${v.enemy.name} · Hệ: ${v.enemy.he}${v.enemy.exposed ? ' · HỞ SƯỜN' : ''}`);
       this.enemyFill.style.transform = `scaleX(${v.enemy.ratio})`;
       this.enemyMark.style.left = `${v.enemy.mark * 100}%`;
       this.enemy.classList.toggle('ready', v.enemy.ratio < v.enemy.mark);
@@ -82,6 +82,7 @@ export class Hud {
     this.text(this.clues, v.clues);
     this.show(this.note, !!v.note);
     this.text(this.note, v.note);
+    this.note.classList.toggle('fight', !!v.enemy);
     this.show(this.prompt, !!v.prompt);
     this.text(this.prompt, v.prompt);
     this.show(this.cast, v.casting !== null);
@@ -91,7 +92,7 @@ export class Hud {
       const L = { off: 'chưa thắp', lit: 'ném gạo!', sealed: 'đã khóa' } as Record<string, string>;
       this.text(this.ritual, `Nghi thức tách bóng: ${Math.ceil(v.ritual.time)} giây\n${v.ritual.lamps.map((l, i) => `Đèn ${i + 1}: ${L[l.state]}${l.state === 'lit' ? ` ${Math.ceil(l.window)}` : ''}`).join('   ')}`);
     }
-    this.slots([...v.relics, v.talisman, ...v.items, ...v.staff]);
+    this.slots([v.weapon, ...v.relics, v.talisman, ...v.items, ...v.staff]);
   }
 
   private slots(list: Slot[]): void {
@@ -108,7 +109,7 @@ export class Hud {
       this.text(n!, s.name);
       this.text(c!, s.count === undefined ? '' : `×${s.count}`);
       e.classList.toggle('empty', !!s.empty || s.count === 0);
-      e.classList.toggle('gap', i === 3 || i === 4 || i === 7);
+      e.classList.toggle('gap', i === 1 || i === 4 || i === 5 || i === 8);
       cool!.style.transform = `scaleY(${s.cooldown ?? 0})`;
     });
   }

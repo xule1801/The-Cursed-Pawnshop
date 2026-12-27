@@ -14,6 +14,8 @@ import { QUY_DA_ANH } from '../data/enemies';
 import { ITEMS } from '../data/items';
 import { RELICS } from '../data/relics';
 import { TALISMANS, TALISMAN_IDS } from '../data/talismans';
+import { ROI_LIEU } from '../data/weapons';
+import { fightHint } from '../core/guide';
 import { FollowCamera, wrapAngle } from '../engine/camera';
 import { moveCircle, type Box } from '../engine/collision';
 import { Input, keyName } from '../engine/input';
@@ -23,6 +25,8 @@ import { Hud, type HudView, type Slot } from '../ui/hud';
 import * as screens from '../ui/screens';
 import type { Screen } from '../ui/screens';
 import { createGhost, createHuman, type Actor, type ActorState, type Ghost } from '../world/actors';
+import { FACES } from '../world/faces';
+import { warmHead } from '../world/head';
 import { createShadowFan, Effects } from '../world/effects';
 import type { Interactable, World } from '../world/kit';
 import { createShop, type Shop } from '../world/shop';
@@ -36,6 +40,7 @@ const WALK = 3;
 const RUN = 5.5;
 const DASH = 7;
 const OUTRO = 3.6;
+const KEY_POWER = 46;
 
 const BLOCKER_TEXT: Record<Blocker, string> = {
   'chua-nhan-dien': 'Chưa biết nó là gì. Mở sổ tay (Tab).',
@@ -66,6 +71,8 @@ export class Game {
   private player!: Player;
   private fx!: Effects;
   private cam: FollowCamera;
+  /** Người đang nói trong hội thoại; máy quay cận mặt người này. */
+  speaker: string | null = null;
   private guest: { actor: Actor; fan: ReturnType<typeof createShadowFan>; leaving: boolean } | null = null;
 
   private caseId = 1;
@@ -159,7 +166,7 @@ export class Game {
     this.commit(newGame());
     this.startShop();
     this.player.pos = { x: -1.5, z: 0.9 };
-    const actor = createHuman({ coat: 0xe9e4dc, trousers: 0xd8cfc4, skin: 0xe3d6cd, dress: true });
+    const actor = createHuman('ta-dao');
     const fan = createShadowFan(12);
     const { x, z } = this.shop!.taDaoSpot;
     actor.object.position.set(x, 0, z);
@@ -190,6 +197,7 @@ export class Game {
     this.caseId = caseId;
     this.commit({ ...this.state, night: this.state.night + 1 });
     this.house = createTaDaoHouse();
+    warmHead(FACES.quyDaAnh);
     this.enterWorld(this.house);
     this.mode = 'case';
     this.clearScreens();
@@ -215,14 +223,14 @@ export class Game {
     this.view.blackNow();
     this.view.fadeTo = 0;
     this.view.warm = w === this.house ? 0 : 1;
-    const actor = createHuman({ coat: 0x2b3040, trousers: 0x17181d, lantern: true });
+    const actor = createHuman('luc-phi');
     const light = new THREE.PointLight(0xffa552, 3.6, 7.5, 1.5);
-    const key = new THREE.SpotLight(0xffc18a, 46, 13, 0.6, 0.8, 1.5);
+    const key = new THREE.SpotLight(0xffc18a, KEY_POWER, 13, 0.6, 0.8, 1.5);
     key.castShadow = this.settings.quality === 'cao';
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.bias = -0.0015;
     key.shadow.normalBias = 0.03;
-    key.shadow.camera.near = 2.7; // bỏ qua xà trần nằm giữa đèn và phòng
+    key.shadow.camera.near = 3.5; // bỏ qua xà trần và đà cửa nằm giữa đèn và nhân vật
     w.scene.add(actor.object, light, key, key.target);
     this.player = { actor, pos: { ...w.spawn }, yaw: w.spawnYaw, state: 'idle', hold: 0, dash: { x: 0, z: 0 }, dashLeft: 0, dashCd: 0, step: 0, light, key };
     this.fx = new Effects(w.scene, this.settings.quality, w === this.house ? 0x5a7a80 : 0xb08850);
@@ -315,6 +323,26 @@ export class Game {
     fan.object.position.set(p.x, 0, p.z);
     fan.object.rotation.y = actor.object.rotation.y;
     fan.update(this.time);
+    if (this.speaker) this.faceShot(p);
+  }
+
+  /** Máy cận mặt người nói, qua vai người nghe. */
+  private faceShot(guest: Vec2): void {
+    const me = this.player.pos;
+    const own = this.speaker !== 'Tạ Dao';
+    const [at, from] = own ? [me, guest] : [guest, me];
+    const d = dist(at, from) || 1;
+    const f = { x: (from.x - at.x) / d, z: (from.z - at.z) / d };
+    const s = own ? -0.42 : 0.42;
+    const y = own ? 1.58 : 1.49;
+    this.view.camera.position.set(at.x + f.x * 0.8 - f.z * s * 0.75, y, at.z + f.z * 0.8 + f.x * s * 0.75);
+    this.view.camera.lookAt(at.x, y - 0.1, at.z);
+    // Đèn chân dung: một nguồn dịu, chếch trên cao, để khối mặt nổi rõ
+    const { key, light } = this.player;
+    key.position.set(at.x + f.x * 1.3 + f.z * s * 2.4, y + 0.75, at.z + f.z * 1.3 - f.x * s * 2.4);
+    key.target.position.set(at.x, y - 0.05, at.z);
+    key.intensity = 3.4;
+    light.intensity = 0.25;
   }
 
   private stepCase(dt: number, active: boolean): void {
@@ -440,7 +468,7 @@ export class Game {
     if (active && i.pressed('target')) this.lockOn = !this.lockOn;
     const dashReady = !f.combat.dodging;
     const attack = active && !ritual && (i.held('attack') || i.pressed('attack'));
-    if (attack && dist(p.pos, enemy) < 3.2) p.yaw = Math.atan2(enemy.x - p.pos.x, enemy.z - p.pos.z);
+    if (attack && dist(p.pos, enemy) < 3.6) p.yaw = Math.atan2(enemy.x - p.pos.x, enemy.z - p.pos.z);
     const k = active ? ([0, 1, 2] as const) : [];
     const item = k.map((n) => (i.pressed(`item${n + 1}` as 'item1') ? this.state.loadout.items[n] : null)).find(Boolean) ?? undefined;
     const relic = k.map((n) => (i.pressed(`relic${n + 1}` as 'relic1') ? this.state.loadout.relics[n] : null)).find(Boolean) ?? undefined;
@@ -654,6 +682,7 @@ export class Game {
     o.rotation.y = p.yaw;
     p.actor.animate(dt, { speed, state: p.state });
     p.light.position.set(p.pos.x + Math.sin(p.yaw + 0.5) * 0.45, 1.15, p.pos.z + Math.cos(p.yaw + 0.5) * 0.45);
+    p.key.intensity = KEY_POWER;
     p.light.intensity = 3.6 + Math.sin(this.time * 9) * Math.sin(this.time * 4.3) * 0.5;
     const s = Math.sin(this.cam.yaw);
     const c = Math.cos(this.cam.yaw);
@@ -764,9 +793,14 @@ export class Game {
     let note = '';
     if (this.mode === 'shop') note = s.night === 0 ? 'Chuẩn bị rồi chọn vụ ở tranh cuộn' : `Tiền ${s.money.toLocaleString('vi-VN')} · cấp ${levelOf(s.tuVi)}`;
     else if (inCase && !f) note = prog.identified ? 'Tới gương lớn trong phòng ngủ để gọi nó ra' : prog.clues.length >= 3 ? 'Mở sổ tay (Tab) để nhận diện' : 'Tìm ít nhất 3 manh mối';
+    else if (inCase && f && c && f.phase !== 'won') {
+      const ritual = f.ritual ? (f.ritual.nearest(this.player.pos, 'lit', THROW_RANGE) >= 0 ? 'throw' as const : 'light' as const) : null;
+      note = fightHint(s, this.caseId, { ratio: c.satKhi / c.satKhiMax, exposed: c.exposed > 0, ritual }, k);
+    }
     return {
+      weapon: { key: k('attack'), name: ROI_LIEU.name },
       hp: [cur.duongKhi, max.duongKhi], mana: [cur.phapLuc, max.phapLuc], mind: [cur.tamTri, max.tamTri],
-      enemy: c && inCase ? { name: QUY_DA_ANH.name, he: prog.identified ? HE_LIST.find((h) => h.id === def.he)!.name : 'chưa nhận diện', ratio: c.satKhi / c.satKhiMax, mark: CAPTURE_RATIO } : null,
+      enemy: c && inCase ? { name: QUY_DA_ANH.name, he: prog.identified ? HE_LIST.find((h) => h.id === def.he)!.name : 'chưa nhận diện', ratio: c.satKhi / c.satKhiMax, mark: CAPTURE_RATIO, exposed: c.exposed > 0 } : null,
       clues: inCase ? `Manh mối ${prog.clues.length}/${def.clues.length}` : '',
       prompt, note,
       relics: s.loadout.relics.map((id, n) => (id ? { key: k(`relic${n + 1}` as 'relic1'), name: RELICS[id].name.split(' ').slice(0, 2).join(' '), cooldown: (c?.relicCooldown(id) ?? 0) / RELICS[id].cooldown } : none(k(`relic${n + 1}` as 'relic1')))),

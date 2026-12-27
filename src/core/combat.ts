@@ -1,6 +1,7 @@
 import { ITEMS } from '../data/items';
 import { RELICS } from '../data/relics';
 import { TALISMANS } from '../data/talismans';
+import { ROI_LIEU } from '../data/weapons';
 import { affinity } from './affinity';
 import { payMana } from './stats';
 import {
@@ -29,7 +30,8 @@ export type CombatEvent =
 const DAMAGE_TAKEN: Record<Difficulty, number> = { de: 0.7, thuong: 1, kho: 1.3 };
 const TELEGRAPH: Record<Difficulty, number> = { de: 1.3, thuong: 1, kho: 0.85 };
 const ANGRY = 1.25;
-export const ATTACK = { damage: 6, range: 2, halfAngle: Math.PI / 3, interval: 0.6 };
+/** Món khắc hệ mở sườn tà vật từng này giây; trong lúc đó roi đánh gấp bội. */
+const EXPOSE = { seconds: 4, whip: 2 };
 export const DODGE = { iframe: 0.3, cooldown: 1 };
 const BACKLASH = { decay: 2, decayDelay: 3, duration: 5, dps: 4 };
 const MADNESS_DPS = 2;
@@ -48,6 +50,8 @@ export class CombatSim {
   telegraph: { def: AttackDef; left: number; total: number } | null = null;
   stun = 0;
   root = 0;
+  /** Số giây tà vật còn hở sườn. */
+  exposed = 0;
 
   private angry: boolean;
   private attackCd = 0;
@@ -107,6 +111,7 @@ export class CombatSim {
     this.shield = dec(this.shield);
     this.stun = dec(this.stun);
     this.root = dec(this.root);
+    this.exposed = dec(this.exposed);
     this.recover = dec(this.recover);
     for (const [k, v] of this.relicCd) this.relicCd.set(k, dec(v));
     for (const [k, v] of this.enemyCd) this.enemyCd.set(k, dec(v));
@@ -145,9 +150,9 @@ export class CombatSim {
     if (input.relic) this.useRelic(input.relic);
     if (input.item) this.startItem(input.item);
     if (input.attack && !this.casting && this.attackCd <= EPS) {
-      this.attackCd = ATTACK.interval;
+      this.attackCd = ROI_LIEU.interval;
       this.out.push({ type: 'swing' });
-      if (this.inCone(input)) this.damage(ATTACK.damage, null, 'danh-thuong');
+      if (this.inCone(input)) this.damage(ROI_LIEU.damage * (this.exposed > EPS ? EXPOSE.whip : 1), ROI_LIEU.dong, ROI_LIEU.id);
     }
   }
 
@@ -155,9 +160,9 @@ export class CombatSim {
     const dx = this.enemyPos.x - playerPos.x;
     const dz = this.enemyPos.z - playerPos.z;
     const d = Math.hypot(dx, dz);
-    if (d > ATTACK.range) return false;
+    if (d > ROI_LIEU.range) return false;
     if (d < 0.2) return true;
-    return (dx * Math.sin(facing) + dz * Math.cos(facing)) / d >= Math.cos(ATTACK.halfAngle);
+    return (dx * Math.sin(facing) + dz * Math.cos(facing)) / d >= Math.cos(ROI_LIEU.halfAngle);
   }
 
   private refuse(reason: string): void { this.out.push({ type: 'refused', reason }); }
@@ -172,7 +177,7 @@ export class CombatSim {
     if (!paid) return this.refuse('Không đủ pháp lực, dương khí quá thấp');
     this.stats = paid;
     this.out.push({ type: 'talismanUsed', id });
-    if (t.stun) { this.stun = t.stun; this.telegraph = null; }
+    if (t.stun) { this.stun = t.stun; this.exposed = Math.max(this.exposed, t.stun); this.telegraph = null; }
     if (t.shield) this.shield = t.shield;
     if (t.damage) this.damage(t.damage, t.dong, id);
   }
@@ -213,6 +218,7 @@ export class CombatSim {
   private damage(base: number, dong: Dong | null, source: string): void {
     const factor = affinity(dong, this.cfg.enemy.he);
     const amount = base * factor;
+    if (factor > 1 && source !== ROI_LIEU.id) this.exposed = Math.max(this.exposed, EXPOSE.seconds);
     this.satKhi = Math.max(1, this.satKhi - amount);
     this.out.push({ type: 'enemyHit', amount, source, factor });
   }

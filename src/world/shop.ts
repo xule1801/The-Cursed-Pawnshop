@@ -16,7 +16,7 @@ export function createShop(): Shop {
   b.wall('wallWarm', 'z', -6, -4.5, 4.5);
   b.wall('wallWarm', 'z', 6, -4.5, 4.5);
   b.wall('wallWarm', 'x', 4.5, -6, 6, [[0, 2]]);
-  b.walls.push({ minX: -1, maxX: 1, minZ: 4.6, maxZ: 5, low: true }); // ngưỡng cửa: thấy phố nhưng không ra
+  b.walls.push({ minX: -1, maxX: 1, minZ: 4.6, maxZ: 5 }); // ngưỡng cửa: thấy phố nhưng người và máy quay không ra
   for (const x of [-5.85, -2, 2, 5.85]) b.block('redWood', x, 0, -4.36, 0.22, 3, 0.2, { solid: false });
   for (const z of [-3, 0, 3]) b.block('darkWood', 0, 2.8, z, 12, 0.18, 0.2, { solid: false });
 
