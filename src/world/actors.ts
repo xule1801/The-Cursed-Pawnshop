@@ -17,7 +17,8 @@ export type Outfit = 'luc-phi' | 'ta-dao' | 'ho-tu' | 'dan-lang' | 'lao-trieu'
   | 'luu-phu-quy' | 'to-lap-quoc' | 'lao-truong' | 'duong-dai-su'
   | 'to-minh-hien' | 'lo-lo' | 'ong-ao-den'
   | 'ba-chu-dao' | 'lao-nong' | 'van-xuan-huy' | 'bao-ve' | 'linh-linh'
-  | 'tran-kim-phat' | 'a-long' | 'cuong-tu' | 'vu-tran-sinh' | 'hoa-tong' | 'hong-ty';
+  | 'tran-kim-phat' | 'a-long' | 'cuong-tu' | 'vu-tran-sinh' | 'hoa-tong' | 'hong-ty'
+  | 'phan-lam-khai' | 'luong-ca' | 'ma-lao-tam' | 'tuong-hao' | 'kinh-kiem';
 
 function put(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
   const mesh = new THREE.Mesh(g, m);
@@ -55,11 +56,13 @@ const COATS = {
   'lao-nong': [0x4a4a3c, 0x23211a, 0x2c2a22], 'van-xuan-huy': [0x4a4038, 0x8a6a3a, 0x201d1c], 'bao-ve': [0x26354a, 0x10161f, 0x161b26],
   'tran-kim-phat': [0x1e3a34, 0xb08a3e, 0x17161a], 'a-long': [0x15171b, 0x08090b, 0x121316], 'cuong-tu': [0x5a5240, 0x2c2620, 0x2b2f38],
   'vu-tran-sinh': [0x56606a, 0x2a3038, 0x24262c], 'hoa-tong': [0x5a2440, 0x2a1018, 0x1c181c],
+  'phan-lam-khai': [0x6c7a88, 0x39424e, 0x2a2d34], 'luong-ca': [0x544a3a, 0x2a241b, 0x24262a], 'ma-lao-tam': [0x34403c, 0x8a6a3a, 0x1d1c1c],
+  'tuong-hao': [0x1c2436, 0xb08a3e, 0x14151a], 'kinh-kiem': [0xd6d3c8, 0x9a9688, 0xc4c1b6],
 } as const;
 
 function dressCoat(who: keyof typeof COATS, body: THREE.Object3D, torso: THREE.Object3D, skin: THREE.Material) {
   const [a, b, c] = COATS[who];
-  const cut: readonly (readonly number[])[] = who === 'luu-phu-quy' || who === 'tran-kim-phat' || who === 'hoa-tong' ? FAT : JACKET;
+  const cut: readonly (readonly number[])[] = who === 'luu-phu-quy' || who === 'tran-kim-phat' || who === 'hoa-tong' || who === 'tuong-hao' ? FAT : JACKET;
   const coat = fabric(a);
   const trim = fabric(b);
   const trousers = fabric(c);
@@ -130,6 +133,11 @@ const GUESTS: Partial<Record<Outfit, { body: [number, number, number]; head: [nu
   'cuong-tu': { body: [0.86, 0.95, 0.86], head: [0.87, 1.02, 0.97], tint: [0.88, 0.78, 0.66], grey: 0 },
   'vu-tran-sinh': { body: [0.96, 0.99, 0.95], head: [0.93, 1.0, 0.95], tint: [0.96, 0.92, 0.90], grey: 0.3 },
   'hoa-tong': { body: [1.18, 0.96, 1.2], head: [0.95, 0.96, 0.94], tint: [1.08, 0.93, 0.84], grey: 0 },
+  'phan-lam-khai': { body: [0.92, 0.98, 0.9], head: [0.92, 1.0, 0.95], tint: [1.06, 1.03, 1.02], grey: 0 },
+  'luong-ca': { body: [0.98, 1.03, 0.97], head: [0.93, 1.01, 0.96], tint: [0.84, 0.76, 0.68], grey: 0.14 },
+  'ma-lao-tam': { body: [0.95, 0.95, 0.96], head: [0.91, 1.0, 0.94], tint: [0.94, 0.82, 0.70], grey: 0.3 },
+  'tuong-hao': { body: [1.26, 0.9, 1.3], head: [0.95, 0.94, 0.94], tint: [1.0, 0.88, 0.80], grey: 0 },
+  'kinh-kiem': { body: [0.95, 1.05, 0.93], head: [0.90, 1.0, 0.94], tint: [1.14, 1.1, 1.08], grey: 0 },
   'to-minh-hien': { body: [0.94, 1.0, 0.92], head: [0.93, 1.0, 0.95], tint: [1.12, 1.12, 1.14], grey: 0 },
 };
 
@@ -235,6 +243,17 @@ function moustache(head: THREE.Object3D, color: number, thick: number): void {
   }
 }
 
+/** Kiếm gỗ đào đeo chéo lưng. */
+function woodSword(torso: THREE.Object3D): void {
+  const g = pivot(torso, 0, 0.24, -0.17);
+  g.rotation.z = 0.62;
+  const wood = new THREE.MeshStandardMaterial({ color: 0x8a4a28, roughness: 0.6 });
+  put(g, new THREE.BoxGeometry(0.042, 0.72, 0.014), wood, 0, -0.1, 0);
+  put(g, new THREE.BoxGeometry(0.14, 0.022, 0.03), wood, 0, 0.27, 0);
+  put(g, new THREE.CylinderGeometry(0.014, 0.014, 0.16, 12), fabric(0x7a1a1a), 0, 0.36, 0);
+  put(g, new THREE.CylinderGeometry(0.006, 0.014, 0.14, 8), fabric(0xa82a1c), 0.02, 0.39, -0.03);
+}
+
 /** Kính gọng vàng. */
 function glasses(head: THREE.Object3D, eyes: THREE.Vector3[]): void {
   const m = new THREE.MeshStandardMaterial({ color: 0xb08a3e, metalness: 0.6, roughness: 0.3 });
@@ -298,6 +317,8 @@ export function createHuman(who: Outfit): Actor {
   }
   if (who === 'duong-dai-su') taoist(torso, head);
   if (who === 'lao-truong') moustache(face.group, 0x6d6a64, 1.35);
+  if (who === 'ma-lao-tam') moustache(face.group, 0x3a3632, 1.1);
+  if (who === 'kinh-kiem') woodSword(torso);
   if (who === 'luu-phu-quy') moustache(face.group, 0x14100d, 0.9);
   if (who === 'tran-kim-phat') { jewels(torso, face.group, false); moustache(face.group, 0x14100d, 0.7); }
   if (who === 'hong-ty') jewels(torso, face.group, true);

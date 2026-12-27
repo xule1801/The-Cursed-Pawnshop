@@ -508,3 +508,46 @@ export const missingPoster = (title: string): THREE.CanvasTexture | null =>
     for (let i = 0; i < 5; i++) { g.fillStyle = 'rgba(30,26,22,.65)'; g.fillRect(24, 182 + i * 13, 90 + rnd() * 54, 5); }
     speckle(g, w, h, rnd, 700, 0.2);
   }, false);
+
+/** Màn hình trò chuyện: bên gửi chỉ lặp lại hai chữ. */
+export const chatScreen = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 384, (g, w, h) => {
+    g.fillStyle = '#0b1118'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#16202c'; g.fillRect(0, 0, w, 44);
+    g.fillStyle = '#d8e2ea'; g.font = '600 20px "Segoe UI", Arial, sans-serif'; g.fillText('Hải Đào', 50, 29);
+    g.fillStyle = '#4a5a68'; g.beginPath(); g.arc(26, 22, 13, 0, 7); g.fill();
+    for (let i = 0; i < 6; i++) {
+      const y = 60 + i * 54;
+      g.fillStyle = i === 5 ? '#5a1216' : '#233140';
+      g.fillRect(16, y, 116 + (i % 2) * 14, 38);
+      g.fillStyle = i === 5 ? '#ffb8b0' : '#dfe8ee'; g.font = '500 20px "Segoe UI", Arial, sans-serif'; g.fillText('mở cửa', 30, y + 26);
+    }
+  }, false);
+
+/** Nhiễu sóng, thấp thoáng một khuôn mặt áp sát mặt kính. */
+export const staticFace = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 192, (g, w, h, rnd) => {
+    g.fillStyle = '#0a1014'; g.fillRect(0, 0, w, h);
+    const s = g.createRadialGradient(128, 96, 6, 128, 96, 92);
+    s.addColorStop(0, 'rgba(176,206,208,.95)'); s.addColorStop(0.62, 'rgba(92,124,130,.7)'); s.addColorStop(1, 'rgba(8,14,18,0)');
+    g.fillStyle = s; g.save(); g.translate(128, 98); g.scale(0.72, 1); g.translate(-128, -96); g.fillRect(0, 0, w, h); g.restore();
+    g.fillStyle = '#020506';
+    for (const k of [-1, 1]) { g.beginPath(); g.ellipse(128 + k * 25, 82, 13, 17, 0, 0, 7); g.fill(); }
+    g.beginPath(); g.ellipse(128, 138, 13, 25, 0, 0, 7); g.fill();
+    for (let y = 0; y < h; y += 3) { g.fillStyle = `rgba(0,0,0,${0.18 + rnd() * 0.3})`; g.fillRect(0, y, w, 1.4); }
+    for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(200,230,235,${rnd() * 0.3})`; g.fillRect(rnd() * w, rnd() * h, 2, 1); }
+    for (let i = 0; i < 4; i++) { const y = rnd() * h; const d = rnd() * 26 - 13; g.drawImage(g.canvas, 0, y, w, 9, d, y, w, 9); }
+  }, false);
+
+/** Da cũ như giấy dầu, có vân tay và đường chỉ khâu. */
+export const oldHide = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.fillStyle = '#b08a4c'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 80; i++) blotch(g, w, h, rnd() * w, rnd() * h, 12 + rnd() * 40, rnd() > 0.5 ? '#d8b878' : '#5e3f1c', 0.28);
+    g.globalAlpha = 1;
+    g.strokeStyle = 'rgba(58,34,12,.4)'; g.lineWidth = 1;
+    for (let k = 0; k < 5; k++) { const [x, y] = [rnd() * w, rnd() * h]; for (let r = 3; r < 26; r += 3) { g.beginPath(); g.ellipse(x, y, r * 0.7, r, 0.3, 0, 7); g.stroke(); } }
+    g.strokeStyle = '#2e1a0a'; g.lineWidth = 2.4;
+    for (const x of [64, 190]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 6, h); g.stroke(); for (let y = 6; y < h; y += 15) { g.beginPath(); g.moveTo(x - 9, y); g.lineTo(x + 13, y + 5); g.stroke(); } }
+    speckle(g, w, h, rnd, 500, 0.12);
+  });

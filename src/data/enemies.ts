@@ -119,8 +119,39 @@ export const LUON_MAT_NGUOI: EnemyDef = {
   ],
 };
 
+/** Niệm linh: nỗi nhớ và oán của người chết đọng trong điện thoại. Không có xác, nhảy từ màn hình này sang màn hình khác. */
+export const NIEM_LINH: EnemyDef = {
+  id: 'niem-linh', name: 'Niệm Linh', he: 'oan-hon', satKhi: 860, speed: 2.7, vanish: { every: 8, gone: 1.3 },
+  attacks: [
+    { id: 'tay-may', name: 'Tay thò khỏi màn hình', telegraph: 0.7, range: 2.5, duongKhi: 14, tamTri: 0, cooldown: 2.3 },
+    { id: 'nhieu-song', name: 'Nhiễu sóng', telegraph: 1.1, range: 3.9, duongKhi: 18, tamTri: 6, cooldown: 7 },
+    { id: 'cuoc-goi', name: 'Cuộc gọi lúc nửa đêm', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 21, cooldown: 12 },
+  ],
+};
+
+/** Bóng đen cầm dao cong. Kẻ giết người thật là cái bao da bọc chuôi dao. */
+export const QUY_DA_NGUOI: EnemyDef = {
+  id: 'quy-da-nguoi', name: 'Quỷ Da Người', he: 'thi', satKhi: 920, speed: 2.8, vanish: { every: 14, gone: 1.4 },
+  attacks: [
+    { id: 'lia-dao', name: 'Lia dao', telegraph: 0.7, range: 2.4, duongKhi: 14, tamTri: 0, cooldown: 2.4, again: 0.5 },
+    { id: 'tay-da', name: 'Tay da quấn cổ', telegraph: 1.1, range: 3.6, duongKhi: 11, tamTri: 4, cooldown: 8, latch: 5 },
+    { id: 'tieng-ren', name: 'Tiếng rên trong radio', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 20, cooldown: 12 },
+  ],
+};
+
+/** Con đầu đàn: hồn chó luyện bằng cách cho cả bầy cắn nhau tới con cuối cùng. Thù ai thì theo tới chết. */
+export const AM_KHUYEN: EnemyDef = {
+  id: 'am-khuyen', name: 'Âm Khuyển', he: 'yeu', satKhi: 960, speed: 3.3,
+  attacks: [
+    { id: 'can-co', name: 'Cắn', telegraph: 0.65, range: 2.3, duongKhi: 15, tamTri: 0, cooldown: 2.3 },
+    { id: 'vo-moi', name: 'Vồ mồi', telegraph: 1.1, range: 4, duongKhi: 21, tamTri: 0, cooldown: 6.5 },
+    { id: 'tru-dai', name: 'Tru dài', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 20, cooldown: 12 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
   'bup-be-bun': BUP_BE_BUN, 'huyet-thuy-quy': HUYET_THUY_QUY, 'luon-mat-nguoi': LUON_MAT_NGUOI,
+  'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

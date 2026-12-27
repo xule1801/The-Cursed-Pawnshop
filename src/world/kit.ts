@@ -8,6 +8,9 @@ import type { HeadRitual } from '../core/headRitual';
 import type { PaperMan } from '../core/paperMen';
 import type { NailRitual } from '../core/nailRitual';
 import type { SaltRitual } from '../core/saltRitual';
+import type { CallRitual } from '../core/callRitual';
+import type { SkinRitual } from '../core/skinRitual';
+import type { PackRitual } from '../core/packRitual';
 import type { TideRitual } from '../core/tideRitual';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
@@ -73,9 +76,18 @@ export interface CaseWorld extends World {
   tide?: { stones: Vec2[]; box: Box };
   /** Chỗ lươn ngóc lên trước từng lồng cừu. */
   salt?: { spots: Vec2[] };
+  /** Chỗ đứng trước bốn cái máy, chỗ đứng sau cửa. */
+  calls?: { devices: Vec2[]; door: Vec2 };
+  /** Chỗ Mã lão Tam ngồi, các gầm xe, mép sông. */
+  skin?: { victim: Vec2; holes: Vec2[]; river: Vec2 };
+  /** Chỗ đứng mở lồng, chỗ con đầu đàn đứng, vùng bầy chó lượn. */
+  pack?: { cages: Vec2[]; center: Vec2; box: Box };
   setNails?(r: NailRitual | null): void;
   setTide?(r: TideRitual | null): void;
   setSalt?(r: SaltRitual | null): void;
+  setCalls?(r: CallRitual | null): void;
+  setSkin?(r: SkinRitual | null): void;
+  setPack?(r: PackRitual | null): void;
   setBlade?(r: BladeRitual | null): void;
   setSouls?(r: CandleRitual | null): void;
   setPapers?(list: readonly PaperMan[]): void;

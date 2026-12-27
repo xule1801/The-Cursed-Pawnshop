@@ -14,6 +14,7 @@ export interface HintView { ratio: number; exposed: boolean; charmed?: boolean; 
   ritual: 'light' | 'throw' | 'sun' | 'inSun' | 'place' | 'pick' | 'take' | 'guard'
     | 'aim' | 'mirrors' | 'steady' | 'chop' | 'soul' | 'lead' | 'relight' | 'snatch' | 'watch' | 'block' | 'lash' | 'seal'
     | 'pull' | 'pour' | 'brick' | 'doll' | 'prop' | 'arm' | 'album' | 'sidestep' | 'source' | 'trail' | 'salt' | 'dry'
+    | 'listen' | 'jump' | 'knock' | 'grab' | 'tugPull' | 'ease' | 'box' | 'lurk' | 'cage' | 'pepper' | 'nose'
     | 'seek' | 'ash' | 'stab' | 'herd' | 'gust' | 'mirror' | 'raise' | 'needle' | null;
 }
 
@@ -32,6 +33,9 @@ const RITUAL: Record<number, string> = {
   10: 'Quan tài thứ hai lộ ra trong lòng cọc, nắp đóng ba khóa hồn đinh. Đứng sát, giữ phím đánh mà nhổ từng cây. Đinh vừa lên thì rót nước bùa vào lỗ ngay, chậm là nó tụt lại. Vòng đỏ dưới chân là gạch rơi, bước vòng quanh quan tài mà né. Nghe tiếng chân chạy thì quay lại quật búp bê ra.',
   11: 'Dựng bốn khối đá trấn ở bốn góc hố cho nước rút, vòng đỏ hiện dưới chân thì tránh cánh tay nước. Đủ bốn khối thì giơ album lên, mặt quỷ sẽ lao tới. Bước ngang cho nó hụt, chạy lại đánh vào chỗ nó gục. Mỗi lần trúng lại đổ một khối đá, dựng lên rồi làm tiếp. Đủ ba lần là nước rút về nguồn.',
   12: 'Nó bò dưới nền, rình từng lồng cừu. Nhìn vệt nhớt mà chạy theo, nó ngóc đầu lên thì rắc muối bằng phím đánh, rắc sớm là phí. Có lúc nó giả vờ dừng rồi bò sang lồng khác. Đủ năm nắm thì da nó khô cứng, quất liền bốn roi. Đừng để nó húc hỏng ba lồng.',
+  13: 'Nó nhảy qua lại giữa bốn cái máy. Máy nào cũng chớp đèn, nhưng chỉ máy nó đang nấp mới chớp hai ngắn một dài. Tới gần nghe cho chắc rồi mới đánh, đánh nhầm thì mất một lần đã trúng. Đủ ba lần thì nó ra gõ cửa giả giọng Hổ Tử. Hai ngắn một dài là nó, cứ kệ. Ba tiếng đều nhau mới là người, mở ngay.',
+  14: 'Dao chỉ là răng, bao da mới là quỷ. Nó nấp dưới gầm xe, thò bàn tay da dài về phía đầu Mã lão Tam. Chạy tới chụp lấy bằng phím đánh rồi giữ phím mà kéo. Thấy nó rung thì thả ra ngay, hết giật mới kéo tiếp, kéo cố là da đứt. Đủ ba lần thì nó rút lại nhỏ xíu, chạy ra sông. Đuổi theo úp hộp lên.',
+  15: 'Gã buôn chó thổi còi gọi bầy bóng chó. Con nào phục xuống sắp vồ thì chờ nó bật lên rồi tung bột tiêu bằng phím đánh. Tranh thủ mở bốn cái lồng, bị cắn thì phải mở lại từ đầu. Mở hết lồng thì tiếng còi tắt, con đầu đàn đứng ngẩn ra. Vòng ra trước mặt mà đánh vào mũi, đủ ba nhát là xong.',
   6: 'Nó bò quanh tường rồi vồ tới. Vòng đỏ gần đầy thì giơ gương bát quái bằng phím đánh. Nó đập vào gương, nằm đờ ra, chạy tới cắm kim bạc vào trán. Đủ ba kim là tan.',
 };
 const stock = (n: number, where: string) => (n > 0 ? { have: `Đang có ${n}` } : { have: `Hết. ${where}`, short: true });
@@ -70,7 +74,7 @@ export function treatment(s: GameState, caseId: number): GuideStep[] {
     }] : []),
     ...(foe.attacks.some((a) => a.again) ? [{
       title: 'Khi nó chém hai nhát',
-      text: 'Lưỡi đao cùn, chém một nhát không đứt thì chém nữa. Né xong đừng quay lại ngay, nhát sau tới rất nhanh.',
+      text: caseId === 14 ? 'Lưỡi dao cong, lia qua rồi còn móc ngược lại. Né xong đừng quay lại ngay, nhát sau tới rất nhanh.' : 'Lưỡi đao cùn, chém một nhát không đứt thì chém nữa. Né xong đừng quay lại ngay, nhát sau tới rất nhanh.',
     }] : []),
     ...(caseId === 8 ? [{
       title: 'Khi đoàn rước dâu bước ra',
@@ -118,6 +122,17 @@ export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Ac
   if (v.ritual === 'trail') return 'Chạy theo vệt nhớt, chờ nó ngóc đầu lên';
   if (v.ritual === 'salt') return `Nó ngóc lên rồi! Áp sát, nhấn ${key('attack')} rắc muối`;
   if (v.ritual === 'dry') return `Da nó khô cứng rồi! Nhấn ${key('attack')} quất liên tục`;
+  if (v.ritual === 'jump') return 'Nó đang nhảy sang máy khác. Đứng giữa phòng mà nhìn đèn';
+  if (v.ritual === 'listen') return `Tìm máy chớp hai ngắn một dài, tới gần nhấn ${key('attack')} đánh vào`;
+  if (v.ritual === 'knock') return `Hai ngắn một dài là nó. Nghe ba tiếng đều thì nhấn ${key('interact')} mở cửa`;
+  if (v.ritual === 'lurk') return 'Nó lẩn dưới gầm xe. Chờ xem tay thò ra từ đâu';
+  if (v.ritual === 'grab') return `Tay da đang bò tới! Chạy lại nhấn ${key('attack')} chụp lấy`;
+  if (v.ritual === 'tugPull') return `Giữ ${key('attack')} mà kéo, thấy nó rung thì thả`;
+  if (v.ritual === 'ease') return 'Nó đang giật! Thả phím ra kẻo đứt';
+  if (v.ritual === 'box') return `Nó chạy ra sông! Đuổi theo, nhấn ${key('interact')} úp hộp`;
+  if (v.ritual === 'pepper') return `Nó sắp vồ! Nhấn ${key('attack')} tung bột tiêu`;
+  if (v.ritual === 'cage') return `Tới lồng còn khóa, nhấn ${key('interact')} rồi đứng yên mà mở`;
+  if (v.ritual === 'nose') return `Còi tắt rồi! Vòng ra trước mặt nó, nhấn ${key('attack')} đánh vào mũi`;
   if (v.ritual === 'seek') return 'Nhìn theo bóng nó, xem nó chui vào đâu';
   if (v.ritual === 'ash') return `Tới chỗ nó nấp, nhấn ${key('interact')} rắc tro nhang`;
   if (v.ritual === 'stab') return `Nó lộ ra rồi! Áp sát, nhấn ${key('attack')} đâm vào bảy tấc`;

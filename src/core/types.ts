@@ -4,15 +4,18 @@ export type Dong = 'gao-nep' | 'duong-hoa' | 'loi' | 'tran' | 'sat-khi' | 'doc' 
 export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | 'long-ga' | 'dau-an' | 'ga-trong'
   | 'phi-dao' | 'tro-nhang' | 'bu-nhin' | 'kim-bac'
   | 'mau-dao-phu' | 'canh-du' | 'bua-khac-quy'
-  | 'go-tao' | 'nuoc-bua' | 'album-anh' | 'muoi';
+  | 'go-tao' | 'nuoc-bua' | 'album-anh' | 'muoi'
+  | 'phieu-cam' | 'hop-dao' | 'bot-tieu';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
   | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau'
-  | 'tieu-quan-tai' | 'thach-cam-duong' | 'yeu-dan';
+  | 'tieu-quan-tai' | 'thach-cam-duong' | 'yeu-dan'
+  | 'dien-thoai-am' | 'dao-lot-da' | 'hac-tan';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
-  | 'bup-be-bun' | 'huyet-thuy-quy' | 'luon-mat-nguoi';
+  | 'bup-be-bun' | 'huyet-thuy-quy' | 'luon-mat-nguoi'
+  | 'niem-linh' | 'quy-da-nguoi' | 'am-khuyen';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }

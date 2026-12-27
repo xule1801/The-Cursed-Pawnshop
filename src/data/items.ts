@@ -74,4 +74,16 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'muoi', name: 'Gói muối hột', price: 120, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Muối bếp thôi, nhưng da lươn gặp muối thì chất nhờn đông lại rồi bong ra.',
   },
+  'phieu-cam': {
+    id: 'phieu-cam', name: 'Phiếu cầm một ngày', price: 500, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Giấy vàng, dấu son của tiệm. Cha mẹ người mất ký vào thì niệm linh trong máy thuộc về tiệm đúng một ngày.',
+  },
+  'hop-dao': {
+    id: 'hop-dao', name: 'Hộp gỗ dán bùa', price: 600, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Hộp đựng con dao cũ, Lục Phi lót thêm bùa khắc quỷ dưới đáy. Thứ gì úp vào thì không chui ra được.',
+  },
+  'bot-tieu': {
+    id: 'bot-tieu', name: 'Lọ bột tiêu', price: 200, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Loại rắc nồi lẩu. Mũi chó thính gấp vạn lần mũi người, hít một nhúm là hắt hơi văng cả hồn ra ngoài.',
+  },
 };

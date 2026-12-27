@@ -76,4 +76,22 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Ngậm viên đan: hồi 40 dương khí, chất nhờn bắn ra làm địch hở sườn 3 giây.',
     price: 28000, refine: 90, mana: 40, root: 0, cooldown: 22, backlash: 45, bite: 0, heal: 40, expose: 3,
   },
+  'dien-thoai-am': {
+    id: 'dien-thoai-am', name: 'Điện thoại nhiễm âm',
+    desc: 'Màn hình nứt, pin đã tháo từ lâu mà nửa đêm vẫn sáng. Trong máy còn đúng một số được lưu: Mẹ.',
+    skill: 'Đổ chuông: địch quay lại nghe, đứng yên 3 giây, mình hồi 25 tâm trí.',
+    price: 22000, refine: 75, mana: 30, root: 3, cooldown: 18, backlash: 30, bite: 0, heal: 0, mind: 25,
+  },
+  'dao-lot-da': {
+    id: 'dao-lot-da', name: 'Dao hình cổ',
+    desc: 'Lưỡi cong dài một gang, đã rỉ và mất bao. Không còn tà khí, nhưng để cạnh quỷ đầu đao thì cả hai cùng rung.',
+    skill: 'Rạch một đường: mất 70 sát khí, địch hở sườn 3 giây.',
+    price: 26000, refine: 85, mana: 40, root: 0, cooldown: 22, backlash: 40, bite: 70, heal: 0, expose: 3,
+  },
+  'hac-tan': {
+    id: 'hac-tan', name: 'Hắc Tán',
+    desc: 'Ô giấy dầu đen, mặt trong nở hoa đỏ. Nhìn kỹ thì cánh hoa kết từ những chữ bùa nhỏ như con kiến.',
+    skill: 'Mở ô: đỡ một đòn trong 8 giây, hút 50 sát khí, hồi 20 tâm trí.',
+    price: 40000, refine: 95, mana: 40, root: 0, cooldown: 22, backlash: 40, bite: 50, heal: 0, shield: 8, mind: 20,
+  },
 };

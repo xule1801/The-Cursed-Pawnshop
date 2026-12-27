@@ -232,6 +232,39 @@ export const INTRO_TRA_LAU = [
   { who: 'Hồng tỷ', say: 'Câu đó giá khác. Cậu uống hết chén trà đi đã. Món kế tiếp chúng tìm, có khi đang nằm trên kệ nhà cậu.' },
 ];
 
+export const INTRO_TIN_NHAN = [
+  { who: 'Phan Lâm Khải', say: 'Phi, cậu nhớ Hải Đào không? Tuần rồi tụi mình vừa đưa tang nó. Đêm qua nó nhắn tin cho tớ.' },
+  { who: 'Lục Phi', say: 'Nhắn gì?' },
+  { who: 'Phan Lâm Khải', say: 'Ảnh. Cổng khu nhà tớ, cầu thang, tầng một, tầng hai... Mỗi đêm nó lên thêm một tầng. Tớ ở tầng bốn, Phi ơi.' },
+  { who: 'Lục Phi', say: 'Mẹ Hải Đào vẫn giữ điện thoại của nó. Bác vừa ký với tôi một tờ phiếu cầm đúng một ngày. Đêm nay thứ trong máy thuộc về tiệm.' },
+  { who: 'Hổ Tử', say: 'Tôi canh ngoài hành lang. Lỡ nó giả giọng tôi gọi cửa thì sao?' },
+  { who: 'Lục Phi', say: 'Anh cứ gõ ba tiếng đều nhau. Nghe hai ngắn một dài thì tôi không mở.' },
+];
+
+export const INTRO_DAO_CU = [
+  { who: 'Lương ca', say: 'Văn phòng thám tử Lương Tâm. Tiệm này mua dao cũ không? Tôi đang tìm một con, lưỡi cong, chuôi bọc da vàng.' },
+  { who: 'Lục Phi', say: 'Ông tìm dao, hay tìm người cầm dao?' },
+  { who: 'Lương ca', say: 'Cứ bảy năm có một người chết, cửa khóa trong, trên bàn có con dao đó. Năm nay tròn bảy năm. Người vừa mua nó tên Hứa Tư Hiền.' },
+  { who: 'Hổ Tử', say: 'Người bán là Mã lão Tam ở phố đồ cổ! Lão từng bán tôi đồng tiền giả. Lão mà bán đồ thật thì mặt trời mọc đằng tây.' },
+  { who: 'Lục Phi', say: 'Vậy Hứa Tư Hiền cầm con giả, còn con thật vẫn trong tay Mã lão Tam. Đêm nay lão chở nó đi giấu, ta theo xe lão.' },
+];
+
+export const INTRO_AM_KHUYEN = [
+  { who: 'Tưởng Hào', say: 'Lục trưởng quầy, vợ tôi mỗi đêm đều bò xuống sàn, gầm như chó. Mặt trời lên thì cô ấy không nhớ gì. Con chúng tôi thì... không giữ được.' },
+  { who: 'Lục Phi', say: 'Trước đó chị nhà có đụng tới ai không?' },
+  { who: 'Tưởng Hào', say: 'Có gã buôn chó trộm. Tiểu Nhã đòi mua lại cả xe, gã nhìn bụng cô ấy rồi rủa một câu. Tôi cứ tưởng gã nói cho hả giận.' },
+  { who: 'Kinh Kiếm', say: 'Âm khuyển. Tôi đuổi nó khỏi người Tiểu Nhã được một lần, nhưng còn gã kia thì nó còn quay lại. Lục Phi, anh chậm chân quá đấy.' },
+  { who: 'Lục Phi', say: 'Chó mạnh nhất ở mũi thì cũng yếu nhất ở mũi. Hổ Tử, tối nay ăn lẩu. Nhớ lấy lọ tiêu.' },
+];
+
+export const INTRO_KHACH_DEM = [
+  { who: 'Kinh Kiếm', say: 'Cái ô đen kia che được hồn người, anh lại đem ra che mưa cho chó. Tôi thật không hiểu nổi anh.' },
+  { who: 'Lục Phi', say: 'Hoa đỏ trong ô là chữ bùa. Nét chữ giống hệt trên tấm bản đồ da dê ông nội để lại.' },
+  { who: 'Kinh Kiếm', say: 'Vậy càng phải coi chừng. Kẻ luyện chó, kẻ nuôi lươn, kẻ đóng cọc, sau lưng đều có người dạy. Bao giờ rảnh thì tới Hồ Phủ Tiên với tôi, dưới đó có con cá ăn thịt người.' },
+  { who: 'Hổ Tử', say: 'Cậu ơi, ngoài cửa có ai đứng nãy giờ. Trời mưa mà áo cậu ta khô rang.' },
+  { who: 'Lục Phi', say: 'Mở cửa cho cậu ấy vào. Hải Đào, tôi đợi cậu lâu rồi.' },
+];
+
 /** Cường Tử kể chuyện khu nhà cũ. */
 export const CUONG_TU = [
   { who: 'Cường Tử', say: 'Tôi chỉ là dân gác cổng thôi. Chuyện khu nhà cũ... ông chủ trước dặn đừng nhắc.' },
@@ -375,6 +408,48 @@ Object.assign(TO_GIA, {
     { who: 'Hổ Tử', say: 'Bà vợ mặt bớt đen kia tôi đánh ngất, trói ngoài gốc cây rồi. Bà ta gọi con lươn mẹ là "Hắc Nương", nghe như gọi người nhà.' },
     { who: 'Lục Phi', say: 'Lươn sợ muối. Lấy ba gói trong bếp là đủ. Nó đói thì sẽ mò tới mấy cái lồng, tôi phải đứng đó trước nó.' },
     { who: 'Hổ Tử', say: 'Mấy con cừu cứ cọ đầu vào tay tôi. Cậu ơi, đừng để nó húc trúng lồng nào nhé.' },
+  ],
+});
+
+Object.assign(TO_GIA, {
+  'phan-lam-khai': [
+    { who: 'Phan Lâm Khải', say: 'Đừng đứng xa tớ. Cậu... đúng là Lục Phi thật chứ? Lúc nãy ngoài cửa cũng có giọng cậu.' },
+    { who: 'Lục Phi', say: 'Tôi vừa tát cậu một cái, đau không? Đau thì là người thật. Bốn đứa chơi trò bốn góc hôm ấy, cậu đứng góc nào?' },
+    { who: 'Phan Lâm Khải', say: 'Góc cửa sổ. Phòng có bốn người, vậy mà vòng đó đi mãi không đứt. Từ hôm ấy Hải Đào cứ nói nó có bạn gái.' },
+    { who: 'Lục Phi', say: 'Trong máy không phải hồn của nó. Là nỗi nhớ đọng lại, ai nghĩ tới nó nhiều thì nó tới. Cậu ngồi yên trên ghế, đừng trả lời tin nào nữa.' },
+  ],
+  'ho-tu-hanh-lang': [
+    { who: 'Hổ Tử', say: 'Tôi đứng ngay đây, không nhúc nhích. Cần gì thì gọi, tôi gõ ba tiếng đều nhau rồi vào.' },
+    { who: 'Lục Phi', say: 'Nó sẽ giả giọng anh. Hai ngắn một dài thì là nó.' },
+    { who: 'Hổ Tử', say: 'Hai ngắn một dài, giống ba nén hương kia. Ma mà cũng có thói quen à?' },
+  ],
+  'ma-lao-tam': [
+    { who: 'Mã lão Tam', say: 'Cứu tôi! Nó tự bay ra khỏi hộp, suýt thì lột luôn da đầu tôi! Con thật tôi không bán, tôi giữ lại định bán giá cao hơn...' },
+    { who: 'Lục Phi', say: 'Người mua trước của ông chết cả rồi. Ông lấy nó từ đâu?' },
+    { who: 'Mã lão Tam', say: 'Nhà người chết bán đồ, tôi mua cả lô, tám trăm. Tôi thề không biết cái chuôi bọc da gì!' },
+    { who: 'Lục Phi', say: 'Ngồi yên đó. Chân ông bong gân rồi, có chạy cũng không kịp nó đâu.' },
+  ],
+  'luong-ca': [
+    { who: 'Lương ca', say: 'Tôi theo vụ này hai mươi mốt năm, từ hồi còn mặc cảnh phục. Đổi việc vì nó, bỏ vợ cũng vì nó.' },
+    { who: 'Lục Phi', say: 'Hung thủ không phải người, nên hồ sơ của ông không bao giờ khép được.' },
+    { who: 'Lương ca', say: 'Tôi biết. Tôi chỉ muốn nhìn tận mắt một lần cho ngủ được. Bật lửa của tôi đâu rồi nhỉ?' },
+  ],
+  'ho-tu-duong': [
+    { who: 'Hổ Tử', say: 'Tôi in cái bàn tay máu lên kính xe dọa lão Mã thôi mà. Ai dè radio nhà lão rên thật.' },
+    { who: 'Lục Phi', say: 'Quỷ đầu đao vừa rung. Hai thứ này từng ngửi thấy nhau. Lấy cái hộp gỗ trong xe lão, lót bùa vào đáy cho tôi.' },
+    { who: 'Hổ Tử', say: 'Đánh con dao thì tôi hiểu. Còn úp hộp là để bắt cái gì?' },
+    { who: 'Lục Phi', say: 'Cái bao da. Dao gãy nó còn sống, bao rách thì nó hết chỗ trốn.' },
+  ],
+  'kinh-kiem': [
+    { who: 'Kinh Kiếm', say: 'Ba con canh bên ngoài tôi xử rồi. Con đầu đàn thì để anh, tôi muốn xem người giữ tiệm Tà Vật có xứng với tiếng đồn không.' },
+    { who: 'Lục Phi', say: 'Tiểu Nhã sao rồi?' },
+    { who: 'Kinh Kiếm', say: 'Ngủ rồi. Hồn cô ấy suýt bị kéo đi, may có cái ô đen của anh che lại. Anh giữ một món như vậy mà không biết nó là gì à?' },
+    { who: 'Lục Phi', say: 'Ông nội không kịp dặn. Lát nữa nghe tiếng còi, anh giữ cổng, đừng để con nào chạy ra đường.' },
+  ],
+  'ho-tu-trai': [
+    { who: 'Hổ Tử', say: 'Ba gã coi trại đang ăn lẩu thì tôi trói hết rồi. Lẩu gì tôi không dám hỏi.' },
+    { who: 'Lục Phi', say: 'Mở được lồng nào hay lồng đó. Chó sống bị nhốt càng nhiều thì oán khí nuôi con kia càng mạnh.' },
+    { who: 'Hổ Tử', say: 'Con sói gầy trong góc cứ nhìn tôi. Nó không sủa, chỉ nhìn. Tôi chịu không nổi ánh mắt đó cậu ơi.' },
   ],
 });
 

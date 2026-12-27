@@ -1,4 +1,4 @@
-export type ThemeName = 'tiem' | 'nha-ta-dao' | 'lang-hoang' | 'biet-thu' | 'lau-dem' | 'chung-cu' | 'tiem-dem' | 'da-bao-hien' | 'thien-long' | 'tieu-my' | 'cong-truong' | 'ho-mau' | 'son-trang' | 'dau-phap' | 'im-lang';
+export type ThemeName = 'tiem' | 'nha-ta-dao' | 'lang-hoang' | 'biet-thu' | 'lau-dem' | 'chung-cu' | 'tiem-dem' | 'da-bao-hien' | 'thien-long' | 'tieu-my' | 'cong-truong' | 'ho-mau' | 'son-trang' | 'can-ho-khai' | 'duong-vang' | 'trai-cho' | 'dau-phap' | 'im-lang';
 
 export const SFX_NAMES = [
   'buoc-chan', 'danh', 'bua', 'nep', 'nen', 'trung-don', 'bao-vuot', 'bao-keo', 'bao-khoc', 'goi-sau-lung',
@@ -7,6 +7,7 @@ export const SFX_NAMES = [
   'qua-keu', 'tre-khoc', 'guong', 'cho-sua', 'cuoi-lanh', 'gio-am',
   'dao-ngan', 'chem', 'ken-cuoi', 'giay', 'dau-lan',
   'gach-roi', 'nho-dinh', 'rot-nuoc', 'song-nuoc', 'da-tran', 'muoi', 'cuu-keu',
+  'bip-ngan', 'bip-dai', 'go-cua', 'go-cua-dai', 'chuong-may', 'radio', 'da-cang', 'da-rach', 'coi-sat', 'gu', 'cho-kieu', 'mo-long',
 ] as const;
 export type SfxName = (typeof SFX_NAMES)[number];
 
@@ -16,7 +17,7 @@ export const SCARY = new Set<SfxName>(['bao-khoc', 'goi-sau-lung', 'hien-hinh', 
 export const tensionFor = (distance: number): number => Math.min(1, Math.max(0, (12 - distance) / 10));
 
 export interface Theme { notes: number[]; type: OscillatorType; cutoff: number; drone: number; wind: number; events: [ThemeEvent, number][] }
-export type ThemeEvent = 'chuong-gio' | 'go-keu' | 'lach-tach' | 'khoc-xa' | 'thi-tham' | 'trong' | 'cho-tru' | 'de-keu' | 'dong-ho' | 'mo-ca' | 'nho-giot' | 'tu-lanh' | 'qua-xa' | 'cuoi-khe' | 'trong-xa' | 'tieng-nuoc' | 'coc-go' | 'ung-uc' | 'cuu-xa';
+export type ThemeEvent = 'chuong-gio' | 'go-keu' | 'lach-tach' | 'khoc-xa' | 'thi-tham' | 'trong' | 'cho-tru' | 'de-keu' | 'dong-ho' | 'mo-ca' | 'nho-giot' | 'tu-lanh' | 'qua-xa' | 'cuoi-khe' | 'trong-xa' | 'tieng-nuoc' | 'coc-go' | 'ung-uc' | 'cuu-xa' | 'bip-xa' | 're-song' | 'cho-sua-xa';
 
 /** events: [loại, số giây trung bình giữa hai lần]. */
 export const THEMES: Record<ThemeName, Theme> = {
@@ -33,6 +34,9 @@ export const THEMES: Record<ThemeName, Theme> = {
   'cong-truong': { notes: [36.7, 55, 58.3], type: 'sawtooth', cutoff: 150, drone: 0.065, wind: 0.08, events: [['coc-go', 6], ['khoc-xa', 14], ['go-keu', 10], ['thi-tham', 12]] },
   'ho-mau': { notes: [38.9, 41.2, 77.8], type: 'triangle', cutoff: 210, drone: 0.08, wind: 0.045, events: [['ung-uc', 2.4], ['nho-giot', 3.5], ['khoc-xa', 16], ['thi-tham', 11]] },
   'son-trang': { notes: [46.2, 58.3, 92.5], type: 'triangle', cutoff: 230, drone: 0.065, wind: 0.035, events: [['de-keu', 2], ['cuu-xa', 9], ['nho-giot', 4], ['khoc-xa', 15]] },
+  'can-ho-khai': { notes: [51.9, 55, 103.8], type: 'sine', cutoff: 280, drone: 0.06, wind: 0.015, events: [['bip-xa', 6], ['re-song', 7], ['dong-ho', 1], ['thi-tham', 13]] },
+  'duong-vang': { notes: [43.7, 46.2, 87.3], type: 'triangle', cutoff: 220, drone: 0.07, wind: 0.06, events: [['de-keu', 2.2], ['re-song', 5], ['khoc-xa', 14], ['tieng-nuoc', 8]] },
+  'trai-cho': { notes: [41.2, 49, 61.7], type: 'triangle', cutoff: 230, drone: 0.07, wind: 0.04, events: [['cho-sua-xa', 4], ['cho-tru', 13], ['go-keu', 8], ['de-keu', 3]] },
   'dau-phap': { notes: [41.2, 43.7, 61.7], type: 'sawtooth', cutoff: 260, drone: 0.1, wind: 0.05, events: [['trong', 0.75], ['thi-tham', 5]] },
   'im-lang': { notes: [], type: 'sine', cutoff: 100, drone: 0, wind: 0, events: [] },
 };

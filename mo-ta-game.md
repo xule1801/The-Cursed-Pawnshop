@@ -84,9 +84,9 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 10 | Cọc đánh hồn (90–101) | Quan tài đỏ nửa mét rơi ra từ cọc bê tông, ba đinh khóa hồn, búp bê bùn thế mạng, hai hồn trẻ giữ móng | Hố móng thương xá cũ | Khí linh | 9 | Giữ phím nhổ từng cây đinh, rót nước bùa vào lỗ ngay, quất búp bê bùn khi nó lao ra, tránh gạch rơi. Cần 1 bình nước bùa |
 | 11 | Huyết thủy quỷ (102–108) | Hố móng ngập nước máu, bà cụ Lưu Cốc Anh chờ con hai mươi năm, xác giấu dưới xi măng | Hố móng ngập nước máu | Thủy túy | 10 | Dựng bốn khối đá trấn cho nước rút, giơ album dụ mặt quỷ lao tới, bước ngang cho nó hụt rồi đánh, đủ ba lần. Cần 1 album ảnh nhà họ Lưu |
 | 12 | Lươn mặt người (109–121) | Trẻ lạc bị biến thành cừu, lươn vọng nguyệt nuôi bằng xác, mê hương, Hồng tỷ | Vọng Nguyệt Sơn Trang | Yêu | 11 | Theo vệt nhớt tới lồng cừu, nó ngóc đầu thì rắc muối, da khô thì quất. Cần 3 gói muối hột |
-| 13 | Quỷ lâu đại học (125–134) | Tin nhắn người chết, hai ngắn một dài, đừng mở cửa | Ký túc xá | Oán hồn | 12 | Phân biệt tiếng gõ cửa người và quỷ, xóa niệm linh. Cần điện thoại nhiễm âm |
-| 14 | Quỷ da người (135–141) | Dao lột da, giả thành thật | Phim trường | Thi | 13 | Tìm kẻ giả trong nhóm người sống nhờ bóng và hơi thở. Cần dao lột da |
-| 15 | Âm khuyển (145–157) | Lời nguyền kẻ buôn chó, chó mắt đỏ, phù văn trong Hắc Tán | Làng quê, trường đấu chó | Yêu | 14 | Phá lồng, phóng sinh đàn chó để tan oán. Cần Hắc Tán |
+| 13 | Tin nhắn người chết (125–134) | Tin nhắn của bạn học đã mất, hai ngắn một dài, đừng mở cửa | Căn hộ Phan Lâm Khải | Oán hồn | 12 | Tìm máy chớp hai ngắn một dài mà đánh, đủ ba lần thì nghe tiếng gõ cửa: hai ngắn một dài là quỷ, ba tiếng đều mới mở. Cần 1 phiếu cầm một ngày |
+| 14 | Quỷ da người (135–141) | Con dao bọc da người, bảy năm một vụ, radio rên, thứ trốn dưới gầm xe | Đường vắng ven sông | Thi | 13 | Chụp cánh tay da bò tới đầu Mã lão Tam, nó lơi thì kéo, nó giật thì thả, đủ ba lần thì đuổi theo úp hộp. Cần 1 hộp gỗ dán bùa |
+| 15 | Âm khuyển (145–157) | Lời nguyền kẻ buôn chó, chó mắt đỏ, phù văn trong Hắc Tán | Trại chó ngoại ô | Yêu | 14 | Tung bột tiêu chặn bầy bóng chó, mở bốn lồng cho tiếng còi tắt, rồi đánh ba nhát vào mũi con đầu đàn. Cần 2 lọ bột tiêu |
 | 16 | Tòa nhà nhảy lầu (158–170) | Tóc dài, bóng quỷ trong máy ảnh, quỷ che mắt | Cao ốc bỏ hoang | Sát | 15 | Hành lang lặp vô tận; chỉ thấy lối thật qua máy ảnh. Cần máy ảnh |
 | 17 | Mộ quỷ cờ bạc (175–182) | Sao chổi, quỷ vỗ vai, Côn Luân Thai | Loạn táng cương | Khí linh | 16 | Đánh bạc với quỷ, bắt quả tang nó gian lận. Cần ngọc Tỳ Hưu |
 | 18 | Hồ người chết (183–194) | Bé gái váy đỏ, mặt dưới nước, cóc thành tinh, ngư yêu, đá cầu mưa | Hồ câu | Thủy túy | 17 | Trận trùm trên thuyền giữa bão. Cần bùa lôi |
@@ -158,7 +158,7 @@ Sáu nhân viên là theo yêu cầu **[B]**. Vai trò, cách gia nhập và lin
 |---|---|---|---|---|
 | Hổ Tử | Đỡ đòn | Khiêu khích, chắn đòn 5 giây | 25 | Sau màn 2 |
 | Hắc Tử | Trinh sát | Đánh hơi manh mối, sủa phá ẩn thân | 20 | Sau màn 4 |
-| Hắc Tán | Phòng thủ | Bung ô chặn mọi đòn 3 giây | 30 | Dời lại: tới chương 89 chưa xuất hiện |
+| Hắc Tán | Phòng thủ | Bung ô chặn mọi đòn 3 giây | 30 | Dời lại: tới chương 157 vẫn là cái ô, màn 15 trao làm tà vật |
 | Hồng Y | Sát thương | Lao vào địch, mạnh nhất với Oán hồn | 35 | Sau màn 10 |
 | Nê Phuộc Linh | Hỗ trợ | Hồi dương khí, trói chân bằng bùn | 30 | Sau màn 13 |
 | Hỷ (Hồng La Sát) | Tuyệt kỹ | Kiệu đỏ giáng trần, sát thương toàn vùng | 60 | Sau màn 16 |
