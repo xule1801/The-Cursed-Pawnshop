@@ -46,4 +46,16 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'kim-bac', name: 'Kim bạc', price: 120, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Cắm ba cây vào trán tiểu quỷ thì nó tan.',
   },
+  'mau-dao-phu': {
+    id: 'mau-dao-phu', name: 'Máu hậu duệ đao phủ', price: 600, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Ba giọt máu ngón giữa của con cháu người từng cầm đao. Bôi lên lưỡi thì đao phải nghe lời.',
+  },
+  'canh-du': {
+    id: 'canh-du', name: 'Cành du tươi', price: 250, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Đốt cho ra khói chứ không ra lửa. Khói kéo được hồn bị nhốt trong tranh.',
+  },
+  'bua-khac-quy': {
+    id: 'bua-khac-quy', name: 'Bùa khắc quỷ', price: 450, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Chu sa hòa máu mào gà trống sáu năm. Dán lên thứ đã hết khói thì nó không dậy nữa.',
+  },
 };

@@ -32,6 +32,7 @@ export type CombatEvent =
   | { type: 'castStart'; seconds: number } | { type: 'interrupted' } | { type: 'refused'; reason: string }
   | { type: 'charmed'; seconds: number } | { type: 'bitten' } | { type: 'charmEnd' }
   | { type: 'vanished' } | { type: 'appeared' } | { type: 'latched'; seconds: number } | { type: 'tug'; left: number } | { type: 'shaken' }
+  | { type: 'opened'; seconds: number } | { type: 'talismanSlid'; id: TalismanId }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'backlashStart' } | { type: 'backlashEnd' } | { type: 'playerDown' };
 
@@ -87,6 +88,8 @@ export class CombatSim {
   private sinceRelic = Infinity;
   private relicCd = new Map<RelicId, number>();
   private enemyCd = new Map<string, number>();
+  /** Nhát chém thứ hai đang tới. */
+  private follow = false;
   private down = false;
   private nextVanish: number;
   private out: CombatEvent[] = [];
@@ -277,6 +280,7 @@ export class CombatSim {
     if (!paid) return this.refuse('Không đủ pháp lực, dương khí quá thấp');
     this.stats = paid;
     this.out.push({ type: 'talismanUsed', id });
+    if (this.cfg.enemy.bareSkin && (t.stun || t.damage)) { this.out.push({ type: 'talismanSlid', id }); return; }
     if (t.stun) { this.stun = t.stun; this.exposed = Math.max(this.exposed, t.stun); this.telegraph = null; }
     if (t.shield) this.shield = t.shield;
     if (t.damage) this.damage(t.damage, t.dong, id);
@@ -286,7 +290,7 @@ export class CombatSim {
     const r = RELICS[id];
     if (this.backlashLeft > 0) return this.refuse('Tà vật đang phản phệ');
     if (this.relicCooldown(id) > EPS) return this.refuse('Tà vật chưa hồi');
-    if (this.hidden > 0 && (r.root || r.bite)) return this.refuse(LOST);
+    if (this.hidden > 0 && (r.root || r.bite || r.expose)) return this.refuse(LOST);
     const paid = payMana(this.stats, r.mana);
     if (!paid) return this.refuse('Không đủ pháp lực, dương khí quá thấp');
     this.stats = paid;
@@ -295,6 +299,7 @@ export class CombatSim {
     this.sinceRelic = 0;
     this.out.push({ type: 'relicUsed', id });
     if (r.bite) this.damage(r.bite, null, id);
+    if (r.expose) { this.exposed = Math.max(this.exposed, r.expose); this.telegraph = null; }
     if (r.shield) this.shield = Math.max(this.shield, r.shield);
     if (r.mind) this.stats.tamTri = Math.min(this.cfg.max.tamTri, this.stats.tamTri + r.mind);
     if (r.heal) this.stats.duongKhi = Math.min(this.cfg.max.duongKhi, this.stats.duongKhi + r.heal);
@@ -323,10 +328,11 @@ export class CombatSim {
 
   private damage(base: number, dong: Dong | null, source: string): void {
     const factor = affinity(dong, this.cfg.enemy.he);
-    const amount = base * factor;
+    const hard = source === ROI_LIEU.id && this.exposed <= EPS ? this.cfg.enemy.armor ?? 1 : 1;
+    const amount = base * factor * hard;
     if (factor > 1 && source !== ROI_LIEU.id) this.exposed = Math.max(this.exposed, EXPOSE.seconds);
     this.satKhi = Math.max(1, this.satKhi - amount);
-    this.out.push({ type: 'enemyHit', amount, source, factor });
+    this.out.push({ type: 'enemyHit', amount, source, factor: hard < 1 ? hard : factor });
   }
 
   private enemy(dt: number, player: Vec2): void {
@@ -346,6 +352,11 @@ export class CombatSim {
         this.telegraph = null;
         this.recover = ENEMY_RECOVER;
         this.strike(def, player);
+        this.follow = !!def.again && !this.follow;
+        if (this.follow && !this.latched && this.charm <= 0) {
+          this.telegraph = { def, left: def.again!, total: def.again! };
+          this.out.push({ type: 'telegraph', attack: def.id, seconds: def.again!, range: def.range });
+        }
       }
       return;
     }
@@ -370,9 +381,16 @@ export class CombatSim {
   }
 
   private strike(def: AttackDef, player: Vec2): void {
-    if (dist(player, this.enemyPos) > def.range) { this.out.push({ type: 'missed' }); return; }
-    if (this.guard) { this.out.push({ type: 'guarded' }); return; }
-    if (this.dodging) { this.out.push({ type: 'dodged' }); return; }
+    const open = (type: 'missed' | 'guarded' | 'dodged') => {
+      this.out.push({ type });
+      const seconds = this.cfg.enemy.whiff;
+      if (!seconds) return;
+      this.exposed = Math.max(this.exposed, seconds);
+      this.out.push({ type: 'opened', seconds });
+    };
+    if (dist(player, this.enemyPos) > def.range) return open('missed');
+    if (this.guard) return open('guarded');
+    if (this.dodging) return open('dodged');
     if (this.shield > 0) { this.shield = 0; this.out.push({ type: 'blocked' }); return; }
     const k = DAMAGE_TAKEN[this.cfg.difficulty] * (this.angry ? ANGRY : 1);
     this.stats.duongKhi -= def.duongKhi * k;

@@ -2,6 +2,10 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { ThemeName } from '../audio/themes';
 import type { Patrol } from '../core/stealth';
+import type { BladeRitual } from '../core/bladeRitual';
+import type { CandleRitual } from '../core/candleRitual';
+import type { HeadRitual } from '../core/headRitual';
+import type { PaperMan } from '../core/paperMen';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
 import type { MirrorRitual } from '../core/mirrorRitual';
@@ -29,7 +33,9 @@ export interface CaseWorld extends World {
   /** thrall: chỗ người này đứng trong phòng đấu khi bị tà vật mê. */
   people: { id: string; outfit: Outfit; pos: Vec2; yaw: number; tied?: boolean; thrall?: Vec2;
     /** Tư thế lúc điều tra, độ cao chỗ nằm; fight: vẫn ở trong phòng lúc đấu, với tư thế này. */
-    pose?: ActorState; y?: number; fight?: ActorState }[];
+    pose?: ActorState; y?: number; fight?: ActorState;
+    /** Chỉ có mặt, không nói chuyện được. */
+    extra?: boolean }[];
   /** Tượng của nghi thức thả gà: chỗ đứng trước bệ, tâm và mặt bệ. */
   statue?: { front: Vec2; spread: Vec2; at: Vec2; top: number };
   /** Phòng đấu tỏa hương mê khi chưa đấu. */
@@ -50,6 +56,18 @@ export interface CaseWorld extends World {
   herd?: { body: Vec2; urn: Vec2; box: Box };
   /** Chân tường tiểu quỷ bò quanh. */
   mirror?: { box: Box };
+  /** Chỗ cắm đao và bốn gương đồng. */
+  blade?: { center: Vec2; mirrors: Vec2[] };
+  /** Trước bức tranh, ba cây nến, vùng khói. */
+  souls?: { gate: Vec2; candles: Vec2[]; box: Box };
+  /** Chỗ người giấy bước ra. */
+  papers?: Vec2[];
+  /** Lối thoát của cái đầu. */
+  head?: { exits: Vec2[]; box: Box };
+  setBlade?(r: BladeRitual | null): void;
+  setSouls?(r: CandleRitual | null): void;
+  setPapers?(list: readonly PaperMan[]): void;
+  setHead?(r: HeadRitual | null): void;
   setHunt?(r: HuntRitual | null): void;
   setHerd?(r: HerdRitual | null): void;
   /** Gương cầm trên tay người chơi. */

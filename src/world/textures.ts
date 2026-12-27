@@ -264,6 +264,106 @@ export const handPrints = (color: string, small = false): THREE.CanvasTexture | 
     }
   }, false);
 
+/** Lưỡi đao gỉ. */
+export const rust = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.fillStyle = '#6a6460';
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) {
+      const [x, y, r] = [rnd() * w, rnd() * h, 3 + rnd() ** 2 * 34];
+      const s = g.createRadialGradient(x, y, 0, x, y, r);
+      s.addColorStop(0, ['rgba(96,44,20,.6)', 'rgba(40,18,12,.65)', 'rgba(150,140,130,.4)'][Math.floor(rnd() * 3)]!);
+      s.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = s;
+      g.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+  });
+
+/** Tranh rước dâu: đoàn người không mặt đi về cái cổng trên hẹp dưới rộng; dấu triện nhòe nước. */
+export const bridePainting = (): THREE.CanvasTexture | null =>
+  canvasTexture(1024, 640, (g, w, h, rnd) => {
+    const bg = g.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#a58d5e');
+    bg.addColorStop(1, '#7d6440');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, w, h);
+    speckle(g, w, h, rnd, 2600, 0.12);
+    // Núi mờ
+    for (let i = 0; i < 5; i++) { g.fillStyle = `rgba(50,44,34,${0.12 + i * 0.04})`; g.beginPath(); g.moveTo(i * 190 - 60, 330); g.quadraticCurveTo(i * 190 + 70, 90 + (i % 3) * 40, i * 190 + 260, 330); g.fill(); }
+    g.fillStyle = 'rgba(60,46,28,.4)';
+    g.fillRect(0, 470, w, 170);
+    // Cổng: cỗ quan tài dựng đứng
+    g.fillStyle = '#241109';
+    g.beginPath(); g.moveTo(828, 150); g.lineTo(916, 150); g.lineTo(952, 520); g.lineTo(792, 520); g.fill();
+    g.fillStyle = '#5e130e';
+    g.beginPath(); g.moveTo(842, 172); g.lineTo(902, 172); g.lineTo(932, 512); g.lineTo(812, 512); g.fill();
+    g.strokeStyle = '#120604'; g.lineWidth = 4; g.beginPath(); g.moveTo(872, 172); g.lineTo(872, 512); g.stroke();
+    g.fillStyle = '#d2b06a'; for (const x of [860, 884]) { g.beginPath(); g.arc(x, 360, 6, 0, 7); g.fill(); }
+    const man = (x: number, y: number, s: number, coat: string, face: string) => {
+      g.fillStyle = coat; g.beginPath(); g.moveTo(x - 24 * s, y); g.quadraticCurveTo(x - 20 * s, y - 80 * s, x, y - 88 * s); g.quadraticCurveTo(x + 20 * s, y - 80 * s, x + 24 * s, y); g.fill();
+      g.fillStyle = face; g.beginPath(); g.ellipse(x, y - 103 * s, 12 * s, 16 * s, 0, 0, 7); g.fill();
+      g.fillStyle = '#15100c'; g.beginPath(); g.ellipse(x, y - 113 * s, 14 * s, 9 * s, 0, 0, 7); g.fill();
+    };
+    // Kiệu hoa
+    g.fillStyle = '#8e1711'; g.fillRect(330, 330, 150, 170);
+    g.fillStyle = '#5a0c09'; g.beginPath(); g.moveTo(305, 335); g.lineTo(405, 265); g.lineTo(505, 335); g.fill();
+    g.fillStyle = '#c69a48'; g.fillRect(326, 330, 158, 9); g.fillRect(230, 425, 350, 8);
+    g.fillStyle = '#2b0605'; g.fillRect(372, 372, 66, 100);
+    for (const [i, x] of [60, 130, 200, 262, 548, 612, 682, 748].entries()) man(x, 540 + (i % 2) * 22, 1.05, i % 3 ? '#8a1a14' : '#23303a', '#cdbb92');
+    // Hai người vừa mất hồn: có mắt
+    for (const x of [130, 612]) { g.fillStyle = '#20140c'; for (const s of [-5, 5]) { g.beginPath(); g.arc(x + s, 432 + (x === 130 ? 22 : 22), 2.2, 0, 7); g.fill(); } }
+    g.fillStyle = 'rgba(178,24,14,.85)'; g.fillRect(36, 40, 92, 92);
+    g.strokeStyle = '#a58d5e'; g.lineWidth = 6; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(48 + i * 22, 50); g.lineTo(48 + i * 22, 122); g.stroke(); }
+    const wash = g.createRadialGradient(118, 118, 4, 118, 118, 74);
+    wash.addColorStop(0, 'rgba(165,141,94,1)'); wash.addColorStop(0.7, 'rgba(165,120,84,.85)'); wash.addColorStop(1, 'rgba(165,141,94,0)');
+    g.fillStyle = wash; g.fillRect(36, 36, 170, 170);
+  }, false);
+
+/** Một khuôn mặt đàn bà vẽ đi vẽ lại trên vách. */
+export const wallFaces = (): THREE.CanvasTexture | null =>
+  canvasTexture(1024, 512, (g, w, h, rnd) => {
+    g.clearRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(255,90,80,.95)';
+    g.lineCap = 'round';
+    for (let i = 0; i < 14; i++) {
+      const [x, y, s] = [80 + (i % 7) * 143 + rnd() * 24, 130 + Math.floor(i / 7) * 240 + rnd() * 30, 0.75 + rnd() * 0.4];
+      g.save(); g.translate(x, y); g.rotate((rnd() - 0.5) * 0.4); g.scale(s, s); g.lineWidth = 4;
+      g.beginPath(); g.ellipse(0, 0, 44, 60, 0, 0, 7); g.stroke();
+      g.beginPath(); g.moveTo(-50, 20); g.bezierCurveTo(-70, -90, 70, -90, 50, 20); g.stroke();
+      for (const k of [-1, 1]) { g.beginPath(); g.ellipse(k * 17, -6, 10, 5, 0, 0, 7); g.stroke(); g.beginPath(); g.moveTo(k * 17, 2); g.lineTo(k * 17 + rnd() * 4, 44 + rnd() * 40); g.stroke(); }
+      g.beginPath(); g.moveTo(-10, 30); g.quadraticCurveTo(0, 24, 10, 30); g.stroke();
+      g.restore();
+    }
+  }, false);
+
+/** Khăn đen hoa đỏ. */
+export const scarfCloth = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.fillStyle = '#0b090b';
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) {
+      const [x, y] = [rnd() * w, rnd() * h];
+      g.fillStyle = i % 3 ? '#9c1218' : '#5e0a10';
+      for (let p = 0; p < 5; p++) { g.beginPath(); g.ellipse(x + Math.cos(p * 1.257) * 9, y + Math.sin(p * 1.257) * 9, 9, 6, p * 1.257, 0, 7); g.fill(); }
+    }
+  });
+
+/** Mặt người giấy: trắng trơn với hai chấm má, hoặc gương mặt thật đang hoảng sợ. */
+export const paperFace = (real: boolean): THREE.CanvasTexture | null =>
+  canvasTexture(128, 160, (g, w, h) => {
+    g.fillStyle = real ? '#cfe4d8' : '#e6e0d0';
+    g.fillRect(0, 0, w, h);
+    if (!real) { g.fillStyle = 'rgba(196,40,36,.75)'; for (const x of [30, 98]) { g.beginPath(); g.arc(x, 98, 13, 0, 7); g.fill(); } return; }
+    g.strokeStyle = '#1b2420'; g.lineWidth = 4;
+    for (const x of [42, 86]) {
+      g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, 66, 13, 10, 0, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = '#101512'; g.beginPath(); g.arc(x, 66, 5, 0, 7); g.fill();
+      g.beginPath(); g.moveTo(x - 14, x < 60 ? 50 : 42); g.lineTo(x + 14, x < 60 ? 42 : 50); g.stroke();
+    }
+    g.beginPath(); g.moveTo(64, 72); g.lineTo(59, 92); g.lineTo(67, 93); g.stroke();
+    g.fillStyle = '#2a1210'; g.beginPath(); g.ellipse(64, 120, 13, 16, 0, 0, 7); g.fill();
+  }, false);
+
 /** Thành phố nhìn từ tầng 14. */
 export const cityNight = (): THREE.CanvasTexture | null =>
   canvasTexture(512, 256, (g, w, h, rnd) => {

@@ -1,5 +1,9 @@
 import { CombatSim, type CombatEvent, type CombatInput } from '../core/combat';
 import { captureBlockers, type Blocker } from '../core/investigation';
+import { BladeRitual, type BladeEvent } from '../core/bladeRitual';
+import { CandleRitual, type CandleEvent } from '../core/candleRitual';
+import { HeadRitual, type HeadEvent } from '../core/headRitual';
+import { PAPER_DAMAGE, PaperMen, WRONG_HEAL, WRONG_MIND } from '../core/paperMen';
 import { HerdRitual, type HerdEvent } from '../core/herdRitual';
 import { HuntRitual, type HuntEvent } from '../core/huntRitual';
 import { MirrorRitual, type MirrorEvent } from '../core/mirrorRitual';
@@ -29,6 +33,14 @@ export interface FightOptions {
   herd?: { body: Vec2; urn: Vec2; box: Area };
   /** Chân tường tiểu quỷ bò quanh. */
   mirror?: { box: Area };
+  /** Đao cắm giữa vòng tro, bốn gương quanh nó. */
+  blade?: { center: Vec2; mirrors: Vec2[] };
+  /** Bức tranh, ba cây nến và vùng khói. */
+  souls?: { gate: Vec2; candles: Vec2[]; box: Area };
+  /** Những lối cái đầu có thể thoát. */
+  head?: { exits: Vec2[]; box: Area };
+  /** Đoàn rước dâu bước ra từ đâu. */
+  papers?: { doors: Vec2[]; move: (from: Vec2, d: Vec2) => Vec2 };
   /** Giữ chỗ tà vật hiện ra nằm trong phòng. */
   place?: (p: Vec2) => Vec2;
   /** Người trong nhà bị mê, đứng sẵn ở đâu lúc vào trận. */
@@ -37,6 +49,7 @@ export interface FightOptions {
 }
 export type FightInput = CombatInput & { capture: boolean; interact: boolean };
 export type FightEvent =
+  | BladeEvent | CandleEvent | HeadEvent | { type: 'paperGrab'; index: number } | { type: 'paperTorn'; index: number } | { type: 'soulCut'; index: number }
   | HuntEvent | HerdEvent | MirrorEvent | CombatEvent | RitualEvent | SunEvent | RoosterEvent | { type: 'thrallGrab'; index: number } | { type: 'thrallWoken'; index: number } | { type: 'staffCalled'; id: StaffId } | { type: 'captureRefused'; blockers: Blocker[] } | { type: 'ritualStart' };
 
 /** Một trận: đấu pháp, rồi nghi thức thu phục riêng của từng vụ. */
@@ -48,6 +61,10 @@ export class CaseFight {
   hunt: HuntRitual | null = null;
   herd: HerdRitual | null = null;
   mirror: MirrorRitual | null = null;
+  blade: BladeRitual | null = null;
+  souls: CandleRitual | null = null;
+  head: HeadRitual | null = null;
+  readonly papers: PaperMen | null;
   readonly thralls: Thralls | null;
   private staffCd = new Map<StaffId, number>();
   readonly combat: CombatSim;
@@ -59,6 +76,7 @@ export class CaseFight {
   ) {
     const s = getState();
     this.thralls = opts.thralls ? new Thralls(opts.thralls.at, opts.thralls.move) : null;
+    this.papers = opts.papers ? new PaperMen(opts.papers.doors, opts.papers.move, opts.rng) : null;
     this.combat = new CombatSim({
       stats: opts.stats, max: statsAt(levelOf(s.tuVi)), enemy: ENEMIES[caseById(opts.caseId).enemy!], enemyPos: opts.enemyPos,
       difficulty: opts.difficulty, angry: progressOf(s, opts.caseId).wrong, rng: opts.rng,
@@ -101,7 +119,17 @@ export class CaseFight {
     if (th) {
       for (const index of th.step(dt, input.playerPos)) if (this.combat.hurt(GRAB_DAMAGE)) out.push({ type: 'thrallGrab', index });
     }
+    const pm = this.papers;
+    if (pm) for (const index of pm.step(dt, input.playerPos)) if (this.combat.hurt(PAPER_DAMAGE)) out.push({ type: 'paperGrab', index });
     for (const e of [...out]) {
+      const cut = pm && e.type === 'swing' ? pm.strike(input.playerPos, input.facing) : null;
+      if (cut) {
+        out.push({ type: cut.real ? 'soulCut' : 'paperTorn', index: cut.index });
+        if (cut.real) {
+          this.combat.stats.tamTri = Math.max(0, this.combat.stats.tamTri - WRONG_MIND);
+          this.combat.satKhi = Math.min(this.combat.satKhiMax, this.combat.satKhi + WRONG_HEAL);
+        }
+      }
       if (th && e.type === 'swing') for (const index of th.strike(input.playerPos, input.facing)) out.push({ type: 'thrallWoken', index });
       if (th && e.type === 'charmed') th.enchant();
       if (e.type === 'itemUsed') this.commit(consume(this.getState(), 'item', e.id));
@@ -118,8 +146,12 @@ export class CaseFight {
         this.combat.guard = null;
         this.combat.charm = 0;
         this.combat.hidden = 0;
-        const { hunt, herd, mirror } = this.opts;
-        if (hunt) this.hunt = new HuntRitual(hunt.spots, this.opts.rng);
+        this.papers?.clear();
+        const { hunt, herd, mirror, blade, souls, head } = this.opts;
+        if (blade) this.blade = new BladeRitual(blade.center, blade.mirrors, this.opts.rng);
+        else if (souls) this.souls = new CandleRitual(souls.gate, souls.candles, souls.box, this.opts.rng);
+        else if (head) this.head = new HeadRitual(head.exits, head.box, this.opts.rng);
+        else if (hunt) this.hunt = new HuntRitual(hunt.spots, this.opts.rng);
         else if (herd) this.herd = new HerdRitual(herd.body, herd.urn, herd.box);
         else if (mirror) this.mirror = new MirrorRitual(mirror.box, this.opts.rng);
         else if (this.opts.statue) this.rooster = new RoosterRitual(this.opts.statue.front, this.opts.statue.spread, this.opts.rng);
@@ -132,7 +164,7 @@ export class CaseFight {
   }
 
   private stepRitual(dt: number, input: FightInput): FightEvent[] {
-    const own = this.rooster ?? this.hunt ?? this.herd ?? this.mirror;
+    const own = this.rooster ?? this.hunt ?? this.herd ?? this.mirror ?? this.blade ?? this.souls ?? this.head;
     if (own || this.sun) {
       const es: FightEvent[] = own
         ? own.step(dt, { player: input.playerPos, facing: input.facing, interact: input.interact, attack: input.attack, capture: input.capture })
@@ -163,7 +195,7 @@ export class CaseFight {
     this.phase = 'combat';
     this.ritual = null;
     this.sun = null;
-    this.rooster = this.hunt = this.herd = this.mirror = null;
+    this.rooster = this.hunt = this.herd = this.mirror = this.blade = this.souls = this.head = null;
     this.combat.restoreSatKhi(0.4);
   }
 }

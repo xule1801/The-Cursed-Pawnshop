@@ -171,6 +171,50 @@ export const INTRO_AO_DEN = [
   { who: 'Lão áo đen', say: 'Ta chỉ biết đêm nay kho nhà cậu sẽ mất đồ. Ngủ cho ngon.' },
 ];
 
+export const INTRO_DAU_DAO = [
+  { who: 'Hổ Tử', say: 'Cậu chủ... chuông gió reo mà không có gió. Nến ngoài cửa đổi sang xanh rồi. Có người đứng kia, mà người đó... không có đầu!' },
+  { who: 'Lục Phi', say: 'Đứng yên. Bà ấy không hại ai đâu. Người chết oan mới phải tự đi tìm chỗ kêu cứu.' },
+  { who: 'Hổ Tử', say: 'Bà ấy đang viết lên sàn. Đỏ lòm... "Đa Bảo Hiên. Cứu con tôi."' },
+  { who: 'Lục Phi', say: 'Chú Lưu có nhắc tiệm này. Cuối phố, mới nhập một món hung khí, ba ngày nay đóng cửa im ỉm.' },
+  { who: 'Lục Phi', say: 'Bà về trước đi. Trưa mai, đúng giờ Ngọ, tôi tới. Dương khí mạnh nhất vào lúc đó.' },
+];
+
+export const INTRO_TAN_NUONG = [
+  { who: 'Vạn Xuân Huy', say: 'Lục trưởng quầy, tôi họ Vạn, coi nhà đấu giá Thiên Long. Ba người của tôi mất hồn vì một bức tranh cổ.' },
+  { who: 'Lục Phi', say: 'Ông tả bức tranh cho tôi nghe.' },
+  { who: 'Vạn Xuân Huy', say: 'Một đám rước dâu, người nào cũng không có mặt. Hôm sau nhìn lại thì có hai người đã có mặt. Đúng mặt hai cậu bảo vệ của tôi.' },
+  { who: 'Lục Phi', say: 'Trong đám rước còn chỗ trống không?' },
+  { who: 'Vạn Xuân Huy', say: 'Tối qua Linh Linh tự mặc áo cưới, ngồi trước tranh đợi kiệu. Cậu cứu được, tôi trả cậu một thứ ông nội cậu từng tới hỏi.' },
+  { who: 'Lục Phi', say: 'Ông nội tôi? Đi. Hổ Tử, chặt cho tôi mấy cành du còn tươi.' },
+];
+
+export const INTRO_TIEU_MY = [
+  { who: 'Lưu Phú Quý', say: 'Tiểu Lục à, chú sắp có vợ rồi! Tiểu Mỹ xinh lắm, lại đảm đang, đêm nào cũng xoa dầu thơm lên vai cho chú dễ ngủ.' },
+  { who: 'Lục Phi', say: 'Chú gầy đi cả chục ký, mắt thâm như gấu trúc. Trên vai chú có hai dấu tay đen kìa.' },
+  { who: 'Lưu Phú Quý', say: 'Chắc tại thiếu ngủ. Có điều... cô ấy ngủ mà không thở. Lúc nào cũng quàng khăn, chú đòi xem cổ là cô ấy giận.' },
+  { who: 'Lục Phi', say: 'Chú tặng khăn mới, cô ấy có đổi không?' },
+  { who: 'Lưu Phú Quý', say: 'Không. Vẫn cái khăn đen hoa đỏ ấy. Cháu hỏi làm chú nổi hết da gà.' },
+  { who: 'Lục Phi', say: 'Tối nay chú cứ về như thường, rủ bọn tôi tới ăn cơm. Bỏ lá bùa này vào túi áo khoác, đừng để cô ấy thấy.' },
+];
+
+/** Hỏi lão nông mới ra lai lịch thanh đao. */
+export const LAO_NONG = [
+  { who: 'Lão nông', say: 'Tôi đã dặn rồi mà... Dặn ông chủ Lương mua về thì cất trong nhà, đừng đem ra ngoài. Ông ấy tham, đem ra khoe.' },
+  { who: 'Lục Phi', say: 'Sao bác giữ nó bao nhiêu năm mà không sao?' },
+  { who: 'Lão nông', say: 'Cụ tổ tôi dùng nó để sống. Chém đủ trăm người, trái giờ, đao lại cùn, người ta chết không nhắm mắt. Nó chỉ sợ máu nhà tôi thôi.' },
+  { who: 'Lục Phi', say: 'Vậy bác cho tôi xin ba giọt. Máu ngón giữa.' },
+  { who: 'Lão nông', say: 'Tôi trích sẵn trong chén rồi. Cậu cẩn thận. Đao cùn, nó chém một nhát không đứt thì chém tới khi đứt.' },
+];
+
+/** Linh Linh mặc áo cưới, ngồi trước nến. */
+export const LINH_LINH = [
+  { who: 'Linh Linh', say: 'Giờ lành tới rồi... Kiệu tới rồi... Sao còn chưa trùm khăn cho tôi?' },
+  { who: 'Lục Phi', say: 'Cô không phải Linh Linh. Cô là người trong tranh. Ai gả cô đi?' },
+  { who: 'Linh Linh', say: 'Cha mẹ nhận bạc rồi. Họ bảo nhà trai giàu lắm. Tôi xuống kiệu mới thấy chú rể nằm sẵn trong hòm, nắp đang chờ đóng.' },
+  { who: 'Lục Phi', say: 'Người vẽ bức tranh này dùng máu của cô.' },
+  { who: 'Linh Linh', say: 'Trong đó tối lắm. Đám cưới của tôi không có ai. Tôi chỉ muốn đông người một chút...' },
+];
+
 /** Người phải hỏi chuyện mới ra manh mối: Lộ Lộ ngồi trên nệm. */
 export const LO_LO = [
   { who: 'Lộ Lộ', say: 'Đừng kéo rèm! Đừng nhìn mặt tôi... Cậu thấy tôi có đẹp không?' },
@@ -222,6 +266,34 @@ export const TO_GIA: Record<string, { who: string; say: string }[]> = {
     { who: 'Hổ Tử', say: 'Nó nhanh lắm, tôi vừa chớp mắt là mất. Cậu cứ đứng yên cho nó vồ, rồi giơ gương ra!' },
   ],
 };
+
+Object.assign(TO_GIA, {
+  'ho-tu-dao': [
+    { who: 'Hổ Tử', say: 'Bốn cái gương đồng tôi dựng quanh sân rồi. Mà trời thế này thì lấy đâu ra nắng?' },
+    { who: 'Lục Phi', say: 'Trên kia vẫn là giữa trưa. Sát khí che thôi. Bôi máu xong nó phải đứng yên, lúc đó gương mới hắt nắng xuống được.' },
+    { who: 'Hổ Tử', say: 'Còn cái tiếng cứ rên "đau quá" bên tai tôi thì sao? Tôi mà quay ra bổ củi là cậu chạy nhé.' },
+  ],
+  'van-xuan-huy': [
+    { who: 'Vạn Xuân Huy', say: 'Tôi trả tiền gấp ba, chỉ xin đừng để chuyện này ra ngoài. Tuần sau có phiên đấu lớn.' },
+    { who: 'Lục Phi', say: 'Trên tranh vốn có một dấu ấn trấn hồn. Ai làm đổ nước lên đó?' },
+    { who: 'Vạn Xuân Huy', say: 'Cậu bảo vệ thứ nhất. Cậu ấy lau vội rồi giấu tôi. Hai hôm sau thì ngồi vẽ mặt người lên vách kho, vẽ tới lúc mù.' },
+  ],
+  'ho-tu-tranh': [
+    { who: 'Hổ Tử', say: 'Ba cây nến trắng buộc chỉ đỏ vào tay từng người rồi. Nến tắt thì sao?' },
+    { who: 'Lục Phi', say: 'Nến tắt thì hồn không thấy đường về. Nên tôi vừa dẫn hồn vừa phải canh nến. Anh đứng ngoài, đừng mở cửa kẻo gió lùa.' },
+    { who: 'Hổ Tử', say: 'Trong tranh có người vừa quay đầu nhìn tôi. Thôi, tôi đứng ngoài thật đây.' },
+  ],
+  'luu-say': [
+    { who: 'Lưu Phú Quý', say: 'Ưm... Tiểu Mỹ à... thơm quá...' },
+    { who: 'Lục Phi', say: 'Chú Lưu! Dậy! Chú bị xức dầu mê rồi.' },
+    { who: 'Lưu Phú Quý', say: 'Năm phút nữa... Có trộm thì chú lấy gạch phang nó cho...' },
+  ],
+  'ho-tu-can': [
+    { who: 'Hổ Tử', say: 'Cô ta vào phòng tắm nửa tiếng rồi. Người gì gội đầu mà nghe tiếng nước vọng từ dưới thấp lên?' },
+    { who: 'Lục Phi', say: 'Bùa dán lên người cô ta sẽ trượt xuống. Chỗ yếu là cái cổ. Anh ôm được cô ta thì khăn sẽ tuột.' },
+    { who: 'Hổ Tử', say: 'Biết rồi. Mà cậu ơi, lúc nãy cô ta rót nước cho tôi, tay lạnh như cá đông.' },
+  ],
+});
 
 export const HO_TU_CONG = [
   { who: 'Hổ Tử', say: 'Tôi đứng đây canh xe. Đói hoa cả mắt, vào trong lỡ cắn cậu thì khổ.' },

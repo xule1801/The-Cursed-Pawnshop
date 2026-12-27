@@ -1,6 +1,6 @@
 # Tiệm Cầm Đồ Tà Vật
 
-Game kinh dị 3D chạy trên trình duyệt, phỏng theo truyện cùng tên. Đã chơi được: tiệm Tà Tự Hào, màn 1 (dây chuyền xương người), màn 2 (tiền ngậm miệng người chết), màn 3 (Bão Tài Phật Mẫu), màn 4 (Tử Mẫu Xà Thuế), màn 5 (âm bài chuyển vận) và màn 6 (tiểu quỷ da xanh).
+Game kinh dị 3D chạy trên trình duyệt, phỏng theo truyện cùng tên. Đã chơi được: tiệm Tà Tự Hào, màn 1 (dây chuyền xương người), màn 2 (tiền ngậm miệng người chết), màn 3 (Bão Tài Phật Mẫu), màn 4 (Tử Mẫu Xà Thuế), màn 5 (âm bài chuyển vận), màn 6 (tiểu quỷ da xanh), màn 7 (đao của đao phủ), màn 8 (tân nương trong tranh) và màn 9 (người phụ nữ quàng khăn).
 
 Mô tả đầy đủ: [mo-ta-game.md](mo-ta-game.md). Ảnh các cảnh: `docs/anh/`.
 
@@ -23,16 +23,16 @@ Kiểm tra: `npm test` và `npm run typecheck`. Thêm `?debug` vào địa chỉ
 |---|---|
 | W A S D, Shift | Đi, chạy |
 | ← → | Xoay camera |
-| E | Tương tác, chọn, thắp đèn, thả hoặc bế gà, rắc tro nhang |
+| E | Tương tác, chọn, thắp đèn, thả hoặc bế gà, rắc tro nhang, xoay và giữ gương đồng, che nến |
 | Q | Âm Nhãn (tốn 2 pháp lực mỗi giây) |
 | Tab | Sổ tay, nhận diện |
-| J | Quất roi liễu; trong nghi thức: đâm rắn, giơ gương bát quái |
+| J | Quất roi liễu; trong nghi thức: đâm rắn, giơ gương bát quái, gạt tay tân nương, chặn và quất cái đầu bay |
 | K, I | Dùng bùa, đổi loại bùa |
 | 1 2 3 | Tà vật đang mang |
 | 4 5 6 | Vật phẩm |
 | Z X C | Gọi nhân viên (Hổ Tử theo về sau vụ 2, Hắc Tử sau vụ 4) |
 | Space | Né |
-| F | Thu phục, ném gạo nếp trong nghi thức, cắn đầu lưỡi khi bị mê, giật tiểu quỷ ra, cắm kim bạc |
+| F | Thu phục, ném gạo nếp trong nghi thức, cắn đầu lưỡi khi bị mê, giật tiểu quỷ ra, cắm kim bạc, dán bùa khắc quỷ |
 | R | Khóa hoặc thả mục tiêu |
 | M (ở tiệm) | Bản đồ |
 | Esc | Tạm dừng |
@@ -47,11 +47,11 @@ Lưu trong trình duyệt, tự động sau mỗi thay đổi. Xóa dữ liệu 
 
 Bản build, 1920×1080, Edge chạy ẩn cửa sổ, đang trong trận:
 
-| Card | Hình ảnh | Màn 1 | Màn 2 | Màn 3 | Màn 4 | Màn 5 | Màn 6 |
-|---|---|---|---|---|---|---|---|
-| Radeon RX 560X | Cao | 60 (giới hạn màn hình) | 60 | 60 | 57 | 57 | 57 |
-| Radeon Vega 8 (tích hợp) | Cao | 24 | 21 (đường làng 18) | 25 | 28 | 30 | 30 |
-| Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 | 60 | 45 | 57 | 56 | 56 |
+| Card | Hình ảnh | Màn 1 | Màn 2 | Màn 3 | Màn 4 | Màn 5 | Màn 6 | Màn 7 | Màn 8 | Màn 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Radeon RX 560X | Cao | 60 (giới hạn màn hình) | 60 | 60 | 57 | 57 | 57 | 58 | 57 | 57 |
+| Radeon Vega 8 (tích hợp) | Cao | 24 | 21 (đường làng 18) | 25 | 28 | 30 | 30 | 32 | 27 | 30 |
+| Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 | 60 | 45 | 57 | 56 | 56 | 57 | 57 | 57 |
 
 `dist/` nặng 2,8 MB, trong đó hình khuôn mặt khoảng 2,2 MB.
 
@@ -59,11 +59,11 @@ Bản build, 1920×1080, Edge chạy ẩn cửa sổ, đang trong trận:
 
 Mọi khuôn mặt trích từ [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (giấy phép MIT, xem `public/nhan-vat/LICENSE.txt`). Giữ tệp giấy phép này khi phát hành game.
 
-Hổ Tử, dân làng, lão Triệu, Ngạ Quỷ và bốn người ở nhà họ Tô đang dùng chung mẫu mặt nam với Lục Phi, đổi màu da, đốm, tóc, mũ, râu, kính. Tô Minh Hiên và lão áo đen cũng dùng mẫu mặt nam đó. Phật Mẫu, Lộ Lộ và Tỷ Tỷ Bài dùng mẫu mặt của Tạ Dao.
+Hổ Tử, dân làng, lão Triệu, Ngạ Quỷ và bốn người ở nhà họ Tô đang dùng chung mẫu mặt nam với Lục Phi, đổi màu da, đốm, tóc, mũ, râu, kính. Tô Minh Hiên, lão áo đen, lão nông, Vạn Xuân Huy và hai bảo vệ cũng dùng mẫu mặt nam đó. Phật Mẫu, Lộ Lộ, Tỷ Tỷ Bài, Linh Linh, Quỷ Tân Nương và Tiểu Mỹ dùng mẫu mặt của Tạ Dao.
 
 ## Giá trị tạm, chờ đối chiếu với truyện
 
-Cốt truyện màn 2 tới 6 lấy từ phụ đề tập 1 của [danh sách truyện đọc trên YouTube](https://youtube.com/playlist?list=PLdcSm6G08DYnxdZHMS35cZptJkKCmCJg6), chương 8–56; lời thoại và manh mối viết lại, không chép. Từ chương 57 trở đi chưa đọc nội dung, mới có tên chương. Các phần sau là số tôi đặt để chơi cân bằng, không phải số trong truyện:
+Cốt truyện màn 2 tới 9 lấy từ phụ đề tập 1 của [danh sách truyện đọc trên YouTube](https://youtube.com/playlist?list=PLdcSm6G08DYnxdZHMS35cZptJkKCmCJg6), chương 8–89; lời thoại và manh mối viết lại, không chép. Từ chương 90 trở đi chưa đọc nội dung, mới có tên chương. Các phần sau là số tôi đặt để chơi cân bằng, không phải số trong truyện:
 
 - Giá mua vật phẩm (`src/data/items.ts`), giá bán dây chuyền xương 3.000 và tỉ lệ chuộc lại (`src/data/relics.ts`).
 - Tiền công của khách và mức thưởng khi chơi lại (`src/data/cases.ts`).
@@ -73,8 +73,11 @@ Cốt truyện màn 2 tới 6 lấy từ phụ đề tập 1 của [danh sách t
 - Màn 4: truyện có vết da rắn con lồng trong da rắn mẹ, Tô Minh Hiên bị mê, tro nhang, nhát đâm bảy tấc. Phần tôi thêm: năm chỗ nấp, phải đâm ba nhát, rắn hay lẩn ra sau lưng, và Hắc Tử về làm sớm (trong truyện chưa có ở đoạn này).
 - Màn 5: truyện có âm bài, bù nhìn rơm, hũ gỗ âm trầm, Tiểu Cầm và Trương Sơn. Phần tôi thêm: lùa hồn ba lượt, vòng gió âm. Đoạn quỷ nha cướp hũ và tìm Trương Sơn chỉ kể ở màn hình kết quả, chưa chơi được. Truyện để hũ bị cướp mất; game cho giữ lại làm phần thưởng.
 - Màn 6: chương 53–56 mới chỉ nhắc tới Quỷ Thị; chuyện xảy ra ở ngay tiệm, nên màn này đặt tại tiệm lúc nửa đêm. Gương bát quái, ba kim bạc, quỷ nha là của truyện; nhịp vồ và giờ giơ gương là tôi đặt.
-- Cấp cần và món mấu chốt của màn 7–20 (`src/data/cases.ts`).
+- Màn 7: truyện có người đàn bà không đầu tới cầu cứu, thanh đao trong két, máu của dòng họ đao phủ và nắng giữa trưa. Phần tôi thêm: bóng đao phủ bằng sát khí để có cái mà đánh, bốn gương đồng, các nhát chém trong nghi thức.
+- Màn 8: truyện có bức tranh vẽ bằng máu, cổng hình quan tài, khói cành du, nến trắng dẫn hồn. Phần tôi thêm: trâm phượng làm phần thưởng, đoàn người giấy ra theo đợt có một người mang mặt thật, tân nương giật hồn lại.
+- Màn 9: truyện có thi dầu, khăn quàng không rời cổ, cái đầu lìa thân bay đi và viên gạch của Lưu Phú Quý. Phần tôi thêm: khăn tuột khi nó đánh hụt, ba lối thoát phải chặn. Kẻ nuôi xác đứng sau chỉ nhắc ở màn hình kết quả.
+- Cấp cần và món mấu chốt của màn 10–20 (`src/data/cases.ts`).
 
 ## Chưa có trong bản này
 
-Màn 7–20, các nhân viên sau Hắc Tử, việc Hắc Tử đánh hơi manh mối, Quỷ Thị, chuỗi cấp tà vật, bùa lôi.
+Màn 10–20, các nhân viên sau Hắc Tử (Hắc Tán chưa xuất hiện trong truyện tới chương 89, nên lời hứa "sau màn 7" dời lại), việc Hắc Tử đánh hơi manh mối, Quỷ Thị, chuỗi cấp tà vật, bùa lôi.

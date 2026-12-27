@@ -78,9 +78,9 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 4 | Tử Mẫu Xà Thuế (29–33) | Rắn con báo thù, bí mật Tô công tử | Lầu trên biệt thự họ Tô, ban đêm | Yêu | 3 | Nhìn theo rắn con, rắc tro nhang đúng chỗ nó nấp cho lộ ra, đâm ba nhát vào bảy tấc. Cần 1 tro nhang |
 | 5 | Âm bài chuyển vận (37–52) | Nữ streamer, trang điểm người chết, đoạt xá, kẻ nuôi quỷ | Chung cư tầng 14, phòng livestream | Oán hồn | 4 | Nhử hồn sang bù nhìn, đứng phía Lộ Lộ mà quất nó vào hũ âm trầm, đủ ba lượt. Cần 1 bù nhìn rơm |
 | 6 | Tiểu quỷ da xanh (53–56) | Lão áo đen đòi mua gỗ âm trầm, quỷ nha, tiểu quỷ trèo tường vào kho | Tiệm Tà Tự Hào lúc nửa đêm | Oán hồn | 5 | Giơ gương bát quái đúng lúc nó vồ, cắm ba kim bạc vào trán. Cần 3 kim bạc. (Chương 53–56 mới nhắc tới Quỷ Thị; phiên chợ họp ở đoạn sau) |
-| 7 | Đao của đao phủ (57–64) | Người chết tới cầm đồ, giờ hành hình, huyết mạch áp chế | Pháp trường cổ | Khí linh | 6 | Đỡ ba nhát đúng giờ hành hình rồi tra đao vào vỏ. Cần Ngũ Đế Tiền |
-| 8 | Tân nương trong tranh (65–79) | Tranh rỉ máu, bùa mất tác dụng, nến trắng dẫn hồn | Nhà đấu giá, thế giới trong tranh | Oán hồn | 7 | Bùa vô hiệu; dẫn nàng qua lễ cưới âm. Cần nến trắng |
-| 9 | Nữ nhân buộc chỉ ở cổ (80–89) | Đôi đũa giữ phú quý, đầu lìa thân, thi hương | Dinh thự cũ | Thi | 8 | Giữ đầu và thân cách xa nhau tới sáng. Cần Tà Đao |
+| 7 | Đao của đao phủ (57–64) | Người chết tới cầm đồ, giờ hành hình, huyết mạch áp chế | Đa Bảo Hiên, giữa trưa mà tối | Khí linh | 6 | Bôi máu dòng họ đao phủ cho đao đứng yên, xoay bốn gương đồng hắt nắng vào lưỡi, giữ gương rung, né nhát chém. Cần 1 máu đao phủ |
+| 8 | Tân nương trong tranh (65–79) | Tranh rỉ máu, bùa mất tác dụng, nến trắng dẫn hồn | Nhà đấu giá Thiên Long, nửa đêm | Oán hồn | 7 | Đốt cành du lấy khói kéo hồn ra khỏi tranh, dẫn ba hồn về đúng cây nến của mình, che nến, gạt tay tân nương. Cần 1 bó cành du |
+| 9 | Người phụ nữ quàng khăn (80–89) | Đôi đũa giữ phú quý, đầu lìa thân, thi hương | Căn số bốn, chung cư ngoại ô | Thi | 8 | Bùa trượt khỏi người nó; né cho nó hụt để hở cổ. Đầu lìa thân thì chặn ở cửa và cửa sổ, quất tan khói đen, dán bùa lên đầu lâu. Cần 1 bùa khắc quỷ |
 | 10 | Cọc đánh hồn (91–101) | Công trường, ba đinh khóa hồn, búp bê đất, đồng nam đồng nữ | Công trường | Khí linh | 9 | Nhổ ba đinh đúng thứ tự khi bị búp bê đất săn. Cần gỗ táo sét đánh |
 | 11 | Lươn vọng nguyệt và cóc vàng (106–111) | Anh linh quấn thân, quái vật trong rừng | Rừng đêm trăng | Yêu | 10 | Chỉ hiện hình khi trăng ló; điều khiển ánh trăng bằng gương. Cần gương đồng |
 | 12 | Tam Vị Trà Lâu (112–121) | Cho cá ăn vật sống, thuật biến người thành súc vật, lươn mặt người | Trà lâu, hầm nước | Thủy túy | 11 | Tháo cạn từng bể, tránh mê hồn hương. Cần khăn tẩm giấm |
@@ -158,7 +158,7 @@ Sáu nhân viên là theo yêu cầu **[B]**. Vai trò, cách gia nhập và lin
 |---|---|---|---|---|
 | Hổ Tử | Đỡ đòn | Khiêu khích, chắn đòn 5 giây | 25 | Sau màn 2 |
 | Hắc Tử | Trinh sát | Đánh hơi manh mối, sủa phá ẩn thân | 20 | Sau màn 4 |
-| Hắc Tán | Phòng thủ | Bung ô chặn mọi đòn 3 giây | 30 | Sau màn 7 |
+| Hắc Tán | Phòng thủ | Bung ô chặn mọi đòn 3 giây | 30 | Dời lại: tới chương 89 chưa xuất hiện |
 | Hồng Y | Sát thương | Lao vào địch, mạnh nhất với Oán hồn | 35 | Sau màn 10 |
 | Nê Phuộc Linh | Hỗ trợ | Hồi dương khí, trói chân bằng bùn | 30 | Sau màn 13 |
 | Hỷ (Hồng La Sát) | Tuyệt kỹ | Kiệu đỏ giáng trần, sát thương toàn vùng | 60 | Sau màn 16 |

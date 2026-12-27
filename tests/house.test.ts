@@ -9,6 +9,9 @@ import { createToGia } from '../src/world/toGia';
 import { createChungCu } from '../src/world/chungCu';
 import { createTiemDem } from '../src/world/tiemDem';
 import { createToGiaLau } from '../src/world/toGiaLau';
+import { createDaBaoHien } from '../src/world/daBaoHien';
+import { createThienLong } from '../src/world/thienLong';
+import { createCanSoBon } from '../src/world/canSoBon';
 import { createShop } from '../src/world/shop';
 import { createTaDaoHouse } from '../src/world/taDaoHouse';
 
@@ -42,7 +45,7 @@ function reachable(w: World): Vec2[] {
   return out;
 }
 
-for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21], ['biệt thự họ Tô', createToGia, 10], ['lầu trên nhà họ Tô', createToGiaLau, 10], ['chung cư', createChungCu, 10], ['tiệm nửa đêm', createTiemDem, 12.5]] as const) {
+for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21], ['biệt thự họ Tô', createToGia, 10], ['lầu trên nhà họ Tô', createToGiaLau, 10], ['chung cư', createChungCu, 10], ['tiệm nửa đêm', createTiemDem, 12.5], ['Đa Bảo Hiên', createDaBaoHien, 12.5], ['nhà đấu giá', createThienLong, 10], ['căn số bốn', createCanSoBon, 10]] as const) {
   test(`${name}: đi được từ cửa tới mọi điểm tương tác, không lọt ra ngoài`, () => {
     const w = make();
     expect(blocked(w.spawn, w.walls)).toBe(false);
@@ -128,14 +131,14 @@ describe('biệt thự họ Tô', () => {
   });
 });
 
-for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTiemDem]] as const) describe(`cảnh vụ ${id}`, () => {
+for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTiemDem], [7, createDaBaoHien], [8, createThienLong], [9, createCanSoBon]] as const) describe(`cảnh vụ ${id}`, () => {
   const w = make();
   const inside = reachable({ ...w, spawn: w.fightStart, walls: [...w.walls, w.door] });
   const near = (p: Vec2, r: number) => inside.some((c) => dist(c, p) <= r);
   test('đủ manh mối, món mấu chốt, chỗ gọi tà vật; ai đứng đó cũng nói chuyện được', () => {
     const ids = w.interactables.map((i) => i.id);
     const c = caseById(id);
-    const people = w.people.filter((p) => !p.thrall).map((p) => p.id);
+    const people = w.people.filter((p) => !p.thrall && !p.extra).map((p) => p.id);
     for (const x of [...c.clues.map((q) => q.id), c.key!.spot, c.summon.spot, 'cua-ra', ...people]) expect(ids).toContain(x);
     expect(ids.length).toBe(new Set(ids).size);
   });
@@ -152,9 +155,24 @@ for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTie
       expect(near({ x: body.x, z: body.z }, 0.5)).toBe(true);
       for (const x of [box.minX, box.maxX]) for (const z of [box.minZ, box.maxZ]) expect(near({ x, z }, 1.5), `${x},${z}`).toBe(true);
     }
+    for (const p of w.blade?.mirrors ?? []) expect(near(p, 1.2), JSON.stringify(p)).toBe(true);
+    if (w.souls) {
+      for (const p of w.souls.candles) expect(near(p, 1), JSON.stringify(p)).toBe(true);
+      const { box } = w.souls;
+      for (const x of [box.minX, box.maxX]) for (const z of [box.minZ, box.maxZ]) expect(near({ x, z }, 1.4), `${x},${z}`).toBe(true);
+      for (const p of w.papers!) expect(blocked(p, w.walls)).toBe(false);
+    }
+    if (w.head) {
+      for (const p of w.head.exits) expect(near(p, 1), JSON.stringify(p)).toBe(true);
+      const { box } = w.head;
+      for (const x of [box.minX, box.maxX]) for (const z of [box.minZ, box.maxZ]) expect(near({ x, z }, 1.4), `${x},${z}`).toBe(true);
+    }
     const m = w.mirror?.box;
     if (m) for (const x of [m.minX, 0, m.maxX]) for (const z of [m.minZ, m.maxZ]) expect(near({ x, z }, 1.7), `${x},${z}`).toBe(true);
     for (const p of w.people) if (p.thrall) expect(blocked(p.thrall, w.walls)).toBe(false);
+  });
+  test('vụ 7–9 có đúng chỗ làm nghi thức của mình', () => {
+    expect([!!w.blade, !!w.souls && !!w.papers, !!w.head]).toEqual([id as number === 7, id as number === 8, id as number === 9]);
   });
   test('không quá năm đèn điểm', () => {
     let n = 0;

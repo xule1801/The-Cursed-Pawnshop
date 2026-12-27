@@ -40,4 +40,22 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Lông bay ra như dao, chém mất 100 sát khí.',
     price: 10000, refine: 60, mana: 30, root: 0, cooldown: 16, backlash: 35, bite: 100, heal: 0,
   },
+  'quy-dau-dao': {
+    id: 'quy-dau-dao', name: 'Quỷ đầu đao',
+    desc: 'Đao hành hình nặng ba mươi cân, chuôi chạm đầu quỷ có sừng. Đã chém đủ một trăm người.',
+    skill: 'Bổ một nhát mất 130 sát khí, địch khựng lại 1 giây.',
+    price: 30000, refine: 80, mana: 40, root: 1, cooldown: 22, backlash: 45, bite: 130, heal: 0,
+  },
+  'tram-phuong': {
+    id: 'tram-phuong', name: 'Trâm phượng cháy xém',
+    desc: 'Nằm lại trong chậu tro sau khi cô dâu nhảy vào lửa. Nửa đêm nghe tiếng ngọc va nhau.',
+    skill: 'Người giấy vây lấy địch 4 giây, mình hồi 25 tâm trí.',
+    price: 18000, refine: 70, mana: 30, root: 4, cooldown: 20, backlash: 30, bite: 0, heal: 0, mind: 25,
+  },
+  'thi-dau': {
+    id: 'thi-dau', name: 'Lọ thi dầu',
+    desc: 'Lọ thủy tinh cao một gang, thứ dầu vàng thơm lạ. Lưu Phú Quý nhặt về, Lục Phi cấm bán.',
+    skill: 'Hất dầu: địch ngẩn ra, hở sườn 5 giây.',
+    price: 15000, refine: 70, mana: 30, root: 0, cooldown: 20, backlash: 35, bite: 0, heal: 0, expose: 5,
+  },
 };

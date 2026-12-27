@@ -59,6 +59,37 @@ export const TIEU_QUY: EnemyDef = {
   ],
 };
 
+/** Đao cùn chém không dứt: nhát đầu trượt thì còn nhát sau. Tiếng oán hồn trong đao làm người ta thấy mình cũng đang cầm đao. */
+export const QUY_DAU_DAO: EnemyDef = {
+  id: 'quy-dau-dao', name: 'Quỷ Đầu Đao', he: 'khi-linh', satKhi: 640, speed: 2.4,
+  attacks: [
+    { id: 'chem-ngang', name: 'Chém ngang', telegraph: 0.75, range: 2.4, duongKhi: 11, tamTri: 0, cooldown: 2.4 },
+    { id: 'chem-hai-nhat', name: 'Chém hai nhát', telegraph: 1.1, range: 3.3, duongKhi: 14, tamTri: 0, cooldown: 7.5, again: 0.55 },
+    { id: 'dau-qua', name: 'Tiếng kêu đau', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 6, cooldown: 13, charm: 4.5 },
+  ],
+};
+
+/** Cô dâu bị chôn sống cùng người chết. Đoàn rước dâu bằng giấy đi theo hầu. */
+export const TAN_NUONG: EnemyDef = {
+  id: 'tan-nuong', name: 'Quỷ Tân Nương', he: 'oan-hon', satKhi: 860, speed: 2.5, vanish: { every: 13, gone: 1.5 },
+  attacks: [
+    { id: 'tay-ao', name: 'Quất tay áo', telegraph: 0.7, range: 2.6, duongKhi: 12, tamTri: 0, cooldown: 2.3 },
+    { id: 'khan-voan', name: 'Khăn voan trùm mặt', telegraph: 1.15, range: 3.8, duongKhi: 18, tamTri: 5, cooldown: 7.5 },
+    { id: 'ken-cuoi', name: 'Kèn đám cưới', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 19, cooldown: 12 },
+  ],
+};
+
+/** Cái đầu sống trên xác người khác. Da cứng như sắt, chỉ sợ bị đánh vào cổ. */
+export const TIEU_MY: EnemyDef = {
+  id: 'tieu-my', name: 'Tiểu Mỹ Quàng Khăn', he: 'thi', satKhi: 780, speed: 2.9, armor: 0.2, whiff: 2.2, bareSkin: true,
+  attacks: [
+    { id: 'vo-tay', name: 'Vồ', telegraph: 0.7, range: 2.2, duongKhi: 13, tamTri: 0, cooldown: 2.4 },
+    { id: 'hat-vang', name: 'Hất văng', telegraph: 1.1, range: 3.3, duongKhi: 20, tamTri: 0, cooldown: 7 },
+    { id: 'huong-thi', name: 'Hương thi', telegraph: 1.4, range: 7, duongKhi: 0, tamTri: 6, cooldown: 13, charm: 5 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
+  'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
 };
