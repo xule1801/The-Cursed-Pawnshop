@@ -1,13 +1,36 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { ThemeName } from '../audio/themes';
+import type { Patrol } from '../core/stealth';
 import type { Vec2 } from '../core/types';
 import type { Box } from '../engine/collision';
+import type { Outfit } from './actors';
 import * as tex from './textures';
 
 export interface Interactable { id: string; pos: Vec2; radius: number; label: string; needsAmNhan?: boolean }
 export interface World {
   scene: THREE.Scene; walls: Box[]; spawn: Vec2; spawnYaw: number; interactables: Interactable[];
   update(dt: number): void; dispose(): void;
+}
+
+/** Cảnh của một vụ: thêm chỗ đấu, chỗ tà vật hiện ra và những thứ đổi theo điều tra. */
+export interface CaseWorld extends World {
+  theme: ThemeName; dust: number; warm: number; intro: string;
+  arena: Box; door: Box;
+  /** Nơi tà vật ẩn: càng gần càng căng. */
+  lair: Vec2; enemySpawn: Vec2; fightStart: Vec2;
+  lamps: Vec2[];
+  sun?: { center: Vec2; spread: Vec2 };
+  patrols: Patrol[];
+  people: { id: string; outfit: Outfit; pos: Vec2; yaw: number; tied?: boolean }[];
+  setAmNhan(on: boolean): void;
+  setFound(id: string): void;
+  setDoor(closed: boolean): void;
+  setLamp(i: number, state: 'off' | 'lit' | 'sealed'): void;
+  setTaken(spot: string): void;
+  setDread(v: number): void;
+  /** Vệt nắng của nghi thức; null là tắt. */
+  setSun(at: Vec2 | null, progress: number): void;
 }
 
 const std = (map: THREE.Texture | null, o: THREE.MeshStandardMaterialParameters = {}) =>
@@ -23,6 +46,12 @@ export function makeMaterials() {
     ceiling: std(tex.wood('#2a1a10', '#0c0502', 4)),
     tile: std(tex.tiles('#7c8a86', '#525f5c'), { roughness: 0.35 }),
     stone: std(tex.tiles('#57534c', '#45413b')),
+    rock: std(tex.plaster('#5b5850', '#1d1b17')),
+    dirt: std(tex.ground('#3d3325', '#17150f'), { roughness: 1 }),
+    mud: std(tex.plaster('#6b5638', '#1c140b')),
+    thatch: std(tex.wood('#5b4c30', '#1b150b', 12), { roughness: 1 }),
+    bark: std(tex.wood('#2b241d', '#050403', 2), { roughness: 0.95 }),
+    leaf: std(null, { color: 0x141d14, roughness: 1 }),
     cloth: std(null, { color: 0x8c8374, roughness: 1 }),
     redCloth: std(null, { color: 0x7a1712, roughness: 1 }),
     paper: std(null, { color: 0xd9c79a }),
@@ -141,7 +170,8 @@ export class WorldBuilder {
     Object.values(this.mats).forEach(disposeMaterial);
   }
 
-  private add(mat: MatName, g: THREE.BufferGeometry): void {
+  /** Khối hình tự dựng. */
+  add(mat: MatName, g: THREE.BufferGeometry): void {
     const l = this.buckets.get(mat);
     if (l) l.push(g);
     else this.buckets.set(mat, [g]);

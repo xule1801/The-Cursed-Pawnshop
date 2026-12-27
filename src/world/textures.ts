@@ -56,23 +56,44 @@ export const wood = (base: string, line: string, planks = 4): THREE.CanvasTextur
     speckle(g, w, h, rnd, 300, 0.12);
   });
 
+/** Vết loang vẽ cả phần tràn mép sang bên kia, để ghép ô không lộ đường nối. */
+function blotch(g: CanvasRenderingContext2D, w: number, h: number, x: number, y: number, r: number, color: string, alpha: number): void {
+  g.globalAlpha = alpha;
+  for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) {
+    const [cx, cy] = [x + ox, y + oy];
+    if (cx + r < 0 || cx - r > w || cy + r < 0 || cy - r > h) continue;
+    const s = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+    s.addColorStop(0, color);
+    s.addColorStop(1, `${color}00`);
+    g.fillStyle = s;
+    g.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+}
+
 export const plaster = (base: string, stain: string): THREE.CanvasTexture | null =>
-  canvasTexture(256, 256, (g, w, h, rnd) => {
+  canvasTexture(512, 512, (g, w, h, rnd) => {
     g.fillStyle = base;
     g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 26; i++) {
-      const r = 12 + rnd() * 50;
-      const x = rnd() * w;
-      const y = rnd() * h;
-      const gr = g.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, stain);
-      gr.addColorStop(1, 'rgba(0,0,0,0)');
-      g.globalAlpha = 0.25;
-      g.fillStyle = gr;
-      g.fillRect(x - r, y - r, r * 2, r * 2);
+    for (let i = 0; i < 70; i++) blotch(g, w, h, rnd() * w, rnd() * h, 20 + rnd() * 120, stain, 0.13);
+    g.globalAlpha = 1;
+    speckle(g, w, h, rnd, 2600, 0.1);
+  });
+
+/** Đất nện lẫn cỏ úa và sỏi. */
+export const ground = (base: string, dark: string): THREE.CanvasTexture | null =>
+  canvasTexture(512, 512, (g, w, h, rnd) => {
+    g.fillStyle = base;
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) {
+      blotch(g, w, h, rnd() * w, rnd() * h, 20 + rnd() * 70, dark, 0.4);
     }
     g.globalAlpha = 1;
-    speckle(g, w, h, rnd, 900, 0.1);
+    for (let i = 0; i < 2600; i++) {
+      const l = 30 + rnd() * 60;
+      g.fillStyle = rnd() > 0.45 ? `rgba(${l},${l * 0.95},${l * 0.6},.35)` : 'rgba(8,7,5,.4)';
+      if (rnd() > 0.5) g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2);
+      else g.fillRect(rnd() * w, rnd() * h, 1, 4 + rnd() * 8);
+    }
   });
 
 export const tiles = (a: string, b: string): THREE.CanvasTexture | null =>

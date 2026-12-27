@@ -1,21 +1,9 @@
 import * as THREE from 'three';
 import type { Vec2 } from '../core/types';
-import type { Box } from '../engine/collision';
-import { WorldBuilder, type World } from './kit';
+import { WorldBuilder, type CaseWorld } from './kit';
 import * as tex from './textures';
 
-export interface TaDaoHouse extends World {
-  lamps: Vec2[]; arena: Box; bedroomDoor: Box; mirror: Vec2;
-  setAmNhan(on: boolean): void;
-  setFound(id: string): void;
-  setDoor(closed: boolean): void;
-  setLamp(i: number, state: 'off' | 'lit' | 'sealed'): void;
-  setRiceTaken(): void;
-  /** 0–1: đèn trong nhà chập chờn mạnh dần. */
-  setDread(v: number): void;
-}
-
-export function createTaDaoHouse(): TaDaoHouse {
+export function createTaDaoHouse(): CaseWorld {
   const b = new WorldBuilder();
   const { scene } = b;
   scene.background = new THREE.Color(0x05080b);
@@ -177,7 +165,11 @@ export function createTaDaoHouse(): TaDaoHouse {
     scene, walls: b.walls, interactables: b.interactables,
     spawn: { x: -3, z: 4 }, spawnYaw: -Math.PI / 2,
     lamps, arena: { minX: -3.9, maxX: 3.9, minZ: -5.9, maxZ: -0.1 },
-    bedroomDoor: { minX: -0.8, maxX: 0.8, minZ: -0.1, maxZ: 0.1 }, mirror: { x: 0, z: -5.2 },
+    door: { minX: -0.8, maxX: 0.8, minZ: -0.1, maxZ: 0.1 }, lair: { x: 0, z: -5.2 },
+    enemySpawn: { x: 0, z: -4.9 }, fightStart: { x: 0, z: -2.6 }, patrols: [], people: [],
+    theme: 'nha-ta-dao', dust: 0x5a7a80, warm: 0,
+    intro: 'Tìm manh mối. Nhấn Q bật Âm Nhãn để thấy thứ mắt thường không thấy.',
+    setSun() { /* vụ này không dùng nắng */ },
     setAmNhan(on) { eyeOn = on; },
     setFound(id) {
       if (id === 'guong-phu-vai') { veil.position.y = 0.75; veil.scale.set(0.9, 0.5, 1); }
@@ -192,7 +184,7 @@ export function createTaDaoHouse(): TaDaoHouse {
       f.m.material.color.setHex(c);
       f.color = c;
     },
-    setRiceTaken() { const i = b.interactables.findIndex((x) => x.id === 'hu-gao'); if (i >= 0) b.interactables.splice(i, 1); },
+    setTaken(spot) { const i = b.interactables.findIndex((x) => x.id === spot); if (i >= 0) b.interactables.splice(i, 1); },
     setDread(v) { dread = v; },
     update(dt) {
       t += dt;

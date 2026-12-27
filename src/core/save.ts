@@ -1,6 +1,7 @@
 import { CASES } from '../data/cases';
 import { ITEMS } from '../data/items';
 import { RELICS } from '../data/relics';
+import { STAFF } from '../data/staff';
 import { newGame, type GameState } from './state';
 
 export interface KeyValueStore { getItem(k: string): string | null; setItem(k: string, v: string): void }
@@ -30,6 +31,10 @@ function parse(text: string): GameState | null {
   try { v = JSON.parse(text); } catch { return null; }
   if (!isObj(v) || v.version !== 1) return null;
   const blank = newGame();
+  // Bản lưu từ trước khi có thêm món mới: món thiếu tính là 0, chứ không phải bản lưu hỏng.
+  const known = (cur: unknown, all: object) => (isObj(cur) ? { ...Object.fromEntries(Object.keys(all).map((k) => [k, 0])), ...cur } : cur);
+  v = { staff: {}, seen: [], ...v, items: known(v.items, blank.items), talismans: known(v.talismans, blank.talismans) };
+  if (!isObj(v)) return null;
   if (![v.money, v.tuVi, v.night].every(isCount)) return null;
   if (!hasCounts(v.items, Object.keys(blank.items)) || !hasCounts(v.talismans, Object.keys(blank.talismans))) return null;
   if (!isRelicList(v.relics) || !isRelicList(v.soldRelics)) return null;
@@ -37,6 +42,8 @@ function parse(text: string): GameState | null {
   if (!isObj(v.loadout) || !isSlots(v.loadout.relics, (id) => owned.includes(id))
     || !isSlots(v.loadout.items, (id) => id in ITEMS)) return null;
   if (!isObj(v.cases) || !Object.entries(v.cases).every(([k, p]) => isProgress(k, p))) return null;
+  if (!isObj(v.staff) || !Object.entries(v.staff).every(([k, n]) => k in STAFF && isCount(n) && n <= 100)) return null;
+  if (!Array.isArray(v.seen) || !v.seen.every((x) => typeof x === 'string')) return null;
   return v as unknown as GameState;
 }
 

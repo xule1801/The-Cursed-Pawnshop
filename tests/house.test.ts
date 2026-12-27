@@ -3,6 +3,8 @@ import { dist, type Vec2 } from '../src/core/types';
 import { caseById } from '../src/data/cases';
 import { inBox, type Box } from '../src/engine/collision';
 import type { World } from '../src/world/kit';
+import { Watch } from '../src/core/stealth';
+import { createHoangGiac } from '../src/world/hoangGiac';
 import { createShop } from '../src/world/shop';
 import { createTaDaoHouse } from '../src/world/taDaoHouse';
 
@@ -36,7 +38,7 @@ function reachable(w: World): Vec2[] {
   return out;
 }
 
-for (const [name, make] of [['tiệm', createShop], ['nhà Tạ Dao', createTaDaoHouse]] as const) {
+for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21]] as const) {
   test(`${name}: đi được từ cửa tới mọi điểm tương tác, không lọt ra ngoài`, () => {
     const w = make();
     expect(blocked(w.spawn, w.walls)).toBe(false);
@@ -44,7 +46,7 @@ for (const [name, make] of [['tiệm', createShop], ['nhà Tạ Dao', createTaDa
     for (const it of w.interactables) {
       expect(cells.some((c) => dist(c, it.pos) <= it.radius), it.id).toBe(true);
     }
-    expect(cells.every((c) => Math.abs(c.x) < 10 && Math.abs(c.z) < 10)).toBe(true);
+    expect(cells.every((c) => Math.abs(c.x) < Math.min(far, 13) && Math.abs(c.z) < far)).toBe(true);
   });
 }
 
@@ -65,7 +67,68 @@ describe('nhà Tạ Dao', () => {
   });
   test('đóng cửa phòng ngủ thì không ra được', () => {
     const w = createTaDaoHouse();
-    const inside = { ...w, spawn: { x: 0, z: -3 }, walls: [...w.walls, w.bedroomDoor] };
+    const inside = { ...w, spawn: { x: 0, z: -3 }, walls: [...w.walls, w.door] };
     expect(reachable(inside).every((c) => inBox(c, w.arena, 0.3))).toBe(true);
   });
+});
+
+describe('thôn Hoàng Giác', () => {
+  const w = createHoangGiac();
+  const cells = reachable(w);
+  test('đủ manh mối, chỗ lấy dầu và mộ đá trùng dữ liệu vụ 2', () => {
+    const ids = w.interactables.map((i) => i.id);
+    const c = caseById(2);
+    for (const id of [...c.clues.map((x) => x.id), c.key!.spot, c.summon.spot]) expect(ids).toContain(id);
+  });
+  test('đóng cửa âm trạch thì không ra được', () => {
+    const inside = { ...w, spawn: w.fightStart, walls: [...w.walls, w.door] };
+    expect(reachable(inside).every((c) => inBox(c, w.arena, 0.3))).toBe(true);
+  });
+  test('vệt nắng luôn đi tới được', () => {
+    const { center: c, spread: s } = w.sun!;
+    for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) {
+      const p = { x: c.x + s.x * i, z: c.z + s.z * j };
+      expect(inBox(p, w.arena)).toBe(true);
+      expect(cells.some((q) => dist(p, q) < 0.4)).toBe(true);
+    }
+  });
+  test('đường tuần tra không xuyên tường, người mới vào không bị thấy ngay', () => {
+    for (const { route } of w.patrols) route.forEach((a, i) => {
+      const b = route[(i + 1) % route.length]!;
+      const n = Math.ceil(dist(a, b) / 0.2);
+      for (let k = 0; k <= n; k++) expect(blocked({ x: a.x + ((b.x - a.x) * k) / n, z: a.z + ((b.z - a.z) * k) / n }, w.walls), `${a.x},${a.z}`).toBe(false);
+      expect(dist(a, w.spawn)).toBeGreaterThan(5.5);
+    });
+  });
+});
+
+test('thôn Hoàng Giác: đi bộ khéo thì tới được mọi điểm mà không ai thấy', () => {
+  const w = createHoangGiac();
+  const tall = w.walls.filter((b) => !b.low);
+  const hides = (a: Vec2, b: Vec2) => {
+    const n = Math.ceil(dist(a, b) / 0.2);
+    for (let i = 1; i < n; i++) if (tall.some((t) => inBox({ x: a.x + ((b.x - a.x) * i) / n, z: a.z + ((b.z - a.z) * i) / n }, t))) return true;
+    return false;
+  };
+  const watch = new Watch(w.patrols, hides);
+  const at = (k: string): Vec2 => { const [i, j] = k.split(',').map(Number) as [number, number]; return { x: w.spawn.x + i * 0.5, z: w.spawn.z + j * 0.5 }; };
+  const solid = new Map<string, boolean>();
+  const shut = (k: string) => { if (!solid.has(k)) solid.set(k, blocked(at(k), w.walls)); return solid.get(k)!; };
+  // Mỗi nhịp 0,2 giây đi nửa mét: chậm hơn tốc độ đi bộ thật. Chỉ giữ những ô không ai thấy.
+  let front = new Set(['0,0']);
+  const left = new Map(w.interactables.map((i) => [i.id, i]));
+  for (let t = 0; t < 90 && left.size; t += 0.2) {
+    for (let i = 0; i < 12; i++) watch.step(1 / 60, { x: 0, z: 100 }, false);
+    const next = new Set<string>();
+    for (const k of front) {
+      const [i, j] = k.split(',').map(Number) as [number, number];
+      for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+        const n = `${i + a},${j + b}`;
+        if (!next.has(n) && !shut(n) && !watch.people.some((p) => watch.sees(p, at(n)))) next.add(n);
+      }
+    }
+    front = next;
+    for (const [id, it] of left) for (const k of front) if (dist(at(k), it.pos) < it.radius) { left.delete(id); break; }
+  }
+  expect([...left.keys()]).toEqual([]);
 });

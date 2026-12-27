@@ -1,6 +1,6 @@
 # Tiệm Cầm Đồ Tà Vật
 
-Game kinh dị 3D chạy trên trình duyệt, phỏng theo truyện cùng tên. Bản này là **giai đoạn 1**: tiệm Tà Tự Hào và màn 1 (dây chuyền xương người).
+Game kinh dị 3D chạy trên trình duyệt, phỏng theo truyện cùng tên. Đã chơi được: tiệm Tà Tự Hào, màn 1 (dây chuyền xương người) và màn 2 (tiền ngậm miệng người chết).
 
 Mô tả đầy đủ: [mo-ta-game.md](mo-ta-game.md). Ảnh các cảnh: `docs/anh/`.
 
@@ -30,6 +30,7 @@ Kiểm tra: `npm test` và `npm run typecheck`. Thêm `?debug` vào địa chỉ
 | K, I | Dùng bùa, đổi loại bùa |
 | 1 2 3 | Tà vật đang mang |
 | 4 5 6 | Vật phẩm |
+| Z X C | Gọi nhân viên (Hổ Tử theo về sau vụ 2) |
 | Space | Né |
 | F | Thu phục, ném gạo nếp trong nghi thức |
 | R | Khóa hoặc thả mục tiêu |
@@ -46,27 +47,30 @@ Lưu trong trình duyệt, tự động sau mỗi thay đổi. Xóa dữ liệu 
 
 Bản build, 1920×1080, Edge chạy ẩn cửa sổ, đang trong trận:
 
-| Card | Hình ảnh | Khung hình/giây |
-|---|---|---|
-| Radeon RX 560X | Cao | 60 (giới hạn màn hình) |
-| Radeon Vega 8 (tích hợp) | Cao | 24 |
-| Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 |
+| Card | Hình ảnh | Màn 1 | Màn 2 |
+|---|---|---|---|
+| Radeon RX 560X | Cao | 60 (giới hạn màn hình) | 60 |
+| Radeon Vega 8 (tích hợp) | Cao | 24 | 21 (đường làng 18) |
+| Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 | 60 |
 
 `dist/` nặng 2,8 MB, trong đó hình khuôn mặt khoảng 2,2 MB.
 
 ## Nguồn khuôn mặt
 
-Mặt Lục Phi, Tạ Dao và Quỷ Đa Ảnh trích từ [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (giấy phép MIT, xem `public/nhan-vat/LICENSE.txt`). Giữ tệp giấy phép này khi phát hành game.
+Mọi khuôn mặt trích từ [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (giấy phép MIT, xem `public/nhan-vat/LICENSE.txt`). Giữ tệp giấy phép này khi phát hành game.
+
+Hổ Tử, dân làng, lão Triệu và Ngạ Quỷ đang dùng chung mẫu mặt nam với Lục Phi, đổi màu da, đốm, tóc, mũ.
 
 ## Giá trị tạm, chờ đối chiếu với truyện
 
-Trang đọc truyện chặn truy cập tự động nên mới đọc được chương 1 và tên các chương 1–400. Các phần sau là số tôi đặt để chơi cân bằng, không phải số trong truyện:
+Cốt truyện màn 2 lấy từ phụ đề tập 1 của [danh sách truyện đọc trên YouTube](https://youtube.com/playlist?list=PLdcSm6G08DYnxdZHMS35cZptJkKCmCJg6), chương 8–17; lời thoại và manh mối viết lại, không chép. Từ chương 18 trở đi chưa đọc nội dung, mới có tên chương. Các phần sau là số tôi đặt để chơi cân bằng, không phải số trong truyện:
 
 - Giá mua vật phẩm (`src/data/items.ts`), giá bán dây chuyền xương 3.000 và tỉ lệ chuộc lại (`src/data/relics.ts`).
-- Tiền công của Tạ Dao và mức thưởng khi chơi lại (`src/data/cases.ts`).
-- Tên hệ, chỉ số, đòn đánh của Quỷ Đa Ảnh (`src/data/enemies.ts`) và nghi thức tách bóng ba đèn.
-- Cấp cần và món mấu chốt của màn 2–20 (`src/data/cases.ts`).
+- Tiền công của Tạ Dao và Hổ Tử và mức thưởng khi chơi lại (`src/data/cases.ts`).
+- Tên hệ, chỉ số, đòn đánh của Quỷ Đa Ảnh và Ngạ Quỷ (`src/data/enemies.ts`), nghi thức tách bóng ba đèn, thời gian phơi nắng.
+- Đường tuần của dân làng thôn Hoàng Giác, thể lực và cách đỡ đòn của Hổ Tử.
+- Cấp cần và món mấu chốt của màn 3–20 (`src/data/cases.ts`).
 
 ## Chưa có trong bản này
 
-Màn 2–20, nhân viên, Quỷ Thị, chuỗi cấp tà vật, bùa lôi.
+Màn 3–20, các nhân viên sau Hổ Tử, Quỷ Thị, chuỗi cấp tà vật, bùa lôi.

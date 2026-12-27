@@ -141,6 +141,8 @@ export class AudioEngine {
       case 'thoat-bong': n(0.7, 2400, 300, 2, 0.32); break;
       case 'thu-phuc': [196, 294, 392, 587].forEach((f, i) => t(f, f, 3, 0.13, 'triangle', 1 + i * 0.16)); n(0.9, 5000, 120, 1, 0.4); break;
       case 'hien-hinh': t(58, 233, 1.3, 0.35, 'sawtooth', 0, 13); n(1.3, 300, 5200, 2, 0.5); break;
+      case 'bi-lo': t(392, 740, 0.3, 0.2, 'square'); t(740, 700, 0.5, 0.12, 'sawtooth', 0.28, 8); break;
+      case 'nhai': for (let i = 0; i < 5; i++) n(0.08, 700 + (i % 2) * 500, 240, 2, 0.4, 'bandpass', i * 0.13); t(66, 40, 0.8, 0.3, 'sawtooth', 0, 11); break;
       case 'menu': t(520, 500, 0.05, 0.07, 'triangle'); break;
       case 'tu-choi': t(150, 118, 0.16, 0.18, 'square'); break;
     }
@@ -169,6 +171,8 @@ export class AudioEngine {
         for (let i = 0; i < 3; i++) this.tone(520 - i * 45, 370 - i * 30, 0.75, 0.032 + this.tension * 0.03, pan, 'sine', i * 0.7, 6); break;
       case 'thi-tham':
         for (let i = 0; i < 5; i++) this.noise(0.13, 1500 + Math.random() * 1500, 1900, 5, 0.09 + this.tension * 0.08, pan, 'bandpass', i * 0.17); break;
+      case 'cho-tru': this.tone(330, 470, 0.9, 0.03, pan, 'sawtooth', 0, 5); this.tone(470, 250, 1.3, 0.03, pan, 'sawtooth', 0.85, 6); break;
+      case 'de-keu': for (let i = 0; i < 4; i++) this.tone(4300, 4250, 0.05, 0.008, pan, 'sine', i * 0.08); break;
       case 'trong': this.tone(74, 38, 0.32, 0.2 + this.tension * 0.2, 0, 'sine'); break;
     }
   }

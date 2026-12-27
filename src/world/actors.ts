@@ -4,13 +4,13 @@ import { createHead, curve } from './head';
 import { disposeTree } from './kit';
 import { canvasTexture, silhouette } from './textures';
 
-export type ActorState = 'idle' | 'walk' | 'run' | 'dodge' | 'attack' | 'cast' | 'down';
+export type ActorState = 'idle' | 'walk' | 'run' | 'dodge' | 'attack' | 'cast' | 'down' | 'guard' | 'tied';
 export interface Actor {
   object: THREE.Group;
   animate(dt: number, s: { speed: number; state: ActorState }): void;
   dispose(): void;
 }
-export type Outfit = 'luc-phi' | 'ta-dao';
+export type Outfit = 'luc-phi' | 'ta-dao' | 'ho-tu' | 'dan-lang' | 'lao-trieu';
 
 function put(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
   const mesh = new THREE.Mesh(g, m);
@@ -33,10 +33,16 @@ const JACKET = [
   [0.39, 0.201, 0.114, -0.004], [0.440, 0.188, 0.099, -0.008], [0.467, 0.152, 0.083, -0.012], [0.488, 0.098, 0.071, -0.012], [0.505, 0.064, 0.062, -0.010],
 ];
 
-function dressLucPhi(body: THREE.Object3D, torso: THREE.Object3D, skin: THREE.Material) {
-  const coat = fabric(0x3a4560);
-  const trim = fabric(0x171a22);
-  const trousers = fabric(0x35322e);
+const COATS = {
+  'luc-phi': [0x3a4560, 0x171a22, 0x35322e], 'ho-tu': [0x5e3b22, 0x1b120c, 0x27303b],
+  'dan-lang': [0x3b3f3c, 0x1c1e1c, 0x2b2620], 'lao-trieu': [0x1d1c1c, 0x0e0d0d, 0x2a2622],
+} as const;
+
+function dressCoat(who: keyof typeof COATS, body: THREE.Object3D, torso: THREE.Object3D, skin: THREE.Material) {
+  const [a, b, c] = COATS[who];
+  const coat = fabric(a);
+  const trim = fabric(b);
+  const trousers = fabric(c);
   // Áo khoác cổ tàu, vạt dài qua hông
   put(torso, loft(JACKET, {
     rows: 60, seg: 64, square: 2.35,
@@ -87,22 +93,55 @@ function dressTaDao(body: THREE.Object3D, torso: THREE.Object3D, skin: THREE.Mat
   return { legL, legR, armL, armR };
 }
 
+/** Nón lá che nửa mặt. */
+function coneHat(head: THREE.Object3D): void {
+  const m = new THREE.MeshStandardMaterial({ color: 0xa88f5c, roughness: 0.95, side: THREE.DoubleSide });
+  const hat = put(head, new THREE.ConeGeometry(0.235, 0.15, 28, 6, true), m, 0, 0.265, -0.005);
+  hat.rotation.x = 0.16;
+  for (let i = 1; i < 7; i++) {
+    const r = put(hat, new THREE.TorusGeometry(0.235 * (i / 6), 0.0022, 4, 28), m, 0, 0.075 - 0.15 * (i / 6), 0);
+    r.rotation.x = Math.PI / 2;
+  }
+}
+
+/** Mũ len ôm đầu của Hổ Tử. */
+function beanie(head: THREE.Object3D): void {
+  const g = loft([[0.128, 0.104, 0.126, -0.016], [0.160, 0.107, 0.129, -0.016], [0.165, 0.103, 0.125, -0.016], [0.205, 0.103, 0.124, -0.018], [0.240, 0.090, 0.108, -0.021], [0.268, 0.062, 0.074, -0.024], [0.284, 0.026, 0.031, -0.026], [0.288, 0.001, 0.001, -0.026]],
+    { rows: 40, seg: 60, fold: (q) => 0.0014 * Math.sin(q * 46) });
+  put(head, g, fabric(0x23262b)).rotation.x = -0.14;
+}
+
 /** Người mặt hướng +z khi rotation.y = 0. Lục Phi cầm lồng đèn tay trái, roi liễu tay phải. */
 export function createHuman(who: Outfit): Actor {
   const object = new THREE.Group();
   const body = pivot(object, 0, 0);
   const torso = pivot(body, 0, 0.92);
   const hero = who === 'luc-phi';
-  const face = createHead(who);
+  const girl = who === 'ta-dao';
+  const old = who === 'dan-lang' || who === 'lao-trieu';
+  const lamp = hero || who === 'dan-lang';
+  const stoop = old ? 0.24 : 0;
+  const face = createHead(girl ? 'ta-dao' : 'luc-phi', old ? 'gia' : 'thuong');
   const skin = new THREE.MeshStandardMaterial({ color: face.skin, roughness: 0.58 });
-  if (!hero) skin.color.multiply(new THREE.Color(1.28, 1.34, 1.4));
-  const head = pivot(torso, 0, hero ? 0.560 : 0.522, 0.006);
-  head.scale.setScalar(hero ? 0.96 : 0.95);
+  if (girl) skin.color.multiply(new THREE.Color(1.28, 1.34, 1.4));
+  const head = pivot(torso, 0, girl ? 0.522 : 0.560, 0.006);
+  head.scale.setScalar(girl ? 0.95 : 0.96);
+  if (old) head.scale.set(0.89, 0.99, 0.94);
+  if (who === 'ho-tu') {
+    head.scale.set(1.04, 0.95, 1.0);
+    (face.materials[0]!).color.setRGB(0.80, 0.70, 0.62);
+    skin.color.multiplyScalar(0.72);
+    beanie(head);
+  }
+  if (who === 'dan-lang') coneHat(head);
   head.add(face.group);
-  const { legL, legR, armL, armR } = hero ? dressLucPhi(body, torso, skin) : dressTaDao(body, torso, skin);
-  if (!hero) object.scale.setScalar(0.965);
+  const { legL, legR, armL, armR } = girl ? dressTaDao(body, torso, skin) : dressCoat(who as keyof typeof COATS, body, torso, skin);
+  if (girl) object.scale.setScalar(0.965);
+  if (old) object.scale.set(0.86, 0.94, 0.88);
+  if (who === 'ho-tu') object.scale.set(1.13, 1.03, 1.12);
   let roi: Whip | null = null;
-  if (hero) { lantern(armL.tip); roi = whip(armR.tip); }
+  if (lamp) lantern(armL.tip);
+  if (hero) roi = whip(armR.tip);
 
   let t = 0;
   let act = 0;
@@ -126,7 +165,7 @@ export function createHuman(who: Outfit): Actor {
       legR.tip.rotation.x = -(legR.a.rotation.x + legR.b.rotation.x) * 0.6;
       let ax = s * 0.8;
       let elbow = -0.25 - swing * 0.7;
-      let lean = speed * 0.035;
+      let lean = stoop + speed * 0.035;
       let crouch = 0;
       let fall = 0;
       let wrist = 0.55;
@@ -139,11 +178,15 @@ export function createHuman(who: Outfit): Actor {
       } else if (state === 'cast') { ax = -1.55; elbow = -0.1; wrist = 1.5; }
       else if (state === 'dodge') { lean = 0.85; crouch = 0.3; }
       else if (state === 'down') { fall = 1.45; }
+      else if (state === 'guard') { ax = -1.25; elbow = -0.7; lean = 0.2; crouch = 0.1; }
+      else if (state === 'tied') { ax = 0.55; elbow = -0.2; lean = 0.15; crouch = 0.74; }
+      if (state === 'tied') for (const l of [legL, legR]) { l.a.rotation.x = -1.45; l.b.rotation.x = 0.12; }
+      const both = state === 'guard' || state === 'tied';
       armR.a.rotation.x = approach(armR.a.rotation.x, ax, dt * 26);
       armR.b.rotation.x = approach(armR.b.rotation.x, elbow, k);
-      armL.a.rotation.x = approach(armL.a.rotation.x, hero ? -0.75 - s * 0.15 : -s * 0.8, k);
-      armL.b.rotation.x = approach(armL.b.rotation.x, hero ? -0.55 : elbow, k);
-      armL.tip.rotation.x = hero ? -(armL.a.rotation.x + armL.b.rotation.x) : 0;
+      armL.a.rotation.x = approach(armL.a.rotation.x, both ? ax : lamp ? -0.75 - s * 0.15 : -s * 0.8, k);
+      armL.b.rotation.x = approach(armL.b.rotation.x, !both && lamp ? -0.55 : elbow, k);
+      armL.tip.rotation.x = lamp ? -(armL.a.rotation.x + armL.b.rotation.x) : 0;
       if (roi) {
         roi.root.rotation.x = approach(roi.root.rotation.x, wrist, dt * 20);
         roi.root.rotation.y = approach(roi.root.rotation.y, state === 'attack' ? 0 : -0.35, k);
@@ -295,6 +338,141 @@ export function createGhost(): Ghost {
         s.flat.scale.y = -(1 + Math.sin(t * 1.3 + i * 1.7) * 0.28 + mood.windup * 0.4);
         if (s.stand) s.stand.position.y = Math.sin(t * 1.1 + i) * 0.05;
       });
+    },
+    dispose: () => disposeTree(object),
+  };
+}
+
+/** Da khô loang vết đất và đốm mốc. */
+const hide = () => canvasTexture(512, 512, (g, w, h, rnd) => {
+  g.fillStyle = '#d8d0bc';
+  g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 420; i++) {
+    const [x, y, r] = [rnd() * w, rnd() * h, 3 + rnd() ** 3 * 46];
+    const s = g.createRadialGradient(x, y, 0, x, y, r);
+    const dark = rnd() > 0.35;
+    s.addColorStop(0, dark ? 'rgba(38,26,18,.55)' : 'rgba(240,226,190,.3)');
+    s.addColorStop(1, 'rgba(60,45,30,0)');
+    g.fillStyle = s;
+    g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+});
+
+/** Ngạ Quỷ: da bọc xương, bụng trương, tay dài chạm gối, miệng ba hàng răng nhọn, móng dính đất mộ. */
+export function createHungryGhost(): Ghost {
+  const object = new THREE.Group();
+  const body = pivot(object, 0, 0);
+  const skin = new THREE.MeshStandardMaterial({ color: 0x6a5f48, roughness: 0.8, emissive: 0x0a0704, map: hide() });
+  const rag = new THREE.MeshStandardMaterial({ color: 0x2a2219, roughness: 1, side: THREE.DoubleSide });
+  const tooth = new THREE.MeshStandardMaterial({ color: 0xcfc08c, roughness: 0.3 });
+  const mud = new THREE.MeshStandardMaterial({ color: 0x0a0806, roughness: 0.15 });
+  const face = createHead('luc-phi', 'gia');
+  const flesh = face.materials[0]!;
+  flesh.color.setRGB(0.40, 0.42, 0.34);
+  face.materials[1]!.color.setRGB(0.5, 0.5, 0.45);
+  const socket = new THREE.MeshStandardMaterial({ color: 0x050303, roughness: 0.4 });
+  const ember = new THREE.MeshStandardMaterial({ color: 0x100000, emissive: 0xff5a1e, emissiveIntensity: 1 });
+  const gum = new THREE.MeshStandardMaterial({ color: 0x2a0806, roughness: 0.25 });
+  const mats = [skin, rag, tooth, mud, socket, ember, gum, ...face.materials];
+  const torso = pivot(body, 0, 0.92);
+  // Sườn hằn lên trên cái bụng căng tròn
+  put(torso, loft([
+    [-0.16, 0.120, 0.105, 0], [-0.08, 0.158, 0.168, 0.052], [0.02, 0.176, 0.212, 0.090], [0.12, 0.160, 0.190, 0.078], [0.20, 0.124, 0.120, 0.022], [0.30, 0.142, 0.100, 0.002],
+    [0.38, 0.146, 0.088, -0.006], [0.43, 0.118, 0.072, -0.010], [0.462, 0.060, 0.052, -0.006], [0.52, 0.045, 0.047, 0.002], [0.56, 0.044, 0.046, 0.004],
+  ], {
+    rows: 90, seg: 64,
+    fold: (q, y) => (y > 0.17 && y < 0.42 ? 0.0034 * Math.sin(y * 170 - Math.abs(Math.sin(q)) * 3.2) * (0.4 + 0.6 * Math.abs(Math.cos(q * 0.5))) : 0) + 0.0015 * Math.sin(q * 9 + y * 30),
+  }), skin);
+  put(torso, loft([[-0.42, 0.190, 0.160, 0], [-0.28, 0.165, 0.145, 0.01], [-0.10, 0.160, 0.170, 0.050], [-0.05, 0.168, 0.186, 0.066]], { rows: 26, seg: 80, fold: drape(10, 0.016, -0.05, -0.42) }), rag);
+  const legs = [1, -1].map((s) => {
+    const l = leg(body, skin, s * 1.05, true);
+    l.a.scale.set(0.72, 1, 0.72);
+    footwear(l.tip, 0x3f3628, true);
+    return l;
+  });
+  const arms = [1, -1].map((s) => {
+    const a = arm(torso, skin, s, 0.6, 0.142);
+    a.a.scale.y = 1.28;
+    hand(a.tip, skin, s, 0.35, 1.2, 0.06);
+    return a;
+  });
+  const [armL, armR] = arms as [typeof arms[0], typeof arms[0]];
+  const head = pivot(torso, 0, 0.525, 0.03);
+  head.scale.set(1.12, 1.08, 1.08);
+  head.add(face.group);
+  // Mắt trũng sâu, còn đốm lửa bên trong
+  for (const e of face.eyes) {
+    const hollow = put(face.group, new THREE.SphereGeometry(0.0165, 16, 12), socket, e.x, e.y, e.z - 0.008);
+    hollow.scale.set(1.1, 0.9, 0.75);
+    put(face.group, new THREE.SphereGeometry(0.0034, 10, 8), ember, e.x, e.y, e.z + 0.0035).castShadow = false;
+  }
+  // Miệng toác tròn, ba hàng răng nhọn xếp vào trong
+  const my = 0.026;
+  const front = face.group.children[0] as THREE.Mesh;
+  front.geometry = front.geometry.clone();
+  const fp = front.geometry.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < fp.count; i++) {
+    // Khoét mặt thành hốc miệng, nếu không môi cũ sẽ lòi ra giữa hàm răng
+    const d = Math.hypot(fp.getX(i) / 0.027, (fp.getY(i) - my) / 0.037);
+    if (d < 1 && fp.getZ(i) > 0.03) fp.setZ(i, fp.getZ(i) - 0.045 * Math.min(1, (1 - d) * 5));
+  }
+  front.geometry.computeVertexNormals();
+  const mouth = pivot(face.group, 0, my, 0.080);
+  mouth.rotation.x = 0.12;
+  put(mouth, new THREE.SphereGeometry(0.028, 24, 16), socket, 0, 0, -0.016).scale.set(0.98, 1.36, 0.5);
+  put(mouth, new THREE.TorusGeometry(0.0265, 0.0052, 10, 36), gum, 0, 0, 0.001).scale.set(0.95, 1.34, 1);
+  for (let row = 0; row < 3; row++) {
+    const n = 20 - row * 4;
+    for (let i = 0; i < n; i++) {
+      const q = ((i + row * 0.5) / n) * Math.PI * 2;
+      const r = 0.0245 - row * 0.0055;
+      const len = (0.013 + ((i * 7 + row * 3) % 5) * 0.0014) * (1 - row * 0.24);
+      const t = put(mouth, new THREE.ConeGeometry(0.0024, len, 6), tooth, Math.cos(q) * r * 0.95, Math.sin(q) * r * 1.34, 0.005 - row * 0.002);
+      t.rotation.z = q + Math.PI / 2;
+      t.castShadow = false;
+    }
+  }
+  const drool = put(mouth, new THREE.CylinderGeometry(0.002, 0.0006, 0.09, 5), mud, 0.008, -0.075, 0.004);
+  drool.castShadow = false;
+
+  const last = new THREE.Vector3();
+  let t = 0;
+  let gait = 0;
+  let hit = 0;
+  let presence = 0;
+  let mood = { rooted: false, stunned: false, angry: false, windup: 0 };
+  return {
+    object,
+    setShadows() { /* chỉ Quỷ Đa Ảnh có bóng thừa */ },
+    flash() { hit = 1; },
+    setPresence(v) { presence = v; },
+    setMood(m) { mood = m; },
+    animate(dt) {
+      t += dt * (mood.stunned ? 0.05 : 1);
+      hit = Math.max(0, hit - dt * 6);
+      const v = dt > 0 ? Math.min(3, last.distanceTo(object.position) / dt) : 0;
+      last.copy(object.position);
+      gait += v * dt * 3.4;
+      const s = Math.sin(gait) * Math.min(0.75, v * 0.35);
+      const w = mood.windup;
+      legs[0]!.a.rotation.x = -0.35 + s;
+      legs[1]!.a.rotation.x = -0.35 - s;
+      for (const l of legs) { l.b.rotation.x = 0.75; l.tip.rotation.x = -0.4; }
+      body.position.y = -0.09 - w * 0.08 + Math.abs(Math.cos(gait)) * 0.03 * Math.min(1, v);
+      torso.rotation.x = 0.42 - w * 0.5 + Math.sin(t * 2.1) * 0.03;
+      torso.rotation.z = Math.sin(t * 1.3) * 0.05 + s * 0.12;
+      head.rotation.x = -0.36 + w * 0.15 + (Math.sin(t * 9.3) > 0.94 ? 0.12 : 0);
+      head.rotation.z = Math.sin(t * 1.9) * 0.16;
+      const reach = -0.55 - w * 1.5;
+      armL.a.rotation.x = approach(armL.a.rotation.x, reach + s * 0.8 + Math.sin(t * 2.3) * 0.08, dt * 12);
+      armR.a.rotation.x = approach(armR.a.rotation.x, reach - s * 0.8 - Math.sin(t * 2.3) * 0.08, dt * 12);
+      armL.b.rotation.x = armR.b.rotation.x = -0.55 + w * 0.35;
+      drool.scale.y = 1 + Math.sin(t * 1.1) * 0.5;
+      skin.emissive.setHex(mood.angry ? 0x2c0c06 : 0x0a0704).lerp(new THREE.Color(0xffffff), hit * 0.3);
+      const solid = presence > 0.995;
+      for (const m of mats) { m.opacity = presence; if (m.transparent === solid) { m.transparent = !solid; m.needsUpdate = true; } }
+      ember.emissiveIntensity = 1.2 + w * 5;
+      mouth.scale.setScalar(1 + w * 0.35 + Math.max(0, Math.sin(t * 9.3) - 0.94) * 3);
     },
     dispose: () => disposeTree(object),
   };

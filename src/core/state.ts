@@ -2,7 +2,7 @@ import { caseById } from '../data/cases';
 import { ITEMS } from '../data/items';
 import { BUYBACK_RATE, RELICS } from '../data/relics';
 import { TALISMANS } from '../data/talismans';
-import type { ItemId, RelicId, TalismanId } from './types';
+import type { ItemId, RelicId, StaffId, TalismanId } from './types';
 
 export interface CaseProgress {
   clues: string[]; identified: boolean; wrong: boolean; cluesAtLastGuess: number; cleared: boolean;
@@ -13,6 +13,10 @@ export interface GameState {
   relics: RelicId[]; soldRelics: RelicId[];
   loadout: { relics: (RelicId | null)[]; items: (ItemId | null)[] };
   cases: Record<number, CaseProgress>;
+  /** Thể lực còn lại của từng nhân viên đã gia nhập. */
+  staff: Partial<Record<StaffId, number>>;
+  /** Những cảnh dẫn chuyện đã xem. */
+  seen: string[];
 }
 export type Result = { ok: true; state: GameState } | { ok: false; reason: string };
 
@@ -23,11 +27,11 @@ export const vnd = (n: number): string => n.toLocaleString('vi-VN');
 export function newGame(): GameState {
   return {
     version: 1, money: 5000, tuVi: 0, night: 0,
-    items: { 'gao-nep': 5, 'nen-trang': 2, 'giay-chu-sa': 0, 'hoi-khi-dan': 0 },
+    items: { 'gao-nep': 5, 'nen-trang': 2, 'giay-chu-sa': 0, 'hoi-khi-dan': 0, 'long-ga': 0, 'dau-an': 0 },
     talismans: { 'tru-ta': 5, 'tran-quy': 2, 'ho-than': 0, 'dan-lo': 0, loi: 0 },
     relics: [], soldRelics: [],
     loadout: { relics: [null, null, null], items: ['gao-nep', 'nen-trang', 'hoi-khi-dan'] },
-    cases: {},
+    cases: {}, staff: {}, seen: [],
   };
 }
 
@@ -110,6 +114,7 @@ export function clearCase(s: GameState, caseId: number): { state: GameState; fir
     state: {
       ...s, money: s.money + reward.money, tuVi: s.tuVi + reward.tuVi,
       relics: reward.relic ? [...s.relics, reward.relic] : s.relics,
+      staff: reward.staff ? { ...s.staff, [reward.staff]: 100 } : s.staff,
       cases: { ...s.cases, [caseId]: { ...p, cleared: true } },
     },
   };

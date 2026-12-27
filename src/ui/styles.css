@@ -21,7 +21,7 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--text); font
 .num { font-variant-numeric: tabular-nums; text-align: right; }
 .backlash { font-size: 14px; color: var(--gold); }
 .backlash.danger { color: #ff7a5c; font-weight: 700; }
-.enemy { position: absolute; top: 22px; left: 50%; width: min(520px, 100vw - 720px); min-width: 240px; transform: translateX(-50%); text-align: center; }
+.enemy { position: absolute; top: 22px; left: 50%; width: min(520px, 100vw - 720px); min-width: 240px; transform: translateX(-50%); text-align: center; text-shadow: 0 1px 4px #000, 0 0 10px #000; }
 .enemy-name { font: 600 18px var(--serif); margin-bottom: 5px; }
 .enemy .track { height: 13px; }
 .enemy .track i { background: linear-gradient(90deg, #7d1a12, #d8432a); }
@@ -30,7 +30,7 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--text); font
 .enemy.ready .track i { background: var(--gold); }
 .clues { position: absolute; right: 24px; top: 20px; font-size: 15px; }
 .objective { position: absolute; right: 24px; top: 46px; max-width: 300px; text-align: right; color: var(--dim); font-size: 14px; }
-.ritual { position: absolute; top: 106px; left: 50%; transform: translateX(-50%); white-space: pre; text-align: center; font-size: 17px; color: var(--gold); line-height: 1.7; }
+.ritual { position: absolute; top: 106px; left: 50%; transform: translateX(-50%); white-space: pre; text-align: center; font-size: 17px; color: var(--gold); line-height: 1.7; padding: 2px 16px; background: rgba(8, 6, 4, .62); }
 .prompt { position: absolute; left: 50%; bottom: 168px; transform: translateX(-50%); padding: 7px 18px; background: rgba(12, 7, 5, .82); border: 1px solid var(--line); font-size: 17px; }
 .cast { position: absolute; left: 50%; bottom: 148px; width: 170px; height: 7px; transform: translateX(-50%); background: rgba(0, 0, 0, .7); overflow: hidden; }
 .cast i { position: absolute; inset: 0; background: var(--gold); transform-origin: left; }
@@ -114,3 +114,4 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--text); font
 @media (max-width: 1150px) { .slot { width: 72px; font-size: 12px; } }
 @media (max-height: 700px) { .lamp i { width: 20px; height: 24px; } .map { inset: 2vh 3vw; padding: 14px 20px; } .prompt { bottom: 100px; } .cast { bottom: 90px; } }
 .hud.bare > :not(.toasts) { display: none; }
+.objective.fight { padding: 1px 12px; background: rgba(8, 6, 4, .62); }

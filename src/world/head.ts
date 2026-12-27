@@ -173,11 +173,68 @@ export interface Head {
   materials: THREE.MeshStandardMaterial[];
   hair: THREE.Mesh;
   eyeMat: THREE.MeshStandardMaterial;
+  /** Tâm hai con mắt trong hệ của đầu; quỷ đa ảnh để trống. */
+  eyes: THREE.Vector3[];
   /** 0 mở, 1 nhắm. */
   blink(v: number): void;
 }
 
-export function createHead(id: FaceId): Head {
+/** Chỗ hai con mắt, suy từ các đỉnh mí mắt chuyển động khi chớp. */
+function eyeSpots(g: THREE.BufferGeometry): THREE.Vector3[] {
+  const m = g.morphAttributes.position?.[0];
+  const p = g.attributes.position as THREE.BufferAttribute;
+  if (!m) return [];
+  return [1, -1].map((side) => {
+    const sum = new THREE.Vector3();
+    let n = 0;
+    for (let i = 0; i < p.count; i++) {
+      if (Math.sign(p.getX(i)) !== side || Math.hypot(m.getX(i), m.getY(i), m.getZ(i)) < 0.003) continue;
+      sum.add(new THREE.Vector3(p.getX(i), p.getY(i), p.getZ(i)));
+      n++;
+    }
+    return sum.divideScalar(Math.max(1, n));
+  });
+}
+
+let aged: THREE.Texture | null = null;
+/** Da người thôn Hoàng Giác: vàng vọt, hằn nếp, mọc đầy đốm đen. Vẽ một lần rồi dùng chung. */
+function agedSkin(): THREE.Texture {
+  if (aged) return aged;
+  const src = maps.get('luc-phi-da')!;
+  const img = src.image as CanvasImageSource & { width: number; height: number };
+  const c = document.createElement('canvas');
+  const w = (c.width = img.width);
+  const h = (c.height = img.height);
+  const g = c.getContext('2d')!;
+  g.filter = 'saturate(.55) contrast(1.35)';
+  g.drawImage(img, 0, 0);
+  g.filter = 'none';
+  g.globalCompositeOperation = 'multiply';
+  g.fillStyle = '#d6c48e';
+  g.fillRect(0, 0, w, h);
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 190; i++) {
+    const x = rnd() * w;
+    const y = rnd() * h;
+    const r = (0.003 + rnd() ** 3 * 0.022) * w;
+    const s = g.createRadialGradient(x, y, 0, x, y, r);
+    s.addColorStop(0, 'rgba(24,17,14,.88)');
+    s.addColorStop(0.7, 'rgba(34,24,18,.7)');
+    s.addColorStop(1, 'rgba(60,45,30,0)');
+    g.fillStyle = s;
+    g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  aged = new THREE.CanvasTexture(c);
+  aged.colorSpace = THREE.SRGBColorSpace;
+  aged.flipY = src.flipY;
+  aged.wrapS = src.wrapS;
+  aged.wrapT = src.wrapT;
+  aged.anisotropy = 4;
+  return aged;
+}
+
+export function createHead(id: FaceId, look: 'thuong' | 'gia' = 'thuong'): Head {
   const data = faces.get(id);
   if (!data || !strands) throw new Error('Chưa tải khuôn mặt: gọi loadFaces trước');
   const ghost = id === 'quy-da-anh';
@@ -189,7 +246,7 @@ export function createHead(id: FaceId): Head {
     group.add(mesh);
     return mesh;
   };
-  const map = maps.get(`${id}-da`)!;
+  const map = look === 'gia' ? agedSkin() : maps.get(`${id}-da`)!;
   const skin = new THREE.MeshStandardMaterial({ map, normalMap: maps.get(ghost ? 'ta-dao-khoi' : `${id}-khoi`)!, roughness: ghost ? 0.6 : 0.62 });
   if (id === 'ta-dao') skin.color.setRGB(1.28, 1.34, 1.4); // da tái hơn mẫu gốc
   const face = add(data.meshes[0]!, skin);
@@ -203,12 +260,14 @@ export function createHead(id: FaceId): Head {
     hole.scale(0.030, 0.040, 0.030);
     hole.translate(0, 0.036, 0.018);
     add(hole, throat, false);
-    return { group, skin: data.skin, hair: add(strands.geo, hairMat), eyeMat, materials: [skin, eyeMat, hairMat, throat], blink() { /* quỷ không chớp mắt */ } };
+    return { group, skin: data.skin, hair: add(strands.geo, hairMat), eyeMat, eyes: [], materials: [skin, eyeMat, hairMat, throat], blink() { /* quỷ không chớp mắt */ } };
   }
   const hairMat = new THREE.MeshStandardMaterial({ map: maps.get(`${id}-toc`)!, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.6 });
+  if (look === 'gia') hairMat.color.setRGB(3.2, 3.1, 2.9); // tóc bạc
   const hair = add(data.meshes[1]!, hairMat);
+  const eyes = eyeSpots(data.meshes[0]!);
   return {
-    group, skin: data.skin, hair, eyeMat: skin, materials: [skin, hairMat],
+    group, skin: look === 'gia' ? '#8f7a55' : data.skin, hair, eyeMat: skin, eyes, materials: [skin, hairMat],
     blink(v) { for (const m of [face, hair]) if (m.morphTargetInfluences) m.morphTargetInfluences[0] = v; },
   };
 }

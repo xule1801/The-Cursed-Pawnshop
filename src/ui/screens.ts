@@ -11,6 +11,7 @@ import { levelOf } from '../core/stats';
 import type { ItemId, RelicId } from '../core/types';
 import { CASES, caseById } from '../data/cases';
 import { ITEMS } from '../data/items';
+import { STAFF } from '../data/staff';
 import { RELICS } from '../data/relics';
 import { TALISMANS, TALISMAN_IDS } from '../data/talismans';
 import { ROI_LIEU } from '../data/weapons';
@@ -126,6 +127,33 @@ export const INTRO = [
   { who: 'Lục Phi', say: 'Món đồ đang ở đâu?' },
   { who: 'Tạ Dao', say: 'Ở nhà tôi. Tôi tháo nó ra, cất vào hộp trong phòng ngủ. Sáng ra hộp trống không. Nhưng nó vẫn còn trong nhà.' },
   { who: 'Lục Phi', say: 'Được, vụ này tôi nhận. Trước khi biết nó là thứ gì thì chưa động vào được. Cô đưa chìa khóa đây.' },
+];
+
+export const INTRO_HO_TU = [
+  { who: 'Hổ Tử', say: 'Cậu là chủ tiệm này phải không? Cứu tôi với. Mười ngày trước tôi còn tám chục ký.' },
+  { who: 'Lục Phi', say: 'Anh há miệng ra tôi xem... Trong đó mọc thêm hai hàng răng rồi. Anh nhặt phải thứ gì?' },
+  { who: 'Hổ Tử', say: 'Một đồng tiền cổ, mua của ông già ở thôn Hoàng Giác. Từ đó ăn vào là nôn, không ăn thì chỉ muốn cắn người.' },
+  { who: 'Lục Phi', say: 'Tiền này người ta đặt trong miệng người chết. Cúng một mâm là xong thì nó đã chịu đi. Nó đói quá, cúng bao nhiêu cũng không đủ.' },
+  { who: 'Hổ Tử', say: 'Vậy tôi chết chắc à?' },
+  { who: 'Lục Phi', say: 'Chưa. Tìm ra mộ của nó, lấy nắm đất về là gỡ được. Đồng tiền biết đường về nhà. Tối nay anh lái xe đưa tôi lên thôn.' },
+];
+
+export const HO_TU_CONG = [
+  { who: 'Hổ Tử', say: 'Tôi đứng đây canh xe. Đói hoa cả mắt, vào trong lỡ cắn cậu thì khổ.' },
+  { who: 'Lục Phi', say: 'Mấy ông già cầm đèn kia đêm nào cũng đi tuần à?' },
+  { who: 'Hổ Tử', say: 'Ừ, họ không ưa người lạ. Cậu đi khẽ, thấy đèn quay lại thì nấp sau tường. Cầm lấy, lông đuôi gà trống tôi mua dưới chân núi.' },
+];
+
+export const HO_TU_QUAY_LAI = [
+  { who: 'Hổ Tử', say: 'Đất ở đây vẫn còn ngấm hơi đói. Tôi khỏe rồi, cậu gọi là tôi vào chắn. Lông gà đây, cầm theo.' },
+];
+
+export const TRIEU = [
+  { who: 'Lão Triệu', say: 'Đừng la... Cởi trói cho tôi. Tới ngày giỗ là họ dâng tôi cho nó.' },
+  { who: 'Lục Phi', say: 'Ông bán đồng tiền cho người ta, giờ người ta sắp chết đói. Nó ở đâu ra?' },
+  { who: 'Lão Triệu', say: 'Trong miệng người nằm dưới mộ này. Năm mất mùa, có ông thầy bảo dâng một mạng thì trời tha. Cả thôn chọn một người, lấp mộ khi người ta còn thở.' },
+  { who: 'Lục Phi', say: 'Người đó giờ còn oán các người không?' },
+  { who: 'Lão Triệu', say: 'Còn ai đâu mà oán. Chẳng ai thấy bóng, chẳng ai nghe tiếng. Chỉ có cơn đói, cứ ngấm từ đất lên, nhà nào cũng dính.' },
 ];
 
 /* ---------- Tiệm ---------- */
@@ -363,7 +391,8 @@ export function pauseMenu(g: Game): Screen {
 export function resultScreen(g: Game, firstTime: boolean, caseId: number, levels: [number, number], then: () => void): Screen {
   const { reward } = caseById(caseId);
   const lines = firstTime
-    ? [`Tà vật: ${RELICS[reward.relic as RelicId].name}`, `Tu vi +${reward.tuVi}`, `Tạ Dao trả công: +${vnd(reward.money)}`,
+    ? [`Tà vật: ${RELICS[reward.relic as RelicId].name}`, `Tu vi +${reward.tuVi}`, `${caseById(caseId).client} trả công: +${vnd(reward.money)}`,
+      ...(reward.staff ? [`${STAFF[reward.staff].name} xin theo làm cho tiệm. ${STAFF[reward.staff].skill} Phím Z khi đấu pháp.`] : []),
       ...(levels[1] > levels[0] ? [`Lên cấp ${levels[1]}. Dương khí, pháp lực, tâm trí đều tăng.`] : []), '',
       'Món này giờ là của tiệm. Mang theo để chiến đấu, bán ở quầy, hoặc luyện hóa ở kệ tà vật.']
     : [`Tàn dư đã tan. Tiền công: +${vnd(reward.replayMoney)}`];

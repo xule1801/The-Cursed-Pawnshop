@@ -1,11 +1,11 @@
-import { RICE_NEEDED } from '../core/investigation';
+import { hasKey } from '../core/investigation';
 import { clearCase, progressOf, type GameState } from '../core/state';
 import { levelOf } from '../core/stats';
 import type { CaseDef } from '../core/types';
 
 export type Lantern = 'xam' | 'do' | 'vang';
 
-export const hasNeed = (s: GameState, c: CaseDef): boolean => c.id === 1 && s.items['gao-nep'] >= RICE_NEEDED;
+export const hasNeed = (s: GameState, c: CaseDef): boolean => hasKey(s, c.id);
 
 export function lanternOf(s: GameState, c: CaseDef): Lantern {
   if (progressOf(s, c.id).cleared) return 'vang';

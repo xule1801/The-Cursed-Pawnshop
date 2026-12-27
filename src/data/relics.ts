@@ -8,6 +8,12 @@ export const RELICS: Record<RelicId, RelicDef> = {
     id: 'day-chuyen-xuong', name: 'Dây chuyền xương người',
     desc: 'Chuỗi hạt mài từ xương, từng hạt giữ một cái bóng.',
     skill: 'Gọi ba bóng ma níu chân địch 4 giây.',
-    price: 3000, refine: 30, mana: 20, root: 4, cooldown: 12, backlash: 25,
+    price: 3000, refine: 30, mana: 20, root: 4, cooldown: 12, backlash: 25, bite: 0, heal: 0,
+  },
+  'tien-quy-doi': {
+    id: 'tien-quy-doi', name: 'Tiền quỷ đói',
+    desc: 'Đồng tiền áp miệng một người chết đói, trăm năm chưa no.',
+    skill: 'Ngoạm 70 sát khí của địch, trả cho mình 20 dương khí.',
+    price: 5000, refine: 40, mana: 25, root: 0, cooldown: 15, backlash: 30, bite: 70, heal: 20,
   },
 };

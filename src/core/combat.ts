@@ -25,6 +25,7 @@ export type CombatEvent =
   | { type: 'enemyHit'; amount: number; source: string; factor: number }
   | { type: 'itemUsed'; id: ItemId } | { type: 'talismanUsed'; id: TalismanId } | { type: 'relicUsed'; id: RelicId }
   | { type: 'castStart'; seconds: number } | { type: 'interrupted' } | { type: 'refused'; reason: string }
+  | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'backlashStart' } | { type: 'backlashEnd' } | { type: 'playerDown' };
 
 const DAMAGE_TAKEN: Record<Difficulty, number> = { de: 0.7, thuong: 1, kho: 1.3 };
@@ -52,6 +53,8 @@ export class CombatSim {
   root = 0;
   /** Số giây tà vật còn hở sườn. */
   exposed = 0;
+  /** Nhân viên đang chắn trước mặt tà vật: nó chỉ nhắm vào người này. */
+  guard: { pos: Vec2; left: number } | null = null;
 
   private angry: boolean;
   private attackCd = 0;
@@ -94,7 +97,8 @@ export class CombatSim {
     this.out = [];
     this.tick(dt);
     this.player(dt, input);
-    this.enemy(dt, input.playerPos);
+    if (this.guard && (this.guard.left -= dt) <= 0) this.guard = null;
+    this.enemy(dt, this.guard?.pos ?? input.playerPos);
     if (this.stats.duongKhi <= 0) {
       this.stats.duongKhi = 0;
       this.down = true;
@@ -190,9 +194,11 @@ export class CombatSim {
     if (!paid) return this.refuse('Không đủ pháp lực, dương khí quá thấp');
     this.stats = paid;
     this.relicCd.set(id, r.cooldown * (this.cfg.relicCooldownScale ?? 1));
-    this.root = r.root;
+    this.root = Math.max(this.root, r.root);
     this.sinceRelic = 0;
     this.out.push({ type: 'relicUsed', id });
+    if (r.bite) this.damage(r.bite, null, id);
+    if (r.heal) this.stats.duongKhi = Math.min(this.cfg.max.duongKhi, this.stats.duongKhi + r.heal);
     this.backlash = Math.min(100, this.backlash + r.backlash);
     if (this.backlash >= 100) {
       this.backlashLeft = BACKLASH.duration;
@@ -257,12 +263,17 @@ export class CombatSim {
 
   private strike(def: AttackDef, player: Vec2): void {
     if (dist(player, this.enemyPos) > def.range) { this.out.push({ type: 'missed' }); return; }
+    if (this.guard) { this.out.push({ type: 'guarded' }); return; }
     if (this.dodging) { this.out.push({ type: 'dodged' }); return; }
     if (this.shield > 0) { this.shield = 0; this.out.push({ type: 'blocked' }); return; }
     const k = DAMAGE_TAKEN[this.cfg.difficulty] * (this.angry ? ANGRY : 1);
     this.stats.duongKhi -= def.duongKhi * k;
     this.stats.tamTri = Math.max(0, this.stats.tamTri - def.tamTri * k);
     this.out.push({ type: 'playerHit', attack: def.id });
+    if (def.feed) {
+      this.satKhi = Math.min(this.satKhiMax, this.satKhi + def.feed);
+      this.out.push({ type: 'fed', amount: def.feed });
+    }
     if (this.casting) { this.casting = null; this.out.push({ type: 'interrupted' }); }
   }
 }

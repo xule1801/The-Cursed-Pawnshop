@@ -42,7 +42,7 @@ test('nhặt trùng hoặc manh mối lạ không tăng số đếm', () => {
 test('điều kiện thu phục', () => {
   const s = newGame();
   expect(captureBlockers({ ...s, items: { ...s.items, 'gao-nep': 2 } }, 1, 0.5))
-    .toEqual(['chua-nhan-dien', 'thieu-gao-nep', 'sat-khi-con-cao']);
+    .toEqual(['chua-nhan-dien', 'thieu-mon', 'sat-khi-con-cao']);
   expect(captureBlockers(identified(), 1, 0.19)).toEqual([]);
   expect(captureBlockers(identified(), 1, 0.2)).toEqual(['sat-khi-con-cao']);
   expect(captureBlockers(newGame(), 20, 0.1)).toContain('thieu-cap');

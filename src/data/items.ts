@@ -18,4 +18,12 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'hoi-khi-dan', name: 'Hồi Khí Đan', price: 500, dong: null, damage: 0, castTime: 1, mana: 50, usable: true,
     desc: 'Hồi 50 pháp lực.',
   },
+  'long-ga': {
+    id: 'long-ga', name: 'Lông gà trống', price: 120, dong: 'tran', damage: 40, castTime: 0.5, mana: 0, usable: true,
+    desc: 'Ba sợi lông đuôi đen của gà trống. Ghim vào thì trấn được sát khí.',
+  },
+  'dau-an': {
+    id: 'dau-an', name: 'Dầu ăn', price: 60, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Tưới lên đất mộ rồi phơi nắng để hóa giải sát khí.',
+  },
 };

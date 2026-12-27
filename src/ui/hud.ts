@@ -6,7 +6,7 @@ export interface HudView {
   enemy: { name: string; he: string; ratio: number; mark: number; exposed: boolean } | null;
   clues: string; prompt: string;
   weapon: Slot; relics: Slot[]; items: Slot[]; staff: Slot[]; talisman: Slot;
-  casting: number | null; ritual: { time: number; lamps: { state: string; window: number }[] } | null;
+  casting: number | null; ritual: string | null;
   backlash: number; note: string;
 }
 
@@ -88,10 +88,7 @@ export class Hud {
     this.show(this.cast, v.casting !== null);
     if (v.casting !== null) this.castFill.style.transform = `scaleX(${v.casting})`;
     this.show(this.ritual, !!v.ritual);
-    if (v.ritual) {
-      const L = { off: 'chưa thắp', lit: 'ném gạo!', sealed: 'đã khóa' } as Record<string, string>;
-      this.text(this.ritual, `Nghi thức tách bóng: ${Math.ceil(v.ritual.time)} giây\n${v.ritual.lamps.map((l, i) => `Đèn ${i + 1}: ${L[l.state]}${l.state === 'lit' ? ` ${Math.ceil(l.window)}` : ''}`).join('   ')}`);
-    }
+    if (v.ritual) this.text(this.ritual, v.ritual);
     this.slots([v.weapon, ...v.relics, v.talisman, ...v.items, ...v.staff]);
   }
 

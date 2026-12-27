@@ -5,9 +5,14 @@ import type { He } from './types';
 
 export const MIN_CLUES = 3;
 export const CAPTURE_RATIO = 0.2;
-export const RICE_NEEDED = 3;
 
-export type Blocker = 'chua-nhan-dien' | 'thieu-cap' | 'thieu-gao-nep' | 'sat-khi-con-cao';
+/** Đang có đủ món mấu chốt của vụ này. */
+export const hasKey = (s: GameState, caseId: number): boolean => {
+  const { key } = caseById(caseId);
+  return !!key && s.items[key.item] >= key.qty;
+};
+
+export type Blocker = 'chua-nhan-dien' | 'thieu-cap' | 'thieu-mon' | 'sat-khi-con-cao';
 
 const withProgress = (s: GameState, id: number, p: CaseProgress): GameState => ({
   ...s, cases: { ...s.cases, [id]: p },
@@ -44,7 +49,7 @@ export function captureBlockers(s: GameState, caseId: number, satKhiRatio: numbe
   const out: Blocker[] = [];
   if (!progressOf(s, caseId).identified) out.push('chua-nhan-dien');
   if (levelOf(s.tuVi) < caseById(caseId).level) out.push('thieu-cap');
-  if (s.items['gao-nep'] < RICE_NEEDED) out.push('thieu-gao-nep');
+  if (!hasKey(s, caseId)) out.push('thieu-mon');
   if (satKhiRatio >= CAPTURE_RATIO) out.push('sat-khi-con-cao');
   return out;
 }

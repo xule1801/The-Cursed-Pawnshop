@@ -2,12 +2,15 @@ import type { CaseDef, He } from '../core/types';
 
 const later = (id: number, name: string, place: string, he: He, level: number, need: string): CaseDef => ({
   id, name, place, he, level, need, playable: false, clues: [],
+  key: null, enemy: null, summon: { spot: '', note: '' }, client: '',
   reward: { tuVi: 100, money: 0, replayMoney: 0, relic: null },
 });
 
 export const CASES: CaseDef[] = [
   {
     id: 1, name: 'Dây chuyền xương người', place: 'Nhà Tạ Dao', he: 'oan-hon', level: 1, need: '3 gạo nếp', playable: true,
+    key: { item: 'gao-nep', qty: 3, spot: 'hu-gao', where: 'Lấy ở bếp' }, enemy: 'quy-da-anh',
+    summon: { spot: 'guong-lon', note: 'Tới gương lớn trong phòng ngủ để gọi nó ra' }, client: 'Tạ Dao',
     reward: { tuVi: 100, money: 1000, replayMoney: 300, relic: 'day-chuyen-xuong' },
     clues: [
       { id: 'bong-thua', title: 'Bóng thừa', text: 'Dưới đèn, chân ghế trống mà có hơn mười cái bóng người.' },
@@ -17,7 +20,19 @@ export const CASES: CaseDef[] = [
       { id: 'guong-phu-vai', title: 'Tấm gương phủ vải', text: 'Trong gương, từng bóng người xếp hàng sau lưng mình, miệng gọi tên người đã chết.' },
     ],
   },
-  later(2, 'Tiền ngậm miệng người chết', 'Làng hoang, mộ cổ', 'sat', 1, 'Mâm cúng'),
+  {
+    id: 2, name: 'Tiền ngậm miệng người chết', place: 'Thôn Hoàng Giác, âm trạch', he: 'sat', level: 1, need: '1 dầu ăn', playable: true,
+    key: { item: 'dau-an', qty: 1, spot: 'vai-dau', where: 'Lấy ở hiên nhà bên phải đường làng' }, enemy: 'nga-quy',
+    summon: { spot: 'mo-da', note: 'Vào âm trạch cuối thôn, bốc đất ở ngôi mộ đá để gọi nó ra' }, client: 'Hổ Tử',
+    reward: { tuVi: 100, money: 300, replayMoney: 300, relic: 'tien-quy-doi', staff: 'ho-tu' },
+    clues: [
+      { id: 'cay-chet', title: 'Cây phong thủy chết đứng', text: 'Cổ thụ giữ làng đã khô, thớ gỗ ngấm đen từ gốc lên. Đất dưới này bị khí dữ ngâm cả trăm năm.' },
+      { id: 'dong-tien', title: 'Đồng tiền tự lăn', text: 'Buộc chỉ đỏ thả xuống, đồng tiền tự đứng dậy lăn về căn nhà không cửa sổ ở cuối thôn. Mộ của nó nằm trong đó.' },
+      { id: 'cua-so', title: 'Bữa tối nhà trưởng thôn', text: 'Hai vợ chồng già bốc thịt sống trong chậu mà nhai. Người gầy trơ xương, bụng căng phồng. Cả làng cùng một chứng.' },
+      { id: 'mo-gia', title: 'Ngôi mộ mới đắp', text: 'Mộ ghi tên Triệu Lập Căn, mà Âm Nhãn không thấy chút tử khí nào. Bên dưới trống không.' },
+      { id: 'trieu-lao', title: 'Lời khai của lão Triệu', text: 'Trăm năm trước cả thôn chôn sống một người, ép đồng tiền vào miệng. Người ấy tan hồn từ lâu. Chỉ còn cơn đói đọng lại trong đất, năm nào cũng đòi một mạng.' },
+    ],
+  },
   later(3, 'Bão Tài Phật Mẫu', 'Phố Cổ Vật ban đêm', 'trung-co', 2, 'Chân Dương Tiên'),
   later(4, 'Tử Mẫu Xà Thuế', 'Biệt thự', 'yeu', 3, 'Hùng hoàng'),
   later(5, 'Âm bài chuyển vận', 'Chung cư', 'oan-hon', 4, 'Âm Trầm Mộc'),
