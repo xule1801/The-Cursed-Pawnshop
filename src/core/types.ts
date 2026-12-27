@@ -3,13 +3,16 @@ export type He =
 export type Dong = 'gao-nep' | 'duong-hoa' | 'loi' | 'tran' | 'sat-khi' | 'doc' | 'duong-moc';
 export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | 'long-ga' | 'dau-an' | 'ga-trong'
   | 'phi-dao' | 'tro-nhang' | 'bu-nhin' | 'kim-bac'
-  | 'mau-dao-phu' | 'canh-du' | 'bua-khac-quy';
+  | 'mau-dao-phu' | 'canh-du' | 'bua-khac-quy'
+  | 'go-tao' | 'nuoc-bua' | 'album-anh' | 'muoi';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
-  | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau';
+  | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau'
+  | 'tieu-quan-tai' | 'thach-cam-duong' | 'yeu-dan';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
-  | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my';
+  | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
+  | 'bup-be-bun' | 'huyet-thuy-quy' | 'luon-mat-nguoi';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }

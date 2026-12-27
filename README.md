@@ -1,6 +1,6 @@
 # Tiệm Cầm Đồ Tà Vật
 
-Game kinh dị 3D chạy trên trình duyệt, phỏng theo truyện cùng tên. Đã chơi được: tiệm Tà Tự Hào, màn 1 (dây chuyền xương người), màn 2 (tiền ngậm miệng người chết), màn 3 (Bão Tài Phật Mẫu), màn 4 (Tử Mẫu Xà Thuế), màn 5 (âm bài chuyển vận), màn 6 (tiểu quỷ da xanh), màn 7 (đao của đao phủ), màn 8 (tân nương trong tranh) và màn 9 (người phụ nữ quàng khăn).
+Game kinh dị 3D chạy trên trình duyệt, phỏng theo truyện cùng tên. Đã chơi được: tiệm Tà Tự Hào, màn 1 (dây chuyền xương người), màn 2 (tiền ngậm miệng người chết), màn 3 (Bão Tài Phật Mẫu), màn 4 (Tử Mẫu Xà Thuế), màn 5 (âm bài chuyển vận), màn 6 (tiểu quỷ da xanh), màn 7 (đao của đao phủ), màn 8 (tân nương trong tranh), màn 9 (người phụ nữ quàng khăn), màn 10 (cọc đánh hồn), màn 11 (hố máu) và màn 12 (Tam Vị Trà Lâu).
 
 Mô tả đầy đủ: [mo-ta-game.md](mo-ta-game.md). Ảnh các cảnh: `docs/anh/`.
 
@@ -23,10 +23,10 @@ Kiểm tra: `npm test` và `npm run typecheck`. Thêm `?debug` vào địa chỉ
 |---|---|
 | W A S D, Shift | Đi, chạy |
 | ← → | Xoay camera |
-| E | Tương tác, chọn, thắp đèn, thả hoặc bế gà, rắc tro nhang, xoay và giữ gương đồng, che nến |
+| E | Tương tác, chọn, thắp đèn, thả hoặc bế gà, rắc tro nhang, xoay và giữ gương đồng, che nến, rót nước bùa vào lỗ đinh, dựng đá trấn, giơ album |
 | Q | Âm Nhãn (tốn 2 pháp lực mỗi giây) |
 | Tab | Sổ tay, nhận diện |
-| J | Quất roi liễu; trong nghi thức: đâm rắn, giơ gương bát quái, gạt tay tân nương, chặn và quất cái đầu bay |
+| J | Quất roi liễu; trong nghi thức: đâm rắn, giơ gương bát quái, gạt tay tân nương, chặn và quất cái đầu bay, giữ để nhổ đinh quan tài, đánh mặt quỷ khi nó gục |
 | K, I | Dùng bùa, đổi loại bùa |
 | 1 2 3 | Tà vật đang mang |
 | 4 5 6 | Vật phẩm |
@@ -47,23 +47,23 @@ Lưu trong trình duyệt, tự động sau mỗi thay đổi. Xóa dữ liệu 
 
 Bản build, 1920×1080, Edge chạy ẩn cửa sổ, đang trong trận:
 
-| Card | Hình ảnh | Màn 1 | Màn 2 | Màn 3 | Màn 4 | Màn 5 | Màn 6 | Màn 7 | Màn 8 | Màn 9 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Radeon RX 560X | Cao | 60 (giới hạn màn hình) | 60 | 60 | 57 | 57 | 57 | 58 | 57 | 57 |
-| Radeon Vega 8 (tích hợp) | Cao | 24 | 21 (đường làng 18) | 25 | 28 | 30 | 30 | 32 | 27 | 30 |
-| Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 | 60 | 45 | 57 | 56 | 56 | 57 | 57 | 57 |
+| Card | Hình ảnh | Màn 1 | Màn 2 | Màn 3 | Màn 4 | Màn 5 | Màn 6 | Màn 7 | Màn 8 | Màn 9 | Màn 10 | Màn 11 | Màn 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Radeon RX 560X | Cao | 60 (giới hạn màn hình) | 60 | 60 | 57 | 57 | 57 | 58 | 57 | 57 | 60 | 60 | 60 |
+| Radeon Vega 8 (tích hợp) | Cao | 24 | 21 (đường làng 18) | 25 | 28 | 30 | 30 | 32 | 27 | 30 | 24 | 23 | 24 |
+| Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 | 60 | 45 | 57 | 56 | 56 | 57 | 57 | 57 | 59 | 56 | 60 |
 
-`dist/` nặng 2,8 MB, trong đó hình khuôn mặt khoảng 2,2 MB.
+`dist/` nặng 3,2 MB, trong đó hình khuôn mặt khoảng 2,2 MB.
 
 ## Nguồn khuôn mặt
 
 Mọi khuôn mặt trích từ [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (giấy phép MIT, xem `public/nhan-vat/LICENSE.txt`). Giữ tệp giấy phép này khi phát hành game.
 
-Hổ Tử, dân làng, lão Triệu, Ngạ Quỷ và bốn người ở nhà họ Tô đang dùng chung mẫu mặt nam với Lục Phi, đổi màu da, đốm, tóc, mũ, râu, kính. Tô Minh Hiên, lão áo đen, lão nông, Vạn Xuân Huy và hai bảo vệ cũng dùng mẫu mặt nam đó. Phật Mẫu, Lộ Lộ, Tỷ Tỷ Bài, Linh Linh, Quỷ Tân Nương và Tiểu Mỹ dùng mẫu mặt của Tạ Dao.
+Hổ Tử, dân làng, lão Triệu, Ngạ Quỷ và bốn người ở nhà họ Tô đang dùng chung mẫu mặt nam với Lục Phi, đổi màu da, đốm, tóc, mũ, râu, kính. Tô Minh Hiên, lão áo đen, lão nông, Vạn Xuân Huy và hai bảo vệ cũng dùng mẫu mặt nam đó. Phật Mẫu, Lộ Lộ, Tỷ Tỷ Bài, Linh Linh, Quỷ Tân Nương, Tiểu Mỹ và Hồng tỷ dùng mẫu mặt của Tạ Dao. Trần Kim Phát, A Long, Cường Tử, Vu Trấn Sinh, Hoa tổng và con lươn mặt người dùng mẫu mặt nam.
 
 ## Giá trị tạm, chờ đối chiếu với truyện
 
-Cốt truyện màn 2 tới 9 lấy từ phụ đề tập 1 của [danh sách truyện đọc trên YouTube](https://youtube.com/playlist?list=PLdcSm6G08DYnxdZHMS35cZptJkKCmCJg6), chương 8–89; lời thoại và manh mối viết lại, không chép. Từ chương 90 trở đi chưa đọc nội dung, mới có tên chương. Các phần sau là số tôi đặt để chơi cân bằng, không phải số trong truyện:
+Cốt truyện màn 2 tới 12 lấy từ phụ đề tập 1 của [danh sách truyện đọc trên YouTube](https://youtube.com/playlist?list=PLdcSm6G08DYnxdZHMS35cZptJkKCmCJg6), chương 8–121; lời thoại và manh mối viết lại, không chép. Từ chương 122 trở đi chưa đọc nội dung, mới có tên chương. Các phần sau là số tôi đặt để chơi cân bằng, không phải số trong truyện:
 
 - Giá mua vật phẩm (`src/data/items.ts`), giá bán dây chuyền xương 3.000 và tỉ lệ chuộc lại (`src/data/relics.ts`).
 - Tiền công của khách và mức thưởng khi chơi lại (`src/data/cases.ts`).
@@ -76,8 +76,12 @@ Cốt truyện màn 2 tới 9 lấy từ phụ đề tập 1 của [danh sách t
 - Màn 7: truyện có người đàn bà không đầu tới cầu cứu, thanh đao trong két, máu của dòng họ đao phủ và nắng giữa trưa. Phần tôi thêm: bóng đao phủ bằng sát khí để có cái mà đánh, bốn gương đồng, các nhát chém trong nghi thức.
 - Màn 8: truyện có bức tranh vẽ bằng máu, cổng hình quan tài, khói cành du, nến trắng dẫn hồn. Phần tôi thêm: trâm phượng làm phần thưởng, đoàn người giấy ra theo đợt có một người mang mặt thật, tân nương giật hồn lại.
 - Màn 9: truyện có thi dầu, khăn quàng không rời cổ, cái đầu lìa thân bay đi và viên gạch của Lưu Phú Quý. Phần tôi thêm: khăn tuột khi nó đánh hụt, ba lối thoát phải chặn. Kẻ nuôi xác đứng sau chỉ nhắc ở màn hình kết quả.
-- Cấp cần và món mấu chốt của màn 10–20 (`src/data/cases.ts`).
+- Màn 10: truyện có quan tài đỏ nửa mét rơi ra từ cọc bê tông, ba đinh khóa hồn, búp bê bùn thế mạng. Phần tôi thêm: giữ phím nhổ từng cây, rót nước bùa bịt lỗ, búp bê lao ra sau mỗi cây đinh.
+- Màn 11: truyện có hố móng ngập nước máu, bà cụ Lưu Cốc Anh chờ con. Phần tôi thêm: bốn khối đá trấn ở góc hố, giơ album dụ mặt quỷ, thạch cảm đương làm phần thưởng.
+- Màn 12: truyện có Hồng tỷ, bể lươn vọng nguyệt, thuật biến trẻ con thành cừu. Phần tôi thêm: trận đánh trong kho và cách dùng muối. Bọn trẻ đều được cứu.
+- Gỗ táo sét đánh là vật phẩm ném dùng một lần do tôi đặt; Hổ Tử tặng ba thanh trước mỗi vụ 10, 11, 12.
+- Cấp cần và món mấu chốt của màn 13–20 (`src/data/cases.ts`).
 
 ## Chưa có trong bản này
 
-Màn 10–20, các nhân viên sau Hắc Tử (Hắc Tán chưa xuất hiện trong truyện tới chương 89, nên lời hứa "sau màn 7" dời lại), việc Hắc Tử đánh hơi manh mối, Quỷ Thị, chuỗi cấp tà vật, bùa lôi.
+Màn 13–20, các nhân viên sau Hắc Tử (Hắc Tán chưa xuất hiện trong truyện tới chương 121, nên lời hứa "sau màn 7" dời lại), việc Hắc Tử đánh hơi manh mối, Quỷ Thị, chuỗi cấp tà vật, bùa lôi.

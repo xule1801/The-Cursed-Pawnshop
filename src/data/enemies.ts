@@ -89,7 +89,38 @@ export const TIEU_MY: EnemyDef = {
   ],
 };
 
+/** Vật thế thân nặn bằng đất sét lẫn móng tay và tóc. Nhỏ, nhanh, chui vào tường rồi trồi ra chỗ khác, mượn gạch ngói mà ném. */
+export const BUP_BE_BUN: EnemyDef = {
+  id: 'bup-be-bun', name: 'Búp Bê Bùn', he: 'khi-linh', satKhi: 760, speed: 3.4, vanish: { every: 9, gone: 1.4 },
+  attacks: [
+    { id: 'xo-lung', name: 'Xô sau lưng', telegraph: 0.65, range: 2, duongKhi: 12, tamTri: 0, cooldown: 2.2 },
+    { id: 'nem-gach', name: 'Gạch rơi', telegraph: 1.15, range: 4.2, duongKhi: 19, tamTri: 0, cooldown: 6.5 },
+    { id: 'khoc-du', name: 'Tiếng trẻ khóc trong cọc', telegraph: 1.35, range: 8, duongKhi: 0, tamTri: 20, cooldown: 12 },
+  ],
+};
+
+/** Người chết đuối trong oán hận tan thành nước máu. Quấn chân ai thì kéo người đó chìm theo. */
+export const HUYET_THUY_QUY: EnemyDef = {
+  id: 'huyet-thuy-quy', name: 'Huyết Thủy Quỷ', he: 'thuy-tuy', satKhi: 900, speed: 2.3,
+  attacks: [
+    { id: 'quat-nuoc', name: 'Roi nước', telegraph: 0.75, range: 2.7, duongKhi: 13, tamTri: 0, cooldown: 2.4 },
+    { id: 'keo-chim', name: 'Nước quấn chân', telegraph: 1.1, range: 3.8, duongKhi: 10, tamTri: 4, cooldown: 8, latch: 5 },
+    { id: 'goi-con', name: 'Tiếng gọi con', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 20, cooldown: 12 },
+  ],
+};
+
+/** Lươn già ăn thịt người mà mọc ra mặt người. Da phủ chất nhờn, roi quất trượt đi. */
+export const LUON_MAT_NGUOI: EnemyDef = {
+  id: 'luon-mat-nguoi', name: 'Lươn Mặt Người', he: 'yeu', satKhi: 820, speed: 2.8, armor: 0.25,
+  attacks: [
+    { id: 'can-tay', name: 'Cắn', telegraph: 0.7, range: 2.3, duongKhi: 14, tamTri: 0, cooldown: 2.4 },
+    { id: 'quang-duoi', name: 'Quăng đuôi', telegraph: 1.1, range: 3.6, duongKhi: 21, tamTri: 0, cooldown: 7 },
+    { id: 'huong-me', name: 'Hương mê', telegraph: 1.4, range: 7, duongKhi: 0, tamTri: 6, cooldown: 13, charm: 5 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
+  'bup-be-bun': BUP_BE_BUN, 'huyet-thuy-quy': HUYET_THUY_QUY, 'luon-mat-nguoi': LUON_MAT_NGUOI,
 };

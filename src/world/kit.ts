@@ -6,6 +6,9 @@ import type { BladeRitual } from '../core/bladeRitual';
 import type { CandleRitual } from '../core/candleRitual';
 import type { HeadRitual } from '../core/headRitual';
 import type { PaperMan } from '../core/paperMen';
+import type { NailRitual } from '../core/nailRitual';
+import type { SaltRitual } from '../core/saltRitual';
+import type { TideRitual } from '../core/tideRitual';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
 import type { MirrorRitual } from '../core/mirrorRitual';
@@ -64,6 +67,15 @@ export interface CaseWorld extends World {
   papers?: Vec2[];
   /** Lối thoát của cái đầu. */
   head?: { exits: Vec2[]; box: Box };
+  /** Cỗ quan tài nhỏ trong lòng cọc, những chỗ búp bê chui ra. */
+  nails?: { coffin: Vec2; posts: Vec2[] };
+  /** Bốn khối đá trấn, vùng nước mặt quỷ trôi. */
+  tide?: { stones: Vec2[]; box: Box };
+  /** Chỗ lươn ngóc lên trước từng lồng cừu. */
+  salt?: { spots: Vec2[] };
+  setNails?(r: NailRitual | null): void;
+  setTide?(r: TideRitual | null): void;
+  setSalt?(r: SaltRitual | null): void;
   setBlade?(r: BladeRitual | null): void;
   setSouls?(r: CandleRitual | null): void;
   setPapers?(list: readonly PaperMan[]): void;

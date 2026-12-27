@@ -415,3 +415,96 @@ export const deadPortrait = (): THREE.CanvasTexture | null =>
     g.strokeStyle = '#3a2024'; g.lineWidth = 2.4; g.beginPath(); g.arc(96, 124, 19, 0.3, 2.84); g.stroke();
     speckle(g, w, h, rnd, 900, 0.18);
   }, false);
+
+/** Mặt đứng cao ốc ban đêm, lác đác cửa sổ còn đèn. */
+export const facade = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 512, (g, w, h, rnd) => {
+    g.fillStyle = '#0b0d14';
+    g.fillRect(0, 0, w, h);
+    for (let y = 6; y < h - 6; y += 16) for (let x = 8; x < w - 8; x += 20) {
+      const k = rnd();
+      g.fillStyle = k > 0.86 ? 'rgba(255,196,116,.85)' : k > 0.78 ? 'rgba(150,190,230,.55)' : 'rgba(34,40,56,.9)';
+      g.fillRect(x, y, 13, 9);
+    }
+  });
+
+/** Khuôn mặt trồi lên từ vữa xi măng, miệng cười tới mang tai. */
+export const cementFace = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.clearRect(0, 0, w, h);
+    const shade = (x: number, y: number, rx: number, ry: number, c: string, a: number) => {
+      g.save(); g.translate(x, y); g.scale(rx, ry);
+      const s = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+      s.addColorStop(0, c); s.addColorStop(0.6, c); s.addColorStop(1, `${c}00`);
+      g.globalAlpha = a; g.fillStyle = s; g.fillRect(-1, -1, 2, 2); g.restore();
+    };
+    shade(132, 136, 88, 108, '#1c1b19', 0.75);
+    shade(126, 128, 82, 102, '#77746c', 0.95);
+    shade(108, 84, 58, 34, '#97948a', 0.5);
+    for (const s of [-1, 1]) { shade(128 + s * 32, 104, 22, 17, '#0c0b0a', 0.95); shade(128 + s * 44, 146, 22, 16, '#97948a', 0.55); }
+    shade(128, 130, 13, 26, '#8f8c82', 0.7);
+    shade(128, 150, 15, 6, '#1a1917', 0.7);
+    g.strokeStyle = '#0c0b0a'; g.lineCap = 'round';
+    g.lineWidth = 9; g.beginPath(); g.moveTo(70, 156); g.quadraticCurveTo(128, 226, 186, 156); g.stroke();
+    g.lineWidth = 2; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(84 + i * 11, 172 + Math.sin((i / 8) * Math.PI) * 16); g.lineTo(84 + i * 11, 184 + Math.sin((i / 8) * Math.PI) * 16); g.stroke(); }
+    for (let i = 0; i < 14; i++) { g.globalAlpha = 0.5; g.beginPath(); let x = 50 + rnd() * 156; let y = 40 + rnd() * 170; g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += rnd() * 24 - 12; y += rnd() * 20 - 6; g.lineTo(x, y); } g.stroke(); }
+    g.globalAlpha = 1;
+  }, false);
+
+/** Đất sét khô nứt chân chim. */
+export const dryClay = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.fillStyle = '#6a4c36';
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60; i++) blotch(g, w, h, rnd() * w, rnd() * h, 14 + rnd() * 30, rnd() > 0.5 ? '#8a6a4e' : '#2e1c12', 0.3);
+    g.globalAlpha = 1;
+    g.strokeStyle = '#0e0704';
+    g.lineCap = 'round';
+    for (let i = 0; i < 46; i++) {
+      let x = rnd() * w;
+      let y = rnd() * h;
+      let a = rnd() * 6.28;
+      g.lineWidth = 0.8 + rnd() * 1.8;
+      g.beginPath();
+      g.moveTo(x, y);
+      for (let k = 0; k < 7; k++) { a += rnd() * 1.5 - 0.75; x += Math.cos(a) * 9; y += Math.sin(a) * 9; g.lineTo(x, y); }
+      g.stroke();
+    }
+    speckle(g, w, h, rnd, 900, 0.2);
+  });
+
+/** Mặt nước gợn, dùng làm độ nổi. */
+export const ripples = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.fillStyle = '#808080';
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) blotch(g, w, h, rnd() * w, rnd() * h, 10 + rnd() * 34, rnd() > 0.5 ? '#ffffff' : '#000000', 0.3);
+    g.globalAlpha = 1;
+  });
+
+/** Da lươn: nâu đen bóng, lốm đốm vàng. */
+export const eelSkin = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.fillStyle = '#6e6444';
+    g.fillRect(0, 0, w, h);
+    const s = g.createLinearGradient(0, 0, w, 0);
+    s.addColorStop(0, 'rgba(18,16,12,.95)'); s.addColorStop(0.28, 'rgba(30,26,16,.7)'); s.addColorStop(0.5, 'rgba(170,146,84,.35)'); s.addColorStop(0.72, 'rgba(30,26,16,.7)'); s.addColorStop(1, 'rgba(18,16,12,.95)');
+    g.fillStyle = s;
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 150; i++) blotch(g, w, h, rnd() * w, rnd() * h, 3 + rnd() * 9, rnd() > 0.45 ? '#14110a' : '#a08a48', 0.45);
+    g.globalAlpha = 1;
+  });
+
+/** Tờ rơi tìm trẻ lạc: ô ảnh mờ và mấy dòng chữ. */
+export const missingPoster = (title: string): THREE.CanvasTexture | null =>
+  canvasTexture(192, 256, (g, w, h, rnd) => {
+    g.fillStyle = '#cfc6b0'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#8a1a14'; g.font = '700 30px "Segoe UI", Arial, sans-serif'; g.textAlign = 'center'; g.fillText(title, w / 2, 38);
+    g.fillStyle = '#7d8790'; g.fillRect(46, 54, 100, 112);
+    g.fillStyle = '#c9ab92'; g.beginPath(); g.ellipse(96, 104, 25, 31, 0, 0, 7); g.fill();
+    g.fillStyle = '#17120f'; g.beginPath(); g.ellipse(96, 84, 28, 17, 0, Math.PI, 0); g.fill();
+    g.fillStyle = '#31506e'; g.fillRect(62, 138, 68, 28);
+    g.fillStyle = '#17120f'; for (const s of [-1, 1]) { g.beginPath(); g.arc(96 + s * 9, 104, 2.6, 0, 7); g.fill(); }
+    for (let i = 0; i < 5; i++) { g.fillStyle = 'rgba(30,26,22,.65)'; g.fillRect(24, 182 + i * 13, 90 + rnd() * 54, 5); }
+    speckle(g, w, h, rnd, 700, 0.2);
+  }, false);

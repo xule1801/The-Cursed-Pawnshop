@@ -16,7 +16,8 @@ export interface Actor {
 export type Outfit = 'luc-phi' | 'ta-dao' | 'ho-tu' | 'dan-lang' | 'lao-trieu'
   | 'luu-phu-quy' | 'to-lap-quoc' | 'lao-truong' | 'duong-dai-su'
   | 'to-minh-hien' | 'lo-lo' | 'ong-ao-den'
-  | 'ba-chu-dao' | 'lao-nong' | 'van-xuan-huy' | 'bao-ve' | 'linh-linh';
+  | 'ba-chu-dao' | 'lao-nong' | 'van-xuan-huy' | 'bao-ve' | 'linh-linh'
+  | 'tran-kim-phat' | 'a-long' | 'cuong-tu' | 'vu-tran-sinh' | 'hoa-tong' | 'hong-ty';
 
 function put(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
   const mesh = new THREE.Mesh(g, m);
@@ -52,11 +53,13 @@ const COATS = {
   'lao-truong': [0x3c4038, 0x15171a, 0x1b1c1e], 'duong-dai-su': [0xb3913f, 0x4a2c12, 0x5a4520],
   'to-minh-hien': [0x8d9aa8, 0x5d6a7a, 0x7c8896], 'ong-ao-den': [0x14131a, 0x2a1014, 0x0e0d11],
   'lao-nong': [0x4a4a3c, 0x23211a, 0x2c2a22], 'van-xuan-huy': [0x4a4038, 0x8a6a3a, 0x201d1c], 'bao-ve': [0x26354a, 0x10161f, 0x161b26],
+  'tran-kim-phat': [0x1e3a34, 0xb08a3e, 0x17161a], 'a-long': [0x15171b, 0x08090b, 0x121316], 'cuong-tu': [0x5a5240, 0x2c2620, 0x2b2f38],
+  'vu-tran-sinh': [0x56606a, 0x2a3038, 0x24262c], 'hoa-tong': [0x5a2440, 0x2a1018, 0x1c181c],
 } as const;
 
 function dressCoat(who: keyof typeof COATS, body: THREE.Object3D, torso: THREE.Object3D, skin: THREE.Material) {
   const [a, b, c] = COATS[who];
-  const cut: readonly (readonly number[])[] = who === 'luu-phu-quy' ? FAT : JACKET;
+  const cut: readonly (readonly number[])[] = who === 'luu-phu-quy' || who === 'tran-kim-phat' || who === 'hoa-tong' ? FAT : JACKET;
   const coat = fabric(a);
   const trim = fabric(b);
   const trousers = fabric(c);
@@ -122,6 +125,11 @@ const GUESTS: Partial<Record<Outfit, { body: [number, number, number]; head: [nu
   'lao-nong': { body: [0.9, 0.95, 0.9], head: [0.91, 1.02, 0.94], tint: [0.74, 0.64, 0.55], grey: 0.42 },
   'van-xuan-huy': { body: [1.0, 1.02, 1.0], head: [0.94, 1.0, 0.95], tint: [1.02, 0.94, 0.88], grey: 0.12 },
   'bao-ve': { body: [1.05, 1.0, 1.05], head: [0.95, 0.98, 0.96], tint: [0.82, 0.86, 0.84], grey: 0 },
+  'tran-kim-phat': { body: [1.3, 0.93, 1.34], head: [0.92, 0.94, 0.9], tint: [1.04, 0.88, 0.78], grey: 0 },
+  'a-long': { body: [1.12, 1.07, 1.1], head: [0.95, 0.97, 0.95], tint: [0.76, 0.68, 0.60], grey: 0 },
+  'cuong-tu': { body: [0.86, 0.95, 0.86], head: [0.87, 1.02, 0.97], tint: [0.88, 0.78, 0.66], grey: 0 },
+  'vu-tran-sinh': { body: [0.96, 0.99, 0.95], head: [0.93, 1.0, 0.95], tint: [0.96, 0.92, 0.90], grey: 0.3 },
+  'hoa-tong': { body: [1.18, 0.96, 1.2], head: [0.95, 0.96, 0.94], tint: [1.08, 0.93, 0.84], grey: 0 },
   'to-minh-hien': { body: [0.94, 1.0, 0.92], head: [0.93, 1.0, 0.95], tint: [1.12, 1.12, 1.14], grey: 0 },
 };
 
@@ -130,6 +138,7 @@ const GIRLS: Partial<Record<Outfit, { cloth: readonly [number, number, number]; 
   'ta-dao': { cloth: [0x6d7f86, 0xc9bda9, 0x5a2a2a], covered: false },
   'lo-lo': { cloth: [0x4a3f4c, 0x2f2b33, 0x40363f], covered: true },
   'ba-chu-dao': { cloth: [0x5e6e62, 0x2c332e, 0x3a2a20], covered: true },
+  'hong-ty': { cloth: [0x7a1420, 0x2a1216, 0xc09a48], covered: true },
   'linh-linh': { cloth: [0x9a1a18, 0x7a1212, 0xc09a48], covered: true },
 };
 
@@ -192,6 +201,27 @@ function darkRobe(torso: THREE.Object3D, head: THREE.Object3D) {
   crow.object.rotation.y = 0.35;
   torso.add(crow.object);
   return crow;
+}
+
+/** Dây chuyền vàng to và chuỗi hạt của người mới phất; Hồng tỷ thì đeo cả tủ nữ trang. */
+function jewels(torso: THREE.Object3D, head: THREE.Object3D, lady: boolean): void {
+  const gold = new THREE.MeshStandardMaterial({ color: 0xc8982e, metalness: 0.75, roughness: 0.28 });
+  const loop = (r: number, drop: number, z: number, thick: number, y = 0.47) => {
+    const pts = Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * Math.PI * 2; const f = (1 + Math.cos(a)) / 2; return new THREE.Vector3(Math.sin(a) * r, y - f ** 2 * drop, -0.012 + Math.cos(a) * r * 0.8 + f ** 2 * z); });
+    put(torso, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 90, thick, 8, true), gold);
+  };
+  if (lady) {
+    loop(0.074, 0.07, 0.035, 0.0035);
+    loop(0.082, 0.13, 0.062, 0.003);
+    const jade = new THREE.MeshStandardMaterial({ color: 0x2f7a58, roughness: 0.2 });
+    put(torso, new THREE.SphereGeometry(0.014, 16, 12), jade, 0, 0.33, 0.118);
+    for (const s of [-1, 1]) put(head, new THREE.SphereGeometry(0.008, 12, 10), gold, s * 0.079, 0.052, 0.004);
+    for (let i = 0; i < 3; i++) put(head, new THREE.SphereGeometry(0.010, 12, 10), i % 2 ? jade : gold, 0.03 + i * 0.02, 0.215 - i * 0.016, 0.07 - i * 0.02);
+  } else {
+    loop(0.092, 0.15, 0.115, 0.0068, 0.49);
+    const bead = new THREE.MeshStandardMaterial({ color: 0x5a2410, roughness: 0.3 });
+    for (let i = 0; i < 22; i++) { const a = ((i / 21) - 0.5) * 4.4; const f = (1 + Math.cos(a)) / 2; put(torso, new THREE.SphereGeometry(0.0105, 10, 8), bead, Math.sin(a) * 0.115, 0.485 - f ** 2 * 0.25, -0.012 + Math.cos(a) * 0.092 + f ** 2 * 0.10); }
+  }
 }
 
 /** Hàng ria hai bên mép. */
@@ -269,6 +299,14 @@ export function createHuman(who: Outfit): Actor {
   if (who === 'duong-dai-su') taoist(torso, head);
   if (who === 'lao-truong') moustache(face.group, 0x6d6a64, 1.35);
   if (who === 'luu-phu-quy') moustache(face.group, 0x14100d, 0.9);
+  if (who === 'tran-kim-phat') { jewels(torso, face.group, false); moustache(face.group, 0x14100d, 0.7); }
+  if (who === 'hong-ty') jewels(torso, face.group, true);
+  if (who === 'hoa-tong') {
+    // Đỉnh đầu bóng lưỡng, chỉ còn vành tóc ngang tai
+    face.hair.visible = false;
+    const g = loft([[0.118, 0.101, 0.122, -0.016], [0.165, 0.103, 0.125, -0.016], [0.205, 0.1, 0.121, -0.018], [0.240, 0.086, 0.103, -0.021], [0.264, 0.058, 0.069, -0.024], [0.278, 0.024, 0.028, -0.026], [0.281, 0.001, 0.001, -0.026]], { rows: 40, seg: 48 });
+    put(head, g, new THREE.MeshStandardMaterial({ color: skin.color, roughness: 0.32 })).rotation.x = -0.2;
+  }
   if (who === 'ba-chu-dao') { headless(torso); head.visible = false; }
   if (who === 'to-lap-quoc' || who === 'van-xuan-huy') glasses(face.group, face.eyes);
   if (who === 'ong-ao-den') greyHair(face.materials[1]!, 0.55);

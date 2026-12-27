@@ -197,6 +197,50 @@ export const INTRO_TIEU_MY = [
   { who: 'Lục Phi', say: 'Tối nay chú cứ về như thường, rủ bọn tôi tới ăn cơm. Bỏ lá bùa này vào túi áo khoác, đừng để cô ấy thấy.' },
 ];
 
+export const INTRO_TRAN_PHAT = [
+  { who: 'Trần Kim Phát', say: 'Lục đại sư! Tôi họ Trần, làm bất động sản. Mới mua miếng đất vàng giữa phố, mà cọc đóng xuống tối nào thì sáng ra trồi lên hết.' },
+  { who: 'Lục Phi', say: 'Trước lúc cọc trồi, thợ có đào trúng thứ gì không?' },
+  { who: 'Trần Kim Phát', say: 'Có cái hộp đỏ dài chừng này, y như quan tài con nít. Bên trong là con búp bê đất. A Long xui quá nên đập nát rồi.' },
+  { who: 'A Long', say: 'Từ hôm đó đêm nào cũng có đứa đẩy lưng tôi. Quay lại thì không có ai.' },
+  { who: 'Lục Phi', say: 'Người ta chôn nó để đỡ cả tòa nhà, anh lại đập nó. Loại này sợ gỗ sét đánh. Hổ Tử, tối nay ra chợ quỷ một chuyến.' },
+  { who: 'Hổ Tử', say: 'Đổi được cành táo sét đánh đây! Bà lão bán hàng chỉ lấy một lọn tóc của tôi. Cậu nói xem, có sao không?' },
+];
+
+export const INTRO_HO_MAU = [
+  { who: 'Trần Kim Phát', say: 'Đại sư, lại là tôi. Đêm qua cậu có mơ thấy mình chìm dưới nước không?' },
+  { who: 'Lục Phi', say: 'Có. Hổ Tử cũng mơ. Nước lạnh, và có người giữ chân tôi lại.' },
+  { who: 'Trần Kim Phát', say: 'Sáng nay cái hố ngập rồi, nước đỏ lòm. A Long thả con ngỗng xuống, còn đúng mấy cọng lông. Tôi có làm gì nên tội đâu!' },
+  { who: 'Lục Phi', say: 'Cặp búp bê không chỉ giữ móng nhà. Chúng còn đè một thứ khác nằm sâu hơn.' },
+  { who: 'Lục Phi', say: 'Khu đất ấy trước có ai không chịu dời đi? Ông nhờ thám tử hỏi hàng xóm cũ, đồ đạc họ giữ giúp thì xin lại hết.' },
+  { who: 'Hổ Tử', say: 'Tôi chẻ thêm mấy thanh gỗ táo cho cậu đây. Thứ dưới nước sợ sét lắm.' },
+];
+
+export const INTRO_LUON = [
+  { who: 'Vu Trấn Sinh', say: 'Anh có thấy đứa bé này không? Con trai tôi, sáu tuổi, tên Đông Đông. Tôi dán giấy hết cả thành phố rồi.' },
+  { who: 'Lục Phi', say: 'Áo sơ mi, huy hiệu trường mầm non... Hổ Tử, hôm ăn lươn ở Vọng Nguyệt Sơn Trang, chú Lưu nhặt được cái gì trong rừng?' },
+  { who: 'Hổ Tử', say: 'Một cái huy hiệu y như vậy! Chú còn nói thấy con cừu có mặt trẻ con, tụi mình cười chú say.' },
+  { who: 'Vu Trấn Sinh', say: 'Xin các cậu. Vợ tôi ba tuần nay chỉ ngồi ôm đôi giày của thằng bé.' },
+  { who: 'Lục Phi', say: 'Nhà đó thắp hương mê, nên khách không nghe thấy gì. Tối nay chúng tôi quay lại. Anh gọi cảnh sát đợi sẵn dưới chân núi.' },
+  { who: 'Hổ Tử', say: 'Còn ba thanh gỗ táo cuối cùng, cậu cầm hết đi. Tôi thấy trong bể nhà đó có con to hơn bắp đùi tôi.' },
+];
+
+export const INTRO_TRA_LAU = [
+  { who: 'Hồng tỷ', say: 'Lục trưởng quầy, trà lâu của tôi bán ba vị: trà ngon, tin tốt và tin xấu. Cậu trả tôi hai mươi vạn để hỏi về một người.' },
+  { who: 'Lục Phi', say: 'Giả bán tiên. Người cuối cùng gặp ông nội tôi.' },
+  { who: 'Hồng tỷ', say: 'Tin tốt là ông ta còn sống. Tin xấu là ông ta trốn, vì đang có kẻ đi thu lại những món mà ông nội cậu từng nhận cầm.' },
+  { who: 'Lục Phi', say: 'Hai vợ chồng nuôi lươn cắn thuốc độc trước khi kịp khai. Cùng một đám người?' },
+  { who: 'Hồng tỷ', say: 'Câu đó giá khác. Cậu uống hết chén trà đi đã. Món kế tiếp chúng tìm, có khi đang nằm trên kệ nhà cậu.' },
+];
+
+/** Cường Tử kể chuyện khu nhà cũ. */
+export const CUONG_TU = [
+  { who: 'Cường Tử', say: 'Tôi chỉ là dân gác cổng thôi. Chuyện khu nhà cũ... ông chủ trước dặn đừng nhắc.' },
+  { who: 'Lục Phi', say: 'Đêm nay thứ dưới hố lên tới đây thì nó không hỏi anh là ai đâu.' },
+  { who: 'Cường Tử', say: 'Có bà lão họ Lưu ở căn cuối. Trả bao nhiêu tiền bà cũng không đi. Bà nói đi rồi thì con bà về biết tìm ai.' },
+  { who: 'Lục Phi', say: 'Rồi sao nữa?' },
+  { who: 'Cường Tử', say: 'Một tối có người bên giải tỏa vào nhà bà. Sáng hôm sau cửa mở toang, nồi cháo còn trên bếp. Mấy hôm sau thì họ đổ móng, đổ gấp lắm.' },
+];
+
 /** Hỏi lão nông mới ra lai lịch thanh đao. */
 export const LAO_NONG = [
   { who: 'Lão nông', say: 'Tôi đã dặn rồi mà... Dặn ông chủ Lương mua về thì cất trong nhà, đừng đem ra ngoài. Ông ấy tham, đem ra khoe.' },
@@ -292,6 +336,45 @@ Object.assign(TO_GIA, {
     { who: 'Hổ Tử', say: 'Cô ta vào phòng tắm nửa tiếng rồi. Người gì gội đầu mà nghe tiếng nước vọng từ dưới thấp lên?' },
     { who: 'Lục Phi', say: 'Bùa dán lên người cô ta sẽ trượt xuống. Chỗ yếu là cái cổ. Anh ôm được cô ta thì khăn sẽ tuột.' },
     { who: 'Hổ Tử', say: 'Biết rồi. Mà cậu ơi, lúc nãy cô ta rót nước cho tôi, tay lạnh như cá đông.' },
+  ],
+});
+
+Object.assign(TO_GIA, {
+  'phat-ca': [
+    { who: 'Trần Kim Phát', say: 'Đất này tôi mua rẻ nên mừng quá. Giờ mới hiểu sao nó rẻ. Mấy tòa kia cứ như lưỡi dao chĩa vào mặt mình.' },
+    { who: 'Lục Phi', say: 'Chủ trước cũng biết, nên mới thuê người đóng hai cây cọc này. Ông còn giữ tên công ty xây cũ không?' },
+    { who: 'Trần Kim Phát', say: 'Tập đoàn nhà họ Đường. Họ bán xong là đi luôn, gọi không ai nghe máy.' },
+  ],
+  'a-long': [
+    { who: 'A Long', say: 'Tôi đánh nhau mười năm chưa biết sợ. Vậy mà bữa trước có bàn tay nhỏ xíu đẩy vào lưng, tôi suýt rơi xuống hố.' },
+    { who: 'Lục Phi', say: 'Nó thù anh nhất vì anh đập anh em nó. Đừng rời ngọn đèn. Có tiếng chân trẻ con thì dựa lưng vào vách.' },
+  ],
+  'ho-tu-ho-mong': [
+    { who: 'Hổ Tử', say: 'Tôi rắc tro nhang quanh hố rồi. Sáng ra tro vẫn còn nguyên, mà trong vòng thì đầy dấu chân.' },
+    { who: 'Lục Phi', say: 'Vì nó đi trong tường. Nó chỉ quay về một chỗ thôi: cây cọc còn lại. Dán bùa lên đó thì nó phải ra.' },
+    { who: 'Hổ Tử', say: 'Nước bùa ở trong ba lô, trên bàn nhà tạm. Lúc nào cần giữ chân nó thì cứ gọi tôi.' },
+  ],
+  'phat-ca-2': [
+    { who: 'Trần Kim Phát', say: 'Hai mươi năm chờ một đứa con... Tôi cũng có mẹ già ở quê. Đại sư, xong việc này tiền mộ cứ để tôi lo.' },
+    { who: 'Lục Phi', say: 'Nhớ lời ông vừa nói. Bà ấy nghe thấy đấy.' },
+  ],
+  'a-long-2': [
+    { who: 'A Long', say: 'Bốn khối đá trấn tôi khiêng xuống bốn góc rồi. Nặng muốn gãy lưng. Mà nước dâng là nó đổ.' },
+    { who: 'Lục Phi', say: 'Đổ thì tôi dựng lại. Bốn khối cùng đứng thì nước phải rút, lúc đó bà ấy mới ngoi lên.' },
+  ],
+  'ho-tu-ho': [
+    { who: 'Hổ Tử', say: 'Nước này không ăn gỗ, tôi thử rồi. Cứ đi trên ván thì không sao. Vàng mã với chậu than tôi để giữa hố.' },
+    { who: 'Lục Phi', say: 'Đốt xong anh lên ngay. Tôi cầm album, bà ấy sẽ lao vào tôi chứ không vào anh.' },
+    { who: 'Hổ Tử', say: 'Bà cụ chỉ muốn xem ảnh con thôi mà. Cậu... đánh nhẹ tay nhé.' },
+  ],
+  'hoa-tong': [
+    { who: 'Hoa tổng', say: 'Khò... thêm một bể nữa... trăng tròn thì ngon... khò...' },
+    { who: 'Lục Phi', say: 'Bùa ngủ còn hiệu lực chừng một canh giờ. Ngủ mà vẫn cười. Ông mơ thấy tiền à?' },
+  ],
+  'ho-tu-trang': [
+    { who: 'Hổ Tử', say: 'Bà vợ mặt bớt đen kia tôi đánh ngất, trói ngoài gốc cây rồi. Bà ta gọi con lươn mẹ là "Hắc Nương", nghe như gọi người nhà.' },
+    { who: 'Lục Phi', say: 'Lươn sợ muối. Lấy ba gói trong bếp là đủ. Nó đói thì sẽ mò tới mấy cái lồng, tôi phải đứng đó trước nó.' },
+    { who: 'Hổ Tử', say: 'Mấy con cừu cứ cọ đầu vào tay tôi. Cậu ơi, đừng để nó húc trúng lồng nào nhé.' },
   ],
 });
 

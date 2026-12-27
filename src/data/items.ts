@@ -58,4 +58,20 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'bua-khac-quy', name: 'Bùa khắc quỷ', price: 450, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Chu sa hòa máu mào gà trống sáu năm. Dán lên thứ đã hết khói thì nó không dậy nữa.',
   },
+  'go-tao': {
+    id: 'go-tao', name: 'Gỗ táo sét đánh', price: 90, dong: 'loi', damage: 62, castTime: 0.7, mana: 0, usable: true, from: 10,
+    desc: 'Dăm gỗ của cây táo bị sét đánh, đổi được ở chợ quỷ. Vung lên có tiếng nổ lách tách. Khắc thủy túy, yêu quái, sát khí.',
+  },
+  'nuoc-bua': {
+    id: 'nuoc-bua', name: 'Bình nước bùa', price: 500, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Nước giếng hòa tro bùa. Rót vào lỗ khóa hồn đinh thì đinh không tụt lại được.',
+  },
+  'album-anh': {
+    id: 'album-anh', name: 'Album ảnh nhà họ Lưu', price: 400, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Ảnh ba người chụp trước cổng khu nhà cũ. Hàng xóm cất giúp hai mươi năm nay.',
+  },
+  muoi: {
+    id: 'muoi', name: 'Gói muối hột', price: 120, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Muối bếp thôi, nhưng da lươn gặp muối thì chất nhờn đông lại rồi bong ra.',
+  },
 };

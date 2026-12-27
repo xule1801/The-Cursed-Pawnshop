@@ -58,4 +58,22 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Hất dầu: địch ngẩn ra, hở sườn 5 giây.',
     price: 15000, refine: 70, mana: 30, root: 0, cooldown: 20, backlash: 35, bite: 0, heal: 0, expose: 5,
   },
+  'tieu-quan-tai': {
+    id: 'tieu-quan-tai', name: 'Tiểu quan tài',
+    desc: 'Dài một gang rưỡi, lớp sơn đỏ đã phai. Ai cầm thì lên chức phát tài, miễn đừng ăn bẩn.',
+    skill: 'Nắp quan tài sập xuống: nhốt địch 4,5 giây, rút 60 sát khí.',
+    price: 24000, refine: 80, mana: 35, root: 4.5, cooldown: 21, backlash: 35, bite: 60, heal: 0,
+  },
+  'thach-cam-duong': {
+    id: 'thach-cam-duong', name: 'Thạch cảm đương',
+    desc: 'Khối đá trấn tạc hình thú, mẻ một góc vì ngâm nước máu. Đặt đâu thì nền chỗ đó vững.',
+    skill: 'Dựng đá chắn: đỡ một đòn trong 8 giây, hồi 20 tâm trí.',
+    price: 20000, refine: 75, mana: 30, root: 0, cooldown: 18, backlash: 25, bite: 0, heal: 0, shield: 8, mind: 20,
+  },
+  'yeu-dan': {
+    id: 'yeu-dan', name: 'Yêu đan lươn',
+    desc: 'Viên đen cỡ hạt đậu nành, rạch từ bụng lươn mặt người. Để trong nước thì nước tự xoáy.',
+    skill: 'Ngậm viên đan: hồi 40 dương khí, chất nhờn bắn ra làm địch hở sườn 3 giây.',
+    price: 28000, refine: 90, mana: 40, root: 0, cooldown: 22, backlash: 45, bite: 0, heal: 40, expose: 3,
+  },
 };

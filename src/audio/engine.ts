@@ -159,6 +159,13 @@ export class AudioEngine {
       case 'ken-cuoi': [494, 587, 659, 587, 494].forEach((f, i) => t(f, f * 1.03, 0.26, 0.11, 'sawtooth', i * 0.2, 7)); break;
       case 'giay': for (let i = 0; i < 4; i++) n(0.09, 3800 - i * 500, 2200, 1.5, 0.35, 'bandpass', i * 0.06); break;
       case 'dau-lan': for (let i = 0; i < 4; i++) t(170 - i * 18, 70, 0.12, 0.35 - i * 0.07, 'sine', i * 0.16); n(0.15, 900, 200, 1, 0.3, 'lowpass'); break;
+      case 'gach-roi': for (let i = 0; i < 5; i++) n(0.1, 1900 - i * 220, 500, 1.6, 0.42 - i * 0.05, 'bandpass', i * 0.05); t(110, 44, 0.3, 0.5, 'sine'); break;
+      case 'nho-dinh': t(210, 660, 0.45, 0.15, 'sawtooth', 0, 24); n(0.4, 2600, 5200, 6, 0.3); t(1400, 1380, 0.6, 0.08, 'sine', 0.4); break;
+      case 'rot-nuoc': for (let i = 0; i < 6; i++) t(420 + (i * 137) % 260, 900 + (i * 91) % 300, 0.09, 0.1, 'sine', i * 0.075); n(0.6, 1500, 700, 0.9, 0.22); break;
+      case 'song-nuoc': n(0.9, 300, 1300, 0.7, 0.6, 'lowpass'); n(0.7, 2200, 700, 0.8, 0.3, 'bandpass', 0.15); t(70, 42, 0.6, 0.3, 'sine'); break;
+      case 'da-tran': t(88, 40, 0.5, 0.6, 'sine'); n(0.35, 420, 130, 1, 0.5, 'lowpass'); t(262, 260, 1.5, 0.12, 'triangle', 0.1); break;
+      case 'muoi': for (let i = 0; i < 9; i++) n(0.04, 5200 - i * 180, 4200, 3, 0.18, 'bandpass', i * 0.018); n(0.9, 6800, 3800, 1.4, 0.24, 'bandpass', 0.12); break;
+      case 'cuu-keu': t(520, 470, 0.55, 0.16, 'sawtooth', 0, 13); break;
       case 'menu': t(520, 500, 0.05, 0.07, 'triangle'); break;
       case 'tu-choi': t(150, 118, 0.16, 0.18, 'square'); break;
     }
@@ -197,6 +204,9 @@ export class AudioEngine {
       case 'cuoi-khe': for (let i = 0; i < 5; i++) this.tone(720 - i * 30, 610 - i * 30, 0.11, 0.022 + this.tension * 0.02, pan, 'triangle', i * 0.17, 6); break;
       case 'trong-xa': for (let i = 0; i < 3; i++) this.tone(92, 50, 0.5, 0.06, pan, 'sine', i * 0.55); break;
       case 'tieng-nuoc': this.noise(2.6, 1900, 1500, 0.8, 0.05 + this.tension * 0.04, 0.5); break;
+      case 'coc-go': for (let i = 0; i < 2; i++) { this.tone(120, 62, 0.22, 0.09, pan, 'sine', i * 0.34); this.noise(0.05, 900, 400, 2, 0.05, pan, 'bandpass', i * 0.34); } break;
+      case 'ung-uc': for (let i = 0; i < 3; i++) this.tone(150 + Math.random() * 60, 290 + Math.random() * 90, 0.12, 0.05, pan, 'sine', i * 0.13); break;
+      case 'cuu-xa': this.tone(500, 455, 0.5, 0.022, pan, 'sawtooth', 0, 12); break;
       case 'trong': this.tone(74, 38, 0.32, 0.2 + this.tension * 0.2, 0, 'sine'); break;
     }
   }

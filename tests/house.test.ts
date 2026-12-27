@@ -12,6 +12,8 @@ import { createToGiaLau } from '../src/world/toGiaLau';
 import { createDaBaoHien } from '../src/world/daBaoHien';
 import { createThienLong } from '../src/world/thienLong';
 import { createCanSoBon } from '../src/world/canSoBon';
+import { createCongTruong } from '../src/world/congTruong';
+import { createSonTrang } from '../src/world/sonTrang';
 import { createShop } from '../src/world/shop';
 import { createTaDaoHouse } from '../src/world/taDaoHouse';
 
@@ -45,7 +47,7 @@ function reachable(w: World): Vec2[] {
   return out;
 }
 
-for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21], ['biệt thự họ Tô', createToGia, 10], ['lầu trên nhà họ Tô', createToGiaLau, 10], ['chung cư', createChungCu, 10], ['tiệm nửa đêm', createTiemDem, 12.5], ['Đa Bảo Hiên', createDaBaoHien, 12.5], ['nhà đấu giá', createThienLong, 10], ['căn số bốn', createCanSoBon, 10]] as const) {
+for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21], ['biệt thự họ Tô', createToGia, 10], ['lầu trên nhà họ Tô', createToGiaLau, 10], ['chung cư', createChungCu, 10], ['tiệm nửa đêm', createTiemDem, 12.5], ['Đa Bảo Hiên', createDaBaoHien, 12.5], ['nhà đấu giá', createThienLong, 10], ['căn số bốn', createCanSoBon, 10], ['hố móng', () => createCongTruong(false), 12.5], ['hố ngập máu', () => createCongTruong(true), 12.5], ['Vọng Nguyệt Sơn Trang', createSonTrang, 12.5]] as const) {
   test(`${name}: đi được từ cửa tới mọi điểm tương tác, không lọt ra ngoài`, () => {
     const w = make();
     expect(blocked(w.spawn, w.walls)).toBe(false);
@@ -131,7 +133,7 @@ describe('biệt thự họ Tô', () => {
   });
 });
 
-for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTiemDem], [7, createDaBaoHien], [8, createThienLong], [9, createCanSoBon]] as const) describe(`cảnh vụ ${id}`, () => {
+for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTiemDem], [7, createDaBaoHien], [8, createThienLong], [9, createCanSoBon], [10, () => createCongTruong(false)], [11, () => createCongTruong(true)], [12, createSonTrang]] as const) describe(`cảnh vụ ${id}`, () => {
   const w = make();
   const inside = reachable({ ...w, spawn: w.fightStart, walls: [...w.walls, w.door] });
   const near = (p: Vec2, r: number) => inside.some((c) => dist(c, p) <= r);
@@ -167,12 +169,37 @@ for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTie
       const { box } = w.head;
       for (const x of [box.minX, box.maxX]) for (const z of [box.minZ, box.maxZ]) expect(near({ x, z }, 1.4), `${x},${z}`).toBe(true);
     }
+    if (w.nails) {
+      const { coffin, posts } = w.nails;
+      for (let a = 0; a < 6.28; a += 0.5) expect(near({ x: coffin.x + Math.sin(a) * 1.5, z: coffin.z + Math.cos(a) * 1.5 }, 0.3), `vòng quanh quan tài ${a}`).toBe(true);
+      for (const p of posts) { expect(near(p, 1.3), JSON.stringify(p)).toBe(true); expect(dist(p, coffin)).toBeGreaterThan(3.5); }
+    }
+    if (w.tide) {
+      expect(w.tide.stones).toHaveLength(4);
+      for (const p of w.tide.stones) expect(near(p, 1), JSON.stringify(p)).toBe(true);
+      const { box } = w.tide;
+      for (let x = box.minX; x <= box.maxX; x += 0.8) for (let z = box.minZ; z <= box.maxZ; z += 0.8) expect(near({ x, z }, 1), `${x},${z}`).toBe(true);
+    }
+    if (w.salt) {
+      expect(w.salt.spots).toHaveLength(6);
+      for (const p of w.salt.spots) expect(near(p, 0.8), JSON.stringify(p)).toBe(true);
+    }
     const m = w.mirror?.box;
     if (m) for (const x of [m.minX, 0, m.maxX]) for (const z of [m.minZ, m.maxZ]) expect(near({ x, z }, 1.7), `${x},${z}`).toBe(true);
     for (const p of w.people) if (p.thrall) expect(blocked(p.thrall, w.walls)).toBe(false);
   });
-  test('vụ 7–9 có đúng chỗ làm nghi thức của mình', () => {
-    expect([!!w.blade, !!w.souls && !!w.papers, !!w.head]).toEqual([id as number === 7, id as number === 8, id as number === 9]);
+  test('lùi vào góc nào của sân đấu cũng còn đường ra', () => {
+    if (id < 10) return;
+    const a = w.arena;
+    const walls = [...w.walls, w.door];
+    const stuck: string[] = [];
+    for (let x = a.minX + 0.3; x <= a.maxX - 0.3; x += 0.05) for (let z = a.minZ + 0.3; z <= a.maxZ - 0.3; z += 0.05) {
+      if (!blocked({ x, z }, walls) && !near({ x, z }, 0.36)) stuck.push(`${x.toFixed(2)},${z.toFixed(2)}`);
+    }
+    expect(stuck).toEqual([]);
+  });
+  test('vụ 7–12 có đúng chỗ làm nghi thức của mình', () => {
+    expect([!!w.blade, !!w.souls && !!w.papers, !!w.head, !!w.nails, !!w.tide, !!w.salt]).toEqual([7, 8, 9, 10, 11, 12].map((n) => n === (id as number)));
   });
   test('không quá năm đèn điểm', () => {
     let n = 0;
