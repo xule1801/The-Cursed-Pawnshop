@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 const KEY = 'tcd.settings.v1';
 const RESERVED = new Set(['', 'Escape', 'Enter', 'ArrowUp', 'ArrowDown']);
+const BAG_KEYS = ['KeyG', 'KeyT', 'KeyV', 'KeyH', 'KeyN', 'KeyY', 'KeyU', 'KeyO', 'KeyP', 'KeyL'];
 export const FIXED_ACTIONS: Action[] = ['pause', 'confirm'];
 
 export function loadSettings(store: KeyValueStore): Settings {
@@ -34,6 +35,12 @@ export function loadSettings(store: KeyValueStore): Settings {
     // Kiểm cả bộ một lượt: từng phím hợp lệ và không có hai việc chung một phím.
     const list = Object.entries(v.bindings).filter(([a, c]) =>
       a in DEFAULT_BINDINGS && !FIXED_ACTIONS.includes(a as Action) && typeof c === 'string' && !RESERVED.has(c));
+    // Phím mở túi có sau này: ai đã giao B cho việc khác thì túi lấy phím còn trống, không xóa bộ phím của họ.
+    const used = new Set(Object.values({ ...DEFAULT_BINDINGS, relicBag: '', ...Object.fromEntries(list) }));
+    if (!list.some(([a]) => a === 'relicBag') && used.has(DEFAULT_BINDINGS.relicBag)) {
+      const free = BAG_KEYS.find((c) => !used.has(c));
+      if (free) list.push(['relicBag', free]);
+    }
     const all = Object.values({ ...DEFAULT_BINDINGS, ...Object.fromEntries(list) });
     if (new Set(all).size === all.length) s.bindings = Object.fromEntries(list);
   }

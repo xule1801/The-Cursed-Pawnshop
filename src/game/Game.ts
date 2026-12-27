@@ -20,7 +20,7 @@ import { HALF_ANGLE, SIGHT, Watch } from '../core/stealth';
 import { HAND_RADIUS, HAND_WARN, SUN_NEED } from '../core/sunRitual';
 import { consume, newGame, progressOf, type GameState } from '../core/state';
 import { levelOf, payMana, statsAt } from '../core/stats';
-import { dist, type EnemyId, type ItemId, type StaffId, type Stats, type TalismanId, type Vec2 } from '../core/types';
+import { dist, type EnemyId, type ItemId, RelicId, type StaffId, type Stats, type TalismanId, type Vec2 } from '../core/types';
 import { HE_LIST } from '../core/affinity';
 import { caseById } from '../data/cases';
 import { ENEMIES } from '../data/enemies';
@@ -36,6 +36,7 @@ import { Input, keyName } from '../engine/input';
 import { FixedLoop } from '../engine/loop';
 import { View } from '../engine/view';
 import { Hud, type HudView, type Slot } from '../ui/hud';
+import { bag } from '../ui/bagScreen';
 import * as screens from '../ui/screens';
 import type { Screen } from '../ui/screens';
 import { createGhost, createHuman, createHungryGhost, type Actor, type ActorState, type Ghost, type Outfit } from '../world/actors';
@@ -215,6 +216,14 @@ export class Game {
     if (loaded.status === 'corrupt') this.open(screens.message(this, 'Bản lưu bị hỏng', 'Đã cất bản cũ và bắt đầu lại.'));
     if (loaded.status === 'unavailable') { this.saveWarned = true; this.open(screens.message(this, 'Không lưu được', 'Trình duyệt không cho lưu. Tiến trình sẽ mất khi đóng trang.')); }
   }
+
+  /** Tà vật vừa chọn trong túi, dùng ở bước mô phỏng kế tiếp. */
+  private queued: RelicId | null = null;
+  useRelic(id: RelicId): void { this.queued = id; }
+  get canUseRelic(): boolean { return this.mode === 'case' && this.fight?.phase === 'combat' && this.outro < 0; }
+  get inShop(): boolean { return this.mode === 'shop'; }
+  /** 0 là dùng được, 1 là vừa dùng xong. */
+  relicCooling(id: RelicId): number { return (this.fight?.combat.relicCooldown(id) ?? 0) / RELICS[id].cooldown; }
 
   get paused(): boolean { return this.stack.some((s) => s.pauses !== false); }
 
@@ -501,7 +510,7 @@ export class Game {
     if (top) top.handle(this.input, dt);
     if (!wasPaused && !this.paused) {
       if (this.mode === 'shop') this.stepShop(dt, !top);
-      else if (this.mode === 'case') this.stepCase(dt, !top);
+      else if (this.mode === 'case') this.stepCase(dt * (top?.slow ?? 1), !top);
     } else if (this.mode === 'title') this.stepTitle(dt);
     this.audio.setPaused(this.paused && this.mode !== 'title');
     this.view.update(dt);
@@ -528,6 +537,7 @@ export class Game {
     const near = this.nearest();
     if (active) {
       if (this.input.pressed('pause')) this.open(screens.pauseMenu(this));
+      else if (this.input.pressed('relicBag')) this.open(bag(this));
       else if (this.input.pressed('map')) this.open(screens.worldMap(this));
       else if (this.input.pressed('interact') && near) {
         this.audio.sfx('menu');
@@ -593,6 +603,10 @@ export class Game {
     const i = this.input;
     if (active && i.pressed('pause')) { this.open(screens.pauseMenu(this)); return; }
     if (active && i.pressed('bag')) { this.open(screens.notebook(this, this.caseId, !!this.fight)); return; }
+    if (active && i.pressed('relicBag')) {
+      if (this.fight && !this.canUseRelic) this.refuse('Đang làm nghi thức, không mở túi được.');
+      else { this.open(bag(this)); return; }
+    }
     if (active && i.pressed('nextTalisman')) this.cycleTalisman();
     if (active && i.pressed('amNhan')) this.toggleEye();
     if (active) ([0, 1, 2] as const).forEach((k) => { if (i.pressed(`staff${k + 1}` as 'staff1')) this.callStaff(k); });
@@ -861,7 +875,8 @@ export class Game {
     }
     const k = active ? ([0, 1, 2] as const) : [];
     const item = k.map((n) => (i.pressed(`item${n + 1}` as 'item1') ? this.state.loadout.items[n] : null)).find(Boolean) ?? undefined;
-    const relic = k.map((n) => (i.pressed(`relic${n + 1}` as 'relic1') ? this.state.loadout.relics[n] : null)).find(Boolean) ?? undefined;
+    const relic = k.map((n) => (i.pressed(`relic${n + 1}` as 'relic1') ? this.state.loadout.relics[n] : null)).find(Boolean) ?? this.queued ?? undefined;
+    this.queued = null;
     const events = f.step(dt, {
       playerPos: p.pos, facing: p.yaw, attack, dodge: active && !ritual && i.pressed('dodge'), item, relic,
       talisman: active && i.pressed('talisman') ? this.talisman : undefined,
@@ -1595,7 +1610,8 @@ export class Game {
       enemy: c && inCase ? { name: ENEMIES[def.enemy!].name, he: prog.identified ? HE_LIST.find((h) => h.id === def.he)!.name : 'chưa nhận diện', ratio: c.satKhi / c.satKhiMax, mark: CAPTURE_RATIO, exposed: c.exposed > 0 && f?.phase !== 'ritual' } : null,
       clues: inCase ? `Manh mối ${prog.clues.length}/${def.clues.length}` : '',
       prompt, note,
-      relics: s.loadout.relics.map((id, n) => (id ? { key: k(`relic${n + 1}` as 'relic1'), name: RELICS[id].name.split(' ').slice(0, 2).join(' '), cooldown: (c?.relicCooldown(id) ?? 0) / RELICS[id].cooldown } : none(k(`relic${n + 1}` as 'relic1')))),
+      relics: s.loadout.relics.map((id, n) => (id ? { key: k(`relic${n + 1}` as 'relic1'), name: RELICS[id].name.split(' ').slice(0, 2).join(' '), cooldown: this.relicCooling(id) } : none(k(`relic${n + 1}` as 'relic1')))),
+      bag: { key: k('relicBag'), name: 'Túi tà vật', count: s.relics.length },
       items: s.loadout.items.map((id, n) => (id ? { key: k(`item${n + 1}` as 'item1'), name: ITEMS[id].name, count: s.items[id] } : none(k(`item${n + 1}` as 'item1')))),
       staff: (['staff1', 'staff2', 'staff3'] as const).map((a, n) => {
         const id = this.crew()[n];

@@ -1,14 +1,14 @@
 export type Action =
   | 'up' | 'down' | 'left' | 'right' | 'camLeft' | 'camRight' | 'run' | 'dodge' | 'interact' | 'amNhan'
   | 'attack' | 'talisman' | 'nextTalisman' | 'capture' | 'target' | 'relic1' | 'relic2' | 'relic3'
-  | 'item1' | 'item2' | 'item3' | 'staff1' | 'staff2' | 'staff3' | 'bag' | 'map' | 'pause' | 'confirm';
+  | 'item1' | 'item2' | 'item3' | 'staff1' | 'staff2' | 'staff3' | 'bag' | 'relicBag' | 'map' | 'pause' | 'confirm';
 
 export const DEFAULT_BINDINGS: Record<Action, string> = {
   up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', camLeft: 'ArrowLeft', camRight: 'ArrowRight',
   run: 'ShiftLeft', dodge: 'Space', interact: 'KeyE', amNhan: 'KeyQ', attack: 'KeyJ', talisman: 'KeyK',
   nextTalisman: 'KeyI', capture: 'KeyF', target: 'KeyR', relic1: 'Digit1', relic2: 'Digit2', relic3: 'Digit3',
   item1: 'Digit4', item2: 'Digit5', item3: 'Digit6', staff1: 'KeyZ', staff2: 'KeyX', staff3: 'KeyC',
-  bag: 'Tab', map: 'KeyM', pause: 'Escape', confirm: 'Enter',
+  bag: 'Tab', relicBag: 'KeyB', map: 'KeyM', pause: 'Escape', confirm: 'Enter',
 };
 
 const ALWAYS_BLOCK = new Set(['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);

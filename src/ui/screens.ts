@@ -4,7 +4,7 @@ import { canGuess, guess } from '../core/investigation';
 import { exportSave, importSave } from '../core/save';
 import { DEFAULT_SETTINGS, FIXED_ACTIONS, rebind, type Settings } from '../core/settings';
 import {
-  buyBackPrice, buyBackRelic, buyItem, drawTalismans, equip, progressOf, refineRelic, sellRelic, vnd,
+  buyBackPrice, buyBackRelic, buyItem, drawTalismans, equip, progressOf, sellRelic, vnd,
   type Result,
 } from '../core/state';
 import { levelOf } from '../core/stats';
@@ -18,6 +18,7 @@ import { ROI_LIEU } from '../data/weapons';
 import { DEFAULT_BINDINGS, keyName, type Action, type Input } from '../engine/input';
 import { hasNeed, lanternOf } from '../game/flow';
 import type { Game } from '../game/Game';
+import { bag } from './bagScreen';
 import { el, MenuView, type MenuItem, type MenuOptions } from './menu';
 
 export interface Screen {
@@ -25,9 +26,11 @@ export interface Screen {
   handle(input: Input, dt: number): void;
   /** false: thế giới vẫn chạy phía sau (sổ tay khi đang đấu). */
   pauses?: boolean;
+  /** Thế giới phía sau chạy chậm còn từng này phần. */
+  slow?: number;
 }
 
-function menu(g: Game, opt: MenuOptions, index = 0): Screen {
+export function menu(g: Game, opt: MenuOptions, index = 0): Screen {
   return new MenuView({
     onBack: () => g.close(), onMove: () => g.audio.sfx('menu'), onChoose: () => g.audio.sfx('menu'),
     onDenied: () => g.audio.sfx('tu-choi'), ...opt,
@@ -611,26 +614,11 @@ export function shelf(g: Game, index = 0): Screen {
   const again = (i: number) => g.replace(shelf(g, i));
   const items: MenuItem[] = [];
   items.push({ label: `Vũ khí: ${ROI_LIEU.name}`, note: `phím ${keyName(g.input.codeOf('attack'))}`, detail: ROI_LIEU.desc, action: () => g.hud.toast('Roi liễu của ông luôn mang theo người.') });
-  if (!s.relics.length) items.push({ label: 'Kệ còn trống', disabled: 'Thu phục tà vật để có' });
-  for (const id of s.relics) {
-    const r = RELICS[id];
-    const slot = s.loadout.relics.indexOf(id);
-    const i = items.length;
-    items.push({
-      label: r.name, note: slot >= 0 ? `Đang mang, phím ${slot + 1}` : 'Để trên kệ',
-      detail: `${r.skill} Tốn ${r.mana} pháp lực, phản phệ +${r.backlash}%.\nE để ${slot >= 0 ? 'cất lên kệ' : 'mang theo'}.`,
-      action: () => {
-        const free = s.loadout.relics.indexOf(null);
-        apply(g, slot >= 0 ? equip(g.state, 'relic', slot, null) : equip(g.state, 'relic', Math.max(0, free), id), slot >= 0 ? 'Đã cất lên kệ' : 'Đã mang theo');
-        again(i);
-      },
-    });
-    items.push({
-      label: `Luyện hóa: ${r.name}`, note: `+${r.refine} tu vi`, detail: 'Tà vật tan thành tu vi, mất vĩnh viễn, không chuộc lại được.',
-      action: () => g.open(confirm(g, `Luyện hóa ${r.name}?`, `Nhận ${r.refine} tu vi. Tà vật biến mất vĩnh viễn, không chuộc lại được.`, 'Luyện hóa',
-        () => { apply(g, refineRelic(g.state, id), `Tu vi +${r.refine}`); g.audio.sfx('khoa-bong'); g.refreshShop(); again(0); })),
-    });
-  }
+  items.push({
+    label: 'Mở túi tà vật', note: `${s.relics.length} món · phím ${keyName(g.input.codeOf('relicBag'))}`,
+    detail: 'Món nào trong túi cũng dùng được khi đấu. Chọn ba món hay dùng để gắn phím tắt, hoặc luyện hóa.',
+    action: () => g.open(bag(g)),
+  });
   s.loadout.items.forEach((cur, slot) => {
     const i = items.length;
     items.push({
@@ -792,7 +780,7 @@ export function resultScreen(g: Game, firstTime: boolean, caseId: number, levels
       ...(reward.staff ? [`${STAFF[reward.staff].name} xin theo làm cho tiệm. ${STAFF[reward.staff].skill} Phím ${keyName(g.input.codeOf(Object.keys(STAFF).indexOf(reward.staff) ? 'staff2' : 'staff1'))} khi đấu pháp.`] : []),
       ...(levels[1] > levels[0] ? [`Lên cấp ${levels[1]}. Dương khí, pháp lực, tâm trí đều tăng.`] : []),
       ...(caseById(caseId).after ? ['', caseById(caseId).after!] : []), '',
-      'Món này giờ là của tiệm. Mang theo để chiến đấu, bán ở quầy, hoặc luyện hóa ở kệ tà vật.']
+      'Món này giờ là của tiệm. Nó nằm sẵn trong túi: dùng khi đấu, bán ở quầy, hoặc luyện hóa.']
     : [`Tàn dư đã tan. Tiền công: +${vnd(reward.replayMoney)}`];
   return menu(g, { title: 'Thu phục thành công', intro: lines.join('\n'), items: [{ label: 'Về tiệm', action: then }], onBack: then, foot: 'E về tiệm' });
 }
@@ -804,7 +792,7 @@ const ACTION_NAMES: Record<Action, string> = {
   run: 'Chạy', dodge: 'Né', interact: 'Tương tác', amNhan: 'Âm Nhãn', attack: 'Quất roi liễu', talisman: 'Dùng bùa',
   nextTalisman: 'Đổi bùa', capture: 'Thu phục', target: 'Khóa hoặc thả mục tiêu', relic1: 'Tà vật 1', relic2: 'Tà vật 2', relic3: 'Tà vật 3',
   item1: 'Vật phẩm 1', item2: 'Vật phẩm 2', item3: 'Vật phẩm 3', staff1: 'Nhân viên 1', staff2: 'Nhân viên 2', staff3: 'Nhân viên 3',
-  bag: 'Sổ tay', map: 'Bản đồ (ở tiệm)', pause: 'Tạm dừng', confirm: 'Xác nhận',
+  bag: 'Sổ tay', relicBag: 'Túi tà vật', map: 'Bản đồ (ở tiệm)', pause: 'Tạm dừng', confirm: 'Xác nhận',
 };
 
 function controls(g: Game): Screen {

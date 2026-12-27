@@ -120,7 +120,9 @@ Mỗi tà vật thu về có ba lựa chọn. Món đang giữ có thể bán ho
 | **Bán** | Tiền | Kỹ năng |
 | **Luyện hóa** | Tu vi vĩnh viễn (30–80 điểm) | Tà vật biến mất |
 
-- Mang tối đa 3 món vào màn; túi ở tiệm không giới hạn.
+- Mọi món đang giữ đều nằm trong túi và dùng được trong trận, không giới hạn số lượng. Nhấn B để mở túi, lọc theo công dụng: rút sát khí, giữ chân, hở sườn, đỡ đòn, hồi phục.
+- Ba phím 1 2 3 là phím tắt cho ba món ưu tiên, đổi được bất cứ lúc nào, kể cả giữa trận.
+- Mở túi giữa trận thì thời gian chậm còn 15%, không dừng hẳn. Pháp lực, thời gian hồi và phản phệ vẫn là thứ giới hạn số lần dùng.
 - Dùng tà vật quá tay sẽ tăng **phản phệ**. Đầy 100% thì nó tấn công chính chủ trong 5 giây.
 - Bán hoặc luyện hóa món mấu chốt sẽ có cảnh báo. Món đã bán chuộc lại được với giá 130%; món đã luyện hóa thì mua bản thay thế. Nhờ vậy không bao giờ bị kẹt.
 
@@ -222,7 +224,7 @@ Hết pháp lực thì có thể cắn đầu ngón tay vẽ bùa bằng máu: d
 | Space | Né | F | Thu phục |
 | E | Tương tác | 1 2 3 | Dùng tà vật |
 | Q | Bật Âm Nhãn | 4 5 6 | Dùng vật phẩm |
-| Tab | Mở túi | Z X C | Gọi nhân viên |
+| Tab, B | Sổ tay, túi tà vật | Z X C | Gọi nhân viên |
 | M | Bản đồ | Esc | Tạm dừng |
 | R | Đổi mục tiêu | | |
 
@@ -250,7 +252,7 @@ Kiểu đánh trực tiếp, góc nhìn thứ ba là bạn đã chốt **[B]**; 
 - **Báo trước:** mọi đòn nặng của địch có dấu hiệu bằng cả hình và tiếng, từ 0,6 đến 1,2 giây trước khi trúng.
 - **Né:** miễn sát thương 0,3 giây, chờ 1 giây mới né tiếp. Né tốn thời gian chứ không tốn pháp lực.
 - **Đánh thường** không tốn pháp lực nhưng yếu, nên hết pháp lực vẫn còn đường xoay xở.
-- **Dùng vật phẩm** mất 0,5–1 giây và bị ngắt nếu trúng đòn. Trận đấu không dừng khi mở túi; chỉ Esc mới tạm dừng.
+- **Dùng vật phẩm** mất 0,5–1 giây và bị ngắt nếu trúng đòn. Mở túi tà vật thì trận chậm còn 15%; mở sổ tay thì trận vẫn chạy; chỉ Esc mới tạm dừng.
 - **Nhân viên** tự đánh theo kỹ năng rồi rút lui, người chơi chỉ chọn lúc gọi. Mỗi lúc có tối đa một người trên sân.
 - **Thu phục:** khi sát khí dưới 20%, nhấn F để bắt đầu nghi thức. Thất bại thì tà vật hồi lại 40% sát khí.
 - **Nhịp trận:** 1–3 phút với màn thường, 4–6 phút với màn trùm (18–20).

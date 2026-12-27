@@ -28,7 +28,8 @@ Kiểm tra: `npm test` và `npm run typecheck`. Thêm `?debug` vào địa chỉ
 | Tab | Sổ tay, nhận diện |
 | J | Quất roi liễu; trong nghi thức: đâm rắn, giơ gương bát quái, gạt tay tân nương, chặn và quất cái đầu bay, giữ để nhổ đinh quan tài, đánh mặt quỷ khi nó gục, chụp máy ảnh, bắt quả tang quỷ gian, giữ để kéo cá, giữ để mở ô che lửa |
 | K, I | Dùng bùa, đổi loại bùa |
-| 1 2 3 | Tà vật đang mang |
+| 1 2 3 | Dùng ngay tà vật đã gắn phím tắt |
+| B | Mở túi tà vật: W A S D chọn, Tab đổi nhóm công dụng, 1 2 3 gắn phím tắt, E dùng ngay khi đang đấu. Giữa trận thời gian chậm lại chứ không dừng |
 | 4 5 6 | Vật phẩm |
 | Z X C | Gọi nhân viên (Hổ Tử theo về sau vụ 2, Hắc Tử sau vụ 4) |
 | Space | Né |

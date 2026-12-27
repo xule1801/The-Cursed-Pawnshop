@@ -5,7 +5,7 @@ export interface HudView {
   hp: [number, number]; mana: [number, number]; mind: [number, number];
   enemy: { name: string; he: string; ratio: number; mark: number; exposed: boolean } | null;
   clues: string; prompt: string;
-  weapon: Slot; relics: Slot[]; items: Slot[]; staff: Slot[]; talisman: Slot;
+  weapon: Slot; relics: Slot[]; bag: Slot; items: Slot[]; staff: Slot[]; talisman: Slot;
   casting: number | null; ritual: string | null;
   backlash: number; note: string;
 }
@@ -89,7 +89,7 @@ export class Hud {
     if (v.casting !== null) this.castFill.style.transform = `scaleX(${v.casting})`;
     this.show(this.ritual, !!v.ritual);
     if (v.ritual) this.text(this.ritual, v.ritual);
-    this.slots([v.weapon, ...v.relics, v.talisman, ...v.items, ...v.staff]);
+    this.slots([v.weapon, ...v.relics, v.bag, v.talisman, ...v.items, ...v.staff]);
   }
 
   private slots(list: Slot[]): void {
@@ -106,7 +106,7 @@ export class Hud {
       this.text(n!, s.name);
       this.text(c!, s.count === undefined ? '' : `×${s.count}`);
       e.classList.toggle('empty', !!s.empty || s.count === 0);
-      e.classList.toggle('gap', i === 1 || i === 4 || i === 5 || i === 8);
+      e.classList.toggle('gap', i === 1 || i === 5 || i === 6 || i === 9);
       cool!.style.transform = `scaleY(${s.cooldown ?? 0})`;
     });
   }
