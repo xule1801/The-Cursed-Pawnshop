@@ -1,6 +1,5 @@
 import * as THREE from 'three';
-import { arm, fabric, footwear, hand, leg, lantern, loft, neck, pivot, whip, type Whip } from './body';
-import { FACES } from './faces';
+import { arm, fabric, footwear, hand, leg, lantern, loft, pivot, whip, type Whip } from './body';
 import { createHead, curve } from './head';
 import { disposeTree } from './kit';
 import { canvasTexture, silhouette } from './textures';
@@ -54,7 +53,6 @@ function dressLucPhi(body: THREE.Object3D, torso: THREE.Object3D, skin: THREE.Ma
     f.rotation.z = Math.PI / 2;
     put(torso, new THREE.SphereGeometry(0.0078, 10, 8), trim, 0.004, y, front(y) + 0.008);
   }
-  neck(torso, skin, 1.03);
   const legL = leg(body, trousers, 1);
   const legR = leg(body, trousers, -1);
   footwear(legL.tip, 0x121010, false);
@@ -78,7 +76,6 @@ function dressTaDao(body: THREE.Object3D, torso: THREE.Object3D, skin: THREE.Mat
     [-0.49, 0.262, 0.236, 0.004], [-0.40, 0.243, 0.216, 0.004], [-0.25, 0.212, 0.178, 0.002], [-0.12, 0.183, 0.140, 0], [-0.04, 0.152, 0.111, 0], [0.03, 0.134, 0.099, 0], [0.05, 0.131, 0.096, 0],
   ], { rows: 44, seg: 96, fold: drape(11, 0.0125, 0.0, -0.49) }), dress);
   put(torso, loft([[0.02, 0.137, 0.102, 0], [0.035, 0.1385, 0.1035, 0], [0.055, 0.136, 0.101, 0]], { rows: 6, seg: 48 }), ribbon);
-  neck(torso, skin, 0.86);
   const legL = leg(body, skin, 0.86, true);
   const legR = leg(body, skin, -0.86, true);
   footwear(legL.tip, 0x3a2420, true);
@@ -96,11 +93,11 @@ export function createHuman(who: Outfit): Actor {
   const body = pivot(object, 0, 0);
   const torso = pivot(body, 0, 0.92);
   const hero = who === 'luc-phi';
-  const face = createHead(hero ? FACES.lucPhi : FACES.taDao);
-  const skin = new THREE.MeshStandardMaterial({ color: hero ? FACES.lucPhi.skin : FACES.taDao.skin, roughness: 0.58 });
-  const head = pivot(torso, 0, hero ? 0.566 : 0.538, 0.006);
-  if (hero) head.scale.set(1, 0.965, 1);
-  else head.scale.set(0.97, 0.89, 0.95);
+  const face = createHead(who);
+  const skin = new THREE.MeshStandardMaterial({ color: face.skin, roughness: 0.58 });
+  if (!hero) skin.color.multiply(new THREE.Color(1.28, 1.34, 1.4));
+  const head = pivot(torso, 0, hero ? 0.560 : 0.522, 0.006);
+  head.scale.setScalar(hero ? 0.96 : 0.95);
   head.add(face.group);
   const { legL, legR, armL, armR } = hero ? dressLucPhi(body, torso, skin) : dressTaDao(body, torso, skin);
   if (!hero) object.scale.setScalar(0.965);
@@ -207,9 +204,7 @@ export function createGhost(): Ghost {
   const map = shroud();
   const robe = new THREE.MeshStandardMaterial({ roughness: 0.95, side: THREE.DoubleSide, emissive: 0x0c1614, ...(map ? { map, alphaTest: 0.5 } : { color: 0xa9aba0 }) });
   const skin = new THREE.MeshStandardMaterial({ color: 0x8f968e, roughness: 0.45, emissive: 0x070c0a });
-  const face = createHead(FACES.quyDaAnh);
-  face.eyeMat.emissive.setHex(0xffffff);
-  if (face.eyeMat.map) face.eyeMat.emissiveMap = face.eyeMat.map;
+  const face = createHead('quy-da-anh');
   const mats = [robe, skin, ...face.materials];
   const fit = (g: THREE.BufferGeometry, y0: number, y1: number) => {
     const p = g.attributes.position as THREE.BufferAttribute;
@@ -222,7 +217,6 @@ export function createGhost(): Ghost {
     [1.335, 0.150, 0.092, -0.010], [1.375, 0.110, 0.074, -0.012], [1.40, 0.078, 0.064, -0.012],
   ], { rows: 90, seg: 110, fold: (q, y) => drape(9, 0.022, 1.0, 0.1)(q, y) + 0.004 * Math.sin(q * 5 + y * 18) }), 0.10, 1.40), robe);
   const torso = pivot(body, 0, 0.92);
-  neck(torso, skin, 0.8);
   for (const s of [-1, 1]) {
     const l = leg(body, skin, s * 0.75, true);
     l.tip.rotation.x = 0.95;

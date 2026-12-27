@@ -25,8 +25,6 @@ import { Hud, type HudView, type Slot } from '../ui/hud';
 import * as screens from '../ui/screens';
 import type { Screen } from '../ui/screens';
 import { createGhost, createHuman, type Actor, type ActorState, type Ghost } from '../world/actors';
-import { FACES } from '../world/faces';
-import { warmHead } from '../world/head';
 import { createShadowFan, Effects } from '../world/effects';
 import type { Interactable, World } from '../world/kit';
 import { createShop, type Shop } from '../world/shop';
@@ -197,7 +195,6 @@ export class Game {
     this.caseId = caseId;
     this.commit({ ...this.state, night: this.state.night + 1 });
     this.house = createTaDaoHouse();
-    warmHead(FACES.quyDaAnh);
     this.enterWorld(this.house);
     this.mode = 'case';
     this.clearScreens();

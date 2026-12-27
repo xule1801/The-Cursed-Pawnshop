@@ -160,5 +160,6 @@ export function disposeTree(root: THREE.Object3D): void {
     if (m.material) (Array.isArray(m.material) ? m.material : [m.material]).forEach(disposeMaterial);
     if (o instanceof THREE.Light) o.dispose();
     if (o instanceof THREE.InstancedMesh) o.dispose();
+    if (o instanceof THREE.SkinnedMesh) o.skeleton.dispose();
   });
 }

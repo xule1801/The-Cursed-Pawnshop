@@ -184,10 +184,6 @@ export function hand(tip: THREE.Object3D, m: THREE.Material, s: number, grip: nu
   return h;
 }
 
-export const neck = (parent: THREE.Object3D, m: THREE.Material, r = 1): THREE.Mesh => mesh(parent, loft([
-  [0.42, 0.085 * r, 0.062 * r, -0.012], [0.49, 0.057 * r, 0.056 * r, -0.012], [0.56, 0.0515 * r, 0.054 * r, -0.008], [0.62, 0.052 * r, 0.057 * r, -0.004], [0.65, 0.050 * r, 0.052 * r, -0.004],
-], { rows: 12, seg: 28 }), m);
-
 export function lantern(parent: THREE.Object3D): void {
   const l = pivot(parent, 0, -0.29, 0.02);
   const frame = new THREE.MeshStandardMaterial({ color: 0x2a160c, roughness: 0.5 });

@@ -49,10 +49,14 @@ Bản build, 1920×1080, Edge chạy ẩn cửa sổ, đang trong trận:
 | Card | Hình ảnh | Khung hình/giây |
 |---|---|---|
 | Radeon RX 560X | Cao | 60 (giới hạn màn hình) |
-| Radeon Vega 8 (tích hợp) | Cao | 27 |
+| Radeon Vega 8 (tích hợp) | Cao | 24 |
 | Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 |
 
-`dist/` nặng 0,66 MB.
+`dist/` nặng 2,8 MB, trong đó hình khuôn mặt khoảng 2,2 MB.
+
+## Nguồn khuôn mặt
+
+Mặt Lục Phi, Tạ Dao và Quỷ Đa Ảnh trích từ [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (giấy phép MIT, xem `public/nhan-vat/LICENSE.txt`). Giữ tệp giấy phép này khi phát hành game.
 
 ## Giá trị tạm, chờ đối chiếu với truyện
 

@@ -1,6 +1,7 @@
 import type { KeyValueStore } from './core/save';
 import { Game } from './game/Game';
 import { el } from './ui/menu';
+import { loadFaces } from './world/head';
 import './ui/styles.css';
 
 const root = document.getElementById('app')!;
@@ -22,6 +23,15 @@ const store: KeyValueStore = {
 if (!hasWebGL2()) {
   root.append(el('p', 'fatal', 'Trình duyệt chưa bật WebGL2. Hãy cập nhật trình duyệt hoặc bật tăng tốc phần cứng.'));
 } else {
+  const wait = el('p', 'fatal', 'Đang tải…');
+  root.append(wait);
+  loadFaces(import.meta.env.BASE_URL).then(() => { wait.remove(); play(); }, (e: unknown) => {
+    console.error(e);
+    wait.textContent = 'Không tải được hình nhân vật. Hãy tải lại trang.';
+  });
+}
+
+function play(): void {
   const game = new Game(root, store);
   game.loop.start();
   const debug = new URLSearchParams(location.search).has('debug');
