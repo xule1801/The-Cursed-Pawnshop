@@ -14,6 +14,8 @@ import type { PackRitual } from '../core/packRitual';
 import type { HairRitual } from '../core/hairRitual';
 import type { DiceRitual } from '../core/diceRitual';
 import type { FishRitual } from '../core/fishRitual';
+import type { BowRitual } from '../core/bowRitual';
+import type { VigilRitual } from '../core/vigilRitual';
 import type { TideRitual } from '../core/tideRitual';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
@@ -69,8 +71,19 @@ export interface CaseWorld extends World {
   blade?: { center: Vec2; mirrors: Vec2[] };
   /** Trước bức tranh, ba cây nến, vùng khói. */
   souls?: { gate: Vec2; candles: Vec2[]; box: Box };
-  /** Chỗ người giấy bước ra. */
-  papers?: Vec2[];
+  /** Chỗ người giấy bước ra, và từ giai đoạn nào của trận. */
+  papers?: Vec2[]; papersFrom?: number;
+  /** Chỗ lạy và chỗ bệ tượng. */
+  bow?: { front: Vec2; statue: Vec2 };
+  /** Chỗ đứng chắn bốn lối lửa, từ trái sang phải. */
+  vigil?: { lanes: Vec2[] };
+  setBow?(r: BowRitual | null, at: Vec2): void;
+  /** at, yaw: người chơi, để cầm ô. */
+  setVigil?(r: VigilRitual | null, at: Vec2, yaw: number): void;
+  /** Tay đá vươn khỏi nền ở chỗ này. */
+  claw?(at: Vec2): void;
+  /** Cảnh đổi theo giai đoạn của tà vật. */
+  setPhase?(n: number): void;
   /** Lối thoát của cái đầu. */
   head?: { exits: Vec2[]; box: Box };
   /** Cỗ quan tài nhỏ trong lòng cọc, những chỗ búp bê chui ra. */

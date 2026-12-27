@@ -187,6 +187,12 @@ export class AudioEngine {
       case 'day-cau': t(210, 420, 0.35, 0.13, 'sawtooth', 0, 20); break;
       case 'day-dut': t(900, 120, 0.22, 0.3, 'sawtooth'); n(0.12, 3400, 900, 1.6, 0.6); break;
       case 'ca-quay': for (let i = 0; i < 4; i++) { n(0.09, 700, 260, 1.2, 0.55, 'lowpass', i * 0.13); t(120, 64, 0.09, 0.3, 'sine', i * 0.13); } break;
+      case 'mo-go': t(520, 380, 0.13, 0.4, 'triangle'); t(1040, 800, 0.05, 0.14, 'sine'); n(0.03, 1600, 900, 3, 0.35); break;
+      case 'chuong-xa-le': t(196, 185, 0.9, 0.08, 'sawtooth', 0, 4); t(293, 277, 0.8, 0.05, 'sawtooth', 0.1, 5); break;
+      case 'mong-cao-da': for (let i = 0; i < 4; i++) n(0.22, 3400 - i * 320, 4600, 6, 0.32, 'bandpass', i * 0.05); break;
+      case 'lua-bung': n(0.8, 240, 1500, 0.7, 0.5, 'lowpass'); for (let i = 0; i < 5; i++) n(0.03, 2600 + i * 300, 1600, 3, 0.25, 'bandpass', 0.15 + i * 0.09); break;
+      case 'mo-o': n(0.1, 700, 2600, 1.2, 0.5); t(140, 90, 0.12, 0.25, 'sine', 0.05); break;
+      case 'ngui': for (let i = 0; i < 3; i++) n(0.13, 900, 1700, 2.2, 0.4, 'bandpass', i * 0.2); break;
       case 'cuu-keu': t(520, 470, 0.55, 0.16, 'sawtooth', 0, 13); break;
       case 'menu': t(520, 500, 0.05, 0.07, 'triangle'); break;
       case 'tu-choi': t(150, 118, 0.16, 0.18, 'square'); break;

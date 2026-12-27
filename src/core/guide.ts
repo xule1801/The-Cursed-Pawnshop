@@ -11,11 +11,14 @@ import type { ItemDef } from './types';
 
 export interface GuideStep { title: string; text: string; have?: string; short?: boolean }
 export interface HintView { ratio: number; exposed: boolean; charmed?: boolean; latched?: boolean; hidden?: boolean;
+  /** Nó đang hỏi, ai lên tiếng thì trúng đòn; nó đang mất dấu người chơi. */
+  hush?: boolean; lost?: boolean;
   ritual: 'light' | 'throw' | 'sun' | 'inSun' | 'place' | 'pick' | 'take' | 'guard'
     | 'aim' | 'mirrors' | 'steady' | 'chop' | 'soul' | 'lead' | 'relight' | 'snatch' | 'watch' | 'block' | 'lash' | 'seal'
     | 'pull' | 'pour' | 'brick' | 'doll' | 'prop' | 'arm' | 'album' | 'sidestep' | 'source' | 'trail' | 'salt' | 'dry'
     | 'listen' | 'jump' | 'knock' | 'grab' | 'tugPull' | 'ease' | 'box' | 'lurk' | 'cage' | 'pepper' | 'nose'
     | 'film' | 'cut' | 'freeze' | 'ring' | 'shuffle' | 'bet' | 'cheat' | 'lean' | 'reel' | 'slack' | 'wave' | 'beached'
+    | 'bowWait' | 'clasp' | 'stepBack' | 'stepUp' | 'bowHold' | 'fireWait' | 'fireRed' | 'fireWhite' | 'jam'
     | 'seek' | 'ash' | 'stab' | 'herd' | 'gust' | 'mirror' | 'raise' | 'needle' | null;
 }
 
@@ -40,6 +43,8 @@ const RITUAL: Record<number, string> = {
   16: 'Tóc mọc kín phòng nhưng chỉ một chùm đang dẫn âm khí nuôi cái kén. Quay mặt về phía nào thì chụp phía đó bằng phím đánh, chùm thật sẽ sáng đỏ. Chạy tới cắt ngay, cắt nhầm thì nó đổi chỗ. Nghe tiếng tóc sột soạt sau lưng thì đứng yên, còn bước là bị quấn. Đủ ba chùm thì kén mở, tới đeo nhẫn vào tay người trong đó.',
   17: 'Nó tráo ba cái bát úp, hạt xúc xắc nằm trong một cái. Nhìn theo cho kỹ rồi đứng vào chiếu trước đúng cái bát ấy mà đặt. Đặt trúng thì nó sẽ gian: bàn tay thứ ba thò ra kéo hạt đi. Quất ngay lúc ấy là bắt được quả tang, ăn thêm một phần. Quất bừa thì bị tính là vu oan. Đủ tám phần là nó thua sạch.',
   18: 'Nó cắn vào áo thế thân. Giữ phím đánh mà kéo, nhưng phải đứng lệch hẳn về phía ngược với hướng nó bơi. Dây đỏ lên thì thả phím cho chùng, kéo cố là đứt. Vòng đỏ dưới chân là sóng sắp đập, bước ra. Kéo được nó lên bờ thì chạy tới đánh ngay. Mỗi lần chỉ được ba nhát là nó quẫy xuống, đủ sáu nhát là xong.',
+  19: 'Bà ta xướng lạy rồi lùi, tượng nhìn theo từng bước. Nến vàng thì chắp tay rồi lùi thật cho nó khỏi ngờ. Nến xanh thì chắp tay rồi bước tới, đó là lúc phá lễ. Nến có thể đổi màu giữa chừng, tiếng mõ gõ mới chốt. Đủ sáu lạy là nhang tắt, dùi gỗ táo đóng vào cổ tượng.',
+  20: 'Không ai giết được nó, chỉ cầm cự tới sáng. Lửa tràn dọc bốn lối giữa bàn tiệc ra cửa. Lửa đỏ thì chạy tới đứng chắn, giữ phím đánh mở ô đen lúc nó sắp chạm. Lửa trắng thì tới rải tiền giấy trả lối. Mở ô lâu quá thì nan ô nóng sập xuống. Bốn người giữ cửa, lửa lọt một lần là một người gục.',
   6: 'Nó bò quanh tường rồi vồ tới. Vòng đỏ gần đầy thì giơ gương bát quái bằng phím đánh. Nó đập vào gương, nằm đờ ra, chạy tới cắm kim bạc vào trán. Đủ ba kim là tan.',
 };
 const stock = (n: number, where: string) => (n > 0 ? { have: `Đang có ${n}` } : { have: `Hết. ${where}`, short: true });
@@ -60,7 +65,7 @@ export function treatment(s: GameState, caseId: number): GuideStep[] {
       text: `${VERB[i.id] ?? 'Dùng'} ${i.name.toLowerCase()} cho nó hở sườn 4 giây, rồi áp sát quất roi liễu. Lúc này roi đánh gấp đôi.${slotless(i.id)}`,
       ...stock(s.items[i.id], 'Mua ở quầy'),
     })),
-    foe.whiff ? {
+    foe.whiff && foe.armor ? {
       title: `Cách ${strong.length + 1}: Né cho nó hụt + ${ROI_LIEU.name}`,
       text: `Da nó cứng như sắt, roi thường không ăn. Vòng đỏ gần đầy thì né hoặc lùi ra: nó đánh hụt, khăn tuột, cổ hở ${foe.whiff.toLocaleString('vi-VN')} giây. Gọi Hổ Tử ôm giữ nó cũng được vậy.`,
     } : {
@@ -83,6 +88,22 @@ export function treatment(s: GameState, caseId: number): GuideStep[] {
     ...(caseId === 8 ? [{
       title: 'Khi đoàn rước dâu bước ra',
       text: 'Người giấy mặt trắng trơn thì cứ quất, một roi là rách. Trong đó có một người mang mặt thật, thân tỏa sáng xanh: hồn của người sống. Đánh nhầm thì mất tâm trí, tân nương lại hồi sức.',
+    }] : []),
+    ...(foe.breath ? [{
+      title: 'Nín thở cho nó mất dấu',
+      text: `Mắt nó mù, chỉ lần theo hơi thở. Đứng yên chưa tới một giây là nó đứng lại ngửi quanh. Quất ngay lúc ấy thì nó hở sườn ${foe.breath.open} giây. Vòng đỏ đã hiện thì đừng đứng yên, né trước đã.`,
+    }] : []),
+    ...(foe.whiff && !foe.armor ? [{
+      title: 'Né rồi đánh trả',
+      text: `Vòng đỏ gần đầy thì né hoặc lùi ra. Nó đánh hụt là hở sườn ${foe.whiff.toLocaleString('vi-VN')} giây, quất roi lúc ấy đau gấp đôi. Đòn nào vung hai nhát thì né cả hai.`,
+    }] : []),
+    ...(foe.attacks.some((a) => a.hush) ? [{
+      title: 'Khi nó hỏi',
+      text: 'Ai lên tiếng là bốc cháy, đứng xa cũng không thoát. Thấy nó hỏi thì dừng roi, đừng dùng bùa hay đồ, chờ nó hỏi xong rồi đánh tiếp.',
+    }] : []),
+    ...(foe.phases ? [{
+      title: 'Ba bộ mặt',
+      text: 'Áo đỏ là hỷ: tay áo, lửa và câu hỏi. Áo trắng là tang: nó vung quan tài hai lượt, khách giấy đứng dậy khỏi bàn. Khách nào tỏa sáng xanh là hồn người thật, đừng quất trúng. Gần cuối thì hai mặt hiện cùng lúc. Mỗi lần đổi mặt nó lấy lại thế, lùi ra đã.',
     }] : []),
     ...(foe.armor && !foe.whiff ? [{
       title: 'Khi roi quất trượt',
@@ -169,6 +190,16 @@ export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Ac
   if (v.ritual === 'block') return `Chạy tới lối có vòng đỏ, nó lao tới thì nhấn ${key('attack')}`;
   if (v.ritual === 'lash') return `Nó rơi rồi! Áp sát, giữ ${key('attack')} quất tan khói đen`;
   if (v.ritual === 'seal') return `Chỉ còn đầu lâu. Tới gần nhấn ${key('capture')} dán bùa`;
+  if (v.ritual === 'bowWait') return 'Nhìn màu nến. Vàng thì lùi, xanh thì bước tới';
+  if (v.ritual === 'clasp') return `Chắp tay trước đã: nhấn ${key('interact')}`;
+  if (v.ritual === 'stepBack') return 'Nến vàng: lùi một bước, xa bệ tượng';
+  if (v.ritual === 'stepUp') return 'Nến xanh: bước tới một bước, về phía tượng';
+  if (v.ritual === 'bowHold') return 'Đúng chỗ rồi. Đứng yên chờ mõ gõ, coi chừng nến đổi màu';
+  if (v.ritual === 'fireWait') return 'Xem lửa sắp tràn theo lối nào';
+  if (v.ritual === 'fireRed') return `Lửa đỏ! Đứng chắn lối ấy, sắp chạm thì giữ ${key('attack')} mở ô`;
+  if (v.ritual === 'fireWhite') return `Lửa trắng! Tới lối ấy nhấn ${key('interact')} rải tiền giấy`;
+  if (v.ritual === 'jam') return 'Nan ô cháy nóng, ô sập rồi. Rải tiền cản lửa trắng, chờ ô nguội';
+  if (v.hush) return 'Nó đang hỏi. Đừng đánh, đừng dùng gì, im lặng!';
   if (v.charmed) return `Đang bị mê! Nhấn ${key('capture')} cắn đầu lưỡi cho tỉnh`;
   if (v.ritual === 'place') return `Bế gà tới trước tượng, nhấn ${key('interact')} thả cho nó mổ`;
   if (v.ritual === 'pick') return `Gà rơi rồi. Chạy tới nhấn ${key('interact')} bế lên`;
@@ -177,6 +208,7 @@ export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Ac
   if (v.ritual === 'sun') return 'Bưng đất mộ vào vệt nắng';
   if (v.ritual === 'inSun') return 'Giữ yên trong nắng. Vòng đỏ hiện dưới chân thì bước ra ngay';
   if (!progressOf(s, caseId).identified) return 'Chưa nhận diện: đánh được nhưng không thu phục được';
+  if (v.lost) return `Nó mất dấu rồi! Quất một roi (${key('attack')}) là nó hở sườn`;
   if (v.hidden) return 'Nó lẩn mất rồi. Coi chừng sau lưng';
   if (v.ratio < CAPTURE_RATIO) return `Nó đã yếu. Nhấn ${key('capture')} để thu phục`;
   if (v.exposed && ENEMIES[caseById(caseId).enemy!].armor) return `${ENEMIES[caseById(caseId).enemy!].whiff ? 'Cổ nó hở rồi' : 'Chất nhờn tan rồi'}! Quất roi liễu: giữ ${key('attack')}`;
@@ -188,7 +220,7 @@ export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Ac
   }
   const foe = ENEMIES[caseById(caseId).enemy!];
   if (s.talismans['tran-quy'] > 0 && !foe.bareSkin) ways.push(`dán bùa trấn quỷ (${key('nextTalisman')} đổi bùa, dán bằng ${key('talisman')})`);
-  if (!ways.length && foe.whiff) return `Da nó cứng như sắt. Né cho nó đánh hụt, cổ hở ra thì quất (${key('attack')})`;
+  if (!ways.length && foe.whiff && foe.armor) return `Da nó cứng như sắt. Né cho nó đánh hụt, cổ hở ra thì quất (${key('attack')})`;
   if (!ways.length) return `Áp sát quất roi liễu (${key('attack')}), né khi vòng đỏ đầy`;
   const text = `${ways.join(' hoặc ')}, rồi quất roi liễu (${key('attack')})`;
   return text[0]!.toUpperCase() + text.slice(1);

@@ -112,4 +112,16 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Đá sáng lên: đỡ một đòn trong 10 giây, hồi 45 tâm trí.',
     price: 42000, refine: 100, mana: 35, root: 0, cooldown: 22, backlash: 25, bite: 0, heal: 0, shield: 10, mind: 45,
   },
+  'nguyen-luc-thach': {
+    id: 'nguyen-luc-thach', name: 'Nguyện lực thạch',
+    desc: 'Viên đá hình trái tim rơi từ ngực tượng, còn thơm mùi nhang. Ai xin gì nó cũng cho gấp bội, vận may hay vận rủi đều thế.',
+    skill: 'Nhận nguyện lực: hồi 45 dương khí và 30 tâm trí. Phản phệ nặng.',
+    price: 46000, refine: 100, mana: 45, root: 0, cooldown: 26, backlash: 55, bite: 0, heal: 45, mind: 30,
+  },
+  'chu-hy-chay': {
+    id: 'chu-hy-chay', name: 'Chữ hỉ cháy dở',
+    desc: 'Mảnh giấy đỏ cắt chữ song hỉ, mép cháy trắng. Lật mặt sau là chữ điện của nhà tang. Không ai dán nó lên tường được.',
+    skill: 'Dán chữ hỉ: mất 90 sát khí, địch đứng yên 2 giây, hở sườn 3 giây.',
+    price: 60000, refine: 100, mana: 45, root: 2, cooldown: 24, backlash: 55, bite: 90, heal: 0, expose: 3,
+  },
 };

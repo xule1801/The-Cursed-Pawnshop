@@ -886,3 +886,74 @@ function upload(g: Game): void {
   };
   f.click();
 }
+
+/* ---------- Vụ 19, 20 và đoạn kết ---------- */
+
+export const INTRO_HONG_NGOC = [
+  { who: 'Từ Bắc', say: 'Xin chào. Tôi là Từ Bắc, phó hội trưởng Linh Ẩn hiệp hội. Nghe nói tiệm này chỉ nhận hung vật, tôi mang tới một cái hơi lớn: mười sáu tầng.' },
+  { who: 'Lục Phi', say: 'Hồng Ngọc đại hạ. Cháy năm nào ấy nhỉ?' },
+  { who: 'Từ Bắc', say: 'Mười tám năm trước, đúng đêm mai. Tầng bốn đám cưới, tầng mười bốn đám tang. Hội tôi tuyển người, đề thi chỉ một câu: ở trong đó tới sáng.' },
+  { who: 'Hổ Tử', say: 'Có lương không? Có cơm không?' },
+  { who: 'Từ Bắc', say: 'Có. Ai về được thì có. Kinh Kiếm với sư Khổ Đăng cũng ghi tên rồi. Mời cậu ký vào đây.' },
+];
+
+export const KET_CHUYEN = [
+  { who: 'Từ Bắc', say: 'Thẻ hội viên của mọi người. Từ hôm nay cậu tra được kho hồ sơ của hội, kể cả hồ sơ những người mất tích.' },
+  { who: 'Lục Phi', say: 'Trong đó có ông nội tôi.' },
+  { who: 'Từ Bắc', say: 'Có một trang. Trước khi mất tích, ông ấy tới Hồng Ngọc một lần, rồi hỏi đường đi Côn Luân Thai. Hội khuyên đừng đi. Ông ấy cảm ơn, rồi đi.' },
+  { who: 'Lục Phi', say: 'Người khuyên ông là ai?' },
+  { who: 'Từ Bắc', say: 'Hồ sơ không ghi. Muộn rồi, tôi về đây. Cậu ngủ sớm đi.' },
+  { who: 'Hổ Tử', say: 'Người đâu mà tử tế. Ơ, sao cậu cứ nhìn tay anh ta thế?' },
+  { who: 'Lục Phi', say: 'Trong sổ của ông có một dòng không phải chữ ông. Nét nào cũng ngả ngược. Người viết thuận tay trái.' },
+];
+
+export const HET_PHAN_MOT: [string, string] = ['Hết phần một', 'Hai mươi món hung vật đã nằm yên trên kệ. Tấm thẻ hội viên đặt cạnh cuốn sổ của ông nội, dưới cùng một ngọn đèn.\nLục Phi gập sổ lại, để dấu ở trang có dòng chữ lạ. Ngoài cửa trời gần sáng. Có người vừa đi ngang, dừng một lát trước tấm biển Tiệm Cầm Đồ Tà Vật, rồi đi tiếp.\n\nCảm ơn bạn đã giữ tiệm tới đêm này. Bạn vẫn có thể chọn lại vụ cũ ở tranh cuộn.'];
+
+Object.assign(TO_GIA, {
+  'trieu-phuong-xuan': [
+    { who: 'Triệu Phượng Xuân', say: 'Nhà tôi giữ núi ba đời, chưa đời nào bước qua tấm bia này. Ban ngày bên kia chỉ toàn cây. Cây mà không có chim.' },
+    { who: 'Lục Phi', say: 'Đêm nay có miếu. Thầy thuốc họ Hạ bị đánh ở chỗ nào?' },
+    { who: 'Triệu Phượng Xuân', say: 'Ngay gốc cây treo áo. Cái áo là tôi treo, cho thứ kia vồ nhầm. Nó mù, chỉ nghe hơi thở. Gặp nó thì đứng yên mà nín, đừng có chạy.' },
+    { who: 'Lục Phi', say: 'Còn cái củ vừa chạy ngang chân tôi?' },
+    { who: 'Triệu Phượng Xuân', say: 'Nhân sâm đấy. Kệ nó, nó nhát hơn cậu.' },
+  ],
+  'duong-thi-nu': [
+    { who: 'Dưỡng thi nữ', say: 'Miếu này không cho ra bằng lối đã vào. Muốn đi thì phải tạ lỗi với ngài. Chắp tay, lạy, rồi lùi một bước. Ta xướng, cậu làm theo.' },
+    { who: 'Lục Phi', say: 'Em gái cô không lạy à?' },
+    { who: 'Dưỡng thi nữ', say: 'Em ta không khỏe. Nó không nói được.' },
+    { who: 'Lục Phi', say: 'Chiếu mòn hai vệt gót. Bao nhiêu người đã lùi theo lời cô, rồi lùi đi đâu?' },
+    { who: 'Dưỡng thi nữ', say: 'Cậu nhìn nến cho kỹ, đừng nhìn ta.' },
+  ],
+  'ho-tu-mieu': [
+    { who: 'Hổ Tử', say: 'Tôi khắc dấu trên cây ba lần, quay lại thì cây lành cả ba. Cây gì mà da đẹp hơn da tôi.' },
+    { who: 'Lục Phi', say: 'Cây táo bên kia trúng sét, đẽo lấy cái dùi đi. Đồ gỗ ấy đóng được vào đá.' },
+    { who: 'Hổ Tử', say: 'Còn nấm cho ông Giả thì mọc trên nắp quan tài. Tôi cạy hay cậu cạy?' },
+    { who: 'Lục Phi', say: 'Tôi. Cậu đứng xa ra, thở nhỏ thôi.' },
+  ],
+  'tu-bac': [
+    { who: 'Từ Bắc', say: 'Đề thi không đổi: còn người đứng trong sảnh lúc mặt trời lên là đạt. Tôi chờ ở đây ghi biên bản.' },
+    { who: 'Lục Phi', say: 'Anh không vào à?' },
+    { who: 'Từ Bắc', say: 'Tôi vào rồi, mười năm trước. Đừng trả lời khi nó hỏi. Người nào lên tiếng thì cháy trước.' },
+    { who: 'Lục Phi', say: 'Bà cụ kia là ai?' },
+    { who: 'Từ Bắc', say: 'Người nhà của đám tầng mười bốn. Bà ấy đốt tiền suốt, chỉ chừa lại một xấp. Xin tử tế thì bà ấy cho.' },
+  ],
+  'ho-tu-cua': [
+    { who: 'Hổ Tử', say: 'Khách ngồi đầy hai bên mà không ai động đũa. Cỗ cưới gì buồn thế.' },
+    { who: 'Lục Phi', say: 'Đừng ngồi vào bàn. Đừng ăn. Đừng đọc tên sau lưng họ.' },
+    { who: 'Hổ Tử', say: 'Tôi đọc mất rồi. May là không biết chữ nào phức tạp.' },
+  ],
+  'kinh-kiem-cua': [
+    { who: 'Kinh Kiếm', say: 'Cửa này là lối ra duy nhất. Lửa mà tràn qua thì cả tòa nhà cháy lại từ đầu, chúng ta cháy cùng.' },
+    { who: 'Lục Phi', say: 'Bốn người giữ bốn lối. Lửa đỏ để tôi mở ô, lửa trắng thì trả tiền cho người ta đi.' },
+    { who: 'Kinh Kiếm', say: 'Chiếc ô ấy là đồ âm, nan không chịu nóng lâu. Đừng mở sớm.' },
+  ],
+  'thiet-thinh-lan': [
+    { who: 'Thiết Thịnh Lan', say: 'Thiết Thịnh Lan, dùng chùy. Ma tầng dưới tôi đập hết hai con, con thứ ba nó hai đầu, tính là hai điểm nhé.' },
+    { who: 'Lục Phi', say: 'Con ở đây đập không chết. Chỉ cầm cự tới sáng.' },
+    { who: 'Thiết Thịnh Lan', say: 'Cầm cự thì tôi giỏi. Tôi bán bánh bao ca đêm sáu năm.' },
+  ],
+  'kho-dang-cua': [
+    { who: 'Khổ Đăng', say: 'A di đà phật. Bần tăng tụng kinh siêu độ cho đám tang, đám cưới bảo xúi quẩy. Tụng kinh chúc phúc thì đám tang khóc.' },
+    { who: 'Lục Phi', say: 'Vậy đại sư giữ cửa thôi. Xong việc tụng cho cả hai.' },
+  ],
+});

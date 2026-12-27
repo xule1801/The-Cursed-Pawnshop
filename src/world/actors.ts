@@ -19,7 +19,8 @@ export type Outfit = 'luc-phi' | 'ta-dao' | 'ho-tu' | 'dan-lang' | 'lao-trieu'
   | 'ba-chu-dao' | 'lao-nong' | 'van-xuan-huy' | 'bao-ve' | 'linh-linh'
   | 'tran-kim-phat' | 'a-long' | 'cuong-tu' | 'vu-tran-sinh' | 'hoa-tong' | 'hong-ty'
   | 'phan-lam-khai' | 'luong-ca' | 'ma-lao-tam' | 'tuong-hao' | 'kinh-kiem'
-  | 'hai-dao' | 'kho-dang' | 'doan-linh-nguyet' | 'gia-ban-tien' | 'cuu-ho';
+  | 'hai-dao' | 'kho-dang' | 'doan-linh-nguyet' | 'gia-ban-tien' | 'cuu-ho'
+  | 'trieu-phuong-xuan' | 'duong-thi-nu' | 'em-gai-cam' | 'tu-bac' | 'thiet-thinh-lan' | 'ba-cu';
 
 function put(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
   const mesh = new THREE.Mesh(g, m);
@@ -59,7 +60,7 @@ const COATS = {
   'vu-tran-sinh': [0x56606a, 0x2a3038, 0x24262c], 'hoa-tong': [0x5a2440, 0x2a1018, 0x1c181c],
   'phan-lam-khai': [0x6c7a88, 0x39424e, 0x2a2d34], 'luong-ca': [0x544a3a, 0x2a241b, 0x24262a], 'ma-lao-tam': [0x34403c, 0x8a6a3a, 0x1d1c1c],
   'tuong-hao': [0x1c2436, 0xb08a3e, 0x14151a], 'kinh-kiem': [0xd6d3c8, 0x9a9688, 0xc4c1b6],
-  'hai-dao': [0x7d8c96, 0x4c5a64, 0x3a444e], 'kho-dang': [0x9a6a28, 0x5a3412, 0x7a5220], 'gia-ban-tien': [0x4e4a40, 0x26231d, 0x2c2a26], 'cuu-ho': [0xb0481c, 0xc8b89a, 0x1e2a38],
+  'hai-dao': [0x7d8c96, 0x4c5a64, 0x3a444e], 'kho-dang': [0x9a6a28, 0x5a3412, 0x7a5220], 'gia-ban-tien': [0x4e4a40, 0x26231d, 0x2c2a26], 'cuu-ho': [0xb0481c, 0xc8b89a, 0x1e2a38], 'tu-bac': [0x46525f, 0x20262e, 0x22262d],
 } as const;
 
 function dressCoat(who: keyof typeof COATS, body: THREE.Object3D, torso: THREE.Object3D, skin: THREE.Material) {
@@ -143,6 +144,10 @@ const GUESTS: Partial<Record<Outfit, { body: [number, number, number]; head: [nu
   'hai-dao': { body: [0.96, 1.01, 0.94], head: [0.91, 1.0, 0.95], tint: [0.92, 1.06, 1.14], grey: 0 },
   'kho-dang': { body: [1.04, 1.0, 1.04], head: [0.95, 0.98, 0.95], tint: [0.94, 0.82, 0.70], grey: 0 },
   'gia-ban-tien': { body: [0.88, 0.93, 0.88], head: [0.90, 1.02, 0.94], tint: [0.80, 0.70, 0.60], grey: 0.35 },
+  'tu-bac': { body: [0.95, 1.03, 0.93], head: [0.92, 1.0, 0.95], tint: [1.1, 1.05, 1.02], grey: 0 },
+  'ba-cu': { body: [0.86, 0.9, 0.88], head: [0.9, 0.98, 0.94], tint: [0.72, 0.64, 0.58], grey: 0.85 },
+  'em-gai-cam': { body: [0.94, 0.965, 0.94], head: [0.93, 0.95, 0.94], tint: [0.8, 0.98, 1.02], grey: 0 },
+  'thiet-thinh-lan': { body: [1.08, 0.99, 1.08], head: [0.97, 0.94, 0.96], tint: [0.94, 0.86, 0.78], grey: 0 },
   'cuu-ho': { body: [1.08, 1.02, 1.06], head: [0.94, 0.98, 0.95], tint: [0.78, 0.68, 0.58], grey: 0 },
   'to-minh-hien': { body: [0.94, 1.0, 0.92], head: [0.93, 1.0, 0.95], tint: [1.12, 1.12, 1.14], grey: 0 },
 };
@@ -155,6 +160,11 @@ const GIRLS: Partial<Record<Outfit, { cloth: readonly [number, number, number]; 
   'hong-ty': { cloth: [0x7a1420, 0x2a1216, 0xc09a48], covered: true },
   'doan-linh-nguyet': { cloth: [0x24403c, 0x191e22, 0xa88a48], covered: true },
   'linh-linh': { cloth: [0x9a1a18, 0x7a1212, 0xc09a48], covered: true },
+  'trieu-phuong-xuan': { cloth: [0x3a3f2c, 0x2a2822, 0x5a3a20], covered: true },
+  'duong-thi-nu': { cloth: [0x15141a, 0x0e0e12, 0x5a5e66], covered: true },
+  'em-gai-cam': { cloth: [0x1a1a20, 0x121216, 0x3a1014], covered: true },
+  'thiet-thinh-lan': { cloth: [0x7a2a1c, 0x241c1c, 0x8a6a30], covered: true },
+  'ba-cu': { cloth: [0x4a4640, 0x2c2a28, 0x35312c], covered: true },
 };
 
 /** Bà chủ Đa Bảo Hiên: trên cổ chỉ còn tấm khăn tối và một làn sương. */
@@ -281,6 +291,30 @@ function monk(torso: THREE.Object3D): void {
   for (let i = 0; i < 26; i++) { const a = ((i / 25) - 0.5) * 4.6; const f = (1 + Math.cos(a)) / 2; put(torso, new THREE.SphereGeometry(0.0125, 10, 8), bead, Math.sin(a) * 0.125, 0.485 - f ** 2 * 0.3, -0.012 + Math.cos(a) * 0.095 + f ** 2 * 0.075); }
 }
 
+/** Hai chùy sắt của Thiết Thịnh Lan đeo chéo sau lưng. */
+function maces(torso: THREE.Object3D): void {
+  const iron = new THREE.MeshStandardMaterial({ color: 0x3c4048, metalness: 0.75, roughness: 0.38 });
+  for (const s of [-1, 1]) {
+    const g = pivot(torso, 0, 0.22, -0.17);
+    g.rotation.z = s * 0.62;
+    put(g, new THREE.CylinderGeometry(0.013, 0.013, 0.62, 12), fabric(0x3a2014), 0, 0, 0);
+    put(g, new THREE.IcosahedronGeometry(0.085, 1), iron, 0, 0.36, 0);
+    for (let i = 0; i < 6; i++) { const f = put(g, new THREE.BoxGeometry(0.014, 0.15, 0.06), iron, Math.cos(i * 1.047) * 0.075, 0.36, Math.sin(i * 1.047) * 0.075); f.rotation.y = -i * 1.047 + Math.PI / 2; }
+  }
+}
+
+/** Trâm bạc cài tóc; vệt đỏ quanh cổ của người em không nói. */
+function hairpin(head: THREE.Object3D): void {
+  const m = new THREE.MeshStandardMaterial({ color: 0xc8ccd4, metalness: 0.8, roughness: 0.22 });
+  const g = put(head, new THREE.CylinderGeometry(0.0022, 0.0036, 0.19, 8), m, 0.02, 0.185, -0.07);
+  g.rotation.set(0.3, 0, 1.25);
+  put(head, new THREE.OctahedronGeometry(0.013), m, 0.108, 0.214, -0.062);
+}
+function neckLine(torso: THREE.Object3D): void {
+  const g = put(torso, new THREE.TorusGeometry(0.0535, 0.0022, 6, 40), new THREE.MeshStandardMaterial({ color: 0x8a1418, roughness: 0.6 }), 0, 0.512, -0.006);
+  g.rotation.x = Math.PI / 2 - 0.1;
+}
+
 /** Kính gọng vàng. */
 function glasses(head: THREE.Object3D, eyes: THREE.Vector3[]): void {
   const m = new THREE.MeshStandardMaterial({ color: 0xb08a3e, metalness: 0.6, roughness: 0.3 });
@@ -361,7 +395,10 @@ export function createHuman(who: Outfit): Actor {
     put(head, g, new THREE.MeshStandardMaterial({ color: skin.color, roughness: 0.32 })).rotation.x = -0.2;
   }
   if (who === 'ba-chu-dao') { headless(torso); head.visible = false; }
-  if (who === 'to-lap-quoc' || who === 'van-xuan-huy') glasses(face.group, face.eyes);
+  if (who === 'thiet-thinh-lan') maces(torso);
+  if (who === 'duong-thi-nu') hairpin(head);
+  if (who === 'em-gai-cam') neckLine(torso);
+  if (who === 'to-lap-quoc' || who === 'van-xuan-huy' || who === 'tu-bac') glasses(face.group, face.eyes);
   if (who === 'ong-ao-den') greyHair(face.materials[1]!, 0.55);
   if (who === 'dan-lang') coneHat(head);
   if (who === 'lo-lo') cover(head, face.group, face.eyes);

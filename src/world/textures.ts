@@ -632,3 +632,85 @@ export const drownedGiant = (): THREE.CanvasTexture | null =>
     // Rong phủ từ trán xuống hai bên
     for (let i = 0; i < 90; i++) { const s = i % 2 ? 1 : -1; const x = 256 + s * rnd() * 90; g.strokeStyle = `rgba(${rnd() > 0.5 ? '4,26,20' : '24,64,44'},${0.4 + rnd() * 0.5})`; g.lineWidth = 1.5 + rnd() * 5; g.beginPath(); g.moveTo(x, 20 + rnd() * 40); g.bezierCurveTo(256 + s * (120 + rnd() * 60), 130, 256 + s * (170 + rnd() * 40), 300, 256 + s * (140 + rnd() * 90), 440 + rnd() * 190); g.stroke(); }
   }, false);
+
+/** Chữ Hán vẽ bằng nét, để máy không có phông chữ vẫn hiện đúng. Ô 100 x 100. */
+type Stroke = readonly (readonly [number, number])[];
+const HY: Stroke[] = [
+  [[50, 4], [50, 26]], [[18, 13], [82, 13]], [[28, 26], [72, 26]],
+  [[30, 34], [70, 34], [70, 47], [30, 47], [30, 34]], [[36, 52], [40, 60]], [[64, 52], [60, 60]], [[10, 63], [90, 63]],
+  [[27, 72], [73, 72], [73, 95], [27, 95], [27, 72]],
+];
+const DIEN: Stroke[] = [
+  [[34, 4], [41, 14]], [[66, 4], [59, 14]], [[14, 18], [86, 18]], [[24, 28], [76, 28], [76, 60], [24, 60], [24, 28]],
+  [[42, 18], [42, 34], [34, 44]], [[58, 18], [58, 42], [68, 43]], [[24, 51], [76, 51]], [[10, 69], [90, 69]], [[50, 60], [47, 78], [16, 97]], [[52, 70], [62, 84], [86, 97]],
+];
+export type Glyph = 'hy' | 'song-hy' | 'dien';
+/** Một chữ hỉ, song hỉ hay chữ điện trên nền trong suốt; burnt: mép cháy lem. */
+export const glyph = (kind: Glyph, color: string, burnt = 0): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.clearRect(0, 0, w, h);
+    const draw = (list: Stroke[], x: number, sx: number) => {
+      for (const s of list) { g.beginPath(); s.forEach(([a, b], i) => { const p = [x + (a / 100) * sx, 14 + (b / 100) * (h - 28)] as const; if (i) g.lineTo(...p); else g.moveTo(...p); }); g.stroke(); }
+    };
+    g.strokeStyle = color; g.lineCap = 'round'; g.lineJoin = 'round';
+    if (kind === 'song-hy') { g.lineWidth = 13; draw(HY, 12, 116); draw(HY, 128, 116); g.beginPath(); g.moveTo(24, 160); g.lineTo(232, 160); g.stroke(); }
+    else { g.lineWidth = 16; draw(kind === 'hy' ? HY : DIEN, 14, w - 28); }
+    g.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < burnt * 160; i++) { const r = 2 + rnd() * 9; g.beginPath(); g.arc(rnd() * w, rnd() ** 0.6 * h, r, 0, 7); g.fill(); }
+  }, false);
+
+/** Thiệp hồng và cáo phó dính vào nhau, mép cháy. */
+export const twoNotices = (): THREE.CanvasTexture | null =>
+  canvasTexture(320, 256, (g, w, h, rnd) => {
+    g.clearRect(0, 0, w, h);
+    const sheet = (x: number, y: number, c: string, ink: string, title: string, a: number) => {
+      g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = c; g.fillRect(-70, -100, 140, 200); g.strokeStyle = ink; g.lineWidth = 3; g.strokeRect(-62, -92, 124, 184);
+      g.fillStyle = ink; g.textAlign = 'center'; g.font = '700 22px "Times New Roman", serif'; g.fillText(title, 0, -52);
+      g.font = '15px "Times New Roman", serif'; ['Hồng Ngọc đại hạ', title === 'BÁO HỶ' ? 'tầng 4' : 'tầng 14', 'cùng một ngày'].forEach((s, i) => g.fillText(s, 0, -14 + i * 26));
+      g.restore();
+    };
+    sheet(105, 126, '#a3271c', '#f0cf86', 'BÁO HỶ', -0.07); sheet(208, 132, '#cfc9ba', '#1c1a18', 'CÁO PHÓ', 0.09);
+    for (let i = 0; i < 60; i++) { const s = rnd() * 7; const x = s < 3.5 ? rnd() * w : rnd() > 0.5 ? rnd() * 34 : w - rnd() * 34; const y = s < 3.5 ? h - rnd() * 40 : rnd() * h; blotch(g, w, h, x, y, 10 + rnd() * 22, '#120a06', 0.9); }
+  }, false);
+
+/** Bóng người chen nhau in cháy trên tường cầu thang. */
+export const scorchedCrowd = (): THREE.CanvasTexture | null =>
+  canvasTexture(512, 512, (g, w, h, rnd) => {
+    g.clearRect(0, 0, w, h);
+    // Mảng vữa còn sáng, bóng người mới nổi lên được
+    for (let i = 0; i < 70; i++) blotch(g, w, h, w * (0.14 + 0.72 * rnd()), h * (0.16 + 0.72 * rnd()), 60 + rnd() * 50, '#a08c74', 0.5);
+    for (let i = 0; i < 26; i++) blotch(g, w, h, rnd() * w, h * 0.6 + rnd() * h * 0.4, 30 + rnd() * 50, '#0a0605', 0.45);
+    for (let i = 0; i < 11; i++) {
+      const x = 40 + i * 43; const y = 170 + (i % 3) * 38; const lean = (rnd() - 0.3) * 0.3;
+      g.save(); g.translate(x, y); g.rotate(lean); g.fillStyle = 'rgba(6,3,2,.88)';
+      g.beginPath(); g.ellipse(0, 0, 17, 22, 0, 0, 7); g.fill();
+      g.beginPath(); g.moveTo(-30, 44); g.quadraticCurveTo(0, 14, 30, 44); g.lineTo(24, 330); g.lineTo(-24, 330); g.fill();
+      g.strokeStyle = 'rgba(6,3,2,.88)'; g.lineWidth = 13; g.lineCap = 'round';
+      for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 25, 50); g.quadraticCurveTo(s * 44, 90, s * (20 + rnd() * 34), 60 + (rnd() > 0.45 ? 100 : -80)); g.stroke(); }
+      g.restore();
+    }
+  }, false);
+
+/** Mặt đồng hồ chảy xệ, kim chỉ mười hai giờ kém mười. */
+export const meltedClock = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 320, (g, w) => {
+    g.clearRect(0, 0, w, 320);
+    g.fillStyle = '#b9b2a0'; g.beginPath(); g.arc(128, 118, 100, Math.PI, 0); g.bezierCurveTo(232, 230, 206, 210, 200, 296); g.bezierCurveTo(186, 220, 160, 240, 142, 262); g.bezierCurveTo(120, 224, 90, 250, 74, 230); g.bezierCurveTo(46, 226, 28, 180, 28, 118); g.fill();
+    g.strokeStyle = '#15110d'; g.lineWidth = 6; g.stroke();
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283; g.fillStyle = '#1a1510'; g.beginPath(); g.arc(128 + Math.sin(a) * 80, 118 - Math.cos(a) * 80 + (i > 3 && i < 9 ? 14 : 0), 5, 0, 7); g.fill(); }
+    const hand = (a: number, l: number, t: number) => { g.lineWidth = t; g.beginPath(); g.moveTo(128, 118); g.lineTo(128 + Math.sin(a) * l, 118 - Math.cos(a) * l); g.stroke(); };
+    hand(-0.09, 48, 9); hand(-1.047, 72, 5);
+  }, false);
+
+/** Bổ tử con thú trên ngực quan phục. */
+export const rankBadge = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.fillStyle = '#16202c'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#9a7a34'; g.lineWidth = 10; g.strokeRect(10, 10, w - 20, h - 20);
+    g.lineWidth = 5; for (let i = 0; i < 9; i++) { g.strokeStyle = i % 2 ? '#7a3324' : '#5d7a72'; g.beginPath(); g.arc(28 + i * 25, 218, 18, Math.PI, 0); g.stroke(); }
+    g.fillStyle = '#c0a45a'; g.beginPath(); g.ellipse(132, 132, 58, 34, -0.2, 0, 7); g.fill(); g.beginPath(); g.arc(84, 88, 28, 0, 7); g.fill();
+    for (const [x, y] of [[96, 168], [122, 176], [158, 170], [180, 158]] as const) g.fillRect(x, y - 16, 13, 40);
+    g.strokeStyle = '#c0a45a'; g.lineWidth = 11; g.beginPath(); g.moveTo(186, 120); g.quadraticCurveTo(228, 90, 200, 56); g.stroke();
+    g.fillStyle = '#3a0c08'; for (const x of [76, 94]) { g.beginPath(); g.arc(x, 84, 5, 0, 7); g.fill(); }
+    speckle(g, w, h, rnd, 900, 0.3);
+  }, false);

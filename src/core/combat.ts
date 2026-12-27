@@ -34,6 +34,7 @@ export type CombatEvent =
   | { type: 'vanished' } | { type: 'appeared' } | { type: 'latched'; seconds: number } | { type: 'tug'; left: number } | { type: 'shaken' }
   | { type: 'opened'; seconds: number } | { type: 'talismanSlid'; id: TalismanId }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
+  | { type: 'phase'; index: number } | { type: 'kept' } | { type: 'scentLost'; seconds: number } | { type: 'scentFound' }
   | { type: 'backlashStart' } | { type: 'backlashEnd' } | { type: 'playerDown' };
 
 const DAMAGE_TAKEN: Record<Difficulty, number> = { de: 0.7, thuong: 1, kho: 1.3 };
@@ -52,6 +53,10 @@ const TOO_WEAK = 0.2;
 const BEHIND = 2;
 const ENEMY_STOP = 1.3;
 const ENEMY_RECOVER = 0.6;
+/** Đổi giai đoạn xong nó đứng từng này giây rồi mới ra đòn. */
+const PHASE_PAUSE = 1.5;
+/** Nhích chậm hơn từng này mét mỗi giây thì coi như đứng yên. */
+const STILL_SPEED = 0.25;
 const EPS = 1e-9;
 const LOST = 'Nó đang lẩn mất. Chờ nó hiện ra';
 
@@ -78,6 +83,10 @@ export class CombatSim {
   /** Số giây nó còn bám trên người, và số lần phải giật nữa mới ra. */
   latched = 0;
   tugs = 0;
+  /** Giai đoạn đang đánh, tính từ 0. */
+  phase = 0;
+  /** Số giây nó còn mất dấu, đứng ngửi quanh. */
+  lost = 0;
 
   private angry: boolean;
   private attackCd = 0;
@@ -91,6 +100,11 @@ export class CombatSim {
   /** Nhát chém thứ hai đang tới. */
   private follow = false;
   private down = false;
+  /** Đã lên tiếng trong lúc nó đang hỏi. */
+  private spoke = false;
+  private still = 0;
+  private breathCd = 0;
+  private lastPos: Vec2 | null = null;
   private nextVanish: number;
   private out: CombatEvent[] = [];
 
@@ -102,6 +116,9 @@ export class CombatSim {
     this.satKhi = this.satKhiMax;
     this.nextVanish = cfg.enemy.vanish?.every ?? Infinity;
   }
+
+  /** Bộ đòn và tốc độ của giai đoạn hiện tại. */
+  private get form(): { speed: number; attacks: AttackDef[] } { return this.cfg.enemy.phases?.[this.phase - 1] ?? this.cfg.enemy; }
 
   get dodging(): boolean { return this.iframe > EPS; }
   get backlashing(): boolean { return this.backlashLeft > 0; }
@@ -124,6 +141,8 @@ export class CombatSim {
     this.out = [];
     this.tick(dt);
     this.player(dt, input);
+    if (this.telegraph && this.out.some((e) => e.type === 'swing' || e.type === 'talismanUsed' || e.type === 'relicUsed' || e.type === 'castStart')) this.spoke = true;
+    this.sniff(dt, input.playerPos);
     if (this.guard && (this.guard.left -= dt) <= 0) this.guard = null;
     if (!this.lurk(dt, input)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
     if (this.stats.duongKhi <= 0) {
@@ -132,6 +151,30 @@ export class CombatSim {
       this.out.push({ type: 'playerDown' });
     }
     return this.out;
+  }
+
+  /** Cương thi mù, chỉ lần theo hơi thở: đứng yên đủ lâu thì nó mất dấu. */
+  private sniff(dt: number, p: Vec2): void {
+    const b = this.cfg.enemy.breath;
+    if (!b) return;
+    const loud = this.casting || this.out.some((e) => e.type === 'swing' || e.type === 'talismanUsed' || e.type === 'relicUsed');
+    const moved = this.lastPos ? dist(this.lastPos, p) > STILL_SPEED * dt : true;
+    this.lastPos = { ...p };
+    if (this.lost > 0) {
+      this.lost = Math.max(0, this.lost - dt);
+      if (this.lost > 0 && !moved && !loud) return;
+      this.lost = 0;
+      this.breathCd = b.rest;
+      this.still = 0;
+      this.recover = Math.max(this.recover, ENEMY_RECOVER);
+      this.out.push({ type: 'scentFound' });
+      return;
+    }
+    this.breathCd = Math.max(0, this.breathCd - dt);
+    this.still = moved || loud ? 0 : this.still + dt;
+    if (this.still < b.still || this.breathCd > 0 || this.telegraph || this.exposed > EPS || this.stun > EPS || this.guard) return;
+    this.lost = b.hold;
+    this.out.push({ type: 'scentLost', seconds: b.hold });
   }
 
   /** Lẩn mất rồi hiện ra sau lưng. Trả về true khi đang không thấy nó đâu. */
@@ -331,12 +374,32 @@ export class CombatSim {
     const hard = source === ROI_LIEU.id && this.exposed <= EPS ? this.cfg.enemy.armor ?? 1 : 1;
     const amount = base * factor * hard;
     if (factor > 1 && source !== ROI_LIEU.id) this.exposed = Math.max(this.exposed, EXPOSE.seconds);
-    this.satKhi = Math.max(1, this.satKhi - amount);
+    const next = this.cfg.enemy.phases?.[this.phase];
+    const floor = Math.min(this.satKhi, next ? next.below * this.satKhiMax : 1);
+    this.satKhi = Math.max(floor, this.satKhi - amount);
     this.out.push({ type: 'enemyHit', amount, source, factor: hard < 1 ? hard : factor });
+    if (this.lost > 0 && this.cfg.enemy.breath) {
+      // Đánh trúng lúc nó còn ngơ ngác
+      const { open, rest } = this.cfg.enemy.breath;
+      this.lost = 0;
+      this.breathCd = rest;
+      this.still = 0;
+      this.exposed = Math.max(this.exposed, open);
+      this.out.push({ type: 'opened', seconds: open });
+    }
+    if (next && this.satKhi <= floor) {
+      this.phase++;
+      this.telegraph = null;
+      this.follow = false;
+      this.exposed = this.stun = this.root = 0;
+      this.recover = PHASE_PAUSE;
+      this.enemyCd.clear();
+      this.out.push({ type: 'phase', index: this.phase });
+    }
   }
 
   private enemy(dt: number, player: Vec2): void {
-    if (this.stun > EPS) return;
+    if (this.stun > EPS || this.lost > 0) return;
     if (this.latched > 0) {
       const d = dist(player, this.enemyPos);
       if (d > 1.2) {
@@ -362,11 +425,12 @@ export class CombatSim {
     }
     const d = dist(player, this.enemyPos);
     if (this.recover <= EPS) {
-      const ready = this.cfg.enemy.attacks.filter((a) => d <= a.range && (this.enemyCd.get(a.id) ?? 0) <= EPS);
+      const ready = this.form.attacks.filter((a) => d <= a.range && (this.enemyCd.get(a.id) ?? 0) <= EPS);
       const pick = ready.sort((a, b) => b.cooldown - a.cooldown)[0];
       if (pick) {
         const seconds = pick.telegraph * TELEGRAPH[this.cfg.difficulty];
         this.telegraph = { def: pick, left: seconds, total: seconds };
+        this.spoke = false;
         // Thời gian chờ lệch ±15% để nhịp đòn không đều như máy.
         this.enemyCd.set(pick.id, seconds + pick.cooldown * (0.85 + 0.3 * this.cfg.rng()));
         this.out.push({ type: 'telegraph', attack: pick.id, seconds, range: pick.range });
@@ -374,7 +438,7 @@ export class CombatSim {
       }
     }
     if (this.root <= EPS && d > ENEMY_STOP) {
-      const move = Math.min(this.cfg.enemy.speed * dt, d - ENEMY_STOP);
+      const move = Math.min(this.form.speed * dt, d - ENEMY_STOP);
       this.enemyPos.x += ((player.x - this.enemyPos.x) / d) * move;
       this.enemyPos.z += ((player.z - this.enemyPos.z) / d) * move;
     }
@@ -388,9 +452,12 @@ export class CombatSim {
       this.exposed = Math.max(this.exposed, seconds);
       this.out.push({ type: 'opened', seconds });
     };
-    if (dist(player, this.enemyPos) > def.range) return open('missed');
-    if (this.guard) return open('guarded');
-    if (this.dodging) return open('dodged');
+    if (def.hush && !this.spoke) { this.out.push({ type: 'kept' }); return; }
+    if (!def.hush) {
+      if (dist(player, this.enemyPos) > def.range) return open('missed');
+      if (this.guard) return open('guarded');
+      if (this.dodging) return open('dodged');
+    }
     if (this.shield > 0) { this.shield = 0; this.out.push({ type: 'blocked' }); return; }
     const k = DAMAGE_TAKEN[this.cfg.difficulty] * (this.angry ? ANGRY : 1);
     this.stats.duongKhi -= def.duongKhi * k;

@@ -98,4 +98,12 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'moc-cau', name: 'Móc câu buộc thế thân', price: 600, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Móc sắt to bằng bàn tay, buộc vào áo khoác của Kinh Kiếm có viết bát tự, trong túi nhét tro nhang.',
   },
+  'dui-go-tao': {
+    id: 'dui-go-tao', name: 'Dùi gỗ táo sét đánh', price: 700, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Lõi cây táo trúng sét, cháy đen một đầu. Đóng vào cổ tượng thì đá cũng phải nhả tay.',
+  },
+  'tien-giay': {
+    id: 'tien-giay', name: 'Xấp tiền giấy còn nguyên', price: 700, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Mười tám năm trong chậu than mà không cháy. Bà cụ giữ lại để trả lối cho đám tang của con mình.',
+  },
 };

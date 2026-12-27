@@ -179,10 +179,43 @@ export const NGU_YEU: EnemyDef = {
   ],
 };
 
+/** Xác quan võ canh miếu, mọc lông trắng. Tự nó không có ý muốn, khói hương trong tượng giật dây nó. Mù, chỉ lần theo hơi thở. */
+export const BACH_MAO_CUONG: EnemyDef = {
+  id: 'bach-mao-cuong', name: 'Bạch Mao Cương', he: 'ta-than', satKhi: 1080, speed: 2.9, breath: { still: 0.65, hold: 3.2, rest: 7, open: 3 },
+  attacks: [
+    { id: 'mong-den', name: 'Móng đen', telegraph: 0.7, range: 2.5, duongKhi: 17, tamTri: 0, cooldown: 2.4 },
+    { id: 'nhay-vo', name: 'Nhảy vồ', telegraph: 1.1, range: 4.2, duongKhi: 23, tamTri: 0, cooldown: 6.5 },
+    { id: 'thi-khi', name: 'Phun thi khí', telegraph: 1.3, range: 5, duongKhi: 9, tamTri: 20, cooldown: 11 },
+  ],
+};
+
+/** Đám cưới tầng bốn, đám tang tầng mười bốn, một trận lửa. Khí hỷ và khí tang quyện nhau suốt mười tám năm. */
+export const HONG_BACH_SAT: EnemyDef = {
+  id: 'hong-bach-sat', name: 'Hồng Bạch Sát', he: 'sat', satKhi: 1140, speed: 2.7, whiff: 1.8,
+  attacks: [
+    { id: 'tay-ao-do', name: 'Tay áo cưới', telegraph: 0.75, range: 2.7, duongKhi: 15, tamTri: 0, cooldown: 2.4 },
+    { id: 'hoi-chu-re', name: 'Có thấy chú rể của ta không?', telegraph: 1.7, range: 9, duongKhi: 16, tamTri: 14, cooldown: 9, hush: true },
+    { id: 'lua-hy', name: 'Lửa hỷ', telegraph: 1.15, range: 4, duongKhi: 20, tamTri: 0, cooldown: 7 },
+  ],
+  phases: [
+    { below: 0.68, speed: 2.4, attacks: [
+      { id: 'keo-quan-tai', name: 'Vung quan tài', telegraph: 1.0, range: 3.6, duongKhi: 20, tamTri: 0, cooldown: 4.2, again: 1.1 },
+      { id: 'khoc-tang', name: 'Khóc tang', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 20, cooldown: 11 },
+      { id: 'khan-trang', name: 'Khăn tang quất', telegraph: 0.75, range: 2.7, duongKhi: 15, tamTri: 0, cooldown: 2.6 },
+    ] },
+    { below: 0.4, speed: 3.1, attacks: [
+      { id: 'hai-mat', name: 'Hai mặt cùng chém', telegraph: 0.8, range: 2.8, duongKhi: 15, tamTri: 0, cooldown: 3.8, again: 1.05 },
+      { id: 'hoi-chu-re', name: 'Ở lại với ta không?', telegraph: 1.6, range: 9, duongKhi: 18, tamTri: 16, cooldown: 9, hush: true },
+      { id: 'hong-bach-hoa', name: 'Lửa hồng bạch', telegraph: 1.15, range: 4.2, duongKhi: 22, tamTri: 4, cooldown: 6.5 },
+    ] },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
   'bup-be-bun': BUP_BE_BUN, 'huyet-thuy-quy': HUYET_THUY_QUY, 'luon-mat-nguoi': LUON_MAT_NGUOI,
   'to-mau-am-thai': TO_MAU_AM_THAI, 'quy-co-bac': QUY_CO_BAC, 'ngu-yeu': NGU_YEU,
+  'bach-mao-cuong': BACH_MAO_CUONG, 'hong-bach-sat': HONG_BACH_SAT,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

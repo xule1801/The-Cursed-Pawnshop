@@ -1,10 +1,4 @@
-import type { CaseDef, He } from '../core/types';
-
-const later = (id: number, name: string, place: string, he: He, level: number, need: string): CaseDef => ({
-  id, name, place, he, level, need, playable: false, clues: [],
-  key: null, enemy: null, summon: { spot: '', note: '' }, client: '',
-  reward: { tuVi: 100, money: 0, replayMoney: 0, relic: null },
-});
+import type { CaseDef } from '../core/types';
 
 export const CASES: CaseDef[] = [
   {
@@ -256,8 +250,34 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Mưa tạnh ngay khi con cá thôi quẫy. Trên bãi đá chỉ còn một con trê đen to bằng bắp đùi, râu dài quét đất. Kinh Kiếm được nội đan, Lục Phi được viên đá trong đầu nó.\nCòn viên đá gọi mưa thì không giữ được. Nước hồ dựng lên, gương mặt xanh mở mắt nhìn ba người, tới khi Lục Phi ném trả viên đá mới chịu lui. Sáng ra, sợi rong trên cổ chân nhỏ đã đứt. Hổ Tử đặt đôi giày đỏ mới bên mép nước, quay đi một lát thì không còn thấy nữa.',
   },
-  later(19, 'Bái Âm Miếu', 'Núi sâu, miếu cổ', 'ta-than', 18, 'Gỗ táo sét đánh'),
-  later(20, 'Hồng Bạch Sát', 'Lạc Long Địa', 'sat', 20, 'Nến trắng, 4 nhân viên'),
+  {
+    id: 19, name: 'Bái Âm Miếu', place: 'Đại Âm Sơn, miếu tượng không đầu', he: 'ta-than', level: 18, need: '1 dùi gỗ táo sét đánh', playable: true,
+    key: { item: 'dui-go-tao', qty: 1, spot: 'cay-set', where: 'Đẽo từ cây táo trúng sét bên lối mòn' }, enemy: 'bach-mao-cuong',
+    summon: { spot: 'nap-quan', note: 'Cạy nắp quan tài lấy nấm, thứ nằm trong sẽ dậy' }, client: 'Giả Bán Tiên',
+    reward: { tuVi: 100, money: 1800, replayMoney: 2400, relic: 'nguyen-luc-thach' },
+    clues: [
+      { id: 'bia-gioi', title: 'Bia đá ranh giới', text: 'Phía bên này rêu xanh, phía bên kia rêu chết khô. Mặt trong đầy vết móng cào, vết nào cũng dừng đúng mép bia. Có thứ muốn ra mà không ra được.' },
+      { id: 'tui-thuoc', title: 'Túi thuốc bị xé', text: 'Túi của ông thầy thuốc họ Hạ. Năm lỗ thủng thẳng hàng, quanh mép da ngả xanh, vướng một nhúm lông trắng cứng như cước. Giống dấu của cương thi.' },
+      { id: 'cay-lien-seo', title: 'Vết khắc tự lành', text: 'Dao vừa khắc dấu đường xong thì vỏ cây khép lại. Nhựa rỉ ra không có mùi cây, chỉ có mùi nhang. Cả khu rừng này được ai đó cúng cho.' },
+      { id: 'tuong-khong-dau', title: 'Tượng không đầu', text: 'Đầu tượng không gãy mà bị cưa. Tro trong lư bay ngược lên cổ tượng, đều như nhịp thở. Chiếu lạy trước bệ mòn hai vệt, gót chân hằn sâu hơn mũi: người ta lạy rồi bước lùi.' },
+      { id: 'soi-khoi', title: 'Sợi khói sau gáy', text: 'Dưới Âm Nhãn, một sợi khói nhang đi từ cổ tượng xuống nắp quan tài, cắm vào gáy cái xác. Cương thi chỉ là đồ canh cửa. Kẻ ra lệnh ngồi trên bệ, và nó không phải thần tử tế.' },
+    ],
+    after: 'Lạy cuối, Lục Phi không lùi. Cậu bước tới, chắp tay qua loa như chào hàng xóm, rồi đóng dùi gỗ táo vào cổ tượng. Nhang tắt. Mấy cái tay đá vươn ra nửa chừng thì rụng thành sỏi, cái xác lông trắng nằm xuống như vừa được cho nghỉ.\nNgười đàn bà cài trâm bạc bỏ đi trong mưa, bỏ lại chiếc chuông không còn tiếng. Trên mấy nắp quan tài, nấm mọc xanh rờn. Triệu Phượng Xuân gói giùm một cây vào khăn, dặn đi trước lúc mặt trời lên. Giả Bán Tiên uống thuốc ba hôm thì đứng dậy, việc đầu tiên là đuổi khách.',
+  },
+  {
+    id: 20, name: 'Hồng Bạch Sát', place: 'Hồng Ngọc đại hạ', he: 'sat', level: 20, need: '1 xấp tiền giấy còn nguyên', playable: true,
+    key: { item: 'tien-giay', qty: 1, spot: 'chau-than', where: 'Lấy trong chậu than của bà cụ ở sảnh' }, enemy: 'hong-bach-sat',
+    summon: { spot: 'quan-tai-hy', note: 'Gõ vào cỗ quan tài dán chữ hỉ giữa sảnh tiệc' }, client: 'Từ Bắc',
+    reward: { tuVi: 100, money: 3000, replayMoney: 3000, relic: 'chu-hy-chay' },
+    clues: [
+      { id: 'hai-to-giay', title: 'Thiệp hồng và cáo phó', text: 'Hai tờ dán chồng lên nhau trên bảng tin, cùng một ngày: tầng bốn làm đám cưới, tầng mười bốn làm đám tang. Lửa cháy dính chúng làm một, gỡ không ra.' },
+      { id: 'vet-nguoi', title: 'Vệt cháy cầu thang', text: 'Trên tường in bóng người chen nhau, bóng nào cũng hướng xuống. Cửa dưới bị khóa. Người của hai đám gặp nhau ở đúng khúc này rồi không ai đi tiếp.' },
+      { id: 'dong-ho-chay', title: 'Đồng hồ chảy', text: 'Kim dừng ở mười hai giờ kém mười. Đêm nay vừa tròn mười tám năm. Cứ tới giờ ấy là lửa cháy lại, chỉ mặt trời mới dập được.' },
+      { id: 'khach-giay', title: 'Bàn tiệc khách giấy', text: 'Bàn vuông đen, bát úp, đũa cắm đứng. Khách ngồi quanh đều bằng giấy, sau lưng ghi tên. Nửa bàn là họ nhà gái, nửa bàn là họ người chết.' },
+      { id: 'hai-chu', title: 'Hai chữ trên một mặt', text: 'Dưới Âm Nhãn, khăn trùm không che mặt ai cả. Bên trong là chữ hỉ, chớp một cái thành chữ điện. Đây không phải hồn cô dâu, chỉ là hỷ khí và tang khí quyện lại thành hung.' },
+    ],
+    after: 'Vệt nắng đầu tiên luồn qua khung cửa cháy. Lửa đỏ lửa trắng cùng tắt, khách giấy ngồi thêm một lát rồi lần lượt gục đầu xuống bàn như người say. Khăn trùm rơi xuống, bên trong chỉ có một mảnh chữ hỉ.\nCửa dưới cầu thang mở được rồi. Khổ Đăng tụng kinh cho cả hai đám, bà cụ ngồi bên chậu than gật gù theo. Thiết Thịnh Lan bảo đói. Hổ Tử bảo mười tám năm rồi mới thấy đám cưới tan tiệc đúng giờ.\nTừ Bắc ghi tên năm người qua kỳ thử thách. Lúc ký, anh ta cầm bút tay trái.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {

@@ -6,19 +6,22 @@ export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | '
   | 'mau-dao-phu' | 'canh-du' | 'bua-khac-quy'
   | 'go-tao' | 'nuoc-bua' | 'album-anh' | 'muoi'
   | 'phieu-cam' | 'hop-dao' | 'bot-tieu'
-  | 'may-anh' | 'xuc-xac-vo' | 'moc-cau';
+  | 'may-anh' | 'xuc-xac-vo' | 'moc-cau'
+  | 'dui-go-tao' | 'tien-giay';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
   | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau'
   | 'tieu-quan-tai' | 'thach-cam-duong' | 'yeu-dan'
   | 'dien-thoai-am' | 'dao-lot-da' | 'hac-tan'
-  | 'hop-nhan' | 'xuc-xac-xuong' | 'ngu-kinh-thach';
+  | 'hop-nhan' | 'xuc-xac-xuong' | 'ngu-kinh-thach'
+  | 'nguyen-luc-thach' | 'chu-hy-chay';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
   | 'bup-be-bun' | 'huyet-thuy-quy' | 'luon-mat-nguoi'
   | 'niem-linh' | 'quy-da-nguoi' | 'am-khuyen'
-  | 'to-mau-am-thai' | 'quy-co-bac' | 'ngu-yeu';
+  | 'to-mau-am-thai' | 'quy-co-bac' | 'ngu-yeu'
+  | 'bach-mao-cuong' | 'hong-bach-sat';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }
@@ -59,6 +62,8 @@ export interface AttackDef {
   latch?: number;
   /** Chém thêm một nhát liền sau, chỉ báo trước từng này giây. */
   again?: number;
+  /** Câu hỏi: ai đánh trả hay dùng đồ trong lúc nó hỏi thì trúng đòn, im lặng thì thoát. */
+  hush?: boolean;
 }
 export interface EnemyDef {
   id: EnemyId; name: string; he: He; satKhi: number; speed: number; attacks: AttackDef[];
@@ -70,6 +75,10 @@ export interface EnemyDef {
   whiff?: number;
   /** Bùa dán lên người nó thì trượt xuống. */
   bareSkin?: boolean;
+  /** Săn theo hơi thở: đứng yên `still` giây thì nó mất dấu `hold` giây, quất lúc ấy thì nó hở `open` giây. `rest` giây sau mới lừa được nữa. */
+  breath?: { still: number; hold: number; rest: number; open: number };
+  /** Sát khí xuống dưới từng mốc thì đổi bộ đòn và tốc độ. */
+  phases?: { below: number; speed: number; attacks: AttackDef[] }[];
 }
 export interface ClueDef { id: string; title: string; text: string }
 export interface CaseDef {

@@ -90,8 +90,8 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 16 | Quỷ lâu trường cũ (158–170) | Tóc dài, bóng quỷ trong máy ảnh, hồ hình lưỡi liềm, hộp nhẫn của Hải Đào | Tầng bốn ký túc xá bỏ hoang | Sát | 15 | Chụp máy ảnh tìm chùm tóc thật mà cắt, tóc buông sau lưng thì đứng yên, đủ ba lần kén mở thì đeo nhẫn. Cần 1 máy ảnh |
 | 17 | Mộ quỷ cờ bạc (175–182) | Sao chổi, quỷ vỗ vai, Côn Luân Thai | Bãi tha ma phía bắc thành phố | Khí linh | 16 | Nhìn theo cái bát có hạt xúc xắc, đứng vào chiếu mà đặt; tay thứ ba thò ra thì quất. Đủ 8 thẻ là thắng. Cần 1 hạt xúc xắc vỡ |
 | 18 | Hồ người chết (183–194) | Bé gái váy đỏ, mặt dưới nước, cóc thành tinh, ngư yêu, đá cầu mưa | Bến lau Hồ Phủ Tiên | Yêu | 17 | Đứng ngược phía nó bơi mà kéo dây, dây căng thì thả, né cột sóng; kéo lên bờ thì đánh, đủ sáu nhát. Cần 1 móc câu |
-| 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Lạy ngược để phá thần uy, rồi hạ cương thi giữ miếu. Cần gỗ táo sét đánh |
-| 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Lạc Long Địa, linh đường | Sát | 20 | Trùm ba giai đoạn: kiệu đỏ, quan tài trắng, oán niệm hợp thể. Cần nến trắng và 4 nhân viên |
+| 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Đứng yên cho cương thi mất dấu rồi quất. Lạy ngược sáu lượt: nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới. Cần 1 dùi gỗ táo |
+| 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Hồng Ngọc đại hạ, sảnh tiệc cháy dở | Sát | 20 | Trùm ba giai đoạn: áo cưới, áo tang, hai mặt hợp một; nó hỏi thì im lặng. Giữ cửa 48 giây: lửa đỏ mở ô, lửa trắng rải tiền. Cần 1 bó tiền giấy và bốn người giữ cửa |
 
 **Dành cho bản mở rộng:** Tỏa Hồn Mộ (299–303), Bát Long Sơn (314–332), Quỷ Văn Thân (335–343), hạn hán và giếng cổ (346–358).
 
