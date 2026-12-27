@@ -173,6 +173,32 @@ export const talisman = (): THREE.CanvasTexture | null =>
     g.stroke();
   }, false);
 
+/** Ảnh chụp cả nhà họ Tô: bốn khuôn mặt đã bị khoanh mực đỏ. */
+export const familyPhoto = (): THREE.CanvasTexture | null =>
+  canvasTexture(512, 360, (g, w, h, rnd) => {
+    const bg = g.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#5b4a36');
+    bg.addColorStop(1, '#2c2118');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, w, h);
+    const who: [number, number, number, string, boolean][] = [
+      [150, 130, 1, '#2b2a30', true], [256, 118, 1.05, '#1d1d22', false], [362, 130, 1, '#5a2430', true],
+      [92, 196, 1, '#6a5a48', true], [205, 206, 1, '#3d4a3a', true], [312, 206, 0.92, '#c9b8a0', false], [420, 200, 0.95, '#38445c', false],
+    ];
+    for (const [x, y, s, coat, ill] of who) {
+      g.fillStyle = coat;
+      g.beginPath(); g.moveTo(x - 46 * s, h); g.lineTo(x - 42 * s, y + 52 * s); g.quadraticCurveTo(x, y + 24 * s, x + 42 * s, y + 52 * s); g.lineTo(x + 46 * s, h); g.fill();
+      g.fillStyle = '#b89672';
+      g.beginPath(); g.ellipse(x, y, 19 * s, 25 * s, 0, 0, 7); g.fill();
+      g.fillStyle = '#17120e';
+      g.beginPath(); g.ellipse(x, y - 13 * s, 21 * s, 17 * s, 0, Math.PI, 0); g.fill();
+      g.fillStyle = 'rgba(30,18,10,.75)';
+      for (const d of [-7, 7]) { g.beginPath(); g.ellipse(x + d * s, y - 1, 3 * s, 2 * s, 0, 0, 7); g.fill(); }
+      g.fillRect(x - 5 * s, y + 12 * s, 10 * s, 1.6);
+      if (ill) { g.strokeStyle = 'rgba(190,20,12,.9)'; g.lineWidth = 4; g.beginPath(); g.ellipse(x + rnd() * 4, y, 33 * s, 37 * s, rnd(), 0, 6.1); g.stroke(); }
+    }
+  }, false);
+
 /** Bóng người đứng, chân ở mép dưới ảnh. */
 export const silhouette = (): THREE.CanvasTexture | null =>
   canvasTexture(128, 256, (g, w, h) => {

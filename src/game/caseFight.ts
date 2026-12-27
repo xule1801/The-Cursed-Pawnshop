@@ -1,6 +1,8 @@
 import { CombatSim, type CombatEvent, type CombatInput } from '../core/combat';
 import { captureBlockers, type Blocker } from '../core/investigation';
 import { ShadowRitual, type RitualEvent } from '../core/ritual';
+import { RoosterRitual, type RoosterEvent } from '../core/roosterRitual';
+import { GRAB_DAMAGE, Thralls } from '../core/thralls';
 import { canCall, tire } from '../core/staff';
 import { consume, progressOf, type GameState } from '../core/state';
 import { SunRitual, type SunEvent } from '../core/sunRitual';
@@ -15,17 +17,23 @@ export interface FightOptions {
   caseId: number; stats: Stats; difficulty: Difficulty; lamps: Vec2[];
   /** Vùng vệt nắng trôi qua; có thì nghi thức là phơi nắng thay cho tách bóng. */
   sun?: { center: Vec2; spread: Vec2 };
+  /** Chỗ đứng trước tượng: có thì nghi thức là thả gà mổ tượng. */
+  statue?: { front: Vec2; spread: Vec2 };
+  /** Người trong nhà bị mê, đứng sẵn ở đâu lúc vào trận. */
+  thralls?: { at: Vec2[]; move: (from: Vec2, d: Vec2) => Vec2 };
   enemyPos: Vec2; rng: () => number;
 }
 export type FightInput = CombatInput & { capture: boolean; interact: boolean };
 export type FightEvent =
-  | CombatEvent | RitualEvent | SunEvent | { type: 'staffCalled'; id: StaffId } | { type: 'captureRefused'; blockers: Blocker[] } | { type: 'ritualStart' };
+  | CombatEvent | RitualEvent | SunEvent | RoosterEvent | { type: 'thrallGrab'; index: number } | { type: 'thrallWoken'; index: number } | { type: 'staffCalled'; id: StaffId } | { type: 'captureRefused'; blockers: Blocker[] } | { type: 'ritualStart' };
 
 /** Một trận: đấu pháp, rồi nghi thức thu phục riêng của từng vụ. */
 export class CaseFight {
   phase: FightPhase = 'combat';
   ritual: ShadowRitual | null = null;
   sun: SunRitual | null = null;
+  rooster: RoosterRitual | null = null;
+  readonly thralls: Thralls | null;
   private staffCd = new Map<StaffId, number>();
   readonly combat: CombatSim;
 
@@ -35,6 +43,7 @@ export class CaseFight {
     private opts: FightOptions,
   ) {
     const s = getState();
+    this.thralls = opts.thralls ? new Thralls(opts.thralls.at, opts.thralls.move) : null;
     this.combat = new CombatSim({
       stats: opts.stats, max: statsAt(levelOf(s.tuVi)), enemy: ENEMIES[caseById(opts.caseId).enemy!], enemyPos: opts.enemyPos,
       difficulty: opts.difficulty, angry: progressOf(s, opts.caseId).wrong, rng: opts.rng,
@@ -68,13 +77,20 @@ export class CaseFight {
   private stepCombat(dt: number, input: FightInput): FightEvent[] {
     const { caseId } = this.opts;
     this.combat.setAngry(progressOf(this.getState(), caseId).wrong);
-    const out: FightEvent[] = [...this.combat.step(dt, input)];
-    for (const e of out) {
+    const charmed = this.combat.charm > 0;
+    const out: FightEvent[] = [...this.combat.step(dt, { ...input, bite: input.capture })];
+    const th = this.thralls;
+    if (th) {
+      for (const index of th.step(dt, input.playerPos)) if (this.combat.hurt(GRAB_DAMAGE)) out.push({ type: 'thrallGrab', index });
+    }
+    for (const e of [...out]) {
+      if (th && e.type === 'swing') for (const index of th.strike(input.playerPos, input.facing)) out.push({ type: 'thrallWoken', index });
+      if (th && e.type === 'charmed') th.enchant();
       if (e.type === 'itemUsed') this.commit(consume(this.getState(), 'item', e.id));
       if (e.type === 'talismanUsed') this.commit(consume(this.getState(), 'talisman', e.id));
       if (e.type === 'playerDown') { this.phase = 'lost'; return out; }
     }
-    if (input.capture) {
+    if (input.capture && !charmed) {
       const blockers = captureBlockers(this.getState(), caseId, this.combat.satKhi / this.combat.satKhiMax);
       if (blockers.length) out.push({ type: 'captureRefused', blockers });
       else {
@@ -82,7 +98,9 @@ export class CaseFight {
         this.combat.casting = null;
         this.combat.telegraph = null;
         this.combat.guard = null;
-        if (this.opts.sun) this.sun = new SunRitual(this.opts.sun.center, this.opts.sun.spread);
+        this.combat.charm = 0;
+        if (this.opts.statue) this.rooster = new RoosterRitual(this.opts.statue.front, this.opts.statue.spread, this.opts.rng);
+        else if (this.opts.sun) this.sun = new SunRitual(this.opts.sun.center, this.opts.sun.spread);
         else this.ritual = new ShadowRitual(this.opts.lamps);
         out.push({ type: 'ritualStart' });
       }
@@ -91,8 +109,11 @@ export class CaseFight {
   }
 
   private stepRitual(dt: number, input: FightInput): FightEvent[] {
-    if (this.sun) {
-      const es = this.sun.step(dt, input.playerPos);
+    const own = this.rooster ?? this.sun;
+    if (own) {
+      const es: FightEvent[] = this.rooster
+        ? this.rooster.step(dt, { player: input.playerPos, facing: input.facing, interact: input.interact, attack: input.attack })
+        : this.sun!.step(dt, input.playerPos);
       for (const e of es) {
         if (e.type === 'success') {
           this.commit(consume(this.getState(), 'item', caseById(this.opts.caseId).key!.item));
@@ -118,6 +139,7 @@ export class CaseFight {
     this.phase = 'combat';
     this.ritual = null;
     this.sun = null;
+    this.rooster = null;
     this.combat.restoreSatKhi(0.4);
   }
 }

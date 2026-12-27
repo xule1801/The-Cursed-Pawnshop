@@ -5,7 +5,7 @@ import * as tex from './textures';
 
 export type EffectName =
   | 'bua-chay' | 'nep-vang' | 'lua-nen' | 'trung-don' | 'khoa-bong' | 'thu-phuc' | 'lo-ho-than' | 'vet-dan-lo'
-  | 'hien-hinh' | 'xiem-xich';
+  | 'hien-hinh' | 'xiem-xich' | 'phun-noc' | 'mau-luoi' | 'manh-vo';
 
 interface P { x: number; y: number; z: number; vx: number; vy: number; vz: number; g: number; drag: number; life: number; max: number; size: number; c: THREE.Color; to: THREE.Vector3 | null }
 
@@ -97,6 +97,9 @@ export class Effects {
       case 'xiem-xich': burst(50, 0x7fe0c4, 0.15, 0.9, 1.4, 1.2, 0.05, 0.3, 2, 1.6); break;
       case 'hien-hinh': burst(90, 0x6fcab8, 1, 2.2, 1.6, 1.3, 0.07, -0.2, 1.2, 0.8); break;
       case 'khoa-bong': burst(60, 0xffd98a, 0.4, 1.7, 3, 1.2, 0.05, 1.6); break;
+      case 'phun-noc': burst(110, 0x58c02a, 1.3, 3.2, 1.8, 1.1, 0.075, 4.5, 0.8, 0.3); break;
+      case 'mau-luoi': burst(46, 0xd0140a, 1.45, 2.2, 1.0, 0.7, 0.045, 4, 1, 0.1); break;
+      case 'manh-vo': burst(120, 0xe0a040, 1.5, 3.4, 2.4, 1.3, 0.05, 6, 0.6, 0.5); break;
       case 'vet-dan-lo':
         if (to) for (let i = 0; i < 26; i++) {
           const k = i / 25;

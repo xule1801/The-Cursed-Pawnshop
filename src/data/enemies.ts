@@ -19,4 +19,14 @@ export const NGA_QUY: EnemyDef = {
   ],
 };
 
-export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY };
+/** Rắn thành tinh mượn tượng Phật. Đòn mê thần không đau, nhưng để lâu thì mất trí. */
+export const XA_MAU: EnemyDef = {
+  id: 'xa-mau', name: 'Phật Mẫu Ôm Tài', he: 'trung-co', satKhi: 680, speed: 2.4,
+  attacks: [
+    { id: 'quat-duoi', name: 'Quất đuôi', telegraph: 0.75, range: 2.5, duongKhi: 10, tamTri: 0, cooldown: 2.4 },
+    { id: 'phun-noc', name: 'Phun nọc', telegraph: 1.1, range: 3.6, duongKhi: 16, tamTri: 0, cooldown: 7 },
+    { id: 'me-than', name: 'Mê thần', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 4, cooldown: 12, charm: 5 },
+  ],
+};
+
+export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU };

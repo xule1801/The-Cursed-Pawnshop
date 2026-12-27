@@ -8,9 +8,12 @@ export type ActorState = 'idle' | 'walk' | 'run' | 'dodge' | 'attack' | 'cast' |
 export interface Actor {
   object: THREE.Group;
   animate(dt: number, s: { speed: number; state: ActorState }): void;
+  /** Mắt trắng dã khi bị mê. */
+  setCharmed?(on: boolean): void;
   dispose(): void;
 }
-export type Outfit = 'luc-phi' | 'ta-dao' | 'ho-tu' | 'dan-lang' | 'lao-trieu';
+export type Outfit = 'luc-phi' | 'ta-dao' | 'ho-tu' | 'dan-lang' | 'lao-trieu'
+  | 'luu-phu-quy' | 'to-lap-quoc' | 'lao-truong' | 'duong-dai-su';
 
 function put(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
   const mesh = new THREE.Mesh(g, m);
@@ -33,24 +36,33 @@ const JACKET = [
   [0.39, 0.201, 0.114, -0.004], [0.440, 0.188, 0.099, -0.008], [0.467, 0.152, 0.083, -0.012], [0.488, 0.098, 0.071, -0.012], [0.505, 0.064, 0.062, -0.010],
 ];
 
+/** Bụng phệ của Lưu Phú Quý. */
+const FAT = JACKET.map(([y, rx, rz, dz]) => {
+  const k = Math.exp(-(((y! - 0.03) / 0.17) ** 2));
+  return [y!, rx! + 0.030 * k, rz! + 0.050 * k, dz! + 0.030 * k];
+});
+
 const COATS = {
   'luc-phi': [0x3a4560, 0x171a22, 0x35322e], 'ho-tu': [0x5e3b22, 0x1b120c, 0x27303b],
   'dan-lang': [0x3b3f3c, 0x1c1e1c, 0x2b2620], 'lao-trieu': [0x1d1c1c, 0x0e0d0d, 0x2a2622],
+  'luu-phu-quy': [0x6e1f22, 0xb08a3e, 0x1e1b1c], 'to-lap-quoc': [0x23262e, 0x0c0d10, 0x1a1c22],
+  'lao-truong': [0x3c4038, 0x15171a, 0x1b1c1e], 'duong-dai-su': [0xb3913f, 0x4a2c12, 0x5a4520],
 } as const;
 
 function dressCoat(who: keyof typeof COATS, body: THREE.Object3D, torso: THREE.Object3D, skin: THREE.Material) {
   const [a, b, c] = COATS[who];
+  const cut: readonly (readonly number[])[] = who === 'luu-phu-quy' ? FAT : JACKET;
   const coat = fabric(a);
   const trim = fabric(b);
   const trousers = fabric(c);
   // Áo khoác cổ tàu, vạt dài qua hông
-  put(torso, loft(JACKET, {
+  put(torso, loft(cut, {
     rows: 60, seg: 64, square: 2.35,
     fold: (q, y) => drape(7, 0.004, 0.0, -0.17)(q, y) + 0.0022 * Math.sin(y * 85 + Math.sin(q * 2) * 2) * Math.exp(-(((y - 0.03) / 0.07) ** 2)) + 0.0025 * Math.sin(q * 5 + y * 22),
   }), coat);
   put(torso, loft([[0.485, 0.0675, 0.0665, -0.011], [0.51, 0.0630, 0.0640, -0.009], [0.538, 0.0610, 0.0630, -0.006], [0.541, 0.0580, 0.0600, -0.006]], { rows: 10, seg: 40, from: 0.13, to: 6.153 }), trim).material = (() => { const m = trim.clone(); m.side = THREE.DoubleSide; return m; })();
   // Nẹp áo và khuy vải
-  const front = (y: number) => curve(JACKET, y, 2) + curve(JACKET, y, 3) + 0.0015;
+  const front = (y: number) => curve(cut, y, 2) + curve(cut, y, 3) + 0.0015;
   const plac = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 12 }, (_, k) => { const y = -0.165 + k * 0.0555; return new THREE.Vector3(0.004, y, front(y) + 0.001); })), 40, 0.0035, 6);
   put(torso, plac, trim);
   for (let k = 0; k < 6; k++) {
@@ -93,6 +105,62 @@ function dressTaDao(body: THREE.Object3D, torso: THREE.Object3D, skin: THREE.Mat
   return { legL, legR, armL, armR };
 }
 
+/** Dáng, sắc da và tóc bạc của khách khứa nhà họ Tô. */
+const GUESTS: Partial<Record<Outfit, { body: [number, number, number]; head: [number, number, number]; tint: [number, number, number]; grey: number }>> = {
+  'luu-phu-quy': { body: [1.3, 0.95, 1.38], head: [0.90, 0.93, 0.86], tint: [1.12, 0.96, 0.88], grey: 0 },
+  'to-lap-quoc': { body: [1.04, 1.02, 1.04], head: [0.94, 0.99, 0.95], tint: [0.94, 0.88, 0.82], grey: 0.18 },
+  'lao-truong': { body: [0.92, 0.97, 0.92], head: [0.93, 1.0, 0.95], tint: [0.88, 0.80, 0.72], grey: 0.22 },
+  'duong-dai-su': { body: [1.0, 0.98, 1.0], head: [0.92, 1.02, 0.95], tint: [0.98, 0.84, 0.70], grey: 0 },
+};
+
+/** Pha tóc bạc: ảnh tóc gốc đen quá, nhân màu lên vẫn đen, nên trộn thẳng trong shader. */
+function greyHair(m: THREE.MeshStandardMaterial, k: number): void {
+  if (!k) return;
+  const amount = { value: k };
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uGrey = amount;
+    s.fragmentShader = `uniform float uGrey;\n${s.fragmentShader}`.replace('#include <map_fragment>',
+      '#include <map_fragment>\n float hl = dot(diffuseColor.rgb, vec3(0.33)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.20, 0.195, 0.185) + hl * 1.6, uGrey);');
+  };
+}
+
+/** Đạo bào dài và chòm râu của Dương đại sư. */
+function taoist(torso: THREE.Object3D, head: THREE.Object3D): void {
+  put(torso, loft([[-0.80, 0.285, 0.255, 0], [-0.5, 0.245, 0.215, 0], [-0.2, 0.208, 0.160, 0], [-0.02, 0.186, 0.136, 0]], { rows: 40, seg: 80, fold: drape(9, 0.014, -0.05, -0.8) }), fabric(0xb3913f, { side: THREE.DoubleSide }));
+  put(torso, loft([[-0.035, 0.190, 0.142, 0], [0.0, 0.1905, 0.1425, 0], [0.04, 0.184, 0.137, 0]], { rows: 6, seg: 48 }), fabric(0x4a2c12));
+  const hair = new THREE.MeshStandardMaterial({ color: 0x5d5a55, roughness: 0.9 });
+  const beard = put(head, loft([[-0.10, 0.002, 0.002, 0.004], [-0.05, 0.011, 0.008, 0.002], [0, 0.019, 0.012, 0], [0.012, 0.016, 0.008, 0]], { rows: 20, seg: 24, fold: (q) => 0.0016 * Math.sin(q * 9) }), hair, 0, -0.012, 0.074);
+  beard.rotation.x = -0.12;
+  // Mũ đạo sĩ trùm kín tóc
+  const felt = fabric(0x17130f);
+  put(head, loft([[0.165, 0.104, 0.126, -0.016], [0.195, 0.104, 0.125, -0.018], [0.26, 0.092, 0.108, -0.022], [0.325, 0.088, 0.098, -0.026], [0.33, 0.001, 0.001, -0.026]], { rows: 30, seg: 48 }), felt).rotation.x = -0.12;
+  put(head, loft([[0.160, 0.107, 0.129, -0.016], [0.176, 0.108, 0.130, -0.016], [0.190, 0.106, 0.128, -0.017]], { rows: 6, seg: 48 }), fabric(0x8a6a28)).rotation.x = -0.12;
+}
+
+/** Hàng ria hai bên mép. */
+function moustache(head: THREE.Object3D, color: number, thick: number): void {
+  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.95 });
+  for (const s of [-1, 1]) {
+    const g = new THREE.CapsuleGeometry(0.0034 * thick, 0.019, 4, 8);
+    const h = put(head, g, m, s * 0.0125, 0.046, 0.0935);
+    h.rotation.set(0, s * 0.35, Math.PI / 2 - s * 0.32);
+    h.scale.z = 0.6;
+  }
+}
+
+/** Kính gọng vàng. */
+function glasses(head: THREE.Object3D, eyes: THREE.Vector3[]): void {
+  const m = new THREE.MeshStandardMaterial({ color: 0xb08a3e, metalness: 0.6, roughness: 0.3 });
+  for (const e of eyes) {
+    put(head, new THREE.TorusGeometry(0.0195, 0.0011, 6, 28), m, e.x, e.y - 0.002, e.z + 0.013).scale.set(1.1, 0.88, 1);
+    const s = Math.sign(e.x);
+    const a = put(head, new THREE.CylinderGeometry(0.001, 0.001, 0.10, 5), m, s * 0.063, e.y + 0.003, e.z - 0.036);
+    a.rotation.x = Math.PI / 2;
+    a.rotation.z = -s * 0.25;
+  }
+  put(head, new THREE.CylinderGeometry(0.001, 0.001, 0.022, 5), m, 0, eyes[0]!.y, eyes[0]!.z + 0.015).rotation.z = Math.PI / 2;
+}
+
 /** Nón lá che nửa mặt. */
 function coneHat(head: THREE.Object3D): void {
   const m = new THREE.MeshStandardMaterial({ color: 0xa88f5c, roughness: 0.95, side: THREE.DoubleSide });
@@ -133,12 +201,31 @@ export function createHuman(who: Outfit): Actor {
     skin.color.multiplyScalar(0.72);
     beanie(head);
   }
+  const guest = GUESTS[who];
+  if (guest) {
+    head.scale.set(...guest.head);
+    face.materials[0]!.color.setRGB(...guest.tint);
+    greyHair(face.materials[1]!, guest.grey);
+    skin.color.multiply(new THREE.Color(...guest.tint));
+  }
+  if (who === 'duong-dai-su') taoist(torso, head);
+  if (who === 'lao-truong') moustache(face.group, 0x6d6a64, 1.35);
+  if (who === 'luu-phu-quy') moustache(face.group, 0x14100d, 0.9);
+  if (who === 'to-lap-quoc') glasses(face.group, face.eyes);
   if (who === 'dan-lang') coneHat(head);
   head.add(face.group);
   const { legL, legR, armL, armR } = girl ? dressTaDao(body, torso, skin) : dressCoat(who as keyof typeof COATS, body, torso, skin);
   if (girl) object.scale.setScalar(0.965);
   if (old) object.scale.set(0.86, 0.94, 0.88);
   if (who === 'ho-tu') object.scale.set(1.13, 1.03, 1.12);
+  if (guest) object.scale.set(...guest.body);
+  const blank = new THREE.Group();
+  blank.visible = false;
+  if (guest) {
+    const white = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xcfe8d8, emissiveIntensity: 0.3, roughness: 0.2 });
+    for (const e of face.eyes) put(blank, new THREE.SphereGeometry(0.0125, 14, 10), white, e.x, e.y, e.z - 0.004).scale.set(1.2, 0.62, 0.8);
+    face.group.add(blank);
+  }
   let roi: Whip | null = null;
   if (lamp) lantern(armL.tip);
   if (hero) roi = whip(armR.tip);
@@ -149,6 +236,7 @@ export function createHuman(who: Outfit): Actor {
   let last: ActorState = 'idle';
   return {
     object,
+    setCharmed(on) { blank.visible = on; },
     animate(dt, { speed, state }) {
       if (state !== last) { act = 0; last = state; }
       act += dt;
@@ -211,6 +299,10 @@ export interface Ghost extends Actor {
   setShadows(f: number): void;
   flash(): void;
   setPresence(v: number): void;
+  /** 1: dáng tượng Phật đẹp đẽ. 0: chân tướng rắn. */
+  setGuise?(v: number): void;
+  /** Hóa đá trên bệ, nứt dần 0–1; null là trở lại thân sống. */
+  setStone?(crack: number | null): void;
   setMood(m: { rooted: boolean; stunned: boolean; angry: boolean; windup: number }): void;
 }
 const SHADOWS = 12;

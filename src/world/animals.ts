@@ -1,0 +1,223 @@
+import * as THREE from 'three';
+import { loft } from './body';
+import { disposeTree } from './kit';
+import { canvasTexture } from './textures';
+
+/** Ống thon dần chạy theo một đường cong: thân rắn, đuôi mèo, lông đuôi gà. */
+export function taperTube(points: THREE.Vector3[], radius: (t: number) => number, rows = 60, seg = 12): THREE.BufferGeometry {
+  const c = new THREE.CatmullRomCurve3(points);
+  const f = c.computeFrenetFrames(rows, false);
+  const pos: number[] = [];
+  const uv: number[] = [];
+  const idx: number[] = [];
+  const len = c.getLength();
+  for (let j = 0; j <= rows; j++) {
+    const t = j / rows;
+    const p = c.getPointAt(t);
+    const r = radius(t);
+    for (let i = 0; i <= seg; i++) {
+      const a = (i / seg) * Math.PI * 2;
+      const v = p.clone().addScaledVector(f.normals[j]!, Math.cos(a) * r).addScaledVector(f.binormals[j]!, Math.sin(a) * r);
+      pos.push(v.x, v.y, v.z);
+      uv.push((i / seg) * 2, t * len * 1.4);
+    }
+  }
+  for (let j = 0; j < rows; j++) for (let i = 0; i < seg; i++) {
+    const k = j * (seg + 1) + i;
+    idx.push(k, k + seg + 1, k + 1, k + 1, k + seg + 1, k + seg + 2);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Vảy rắn xếp ngói. */
+export const scales = (base: string, edge: string, light: string): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.fillStyle = edge;
+    g.fillRect(0, 0, w, h);
+    const s = 32;
+    for (let j = -1; j <= h / (s / 2); j++) for (let i = -1; i <= w / s; i++) {
+      const x = i * s + (j % 2 ? s / 2 : 0) + s / 2;
+      const y = (j * s) / 2;
+      g.fillStyle = rnd() > 0.82 ? light : base;
+      g.beginPath();
+      g.moveTo(x, y - s * 0.48); g.quadraticCurveTo(x + s * 0.5, y, x, y + s * 0.44); g.quadraticCurveTo(x - s * 0.5, y, x, y - s * 0.48);
+      g.fill();
+    }
+  });
+
+export const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+const mat = (color: number, roughness = 0.75, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...o });
+function part(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
+  const mesh = new THREE.Mesh(g, m);
+  mesh.position.set(x, y, z);
+  mesh.castShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+export type BeastState = 'idle' | 'attack' | 'hurt' | 'held';
+export interface Beast { object: THREE.Group; animate(dt: number, state: BeastState, speed?: number): void; dispose(): void }
+
+/** Gà trống đỏ, mặt hướng +z, chân chạm y = 0. */
+export function createRooster(): Beast {
+  const object = new THREE.Group();
+  const body = new THREE.Group();
+  object.add(body);
+  const red = mat(0x701f0b);
+  const gold = mat(0xb06a18);
+  const dark = mat(0x0f2a22, 0.35);
+  const comb = mat(0xc4120c, 0.55);
+  const horn = mat(0xd8a63c, 0.5);
+  const eye = mat(0x120600, 0.1);
+  // Thân bầu, ngực ưỡn
+  const trunk = part(body, loft([[-0.19, 0.008, 0.008], [-0.15, 0.058, 0.060], [-0.06, 0.098, 0.108], [0.04, 0.105, 0.118], [0.12, 0.080, 0.092], [0.18, 0.045, 0.052]],
+    { rows: 26, seg: 40, fold: (q, y) => 0.004 * Math.sin(q * 14 + y * 60) }), red, 0, 0.36, 0);
+  trunk.rotation.x = 1.05;
+  const neck = new THREE.Group();
+  neck.position.set(0, 0.41, 0.10);
+  body.add(neck);
+  part(neck, loft([[-0.09, 0.090, 0.092], [0, 0.074, 0.076], [0.1, 0.046, 0.048], [0.17, 0.034, 0.036], [0.2, 0.026, 0.028]], { rows: 24, seg: 44, fold: (q, y) => 0.006 * Math.max(0, 0.12 - y) * 8 * Math.sin(q * 16) }), gold).rotation.x = 0.25;
+  const head = new THREE.Group();
+  head.position.set(0, 0.20, 0.055);
+  neck.add(head);
+  part(head, new THREE.SphereGeometry(0.036, 16, 12), comb).scale.set(0.85, 1, 1.12);
+  const beak = part(head, new THREE.ConeGeometry(0.014, 0.05, 8), horn, 0, -0.002, 0.056);
+  beak.rotation.x = Math.PI / 2 + 0.2;
+  for (let i = 0; i < 5; i++) {
+    const c = part(head, new THREE.ConeGeometry(0.014, 0.036 + Math.sin(((i + 0.5) / 5) * Math.PI) * 0.026, 6), comb, 0, 0.045, 0.03 - i * 0.017);
+    c.scale.x = 0.42;
+    c.rotation.x = -0.15 - i * 0.12;
+  }
+  for (const s of [-1, 1]) {
+    part(head, new THREE.SphereGeometry(0.013, 8, 8), comb, s * 0.012, -0.042, 0.032).scale.set(0.6, 1.8, 0.8);
+    part(head, new THREE.SphereGeometry(0.0062, 8, 6), eye, s * 0.029, 0.008, 0.015);
+  }
+  const wings = [-1, 1].map((s) => {
+    const w = new THREE.Group();
+    w.position.set(s * 0.092, 0.41, 0.045);
+    body.add(w);
+    const g = new THREE.SphereGeometry(1, 16, 10);
+    g.scale(0.022, 0.066, 0.135);
+    g.translate(0, -0.035, -0.075);
+    part(w, g, dark);
+    return w;
+  });
+  // Lông đuôi cong vồng
+  for (let i = 0; i < 9; i++) {
+    const s = (i - 4) * 0.014;
+    const k = 1 - Math.abs(i - 4) * 0.07;
+    part(body, taperTube([v3(0, 0.40, -0.11), v3(s, 0.55 * k + 0.03, -0.19), v3(s * 1.8, 0.61 * k + 0.02, -0.29), v3(s * 2.6, 0.50 * k, -0.375), v3(s * 3, 0.36 * k, -0.40)],
+      (t) => 0.004 + 0.012 * Math.sin(Math.min(1, t * 1.05) * Math.PI) ** 0.7, 16, 6), i % 3 === 1 ? gold : dark);
+  }
+  const legs = [-1, 1].map((s) => {
+    const l = new THREE.Group();
+    l.position.set(s * 0.045, 0.27, 0.0);
+    body.add(l);
+    part(l, new THREE.ConeGeometry(0.036, 0.12, 10), red, 0, -0.03, 0).rotation.x = Math.PI;
+    part(l, new THREE.CylinderGeometry(0.0075, 0.0085, 0.18, 6), horn, 0, -0.17, 0);
+    for (const a of [-0.5, 0, 0.5, Math.PI]) {
+      const toe = part(l, new THREE.ConeGeometry(0.007, 0.065, 5), horn, Math.sin(a) * 0.03, -0.262, Math.cos(a) * 0.03);
+      toe.rotation.set(Math.PI / 2, 0, 0);
+      toe.rotation.order = 'YXZ';
+      toe.rotation.y = a;
+    }
+    return l;
+  });
+  let t = 0;
+  return {
+    object,
+    animate(dt, state) {
+      t += dt;
+      const peck = state === 'attack' ? Math.max(0, Math.sin(t * 11)) : 0;
+      const flap = state === 'hurt' ? 0.9 + Math.sin(t * 34) * 0.7 : state === 'attack' ? 0.35 + Math.sin(t * 26) * 0.35 : 0.04;
+      neck.rotation.x = state === 'idle' ? Math.sin(t * 1.7) * 0.12 : -0.35 + peck * 1.5;
+      head.rotation.y = state === 'attack' ? 0 : Math.sign(Math.sin(t * 1.1)) * 0.5;
+      wings[0]!.rotation.z = -flap;
+      wings[1]!.rotation.z = flap;
+      body.rotation.z = state === 'hurt' ? 1.15 + Math.sin(t * 9) * 0.12 : 0;
+      body.position.y = state === 'hurt' ? -0.16 : peck * 0.02;
+      legs[0]!.rotation.x = state === 'held' ? -0.5 : 0;
+      legs[1]!.rotation.x = state === 'held' ? -0.3 : 0;
+    },
+    dispose: () => disposeTree(object),
+  };
+}
+
+/** Mèo đen mắt xanh. */
+export function createCat(): Beast {
+  const object = new THREE.Group();
+  const body = new THREE.Group();
+  object.add(body);
+  const fur = mat(0x0c0b0d, 0.7, { emissive: 0x040405 });
+  const eye = mat(0x061004, 0.2, { emissive: 0x9ae040, emissiveIntensity: 1.6 });
+  const pink = mat(0x6a3a38, 0.6);
+  const trunk = part(body, loft([[-0.21, 0.012, 0.012], [-0.18, 0.052, 0.060], [-0.08, 0.066, 0.078], [0.05, 0.056, 0.068], [0.15, 0.058, 0.066], [0.2, 0.036, 0.042], [0.215, 0.01, 0.01]], { rows: 28, seg: 28 }), fur, 0, 0.235, 0);
+  trunk.rotation.x = Math.PI / 2;
+  const head = new THREE.Group();
+  head.position.set(0, 0.30, 0.225);
+  body.add(head);
+  part(head, new THREE.SphereGeometry(0.056, 20, 14), fur).scale.set(1.02, 0.9, 0.92);
+  part(head, new THREE.SphereGeometry(0.025, 12, 10), fur, 0, -0.016, 0.042);
+  part(head, new THREE.SphereGeometry(0.006, 8, 6), pink, 0, -0.007, 0.066);
+  for (const s of [-1, 1]) {
+    const ear = part(head, new THREE.ConeGeometry(0.022, 0.05, 4), fur, s * 0.034, 0.056, -0.002);
+    ear.rotation.z = -s * 0.25;
+    ear.scale.z = 0.5;
+    const e = part(head, new THREE.SphereGeometry(0.0115, 10, 8), eye, s * 0.023, 0.008, 0.043);
+    e.scale.set(1, 0.8, 0.6);
+    e.castShadow = false;
+  }
+  const tail = part(body, taperTube([v3(0, 0, 0), v3(0, 0.08, -0.10), v3(0.02, 0.22, -0.14), v3(0.06, 0.33, -0.10)], (t) => 0.017 - 0.009 * t, 18, 8), fur, 0, 0.25, -0.19);
+  const legs = [[-1, 0.14], [1, 0.14], [-1, -0.13], [1, -0.13]].map(([s, z]) => {
+    const l = new THREE.Group();
+    l.position.set(s! * 0.036, 0.22, z!);
+    body.add(l);
+    part(l, new THREE.CylinderGeometry(0.024, 0.014, 0.2, 8), fur, 0, -0.1, 0);
+    part(l, new THREE.SphereGeometry(0.02, 8, 6), fur, 0, -0.205, 0.008).scale.set(1, 0.7, 1.35);
+    return l;
+  });
+  let t = 0;
+  return {
+    object,
+    animate(dt, state, speed = 0) {
+      t += dt;
+      const s = Math.sin(t * 16) * Math.min(0.9, speed * 0.25);
+      legs.forEach((l, i) => { l.rotation.x = i === 0 || i === 3 ? s : -s; });
+      if (state === 'attack') {
+        body.rotation.x = -0.75;
+        legs[0]!.rotation.x = -1.3 + Math.sin(t * 19) * 0.7;
+        legs[1]!.rotation.x = -1.3 - Math.sin(t * 19) * 0.7;
+        legs[2]!.rotation.x = legs[3]!.rotation.x = 0.75;
+      } else body.rotation.x = 0;
+      tail.rotation.z = Math.sin(t * 3) * 0.3;
+      head.rotation.y = Math.sin(t * 0.9) * 0.2;
+    },
+    dispose: () => disposeTree(object),
+  };
+}
+
+/** Rắn con: uốn mình bằng cách lật biên độ sóng của cả thân. */
+export function createSnakelet(): Beast {
+  const object = new THREE.Group();
+  const map = scales('#4a5a3c', '#161c12', '#8a9468');
+  const skin = mat(0xffffff, 0.4, map ? { map } : { color: 0x4a5a3c });
+  const eye = mat(0x102000, 0.2, { emissive: 0xb8ff50, emissiveIntensity: 2 });
+  const wave = new THREE.Group();
+  object.add(wave);
+  const at = (i: number) => v3(Math.sin(i * 0.95) * 0.075 * Math.min(1, i / 2), 0.03 + (i === 0 ? 0.07 : i === 1 ? 0.04 : 0), 0.3 - i * 0.075);
+  part(wave, taperTube(Array.from({ length: 11 }, (_, i) => at(i)), (t) => 0.026 * (1 - t) ** 0.55 * (t < 0.04 ? 0.8 : 1) + 0.002, 60, 9), skin);
+  const head = part(object, new THREE.SphereGeometry(0.034, 12, 9), skin, 0, 0.10, 0.32);
+  head.scale.set(0.95, 0.62, 1.4);
+  for (const s of [-1, 1]) part(head, new THREE.SphereGeometry(0.007, 6, 5), eye, s * 0.024, 0.014, 0.012).castShadow = false;
+  let t = Math.random() * 6;
+  return {
+    object,
+    animate(dt) { t += dt; wave.scale.x = Math.sin(t * 8) || 0.01; head.position.y = 0.10 + Math.sin(t * 5) * 0.012; },
+    dispose: () => disposeTree(object),
+  };
+}

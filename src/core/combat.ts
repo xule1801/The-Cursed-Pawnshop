@@ -3,6 +3,7 @@ import { RELICS } from '../data/relics';
 import { TALISMANS } from '../data/talismans';
 import { ROI_LIEU } from '../data/weapons';
 import { affinity } from './affinity';
+import { BITE_COST } from './lure';
 import { payMana } from './stats';
 import {
   dist, type AttackDef, type Difficulty, type Dong, type EnemyDef, type ItemId, type RelicId,
@@ -17,6 +18,8 @@ export interface CombatConfig {
 export interface CombatInput {
   playerPos: Vec2; facing: number; attack: boolean; dodge: boolean;
   talisman?: TalismanId; item?: ItemId; relic?: RelicId;
+  /** Cắn đầu lưỡi cho tỉnh khi đang bị mê. */
+  bite?: boolean;
 }
 export type CombatEvent =
   | { type: 'telegraph'; attack: string; seconds: number; range: number }
@@ -25,6 +28,7 @@ export type CombatEvent =
   | { type: 'enemyHit'; amount: number; source: string; factor: number }
   | { type: 'itemUsed'; id: ItemId } | { type: 'talismanUsed'; id: TalismanId } | { type: 'relicUsed'; id: RelicId }
   | { type: 'castStart'; seconds: number } | { type: 'interrupted' } | { type: 'refused'; reason: string }
+  | { type: 'charmed'; seconds: number } | { type: 'bitten' } | { type: 'charmEnd' }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'backlashStart' } | { type: 'backlashEnd' } | { type: 'playerDown' };
 
@@ -36,6 +40,7 @@ const EXPOSE = { seconds: 4, whip: 2 };
 export const DODGE = { iframe: 0.3, cooldown: 1 };
 const BACKLASH = { decay: 2, decayDelay: 3, duration: 5, dps: 4 };
 const MADNESS_DPS = 2;
+const CHARM_DPS = 3;
 const ENEMY_STOP = 1.3;
 const ENEMY_RECOVER = 0.6;
 const EPS = 1e-9;
@@ -55,6 +60,9 @@ export class CombatSim {
   exposed = 0;
   /** Nhân viên đang chắn trước mặt tà vật: nó chỉ nhắm vào người này. */
   guard: { pos: Vec2; left: number } | null = null;
+
+  /** Số giây còn bị mê: không đánh, không né, chân tự bước về phía nó. */
+  charm = 0;
 
   private angry: boolean;
   private attackCd = 0;
@@ -136,6 +144,20 @@ export class CombatSim {
   }
 
   private player(dt: number, input: CombatInput): void {
+    if (this.charm > 0) {
+      if (input.bite) {
+        this.charm = 0;
+        this.stats.duongKhi = Math.max(1, this.stats.duongKhi - BITE_COST);
+        // Máu đầu lưỡi phun trúng nó: hở sườn như trúng món khắc hệ
+        this.exposed = Math.max(this.exposed, EXPOSE.seconds);
+        this.out.push({ type: 'bitten' });
+        return;
+      }
+      this.stats.tamTri = Math.max(0, this.stats.tamTri - CHARM_DPS * dt);
+      this.charm = Math.max(0, this.charm - dt);
+      if (this.charm <= 0) this.out.push({ type: 'charmEnd' });
+      return;
+    }
     if (input.dodge && this.dodgeCd <= EPS) {
       this.iframe = DODGE.iframe;
       this.dodgeCd = DODGE.cooldown;
@@ -167,6 +189,15 @@ export class CombatSim {
     if (d > ROI_LIEU.range) return false;
     if (d < 0.2) return true;
     return (dx * Math.sin(facing) + dz * Math.cos(facing)) / d >= Math.cos(ROI_LIEU.halfAngle);
+  }
+
+  /** Bị người khác làm đau, ngoài đòn của tà vật. */
+  hurt(amount: number): boolean {
+    if (this.dodging) return false;
+    if (this.shield > 0) { this.shield = 0; this.out.push({ type: 'blocked' }); return false; }
+    this.stats.duongKhi -= amount * DAMAGE_TAKEN[this.cfg.difficulty];
+    if (this.casting) this.casting = null;
+    return true;
   }
 
   private refuse(reason: string): void { this.out.push({ type: 'refused', reason }); }
@@ -270,6 +301,7 @@ export class CombatSim {
     this.stats.duongKhi -= def.duongKhi * k;
     this.stats.tamTri = Math.max(0, this.stats.tamTri - def.tamTri * k);
     this.out.push({ type: 'playerHit', attack: def.id });
+    if (def.charm) { this.charm = def.charm; this.out.push({ type: 'charmed', seconds: def.charm }); }
     if (def.feed) {
       this.satKhi = Math.min(this.satKhiMax, this.satKhi + def.feed);
       this.out.push({ type: 'fed', amount: def.feed });

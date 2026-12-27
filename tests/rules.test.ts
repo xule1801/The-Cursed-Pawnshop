@@ -31,7 +31,7 @@ test('thiếu pháp lực thì dùng máu, không tự sát', () => {
   expect(payMana({ duongKhi: 15, phapLuc: 5, tamTri: 50 }, 20)).toBeNull();
 });
 
-test('đủ 20 vụ, vụ 1 và 2 chơi được', () => {
+test('đủ 20 vụ, vụ 1 tới 3 chơi được', () => {
   expect(CASES.map((c) => c.id)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
-  expect(CASES.filter((c) => c.playable).map((c) => c.id)).toEqual([1, 2]);
+  expect(CASES.filter((c) => c.playable).map((c) => c.id)).toEqual([1, 2, 3]);
 });

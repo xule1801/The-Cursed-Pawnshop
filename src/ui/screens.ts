@@ -138,6 +138,38 @@ export const INTRO_HO_TU = [
   { who: 'Lục Phi', say: 'Chưa. Tìm ra mộ của nó, lấy nắm đất về là gỡ được. Đồng tiền biết đường về nhà. Tối nay anh lái xe đưa tôi lên thôn.' },
 ];
 
+export const INTRO_LUU = [
+  { who: 'Lưu Phú Quý', say: 'Tiểu Lục trưởng quầy! Chú là Lưu Phú Quý, bán đồ cổ đầu phố. Mới thoáng thấy cháu, chú đã biết ngay là người làm nghiệp lớn.' },
+  { who: 'Lục Phi', say: 'Chú khen vậy chắc là có chuyện khó. Chú nói thẳng đi.' },
+  { who: 'Lưu Phú Quý', say: 'Nhà họ Tô ở Giang Thành. Họ thỉnh một pho Phật mẫu ôm vàng từ Nam Dương về, cứ bảy ngày lại có một mối làm ăn lớn. Mà cứ bảy ngày lại có một người ngã bệnh.' },
+  { who: 'Lục Phi', say: 'Bốn người rồi? Vậy hôm nay là ngày mấy?' },
+  { who: 'Lưu Phú Quý', say: 'Đúng ngày thứ bảy. Họ mời một đại sư tới, tượng trùm vải đỏ, dặn tuyệt đối đừng giở ra. Chú sợ lắm. Cháu đi với chú một chuyến nhé?' },
+  { who: 'Lục Phi', say: 'Phật thật thì không đòi mạng. Đi, để tôi xem nó là thứ gì.' },
+];
+
+/** Người trong biệt thự họ Tô, theo id của họ. */
+export const TO_GIA: Record<string, { who: string; say: string }[]> = {
+  'to-lap-quoc': [
+    { who: 'Tô Lập Quốc', say: 'Mẹ tôi, anh chị tôi, rồi tới vợ tôi. Bác sĩ nói mỗi người hỏng một thứ trong bụng, không ai giống ai.' },
+    { who: 'Lục Phi', say: 'Trước mỗi lần có người ngã bệnh, ông có ký được hợp đồng nào không?' },
+    { who: 'Tô Lập Quốc', say: 'Có. Giấy tờ ở thư phòng, bệnh án trên bàn ăn. Con gái tôi tối nay về tới. Xin cậu nhanh cho.' },
+  ],
+  'luu-phu-quy': [
+    { who: 'Lưu Phú Quý', say: 'Cháu cứ vào, chú đứng đây canh cửa cho. Ờ... chân chú tự dưng mềm quá.' },
+    { who: 'Lục Phi', say: 'Trong kia có mùi ngọt. Chú ngửi thấy choáng thì cắn đầu lưỡi, máu đầu lưỡi là máu dương, tà khí sợ nó.' },
+  ],
+  'lao-truong': [
+    { who: 'Quản gia Trương', say: 'Phật đường sau lưng tôi. Đồ cúng ngày nào cũng thay mà sáng ra đều héo. Ở trong đó lâu là đầu gối tự muốn quỳ.' },
+    { who: 'Lục Phi', say: 'Nhà mình có nuôi gà trống không? Gà già, mào đỏ ấy.' },
+    { who: 'Quản gia Trương', say: 'Có một con hơn năm năm, nhốt trong bếp. Mấy hôm nay nó cứ nhìn về phía Phật đường mà xù lông. Con mèo đen ngoài vườn cũng vậy.' },
+  ],
+  'duong-dai-su': [
+    { who: 'Dương đại sư', say: 'Bần đạo đã trấn yêu xong rồi! Chỉ là... kiếm đồng tiền hơi mòn một chút.' },
+    { who: 'Lục Phi', say: 'Kiếm của ông chảy mất nửa lưỡi, trên cổ còn hằn vết siết. Thứ siết ông to cỡ cổ tay, có vảy.' },
+    { who: 'Dương đại sư', say: 'Cậu... cậu đừng nói lớn. Hùng hoàng ta rắc cả nắm mà nó có sợ đâu.' },
+  ],
+};
+
 export const HO_TU_CONG = [
   { who: 'Hổ Tử', say: 'Tôi đứng đây canh xe. Đói hoa cả mắt, vào trong lỡ cắn cậu thì khổ.' },
   { who: 'Lục Phi', say: 'Mấy ông già cầm đèn kia đêm nào cũng đi tuần à?' },

@@ -74,8 +74,8 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 |---|---|---|---|---|---|---|
 | 1 | Dây chuyền xương người (1–7) | Tạ Dao có hơn mười cái bóng; người kiễng chân là quỷ nhập | Tiệm, nhà Tạ Dao | Oán hồn | 1 | Tách từng cái bóng bằng đèn, rồi rắc gạo nếp. Màn hướng dẫn |
 | 2 | Tiền ngậm miệng người chết (8–17) | Ngạ Quỷ Sát, thôn Hoàng Giác, đồng tiền tự lăn dò đường, âm trạch không cửa sổ | Làng đêm có dân đi tuần, mộ đá trong âm trạch | Sát | 1 | Lẻn qua dân làng, tìm mộ. Lông gà trống trấn nó, rồi chôn tiền vào đất mộ, tưới dầu ăn, phơi nắng sớm. Cần 1 dầu ăn. (Cúng mâm cơm không ăn thua: nó không bao giờ no) |
-| 3 | Bão Tài Phật Mẫu (18–28) | Thảm án phố đồ cổ, lấy mạng đổi tài vận, gà khắc trùng | Phố Cổ Vật ban đêm | Trùng cổ | 2 | Thả gà trống phá đàn trùng, đánh vào tượng. Cần Chân Dương Tiên |
-| 4 | Tử Mẫu Xà Thuế (29–33) | Rắn con báo thù, bí mật Tô công tử | Biệt thự | Yêu | 3 | Trả xác lột con về với mẹ, không giết. Cần hùng hoàng |
+| 3 | Bão Tài Phật Mẫu (18–28) | Pho tượng ôm vàng trùm vải đỏ: cứ bảy ngày một mối làm ăn, một người nhà họ Tô ngã bệnh, đủ ngũ tạng thì rắn hóa người | Biệt thự họ Tô, Phật đường | Trùng cổ | 2 | Cắn đầu lưỡi phá mê, thả gà trống mổ tượng, né nọc, cầm cự tới khi mèo đen vào. Cần gà trống đỏ |
+| 4 | Tử Mẫu Xà Thuế (29–33) | Rắn con báo thù, bí mật Tô công tử | Biệt thự | Yêu | 3 | Trả xác lột con về với mẹ, không giết. Món mấu chốt chờ đọc truyện: vụ 3 (chương 18–28) nói hùng hoàng không khắc được rắn |
 | 5 | Âm bài chuyển vận (37–52) | Nữ streamer, trang điểm người chết, đoạt xá, kẻ nuôi quỷ | Chung cư, phòng livestream | Oán hồn | 4 | Gọi đúng hồn chủ xác trước khi hết hương. Cần Âm Trầm Mộc |
 | 6 | Quỷ Thị (53–56) | Tiểu quỷ da xanh | Chợ ma | Oán hồn | 5 | Rượt đuổi giữa chợ, dồn vào vòng Ngũ Đế Tiền. Mở cửa hàng Quỷ Thị |
 | 7 | Đao của đao phủ (57–64) | Người chết tới cầm đồ, giờ hành hình, huyết mạch áp chế | Pháp trường cổ | Khí linh | 6 | Đỡ ba nhát đúng giờ hành hình rồi tra đao vào vỏ. Cần Ngũ Đế Tiền |

@@ -16,4 +16,10 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Ngoạm 70 sát khí của địch, trả cho mình 20 dương khí.',
     price: 5000, refine: 40, mana: 25, root: 0, cooldown: 15, backlash: 30, bite: 70, heal: 20,
   },
+  'da-ran-me': {
+    id: 'da-ran-me', name: 'Da rắn mẹ',
+    desc: 'Tấm da lột xám trắng, cuộn trong tượng Phật mẫu. Sờ vào thấy còn ấm.',
+    skill: 'Lột một lớp thương tích: hồi 40 dương khí, da quấn chân địch 2 giây.',
+    price: 9900, refine: 50, mana: 30, root: 2, cooldown: 20, backlash: 30, bite: 0, heal: 40,
+  },
 };

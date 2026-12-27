@@ -5,6 +5,8 @@ import { addClue, canGuess, CAPTURE_RATIO, type Blocker } from '../core/investig
 import { LIGHT_RANGE, THROW_RANGE } from '../core/ritual';
 import { loadGame, saveGame, type KeyValueStore } from '../core/save';
 import { loadSettings, saveSettings, type Settings } from '../core/settings';
+import { BITE_COST, Lure } from '../core/lure';
+import { PICK_RANGE, PLACE_RANGE, VENOM_RADIUS, VENOM_WARN } from '../core/roosterRitual';
 import { rest } from '../core/staff';
 import { HALF_ANGLE, SIGHT, Watch } from '../core/stealth';
 import { HAND_RADIUS, HAND_WARN, SUN_NEED } from '../core/sunRitual';
@@ -32,8 +34,10 @@ import { createGhost, createHuman, createHungryGhost, type Actor, type ActorStat
 import { createShadowFan, Effects } from '../world/effects';
 import { createHoangGiac } from '../world/hoangGiac';
 import type { CaseWorld, Interactable, World } from '../world/kit';
+import { createSerpentBuddha } from '../world/serpent';
 import { createShop, type Shop } from '../world/shop';
 import { createTaDaoHouse } from '../world/taDaoHouse';
+import { createToGia } from '../world/toGia';
 import { CaseFight, type FightEvent } from './caseFight';
 import { resolveFight } from './flow';
 
@@ -54,7 +58,13 @@ const BLOCKER_TEXT: Record<Blocker, string> = {
 };
 
 /** Mỗi vụ một cảnh. */
-const WORLDS: Record<number, () => CaseWorld> = { 1: createTaDaoHouse, 2: createHoangGiac };
+const WORLDS: Record<number, () => CaseWorld> = { 1: createTaDaoHouse, 2: createHoangGiac, 3: createToGia };
+
+/** Khách tìm tới tiệm sau mỗi vụ, mỗi người một lần. */
+const VISITS: { after: number; seen: string; who: Outfit; lines: { who: string; say: string }[]; hint: string }[] = [
+  { after: 1, seen: 'khach-ho-tu', who: 'ho-tu', lines: screens.INTRO_HO_TU, hint: 'Vụ 2 ở tranh cuộn. Mua lông gà trống ở quầy nếu muốn chắc tay.' },
+  { after: 2, seen: 'khach-luu-phu-quy', who: 'luu-phu-quy', lines: screens.INTRO_LUU, hint: 'Vụ 3 ở tranh cuộn. Nến trắng khắc sâu bọ rắn rết, mua thêm ở quầy.' },
+];
 
 interface Npc { id: string; actor: Actor; pos: Vec2; yaw: number; state: ActorState; cone: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial> | null; casters: THREE.Object3D[]; cast: boolean }
 interface Player { actor: Actor; pos: Vec2; yaw: number; state: ActorState; hold: number; dash: Vec2; dashLeft: number; dashCd: number; step: number; light: THREE.PointLight; key: THREE.SpotLight }
@@ -87,6 +97,7 @@ export class Game {
   private guest: { actor: Actor; fan: ReturnType<typeof createShadowFan> | null; leaving: boolean } | null = null;
 
   private npcs: Npc[] = [];
+  private lure: Lure | null = null;
   private watch: Watch | null = null;
   private warned = false;
   /** Hổ Tử lúc lao ra chắn trong trận. */
@@ -210,12 +221,12 @@ export class Game {
     this.clearScreens();
     this.refreshShop();
     this.audio.setTheme('tiem');
-    // Xong vụ 1 thì Hổ Tử tìm tới; chỉ kể một lần.
-    if (progressOf(this.state, 1).cleared && !progressOf(this.state, 2).cleared && !this.state.seen.includes('khach-ho-tu')) {
+    const v = VISITS.find((x) => progressOf(this.state, x.after).cleared && !progressOf(this.state, x.after + 1).cleared && !this.state.seen.includes(x.seen));
+    if (v) {
       this.player.pos = { x: -1.5, z: 0.9 };
-      this.receive('ho-tu', screens.INTRO_HO_TU, () => {
-        this.commit({ ...this.state, seen: [...this.state.seen, 'khach-ho-tu'] });
-        this.hud.toast('Vụ 2 ở tranh cuộn. Mua lông gà trống ở quầy nếu muốn chắc tay.', 'good');
+      this.receive(v.who, v.lines, () => {
+        this.commit({ ...this.state, seen: [...this.state.seen, v.seen] });
+        this.hud.toast(v.hint, 'good');
       });
     }
   }
@@ -255,6 +266,7 @@ export class Game {
       this.npcs.push({ id, actor, pos, yaw, state, cone, casters, cast: true });
     };
     for (const p of h.people) add(p.id, p.outfit, p.pos, p.yaw, p.tied ? 'tied' : 'idle', null);
+    if (h.lure) this.lure = new Lure(h.lair, h.arena);
     if (!h.patrols.length) return;
     const tall = h.walls.filter((b) => !b.low);
     this.watch = new Watch(h.patrols, (a, b) => {
@@ -280,7 +292,12 @@ export class Game {
       if (w.alert > 0.2 && !this.warned) { this.warned = true; this.audio.sfx('bi-lo'); }
       if (w.alert <= 0) this.warned = false;
     }
+    const thralls = this.fight?.phase === 'combat' ? this.fight.thralls : null;
+    const bound = this.house!.people.filter((x) => x.thrall);
     for (const n of this.npcs) {
+      const th = thralls?.list[bound.findIndex((x) => x.id === n.id)];
+      if (th) { n.pos = th.pos; n.yaw = th.yaw; }
+      n.actor.setCharmed?.(!!th && !th.awake);
       const i = n.cone ? Number(n.id.slice(5)) : -1;
       const v = i >= 0 ? w!.people[i]! : null;
       if (v) {
@@ -292,7 +309,7 @@ export class Game {
       }
       const o = n.actor.object;
       const away = dist(n.pos, p.pos);
-      const near = !this.fight && away < 22;
+      const near = this.fight ? !!th : away < 22;
       // Đèn chỉ rọi quanh người chơi: ai đứng xa thì bóng không thấy được, khỏi vẽ
       if ((away < 6) !== n.cast) { n.cast = away < 6; for (const c of n.casters) c.castShadow = n.cast; }
       o.visible = near;
@@ -300,6 +317,7 @@ export class Game {
       if (!near) continue;
       o.position.set(n.pos.x, 0, n.pos.z);
       o.rotation.y = n.yaw;
+      if (th) { n.actor.animate(dt, { speed: th.moving ? 1.4 : 0, state: th.awake ? (th.moving ? 'walk' : 'idle') : 'guard' }); continue; }
       const moving = !!v?.moving;
       n.actor.animate(dt, { speed: moving ? 1 : 0, state: v ? (moving ? 'walk' : 'idle') : n.state });
       if (this.speaker && this.talkTo === n.id) this.faceShot(n.pos, n.state === 'tied' ? 0.8 : 1.6);
@@ -350,6 +368,7 @@ export class Game {
     this.npcs.forEach((n) => n.actor.dispose());
     this.npcs = [];
     this.watch = null;
+    this.lure = null;
     this.helper?.dispose();
     this.helper = null;
     this.guide = null;
@@ -485,7 +504,7 @@ export class Game {
   private stepExplore(dt: number, active: boolean): void {
     const house = this.house!;
     const i = this.input;
-    this.movePlayer(dt, active, WALK, null);
+    if (this.stepLure(dt, active)) return;
     const max = statsAt(levelOf(this.state.tuVi));
     if (!this.amNhan) this.stats.phapLuc = Math.min(max.phapLuc, this.stats.phapLuc + dt);
     if (!active) return;
@@ -508,6 +527,39 @@ export class Game {
         this.audio.sfx('manh-moi');
       }
     });
+  }
+
+  /** Hương mê trong Phật đường. Trả về true khi đang mất hồn, không làm gì khác được. */
+  private stepLure(dt: number, active: boolean): boolean {
+    const l = this.lure;
+    const ev = l && active ? l.step(dt, this.player.pos) : null;
+    this.movePlayer(dt, active, WALK, null, l && l.charmed > 0 ? l.center : null);
+    if (!l) return false;
+    if (ev === 'charmed') { this.audio.sfx('goi-sau-lung'); this.view.hurtPulse(0.4); this.hud.toast('Mùi hương ngọt lịm. Chân bạn tự bước về phía tượng.', 'bad'); }
+    if (ev === 'taken') { this.taken(); return true; }
+    if (!l.charmed) return false;
+    if (active && this.input.pressed('capture') && l.bite()) this.spitBlood();
+    return true;
+  }
+
+  private spitBlood(): void {
+    if (!this.fight) this.stats.duongKhi = Math.max(1, this.stats.duongKhi - BITE_COST);
+    this.audio.sfx('can-luoi');
+    this.view.hurtPulse(0.6);
+    const p = this.player;
+    this.fx.play('mau-luoi', { x: p.pos.x + Math.sin(p.yaw) * 0.4, z: p.pos.z + Math.cos(p.yaw) * 0.4 });
+    this.hud.toast(this.fight ? 'Máu đầu lưỡi phun trúng nó. Nó hở sườn rồi!' : 'Đau điếng, nhưng tỉnh rồi. Còn yên được một lúc.', 'good');
+  }
+
+  /** Bị mê tới cùng: quỳ lạy trước tượng tới khi quản gia lôi ra. */
+  private taken(): void {
+    this.player.pos = { x: 0, z: 1.2 };
+    this.player.yaw = 0;
+    this.cam.snap(0);
+    this.view.blackNow();
+    this.stats.tamTri = Math.max(1, this.stats.tamTri - 15);
+    if (this.amNhan) this.setEye(false);
+    this.hud.toast('Quản gia lôi bạn ra ngoài. Bạn đã quỳ lạy từ lúc nào. Tâm trí -15.', 'bad');
   }
 
   private crew(): StaffId[] { return STAFF_IDS.filter((id) => id in this.state.staff); }
@@ -555,6 +607,16 @@ export class Game {
     }
     if (s.id === def.summon.spot) { this.startFight(); return; }
     if (s.id === 'ho-tu') { this.talkHoTu(house); return; }
+    const talk = screens.TO_GIA[s.id];
+    if (talk) {
+      const n = this.npcs.find((x) => x.id === s.id)!;
+      const { yaw } = n;
+      const p = this.player.pos;
+      n.yaw = Math.atan2(p.x - n.pos.x, p.z - n.pos.z);
+      this.talkTo = s.id;
+      this.open(screens.dialogue(this, talk, () => { this.talkTo = ''; n.yaw = yaw; }));
+      return;
+    }
     const clue = caseById(this.caseId).clues.find((c) => c.id === s.id)!;
     if (progressOf(this.state, this.caseId).clues.includes(s.id)) { this.hud.toast(clue.text); return; }
     if (s.needsAmNhan && !this.amNhan) { this.refuse('Lạnh gáy, nhưng không thấy gì. Thử Âm Nhãn (Q).'); return; }
@@ -600,13 +662,16 @@ export class Game {
     this.fight = new CaseFight(() => this.state, (s) => this.commit(s), {
       caseId: this.caseId, stats: this.stats, difficulty: this.settings.difficulty,
       lamps: house.lamps, enemyPos: house.enemySpawn, rng: Math.random, ...(house.sun ? { sun: house.sun } : {}),
+      ...(house.statue ? { statue: house.statue } : {}),
+      thralls: { at: house.people.flatMap((p) => p.thrall ?? []), move: (from, d) => moveCircle(from, d, RADIUS, this.world.walls as Box[]) },
     });
     this.stats = this.fight.combat.stats;
     house.walls.push(house.door);
     house.setDoor(true);
     this.view.room = house.arena;
     this.guide = null;
-    this.ghost = caseById(this.caseId).enemy === 'nga-quy' ? createHungryGhost() : createGhost();
+    const enemy = caseById(this.caseId).enemy;
+    this.ghost = enemy === 'xa-mau' ? createSerpentBuddha() : enemy === 'nga-quy' ? createHungryGhost() : createGhost();
     if (this.crew().includes('ho-tu')) {
       this.helper = createHuman('ho-tu');
       this.helper.object.visible = false;
@@ -631,8 +696,14 @@ export class Game {
     const ritual = f.phase === 'ritual';
     if (active && i.pressed('target')) this.lockOn = !this.lockOn;
     const dashReady = !f.combat.dodging;
-    const attack = active && !ritual && (i.held('attack') || i.pressed('attack'));
-    if (attack && dist(p.pos, enemy) < 3.6) p.yaw = Math.atan2(enemy.x - p.pos.x, enemy.z - p.pos.z);
+    const charmed = f.combat.charm > 0;
+    const attack = active && (!ritual || !!f.rooster) && !charmed && (i.held('attack') || i.pressed('attack'));
+    if (attack) {
+      // Tự quay về mục tiêu gần nhất: tà vật, người bị mê đang ôm tới, hoặc rắn con
+      const near = [...(ritual ? [] : [enemy]), ...(ritual ? [] : f.thralls?.list.filter((t) => !t.awake && dist(t.pos, p.pos) < 1.7).map((t) => t.pos) ?? []), ...(f.rooster?.snakes.map((s) => s.pos) ?? [])]
+        .filter((q) => dist(p.pos, q) < 3.6).sort((a, b) => dist(a, p.pos) - dist(b, p.pos))[0];
+      if (near) p.yaw = Math.atan2(near.x - p.pos.x, near.z - p.pos.z);
+    }
     const k = active ? ([0, 1, 2] as const) : [];
     const item = k.map((n) => (i.pressed(`item${n + 1}` as 'item1') ? this.state.loadout.items[n] : null)).find(Boolean) ?? undefined;
     const relic = k.map((n) => (i.pressed(`relic${n + 1}` as 'relic1') ? this.state.loadout.relics[n] : null)).find(Boolean) ?? undefined;
@@ -643,7 +714,7 @@ export class Game {
     });
     this.stats = f.combat.stats;
     if (dashReady && f.combat.dodging) this.startDash();
-    this.movePlayer(dt, active, f.combat.casting ? 1.4 : WALK, this.lockOn && !ritual ? enemy : null);
+    this.movePlayer(dt, active, f.combat.casting ? 1.4 : WALK, this.lockOn && !ritual ? enemy : null, charmed && f.phase === 'combat' ? enemy : null);
     // Không cho hai bên đứng xuyên vào nhau, nếu không camera chỉ thấy áo của nó.
     const gap = dist(p.pos, enemy);
     if (!ritual && gap < 1.15 && gap > 1e-4) {
@@ -663,6 +734,13 @@ export class Game {
     g.setPresence(this.presence);
     g.object.position.set(c.enemyPos.x, 0, c.enemyPos.z);
     g.object.rotation.y = Math.atan2(this.player.pos.x - c.enemyPos.x, this.player.pos.z - c.enemyPos.z);
+    const r = f.rooster;
+    const st = this.house!.statue;
+    g.object.scale.setScalar(r ? 0.84 : 1);
+    if (r && st) { g.object.position.set(st.at.x, st.top, st.at.z); g.object.rotation.y = 0; }
+    g.setStone?.(r ? r.crack : null);
+    g.setGuise?.(c.charm > 0 ? 1 : 0);
+    this.house!.setRooster?.(r, this.player.pos, this.player.yaw, dt);
     const tg = c.telegraph;
     const wind = tg ? 1 - tg.left / tg.total : 0;
     g.setMood({ rooted: c.root > 0, stunned: c.stun > 0 || f.phase === 'ritual', angry: c.satKhiMax > ENEMIES[caseById(this.caseId).enemy!].satKhi, windup: wind });
@@ -670,6 +748,7 @@ export class Game {
     g.animate(dt, { speed: 0, state: 'idle' });
     const sun = f.sun;
     if (sun?.hand) this.fx.telegraph(sun.hand.at, HAND_RADIUS, 1 - sun.hand.left / HAND_WARN);
+    else if (r) this.fx.telegraph(r.venom !== null ? r.front : null, VENOM_RADIUS, 1 - (r.venom ?? 0) / VENOM_WARN);
     else this.fx.telegraph(tg ? c.enemyPos : null, tg?.def.range, wind);
     this.house!.setSun(sun ? sun.sun : null, sun ? sun.progress / SUN_NEED : 0);
     const h = this.helper;
@@ -718,14 +797,28 @@ export class Game {
         case 'staffCalled': this.hud.toast(`${STAFF[e.id].name} lao ra chắn. Đánh đi!`, 'good'); this.audio.sfx('khoa-bong'); this.fx.play('lo-ho-than', f.combat.guard!.pos); break;
         case 'guarded': this.hud.number('Hổ Tử đỡ', 'miss', () => this.project(f.combat.guard?.pos ?? enemy, 2)); this.audio.sfx('trung-dich'); break;
         case 'fed': this.hud.number(`+${e.amount}`, 'weak', () => this.project({ ...enemy }, 2.2)); break;
+        case 'charmed': this.audio.sfx('goi-sau-lung'); this.hud.toast(`Bạn bị mê! Nhấn ${keyName(this.input.codeOf('capture'))} cắn đầu lưỡi.`, 'bad'); break;
+        case 'charmEnd': this.hud.toast('Bạn tự tỉnh lại, đầu nặng như chì.', 'bad'); break;
+        case 'bitten': this.spitBlood(); this.fx.play('mau-luoi', { ...enemy }); break;
+        case 'thrallGrab': this.audio.sfx('trung-don'); this.view.hurtPulse(0.5); this.cam.addShake(0.08); break;
+        case 'thrallWoken': this.audio.sfx('trung-dich'); this.hud.number('Tỉnh lại', 'normal', () => this.project(f.thralls!.list[e.index]!.pos, 2)); break;
+        case 'roosterPlaced': this.audio.sfx('ga-gay'); break;
+        case 'roosterTaken': this.audio.sfx('danh'); break;
+        case 'roosterFell': this.audio.sfx('ga-gay'); this.hud.toast('Gà trúng đòn, rơi xuống đất. Bế nó lên.', 'bad'); break;
+        case 'venomWarn': sfx('xi-ran'); break;
+        case 'venomSpray': this.fx.play('phun-noc', f.rooster?.front ?? enemy); this.audio.sfx('trung-don'); break;
+        case 'venomHit': this.view.hurtPulse(0.8); this.cam.addShake(0.14); this.hud.toast('Nọc bắn trúng, mất 3 giây.', 'bad'); break;
+        case 'catCame': this.audio.sfx('meo'); this.hud.toast('Mèo đen lao vào! Gà mổ, mèo cào, tượng nứt nhanh gấp đôi.', 'good'); break;
+        case 'snakeOut': sfx('xi-ran'); break;
+        case 'snakeKilled': this.audio.sfx('trung-dich'); this.fx.play('phun-noc', e.at); break;
         case 'handWarn': sfx('bao-keo'); break;
         case 'handHit': this.audio.sfx('trung-don'); this.view.hurtPulse(0.7); this.cam.addShake(0.14); this.hud.toast('Bàn tay đói chụp trúng, đất mộ đổ mất một phần.', 'bad'); break;
         case 'handMissed': this.fx.play('xiem-xich', e.at); break;
         case 'castStart': this.pose('cast', e.seconds); break;
         case 'interrupted': this.hud.toast('Bị ngắt giữa chừng', 'bad'); break;
         case 'refused': this.refuse(e.reason); break;
-        case 'telegraph': sfx(({ 'vuot-bong': 'bao-vuot', 'keo-chan': 'bao-keo', 'tieng-khoc': 'bao-khoc', 'can-xe': 'nhai', 'non-bun': 'bao-keo', 'con-doi': 'bao-khoc' } as Record<string, SfxName>)[e.attack] ?? 'bao-vuot'); break;
-        case 'playerHit': this.audio.sfx('trung-don'); this.view.hurtPulse(e.attack === 'tieng-khoc' || e.attack === 'con-doi' ? 0.45 : 0.9); this.cam.addShake(0.16); break;
+        case 'telegraph': sfx(({ 'vuot-bong': 'bao-vuot', 'keo-chan': 'bao-keo', 'tieng-khoc': 'bao-khoc', 'can-xe': 'nhai', 'non-bun': 'bao-keo', 'con-doi': 'bao-khoc', 'quat-duoi': 'bao-vuot', 'phun-noc': 'xi-ran', 'me-than': 'bao-khoc' } as Record<string, SfxName>)[e.attack] ?? 'bao-vuot'); break;
+        case 'playerHit': if (e.attack === 'phun-noc') this.fx.play('phun-noc', p); this.audio.sfx('trung-don'); this.view.hurtPulse(e.attack === 'tieng-khoc' || e.attack === 'con-doi' ? 0.45 : 0.9); this.cam.addShake(0.16); break;
         case 'dodged': this.hud.number('Né', 'miss', () => this.project(p, 2)); break;
         case 'blocked': this.hud.number('Chặn', 'miss', () => this.project(p, 2)); this.audio.sfx('khoa-bong'); this.fx.play('lo-ho-than', p); break;
         case 'backlashStart': this.hud.toast('Tà vật phản phệ! Dương khí đang bị rút.', 'bad'); this.view.hurtPulse(1); this.audio.sfx('goi-sau-lung'); break;
@@ -737,7 +830,7 @@ export class Game {
         case 'ritualStart':
           this.audio.sfx('khoa-bong');
           this.view.flashPulse(0.25);
-          this.hud.toast(f.sun ? 'Mái sập, trời hửng. Bưng đất mộ theo vệt nắng, né bàn tay từ dưới đất.' : 'Thắp đèn bằng E để tách bóng, rồi ném gạo nếp bằng F để khóa.', 'good');
+          this.hud.toast(f.rooster ? 'Nó chui về tượng! Bế gà tới trước bệ, thả cho nó mổ.' : f.sun ? 'Mái sập, trời hửng. Bưng đất mộ theo vệt nắng, né bàn tay từ dưới đất.' : 'Thắp đèn bằng E để tách bóng, rồi ném gạo nếp bằng F để khóa.', 'good');
           break;
         case 'lampLit': this.audio.sfx('nen'); this.fx.play('lua-nen', this.house!.lamps[e.index]!); break;
         case 'shadowSealed': this.pose('attack', 0.32); this.audio.sfx('khoa-bong'); this.audio.sfx('nep'); this.fx.play('khoa-bong', this.house!.lamps[e.index]!); this.fx.play('nep-vang', this.house!.lamps[e.index]!); break;
@@ -769,6 +862,11 @@ export class Game {
     if (phase === 'won') {
       this.fight!.combat.enemyPos.x = this.ghost!.object.position.x;
       this.house!.lamps.forEach((_, n) => this.house!.setLamp(n, 'sealed'));
+      if (this.fight!.rooster) {
+        this.ghost!.setStone?.(1);
+        this.house!.setBroken?.();
+        this.fx.play('manh-vo', this.house!.lair);
+      }
       this.audio.sfx('thu-phuc');
       this.fx.play('thu-phuc', this.ghost!.object.position);
       this.view.flashPulse(0.5);
@@ -837,18 +935,19 @@ export class Game {
     return { x: s * f - c * r, z: c * f + s * r };
   }
 
-  private movePlayer(dt: number, active: boolean, walk: number, lookAt: Vec2 | null): void {
+  private movePlayer(dt: number, active: boolean, walk: number, lookAt: Vec2 | null, pull: Vec2 | null = null): void {
     const p = this.player;
     const i = this.input;
-    const w = active ? this.wish() : { x: 0, z: 0 };
+    const w = pull ? { x: pull.x - p.pos.x, z: pull.z - p.pos.z } : active ? this.wish() : { x: 0, z: 0 };
+    if (pull) p.dashLeft = 0;
     const l = Math.hypot(w.x, w.z);
     p.dashCd = Math.max(0, p.dashCd - dt);
-    if (active && !this.fight && i.pressed('dodge') && p.dashCd <= 0) { this.startDash(); p.dashCd = 1; }
+    if (active && !this.fight && !pull && i.pressed('dodge') && p.dashCd <= 0) { this.startDash(); p.dashCd = 1; }
     let speed = 0;
     let dir = w;
     if (p.dashLeft > 0) { p.dashLeft -= dt; dir = p.dash; speed = DASH; }
     else if (l > 0) {
-      speed = i.held('run') && walk === WALK ? RUN : walk;
+      speed = pull ? 0.8 : i.held('run') && walk === WALK ? RUN : walk;
       dir = { x: w.x / l, z: w.z / l };
       if (p.state !== 'attack') p.yaw = wrapAngle(p.yaw + wrapAngle(Math.atan2(dir.x, dir.z) - p.yaw) * Math.min(1, dt * 13));
     }
@@ -908,7 +1007,8 @@ export class Game {
   private stepMind(dt: number): void {
     const max = statsAt(levelOf(this.state.tuVi)).tamTri;
     const r = this.stats.tamTri / max;
-    this.view.mad = r < 0.4 ? 0.35 + (0.4 - r) * 1.6 : 0;
+    const haze = this.fight ? (this.fight.combat.charm > 0 ? 0.75 : 0) : this.lure ? (this.lure.charmed > 0 ? 0.9 : this.lure.level * 0.55) : 0;
+    this.view.mad = Math.max(haze, r < 0.4 ? 0.35 + (0.4 - r) * 1.6 : 0);
     const w = this.whisper;
     if (w.left > 0) {
       w.left -= dt;
@@ -971,14 +1071,19 @@ export class Game {
     if (f?.ritual) {
       if (f.ritual.nearest(this.player.pos, 'lit', THROW_RANGE) >= 0) prompt = `${k('capture')}  Ném gạo nếp`;
       else if (f.ritual.nearest(this.player.pos, 'off', LIGHT_RANGE) >= 0) prompt = `${k('interact')}  Thắp đèn`;
-    } else if (c && this.fight!.phase === 'combat' && c.satKhi / c.satKhiMax < CAPTURE_RATIO && !this.stack.length && this.outro < 0) prompt = `${k('capture')}  Thu phục`;
+    } else if (f?.rooster) {
+      const r = f.rooster;
+      if (r.rooster === 'down' ? dist(this.player.pos, r.roosterAt) <= PICK_RANGE : dist(this.player.pos, r.front) <= PLACE_RANGE) prompt = `${k('interact')}  ${r.rooster === 'carried' ? 'Thả gà lên tượng' : 'Bế gà'}`;
+    } else if ((c?.charm ?? 0) > 0 || (this.lure?.charmed ?? 0) > 0) prompt = `${k('capture')}  Cắn đầu lưỡi`;
+    else if (c && this.fight!.phase === 'combat' && c.satKhi / c.satKhiMax < CAPTURE_RATIO && !this.stack.length && this.outro < 0) prompt = `${k('capture')}  Thu phục`;
     const none = (key: string): Slot => ({ key, name: 'Trống', empty: true });
     let note = '';
     if (this.mode === 'shop') note = s.night === 0 ? 'Chuẩn bị rồi chọn vụ ở tranh cuộn' : `Tiền ${s.money.toLocaleString('vi-VN')} · cấp ${levelOf(s.tuVi)}`;
-    else if (inCase && !f) note = (this.watch?.alert ?? 0) > 0 ? 'Có người để ý! Ra khỏi tầm đèn, nấp sau tường' : prog.identified ? def.summon.note : prog.clues.length >= 3 ? 'Mở sổ tay (Tab) để nhận diện' : 'Tìm ít nhất 3 manh mối';
+    else if (inCase && !f) note = (this.lure?.charmed ?? 0) > 0 ? `Đang bị mê! Nhấn ${k('capture')} cắn đầu lưỡi cho tỉnh` : (this.lure?.level ?? 0) > 0.45 ? 'Mùi hương làm bạn choáng. Lui ra khỏi Phật đường' : (this.watch?.alert ?? 0) > 0 ? 'Có người để ý! Ra khỏi tầm đèn, nấp sau tường' : prog.identified ? def.summon.note : prog.clues.length >= 3 ? 'Mở sổ tay (Tab) để nhận diện' : 'Tìm ít nhất 3 manh mối';
     else if (inCase && f && c && f.phase !== 'won') {
-      const ritual = f.sun ? (f.sun.inSun ? 'inSun' as const : 'sun' as const) : f.ritual ? (f.ritual.nearest(this.player.pos, 'lit', THROW_RANGE) >= 0 ? 'throw' as const : 'light' as const) : null;
-      note = fightHint(s, this.caseId, { ratio: c.satKhi / c.satKhiMax, exposed: c.exposed > 0, ritual }, k);
+      const ro = f.rooster;
+      const ritual = ro ? (ro.rooster === 'down' ? 'pick' as const : ro.venom !== null && (ro.rooster === 'pecking' || dist(this.player.pos, ro.front) < VENOM_RADIUS) ? 'take' as const : ro.rooster === 'carried' ? 'place' as const : 'guard' as const) : f.sun ? (f.sun.inSun ? 'inSun' as const : 'sun' as const) : f.ritual ? (f.ritual.nearest(this.player.pos, 'lit', THROW_RANGE) >= 0 ? 'throw' as const : 'light' as const) : null;
+      note = fightHint(s, this.caseId, { ratio: c.satKhi / c.satKhiMax, exposed: c.exposed > 0, charmed: c.charm > 0, ritual }, k);
     }
     return {
       weapon: { key: k('attack'), name: ROI_LIEU.name },
@@ -993,8 +1098,8 @@ export class Game {
         return id ? { key: k(a), name: STAFF[id].name, count: s.staff[id]!, cooldown: (f?.staffCooldown(id) ?? 0) / STAFF[id].cooldown } : none(k(a));
       }),
       talisman: { key: k('talisman'), name: `Bùa ${TALISMANS[this.talisman].name.toLowerCase()}`, count: s.talismans[this.talisman] },
-      casting: c?.casting ? 1 - c.casting.left / c.casting.total : !f && inCase && this.watch?.alert ? this.watch.alert : null,
-      ritual: this.outro >= 0 ? null : f?.sun ? `Nghi thức phơi nắng: còn ${Math.ceil(f.sun.timeLeft)} giây\nĐất mộ khô ${Math.round((f.sun.progress / SUN_NEED) * 100)}%` : f?.ritual ? lampText(f.ritual.lamps, f.ritual.timeLeft) : null,
+      casting: c?.casting ? 1 - c.casting.left / c.casting.total : !f && inCase ? (this.watch?.alert || this.lure?.level || null) : null,
+      ritual: this.outro >= 0 ? null : f?.rooster ? `Nghi thức thả gà: còn ${Math.ceil(f.rooster.timeLeft)} giây\nTượng nứt ${Math.round(f.rooster.crack * 100)}%${f.rooster.cat ? '   Mèo đen đã tới' : ''}` : f?.sun ? `Nghi thức phơi nắng: còn ${Math.ceil(f.sun.timeLeft)} giây\nĐất mộ khô ${Math.round((f.sun.progress / SUN_NEED) * 100)}%` : f?.ritual ? lampText(f.ritual.lamps, f.ritual.timeLeft) : null,
       backlash: c?.backlash ?? 0,
     };
   }

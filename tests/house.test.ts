@@ -5,6 +5,7 @@ import { inBox, type Box } from '../src/engine/collision';
 import type { World } from '../src/world/kit';
 import { Watch } from '../src/core/stealth';
 import { createHoangGiac } from '../src/world/hoangGiac';
+import { createToGia } from '../src/world/toGia';
 import { createShop } from '../src/world/shop';
 import { createTaDaoHouse } from '../src/world/taDaoHouse';
 
@@ -38,7 +39,7 @@ function reachable(w: World): Vec2[] {
   return out;
 }
 
-for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21]] as const) {
+for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21], ['biệt thự họ Tô', createToGia, 10]] as const) {
   test(`${name}: đi được từ cửa tới mọi điểm tương tác, không lọt ra ngoài`, () => {
     const w = make();
     expect(blocked(w.spawn, w.walls)).toBe(false);
@@ -99,6 +100,28 @@ describe('thôn Hoàng Giác', () => {
       for (let k = 0; k <= n; k++) expect(blocked({ x: a.x + ((b.x - a.x) * k) / n, z: a.z + ((b.z - a.z) * k) / n }, w.walls), `${a.x},${a.z}`).toBe(false);
       expect(dist(a, w.spawn)).toBeGreaterThan(5.5);
     });
+  });
+});
+
+describe('biệt thự họ Tô', () => {
+  const w = createToGia();
+  test('đủ manh mối, lồng gà và tượng trùng dữ liệu vụ 3; ai cũng nói chuyện được', () => {
+    const ids = w.interactables.map((i) => i.id);
+    const c = caseById(3);
+    for (const id of [...c.clues.map((x) => x.id), c.key!.spot, c.summon.spot, ...w.people.map((p) => p.id)]) expect(ids).toContain(id);
+  });
+  const inside = reachable({ ...w, spawn: w.fightStart, walls: [...w.walls, w.door] });
+  test('đóng cửa Phật đường thì không ra được', () => {
+    expect(inside.every((c) => inBox(c, w.arena, 0.3))).toBe(true);
+  });
+  test('mọi chỗ gà rơi, rắn bò và người bị mê đứng đều tới được', () => {
+    const { front, spread } = w.statue!;
+    expect(inside.some((c) => dist(c, front) < 0.5)).toBe(true);
+    for (const i of [-1, -0.5, 0, 0.5, 1]) for (const j of [0.45, 0.7, 1]) {
+      const p = { x: front.x + spread.x * i, z: front.z + spread.z * j };
+      expect(inside.some((c) => dist(c, p) < 0.6), JSON.stringify(p)).toBe(true);
+    }
+    for (const p of w.people) if (p.thrall) expect(blocked(p.thrall, w.walls)).toBe(false);
   });
 });
 

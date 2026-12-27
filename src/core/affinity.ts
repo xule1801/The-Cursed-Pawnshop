@@ -7,7 +7,7 @@ export const HE_LIST: { id: He; name: string; hint: string }[] = [
   { id: 'thi', name: 'Thi', hint: 'Xác không chịu nằm yên, nặng nề, có mùi.' },
   { id: 'sat', name: 'Sát', hint: 'Khí dữ tích tụ ở một nơi, không có hình hài.' },
   { id: 'yeu', name: 'Yêu', hint: 'Thú hay cây cỏ thành tinh, để lại lông, vảy, nhựa.' },
-  { id: 'trung-co', name: 'Trùng cổ', hint: 'Đàn trùng được nuôi, thích ẩm và máu.' },
+  { id: 'trung-co', name: 'Trùng cổ', hint: 'Sâu bọ, rắn rết được nuôi thành tinh, thích ẩm và máu.' },
   { id: 'khi-linh', name: 'Khí linh', hint: 'Đồ vật tự sinh ý thức, chỉ quanh quẩn bên vật chủ.' },
   { id: 'ta-than', name: 'Tà thần', hint: 'Thứ được cúng bái, đòi lễ vật.' },
   { id: 'thuy-tuy', name: 'Thủy túy', hint: 'Bám theo nước, để lại vệt ướt.' },

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { ThemeName } from '../audio/themes';
 import type { Patrol } from '../core/stealth';
+import type { RoosterRitual } from '../core/roosterRitual';
 import type { Vec2 } from '../core/types';
 import type { Box } from '../engine/collision';
 import type { Outfit } from './actors';
@@ -22,7 +23,12 @@ export interface CaseWorld extends World {
   lamps: Vec2[];
   sun?: { center: Vec2; spread: Vec2 };
   patrols: Patrol[];
-  people: { id: string; outfit: Outfit; pos: Vec2; yaw: number; tied?: boolean }[];
+  /** thrall: chỗ người này đứng trong phòng đấu khi bị tà vật mê. */
+  people: { id: string; outfit: Outfit; pos: Vec2; yaw: number; tied?: boolean; thrall?: Vec2 }[];
+  /** Tượng của nghi thức thả gà: chỗ đứng trước bệ, tâm và mặt bệ. */
+  statue?: { front: Vec2; spread: Vec2; at: Vec2; top: number };
+  /** Phòng đấu tỏa hương mê khi chưa đấu. */
+  lure?: boolean;
   setAmNhan(on: boolean): void;
   setFound(id: string): void;
   setDoor(closed: boolean): void;
@@ -31,6 +37,10 @@ export interface CaseWorld extends World {
   setDread(v: number): void;
   /** Vệt nắng của nghi thức; null là tắt. */
   setSun(at: Vec2 | null, progress: number): void;
+  /** Gà, mèo, rắn con của nghi thức; null là cất đi. */
+  setRooster?(r: RoosterRitual | null, carrier: Vec2, yaw: number, dt: number): void;
+  /** Tượng đã vỡ hẳn. */
+  setBroken?(): void;
 }
 
 const std = (map: THREE.Texture | null, o: THREE.MeshStandardMaterialParameters = {}) =>
@@ -45,6 +55,7 @@ export function makeMaterials() {
     wallCold: std(tex.plaster('#6d7470', '#1d2a26')),
     ceiling: std(tex.wood('#2a1a10', '#0c0502', 4)),
     tile: std(tex.tiles('#7c8a86', '#525f5c'), { roughness: 0.35 }),
+    marble: std(tex.tiles('#a3967f', '#8b7e69'), { roughness: 0.25 }),
     stone: std(tex.tiles('#57534c', '#45413b')),
     rock: std(tex.plaster('#5b5850', '#1d1b17')),
     dirt: std(tex.ground('#3d3325', '#17150f'), { roughness: 1 }),

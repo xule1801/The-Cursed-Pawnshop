@@ -143,13 +143,18 @@ export class AudioEngine {
       case 'hien-hinh': t(58, 233, 1.3, 0.35, 'sawtooth', 0, 13); n(1.3, 300, 5200, 2, 0.5); break;
       case 'bi-lo': t(392, 740, 0.3, 0.2, 'square'); t(740, 700, 0.5, 0.12, 'sawtooth', 0.28, 8); break;
       case 'nhai': for (let i = 0; i < 5; i++) n(0.08, 700 + (i % 2) * 500, 240, 2, 0.4, 'bandpass', i * 0.13); t(66, 40, 0.8, 0.3, 'sawtooth', 0, 11); break;
+      case 'xi-ran': n(0.9, 5200, 7600, 1.2, 0.3); break;
+      case 'ga-gay': t(520, 760, 0.16, 0.16, 'sawtooth'); t(760, 900, 0.2, 0.16, 'sawtooth', 0.2); t(980, 620, 0.75, 0.18, 'sawtooth', 0.42, 9); break;
+      case 'ga-mo': n(0.05, 2400, 1400, 3, 0.3); t(300, 180, 0.06, 0.12, 'triangle'); break;
+      case 'meo': t(620, 980, 0.28, 0.14, 'sawtooth', 0, 5); t(980, 480, 0.55, 0.14, 'sawtooth', 0.26, 6); break;
+      case 'can-luoi': n(0.08, 900, 300, 2, 0.45, 'lowpass'); t(210, 520, 0.35, 0.2, 'triangle', 0.05); break;
       case 'menu': t(520, 500, 0.05, 0.07, 'triangle'); break;
       case 'tu-choi': t(150, 118, 0.16, 0.18, 'square'); break;
     }
   }
 
   private schedule(timers: Set<number>, ev: ThemeEvent, every: number): void {
-    const steady = ev === 'trong';
+    const steady = ev === 'trong' || ev === 'dong-ho';
     const wait = steady ? every * (1 - this.tension * 0.3) : every * (0.5 + Math.random());
     const id = window.setTimeout(() => {
       timers.delete(id);
@@ -173,6 +178,8 @@ export class AudioEngine {
         for (let i = 0; i < 5; i++) this.noise(0.13, 1500 + Math.random() * 1500, 1900, 5, 0.09 + this.tension * 0.08, pan, 'bandpass', i * 0.17); break;
       case 'cho-tru': this.tone(330, 470, 0.9, 0.03, pan, 'sawtooth', 0, 5); this.tone(470, 250, 1.3, 0.03, pan, 'sawtooth', 0.85, 6); break;
       case 'de-keu': for (let i = 0; i < 4; i++) this.tone(4300, 4250, 0.05, 0.008, pan, 'sine', i * 0.08); break;
+      case 'dong-ho': this.noise(0.03, 2600, 1800, 6, 0.05, 0.4); break;
+      case 'mo-ca': for (let i = 0; i < 4; i++) this.tone(620, 420, 0.09, 0.045, 0, 'triangle', i * 0.42); break;
       case 'trong': this.tone(74, 38, 0.32, 0.2 + this.tension * 0.2, 0, 'sine'); break;
     }
   }

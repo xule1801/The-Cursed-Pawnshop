@@ -1,11 +1,11 @@
 export type He =
   | 'oan-hon' | 'thi' | 'sat' | 'yeu' | 'trung-co' | 'khi-linh' | 'ta-than' | 'thuy-tuy';
 export type Dong = 'gao-nep' | 'duong-hoa' | 'loi' | 'tran' | 'sat-khi' | 'doc' | 'duong-moc';
-export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | 'long-ga' | 'dau-an';
+export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | 'long-ga' | 'dau-an' | 'ga-trong';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
-export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi';
+export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me';
 export type StaffId = 'ho-tu';
-export type EnemyId = 'quy-da-anh' | 'nga-quy';
+export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }
@@ -31,6 +31,8 @@ export interface AttackDef {
   duongKhi: number; tamTri: number; cooldown: number;
   /** Trúng đòn này thì nó lấy lại từng này sát khí. */
   feed?: number;
+  /** Trúng đòn này thì bị mê từng này giây, phải cắn đầu lưỡi mới tỉnh. */
+  charm?: number;
 }
 export interface EnemyDef {
   id: EnemyId; name: string; he: He; satKhi: number; speed: number; attacks: AttackDef[];

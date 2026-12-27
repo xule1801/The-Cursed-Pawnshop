@@ -26,4 +26,8 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'dau-an', name: 'Dầu ăn', price: 60, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Tưới lên đất mộ rồi phơi nắng để hóa giải sát khí.',
   },
+  'ga-trong': {
+    id: 'ga-trong', name: 'Gà trống đỏ', price: 400, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Nuôi trên năm năm, mào đỏ như máu. Thấy sâu bọ, rắn rết là mổ.',
+  },
 };
