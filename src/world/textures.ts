@@ -551,3 +551,84 @@ export const oldHide = (): THREE.CanvasTexture | null =>
     for (const x of [64, 190]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 6, h); g.stroke(); for (let y = 6; y < h; y += 15) { g.beginPath(); g.moveTo(x - 9, y); g.lineTo(x + 13, y + 5); g.stroke(); } }
     speckle(g, w, h, rnd, 500, 0.12);
   });
+
+/** Nhìn từ tầng bốn xuống: sân trường tối, hồ nhân tạo cong như lưỡi liềm. */
+export const sickleLake = (): THREE.CanvasTexture | null =>
+  canvasTexture(512, 320, (g, w, h, rnd) => {
+    const s = g.createLinearGradient(0, 0, 0, h);
+    s.addColorStop(0, '#101a2a'); s.addColorStop(0.3, '#0a1118'); s.addColorStop(1, '#060a0c');
+    g.fillStyle = s; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 12; i++) { const x = i * 44; const y = 60 - rnd() * 30; g.fillStyle = '#05080c'; g.fillRect(x, y, 38, 92 - y); g.fillStyle = 'rgba(255,214,140,.55)'; for (let k = 0; k < 5; k++) if (rnd() > 0.5) g.fillRect(x + 5 + (k % 3) * 11, y + 8 + Math.floor(k / 3) * 13, 4, 5); }
+    g.save(); g.translate(250, 208); g.scale(1, 0.44);
+    g.fillStyle = '#5f86a4';
+    g.beginPath(); g.arc(0, 0, 178, 0.35, Math.PI + 0.75); g.quadraticCurveTo(-70, 96, 167, 61); g.fill();
+    g.strokeStyle = 'rgba(214,236,255,.75)'; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 172, 0.5, Math.PI + 0.5); g.stroke();
+    g.restore();
+    for (let i = 0; i < 70; i++) { g.fillStyle = '#04070a'; g.beginPath(); g.arc(rnd() * w, 92 + rnd() * 30, 5 + rnd() * 9, 0, 7); g.fill(); }
+  }, false);
+
+/** Khung hình quay đêm: bốn người đứng bốn góc, sau lưng ai cũng có một mái tóc dài rủ xuống. */
+export const nightFilm = (): THREE.CanvasTexture | null =>
+  canvasTexture(384, 240, (g, w, h, rnd) => {
+    g.fillStyle = '#0d2415'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(120,220,150,.25)'; g.lineWidth = 2; g.strokeRect(70, 34, 244, 118); for (const [a, b, c, d] of [[0, 0, 70, 34], [w, 0, 314, 34], [0, h, 70, 152], [w, h, 314, 152]] as const) { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); }
+    for (const [x, y, k] of [[52, 196, 1.25], [118, 146, 0.8], [266, 146, 0.8], [334, 196, 1.25]] as const) {
+      g.fillStyle = 'rgba(0,8,3,.95)';
+      for (let i = 0; i < 26; i++) g.fillRect(x - 17 * k + i * 1.3 * k, 0, 1.2, y - 62 * k + rnd() * 74 * k);
+      g.fillStyle = '#9ae0a8'; g.beginPath(); g.arc(x, y - 72 * k, 11 * k, 0, 7); g.fill();
+      g.fillStyle = '#5fa873'; g.beginPath(); g.ellipse(x, y - 34 * k, 17 * k, 30 * k, 0, 0, 7); g.fill();
+      g.fillStyle = 'rgba(0,8,3,.9)'; for (let i = 0; i < 9; i++) g.fillRect(x - 13 * k + i * 3.1 * k, y - 84 * k, 1.1, 34 * k + rnd() * 26 * k);
+    }
+    for (let y = 0; y < h; y += 3) { g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(0, y, w, 1.2); }
+    g.fillStyle = '#e04030'; g.beginPath(); g.arc(20, 18, 6, 0, 7); g.fill();
+    g.fillStyle = '#c8f0d0'; g.font = '600 15px Consolas, monospace'; g.fillText('00:04:44', 34, 23);
+  }, false);
+
+/** Giấy nợ viết tay, dưới góc có dấu tay nâu. */
+export const debtNote = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 340, (g, w, h, rnd) => {
+    g.fillStyle = '#c9b98e'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) blotch(g, w, h, rnd() * w, rnd() * h, 20 + rnd() * 40, '#7a6236', 0.2);
+    g.globalAlpha = 1;
+    g.fillStyle = '#2a1c12'; g.font = '700 30px "Times New Roman", serif'; g.textAlign = 'center'; g.fillText('GIẤY NỢ', w / 2, 46);
+    g.textAlign = 'left'; g.font = 'italic 19px "Times New Roman", serif';
+    ['Cược: một căn nhà', 'Cược: ba sào ruộng', 'Cược: con trâu', 'Cược: xương của tôi', 'Thắng ván này là gỡ.'].forEach((s, i) => { g.fillText(s, 26, 92 + i * 34); if (i < 3) g.fillRect(24, 86 + i * 34, 176, 1.6); });
+    g.fillStyle = 'rgba(84,32,16,.75)'; g.beginPath(); g.ellipse(186, 288, 17, 24, 0.2, 0, 7); g.fill();
+    g.strokeStyle = '#c9b98e'; g.lineWidth = 1.3; for (let r = 4; r < 22; r += 4) { g.beginPath(); g.ellipse(186, 288, r * 0.7, r, 0.2, 0, 7); g.stroke(); }
+  }, false);
+
+/** Bia đá: vài nét khắc đã mòn, chỉ còn đọc được con số. */
+export const debtStone = (n: string): THREE.CanvasTexture | null =>
+  canvasTexture(192, 300, (g, w, h, rnd) => {
+    g.fillStyle = '#5c5a54'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 40; i++) blotch(g, w, h, rnd() * w, rnd() * h, 12 + rnd() * 40, rnd() > 0.5 ? '#2e3328' : '#7c796f', 0.3);
+    g.globalAlpha = 1;
+    g.strokeStyle = '#26241f'; g.lineWidth = 4; g.strokeRect(20, 24, w - 40, h - 48);
+    g.fillStyle = '#1b1915'; g.font = '700 34px "Times New Roman", serif'; g.textAlign = 'center'; g.fillText('NỢ', w / 2, 92); g.fillText(n, w / 2, 148);
+    speckle(g, w, h, rnd, 700, 0.2);
+  }, false);
+
+/** Gương mặt rất lớn ngủ dưới đáy hồ: gò má hóp, mí sụp, tóc là rong. */
+export const drownedGiant = (): THREE.CanvasTexture | null =>
+  canvasTexture(512, 640, (g, w, h, rnd) => {
+    g.clearRect(0, 0, w, h);
+    const blob = (x: number, y: number, rx: number, ry: number, c: string, a: number, turn = 0) => { const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(0.55, `rgba(${c},${a * 0.55})`); q.addColorStop(1, `rgba(${c},0)`); g.save(); g.translate(x, y); g.rotate(turn); g.scale(rx, ry); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); };
+    const DARK = '3,22,20'; const LIT = '150,214,178';
+    blob(256, 300, 215, 300, '46,112,92', 1); blob(256, 300, 185, 270, '46,112,92', 0.9);
+    // Trán, gò má, sống mũi, cằm hắt sáng
+    blob(256, 150, 120, 60, LIT, 0.55); for (const s of [-1, 1]) blob(256 + s * 98, 318, 50, 34, LIT, 0.6, s * 0.5);
+    blob(256, 285, 17, 96, LIT, 0.75); blob(256, 372, 30, 18, LIT, 0.6); blob(256, 520, 54, 30, LIT, 0.45);
+    // Hốc mắt sâu, má hóp, bóng dưới mũi
+    for (const s of [-1, 1]) {
+      blob(256 + s * 84, 246, 70, 44, DARK, 0.95); blob(256 + s * 122, 410, 46, 92, DARK, 0.8, s * -0.25); blob(256 + s * 22, 386, 13, 8, DARK, 1); blob(256 + s * 30, 300, 13, 60, DARK, 0.5);
+      blob(256 + s * 84, 250, 44, 19, LIT, 0.42);
+      g.strokeStyle = 'rgba(2,14,12,.95)'; g.lineWidth = 5; g.beginPath(); g.moveTo(256 + s * 38, 260); g.quadraticCurveTo(256 + s * 84, 280, 256 + s * 132, 252); g.stroke();
+      g.lineWidth = 1.6; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(256 + s * 46, 274 + i * 8); g.quadraticCurveTo(256 + s * 84, 292 + i * 9, 256 + s * 124, 268 + i * 9); g.stroke(); }
+    }
+    blob(256, 398, 44, 14, DARK, 0.7);
+    // Miệng mím, hai khóe trễ
+    blob(256, 440, 62, 16, LIT, 0.35); blob(256, 466, 50, 17, LIT, 0.45); blob(256, 494, 58, 14, DARK, 0.75);
+    g.strokeStyle = 'rgba(2,14,12,.95)'; g.lineWidth = 5; g.beginPath(); g.moveTo(186, 466); g.quadraticCurveTo(222, 447, 256, 453); g.quadraticCurveTo(290, 447, 326, 466); g.stroke();
+    // Rong phủ từ trán xuống hai bên
+    for (let i = 0; i < 90; i++) { const s = i % 2 ? 1 : -1; const x = 256 + s * rnd() * 90; g.strokeStyle = `rgba(${rnd() > 0.5 ? '4,26,20' : '24,64,44'},${0.4 + rnd() * 0.5})`; g.lineWidth = 1.5 + rnd() * 5; g.beginPath(); g.moveTo(x, 20 + rnd() * 40); g.bezierCurveTo(256 + s * (120 + rnd() * 60), 130, 256 + s * (170 + rnd() * 40), 300, 256 + s * (140 + rnd() * 90), 440 + rnd() * 190); g.stroke(); }
+  }, false);

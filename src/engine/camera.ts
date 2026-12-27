@@ -15,10 +15,14 @@ export class FollowCamera {
   private d = DISTANCE;
   private shake = 0;
   private side = 0;
+  private over = 0;
+  private spot: Vec2 = { x: 0, z: 0 };
+  /** Nhìn chếch từ trên xuống một mặt bàn; null là trở về sau lưng. */
+  table: Vec2 | null = null;
 
   constructor(private cam: PerspectiveCamera) {}
 
-  snap(yaw: number): void { this.yaw = yaw; this.d = DISTANCE; this.side = 0; }
+  snap(yaw: number): void { this.yaw = yaw; this.d = DISTANCE; this.side = 0; this.over = 0; this.table = null; }
   addShake(v: number): void { this.shake = Math.min(0.35, this.shake + v); }
 
   update(dt: number, player: Vec2, lookAt: Vec2 | null, turn: number, walls: Box[]): void {
@@ -50,6 +54,12 @@ export class FollowCamera {
     const j = () => (Math.random() - 0.5) * this.shake;
     const near = 1 - this.d / DISTANCE;
     this.cam.position.set(back.x - sz * this.side + j(), HEIGHT + near * 0.35 + j(), back.z + sx * this.side + j());
-    this.cam.lookAt(player.x + sx * ahead, LOOK_HEIGHT - near * 0.15, player.z + sz * ahead);
+    if (this.table) this.spot = this.table;
+    this.over += ((this.table ? 1 : 0) - this.over) * Math.min(1, dt * 3.5);
+    const k = this.over < 0.004 ? 0 : this.over;
+    const mix = (a: number, b: number) => a + (b - a) * k;
+    const at = this.cam.position;
+    if (k) at.set(mix(at.x, this.spot.x + j()), mix(at.y, 4.2 + j()), mix(at.z, this.spot.z + 4.3 + j()));
+    this.cam.lookAt(mix(player.x + sx * ahead, this.spot.x), mix(LOOK_HEIGHT - near * 0.15, 0.75), mix(player.z + sz * ahead, this.spot.z + 0.5));
   }
 }

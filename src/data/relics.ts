@@ -94,4 +94,22 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Mở ô: đỡ một đòn trong 8 giây, hút 50 sát khí, hồi 20 tâm trí.',
     price: 40000, refine: 95, mana: 40, root: 0, cooldown: 22, backlash: 40, bite: 50, heal: 0, shield: 8, mind: 20,
   },
+  'hop-nhan': {
+    id: 'hop-nhan', name: 'Hộp nhẫn một đời một kiếp',
+    desc: 'Hộp nhung cũ, trong nắp khắc bốn chữ. Nhẫn đã có người đeo, hộp rỗng mà cầm vẫn thấy ấm.',
+    skill: 'Mở nắp hộp: địch đứng yên 3 giây, mình hồi 25 dương khí và 25 tâm trí.',
+    price: 30000, refine: 95, mana: 40, root: 3, cooldown: 24, backlash: 30, bite: 0, heal: 25, mind: 25,
+  },
+  'xuc-xac-xuong': {
+    id: 'xuc-xac-xuong', name: 'Tà vận linh cốt xúc xắc',
+    desc: 'Mài từ xương một con bạc tới chết còn đòi gỡ. Giả Bán Tiên dặn: dùng vào việc gì cũng được, trừ đánh bạc.',
+    skill: 'Đổ một hạt: mất 95 sát khí, địch hở sườn 2 giây. Phản phệ nặng.',
+    price: 36000, refine: 100, mana: 40, root: 0, cooldown: 22, backlash: 60, bite: 95, heal: 0, expose: 2,
+  },
+  'ngu-kinh-thach': {
+    id: 'ngu-kinh-thach', name: 'Ngư kinh thạch',
+    desc: 'Viên đá trắng đục nằm trong đầu ngư yêu. Người già hay xin một mẩu, đeo cho trẻ con khỏi giật mình.',
+    skill: 'Đá sáng lên: đỡ một đòn trong 10 giây, hồi 45 tâm trí.',
+    price: 42000, refine: 100, mana: 35, root: 0, cooldown: 22, backlash: 25, bite: 0, heal: 0, shield: 10, mind: 45,
+  },
 };

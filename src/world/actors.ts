@@ -18,7 +18,8 @@ export type Outfit = 'luc-phi' | 'ta-dao' | 'ho-tu' | 'dan-lang' | 'lao-trieu'
   | 'to-minh-hien' | 'lo-lo' | 'ong-ao-den'
   | 'ba-chu-dao' | 'lao-nong' | 'van-xuan-huy' | 'bao-ve' | 'linh-linh'
   | 'tran-kim-phat' | 'a-long' | 'cuong-tu' | 'vu-tran-sinh' | 'hoa-tong' | 'hong-ty'
-  | 'phan-lam-khai' | 'luong-ca' | 'ma-lao-tam' | 'tuong-hao' | 'kinh-kiem';
+  | 'phan-lam-khai' | 'luong-ca' | 'ma-lao-tam' | 'tuong-hao' | 'kinh-kiem'
+  | 'hai-dao' | 'kho-dang' | 'doan-linh-nguyet' | 'gia-ban-tien' | 'cuu-ho';
 
 function put(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
   const mesh = new THREE.Mesh(g, m);
@@ -58,6 +59,7 @@ const COATS = {
   'vu-tran-sinh': [0x56606a, 0x2a3038, 0x24262c], 'hoa-tong': [0x5a2440, 0x2a1018, 0x1c181c],
   'phan-lam-khai': [0x6c7a88, 0x39424e, 0x2a2d34], 'luong-ca': [0x544a3a, 0x2a241b, 0x24262a], 'ma-lao-tam': [0x34403c, 0x8a6a3a, 0x1d1c1c],
   'tuong-hao': [0x1c2436, 0xb08a3e, 0x14151a], 'kinh-kiem': [0xd6d3c8, 0x9a9688, 0xc4c1b6],
+  'hai-dao': [0x7d8c96, 0x4c5a64, 0x3a444e], 'kho-dang': [0x9a6a28, 0x5a3412, 0x7a5220], 'gia-ban-tien': [0x4e4a40, 0x26231d, 0x2c2a26], 'cuu-ho': [0xb0481c, 0xc8b89a, 0x1e2a38],
 } as const;
 
 function dressCoat(who: keyof typeof COATS, body: THREE.Object3D, torso: THREE.Object3D, skin: THREE.Material) {
@@ -138,6 +140,10 @@ const GUESTS: Partial<Record<Outfit, { body: [number, number, number]; head: [nu
   'ma-lao-tam': { body: [0.95, 0.95, 0.96], head: [0.91, 1.0, 0.94], tint: [0.94, 0.82, 0.70], grey: 0.3 },
   'tuong-hao': { body: [1.26, 0.9, 1.3], head: [0.95, 0.94, 0.94], tint: [1.0, 0.88, 0.80], grey: 0 },
   'kinh-kiem': { body: [0.95, 1.05, 0.93], head: [0.90, 1.0, 0.94], tint: [1.14, 1.1, 1.08], grey: 0 },
+  'hai-dao': { body: [0.96, 1.01, 0.94], head: [0.91, 1.0, 0.95], tint: [0.92, 1.06, 1.14], grey: 0 },
+  'kho-dang': { body: [1.04, 1.0, 1.04], head: [0.95, 0.98, 0.95], tint: [0.94, 0.82, 0.70], grey: 0 },
+  'gia-ban-tien': { body: [0.88, 0.93, 0.88], head: [0.90, 1.02, 0.94], tint: [0.80, 0.70, 0.60], grey: 0.35 },
+  'cuu-ho': { body: [1.08, 1.02, 1.06], head: [0.94, 0.98, 0.95], tint: [0.78, 0.68, 0.58], grey: 0 },
   'to-minh-hien': { body: [0.94, 1.0, 0.92], head: [0.93, 1.0, 0.95], tint: [1.12, 1.12, 1.14], grey: 0 },
 };
 
@@ -147,6 +153,7 @@ const GIRLS: Partial<Record<Outfit, { cloth: readonly [number, number, number]; 
   'lo-lo': { cloth: [0x4a3f4c, 0x2f2b33, 0x40363f], covered: true },
   'ba-chu-dao': { cloth: [0x5e6e62, 0x2c332e, 0x3a2a20], covered: true },
   'hong-ty': { cloth: [0x7a1420, 0x2a1216, 0xc09a48], covered: true },
+  'doan-linh-nguyet': { cloth: [0x24403c, 0x191e22, 0xa88a48], covered: true },
   'linh-linh': { cloth: [0x9a1a18, 0x7a1212, 0xc09a48], covered: true },
 };
 
@@ -254,6 +261,26 @@ function woodSword(torso: THREE.Object3D): void {
   put(g, new THREE.CylinderGeometry(0.006, 0.014, 0.14, 8), fabric(0xa82a1c), 0.02, 0.39, -0.03);
 }
 
+/** Ống lệnh kỳ năm màu đeo sau lưng Đoạn Linh Nguyệt. */
+function flags(torso: THREE.Object3D): void {
+  const g = pivot(torso, 0, 0.2, -0.13);
+  put(g, new THREE.CylinderGeometry(0.05, 0.04, 0.24, 18), fabric(0x3a2414), 0, 0, 0);
+  [0xa8281c, 0x2a6a48, 0xc09a30, 0xc8c4b8, 0x23385e].forEach((c, i) => {
+    const p = pivot(g, 0, 0.1);
+    p.rotation.z = (i - 2) * -0.26;
+    put(p, new THREE.CylinderGeometry(0.004, 0.004, 0.46, 6), fabric(0x6a4a2a), 0, 0.2, 0);
+    const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(0.13, 0.06); s.lineTo(0, 0.16);
+    put(p, new THREE.ShapeGeometry(s), fabric(c, { side: THREE.DoubleSide }), 0.003, 0.26, 0);
+  });
+}
+
+/** Áo tràng và chuỗi hạt gỗ của đại sư Khổ Đăng. */
+function monk(torso: THREE.Object3D): void {
+  put(torso, loft([[-0.80, 0.275, 0.245, 0], [-0.5, 0.238, 0.208, 0], [-0.2, 0.206, 0.158, 0], [-0.02, 0.186, 0.136, 0]], { rows: 40, seg: 80, fold: drape(9, 0.014, -0.05, -0.8) }), fabric(0x9a6a28, { side: THREE.DoubleSide }));
+  const bead = new THREE.MeshStandardMaterial({ color: 0x3a1a0c, roughness: 0.35 });
+  for (let i = 0; i < 26; i++) { const a = ((i / 25) - 0.5) * 4.6; const f = (1 + Math.cos(a)) / 2; put(torso, new THREE.SphereGeometry(0.0125, 10, 8), bead, Math.sin(a) * 0.125, 0.485 - f ** 2 * 0.3, -0.012 + Math.cos(a) * 0.095 + f ** 2 * 0.075); }
+}
+
 /** Kính gọng vàng. */
 function glasses(head: THREE.Object3D, eyes: THREE.Vector3[]): void {
   const m = new THREE.MeshStandardMaterial({ color: 0xb08a3e, metalness: 0.6, roughness: 0.3 });
@@ -278,11 +305,13 @@ function coneHat(head: THREE.Object3D): void {
   }
 }
 
-/** Mũ len ôm đầu của Hổ Tử. */
-function beanie(head: THREE.Object3D): void {
+/** Mũ ôm đầu: mũ len của Hổ Tử, mũ vải của Giả Bán Tiên và sư Khổ Đăng. */
+function beanie(head: THREE.Object3D, color = 0x23262b, size = 1): void {
   const g = loft([[0.128, 0.104, 0.126, -0.016], [0.160, 0.107, 0.129, -0.016], [0.165, 0.103, 0.125, -0.016], [0.205, 0.103, 0.124, -0.018], [0.240, 0.090, 0.108, -0.021], [0.268, 0.062, 0.074, -0.024], [0.284, 0.026, 0.031, -0.026], [0.288, 0.001, 0.001, -0.026]],
     { rows: 40, seg: 60, fold: (q) => 0.0014 * Math.sin(q * 46) });
-  put(head, g, fabric(0x23262b)).rotation.x = -0.14;
+  const cap = put(head, g, fabric(color));
+  cap.rotation.x = -0.14;
+  cap.scale.set(size, 1 + (size - 1) * 0.6, size);
 }
 
 /** Người mặt hướng +z khi rotation.y = 0. Lục Phi cầm lồng đèn tay trái, roi liễu tay phải. */
@@ -322,6 +351,9 @@ export function createHuman(who: Outfit): Actor {
   if (who === 'luu-phu-quy') moustache(face.group, 0x14100d, 0.9);
   if (who === 'tran-kim-phat') { jewels(torso, face.group, false); moustache(face.group, 0x14100d, 0.7); }
   if (who === 'hong-ty') jewels(torso, face.group, true);
+  if (who === 'gia-ban-tien') { beanie(head, 0x2e2418, 1.07); face.hair.visible = false; moustache(face.group, 0x8a867c, 1.3); glasses(face.group, face.eyes); }
+  if (who === 'doan-linh-nguyet') flags(torso);
+  if (who === 'kho-dang') { monk(torso); beanie(head, 0x5e4418, 1.07); face.hair.visible = false; }
   if (who === 'hoa-tong') {
     // Đỉnh đầu bóng lưỡng, chỉ còn vành tóc ngang tai
     face.hair.visible = false;

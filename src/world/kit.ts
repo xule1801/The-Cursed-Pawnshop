@@ -11,6 +11,9 @@ import type { SaltRitual } from '../core/saltRitual';
 import type { CallRitual } from '../core/callRitual';
 import type { SkinRitual } from '../core/skinRitual';
 import type { PackRitual } from '../core/packRitual';
+import type { HairRitual } from '../core/hairRitual';
+import type { DiceRitual } from '../core/diceRitual';
+import type { FishRitual } from '../core/fishRitual';
 import type { TideRitual } from '../core/tideRitual';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
@@ -82,12 +85,22 @@ export interface CaseWorld extends World {
   skin?: { victim: Vec2; holes: Vec2[]; river: Vec2 };
   /** Chỗ đứng mở lồng, chỗ con đầu đàn đứng, vùng bầy chó lượn. */
   pack?: { cages: Vec2[]; center: Vec2; box: Box };
+  /** Tám chùm tóc quanh phòng, chỗ đứng trước cái kén. */
+  hair?: { strands: Vec2[]; center: Vec2 };
+  /** Bàn bạc, chỗ nhà cái đứng và ba chiếc chiếu từ trái sang phải. */
+  dice?: { table: Vec2; mats: Vec2[]; banker: Vec2 };
+  /** Giữa bến câu và chỗ con cá bị kéo lên. */
+  fish?: { shore: Vec2; landing: Vec2 };
   setNails?(r: NailRitual | null): void;
   setTide?(r: TideRitual | null): void;
   setSalt?(r: SaltRitual | null): void;
   setCalls?(r: CallRitual | null): void;
   setSkin?(r: SkinRitual | null): void;
   setPack?(r: PackRitual | null): void;
+  /** at, yaw: người chơi, để thả lọn tóc xuống sau gáy. */
+  setHair?(r: HairRitual | null, at: Vec2, yaw: number): void;
+  setDice?(r: DiceRitual | null): void;
+  setFish?(r: FishRitual | null, at: Vec2): void;
   setBlade?(r: BladeRitual | null): void;
   setSouls?(r: CandleRitual | null): void;
   setPapers?(list: readonly PaperMan[]): void;

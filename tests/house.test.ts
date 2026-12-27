@@ -17,6 +17,9 @@ import { createSonTrang } from '../src/world/sonTrang';
 import { createCanHoKhai } from '../src/world/canHoKhai';
 import { createDuongVang } from '../src/world/duongVang';
 import { createTraiCho } from '../src/world/traiCho';
+import { createKyTucXa } from '../src/world/kyTucXa';
+import { createBaiThaMa } from '../src/world/baiThaMa';
+import { createHoPhuTien } from '../src/world/hoPhuTien';
 import { createShop } from '../src/world/shop';
 import { createTaDaoHouse } from '../src/world/taDaoHouse';
 
@@ -50,7 +53,7 @@ function reachable(w: World): Vec2[] {
   return out;
 }
 
-for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21], ['biệt thự họ Tô', createToGia, 10], ['lầu trên nhà họ Tô', createToGiaLau, 10], ['chung cư', createChungCu, 10], ['tiệm nửa đêm', createTiemDem, 12.5], ['Đa Bảo Hiên', createDaBaoHien, 12.5], ['nhà đấu giá', createThienLong, 10], ['căn số bốn', createCanSoBon, 10], ['hố móng', () => createCongTruong(false), 12.5], ['hố ngập máu', () => createCongTruong(true), 12.5], ['Vọng Nguyệt Sơn Trang', createSonTrang, 12.5], ['căn hộ Phan Lâm Khải', createCanHoKhai, 12.5], ['đường vắng ven sông', createDuongVang, 12.5], ['trại chó', createTraiCho, 12.5]] as const) {
+for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21], ['biệt thự họ Tô', createToGia, 10], ['lầu trên nhà họ Tô', createToGiaLau, 10], ['chung cư', createChungCu, 10], ['tiệm nửa đêm', createTiemDem, 12.5], ['Đa Bảo Hiên', createDaBaoHien, 12.5], ['nhà đấu giá', createThienLong, 10], ['căn số bốn', createCanSoBon, 10], ['hố móng', () => createCongTruong(false), 12.5], ['hố ngập máu', () => createCongTruong(true), 12.5], ['Vọng Nguyệt Sơn Trang', createSonTrang, 12.5], ['căn hộ Phan Lâm Khải', createCanHoKhai, 12.5], ['đường vắng ven sông', createDuongVang, 12.5], ['trại chó', createTraiCho, 12.5], ['ký túc xá cũ', createKyTucXa, 12.5], ['bãi tha ma', createBaiThaMa, 12.5], ['Hồ Phủ Tiên', createHoPhuTien, 12.5]] as const) {
   test(`${name}: đi được từ cửa tới mọi điểm tương tác, không lọt ra ngoài`, () => {
     const w = make();
     expect(blocked(w.spawn, w.walls)).toBe(false);
@@ -136,7 +139,7 @@ describe('biệt thự họ Tô', () => {
   });
 });
 
-for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTiemDem], [7, createDaBaoHien], [8, createThienLong], [9, createCanSoBon], [10, () => createCongTruong(false)], [11, () => createCongTruong(true)], [12, createSonTrang], [13, createCanHoKhai], [14, createDuongVang], [15, createTraiCho]] as const) describe(`cảnh vụ ${id}`, () => {
+for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTiemDem], [7, createDaBaoHien], [8, createThienLong], [9, createCanSoBon], [10, () => createCongTruong(false)], [11, () => createCongTruong(true)], [12, createSonTrang], [13, createCanHoKhai], [14, createDuongVang], [15, createTraiCho], [16, createKyTucXa], [17, createBaiThaMa], [18, createHoPhuTien]] as const) describe(`cảnh vụ ${id}`, () => {
   const w = make();
   const inside = reachable({ ...w, spawn: w.fightStart, walls: [...w.walls, w.door] });
   const near = (p: Vec2, r: number) => inside.some((c) => dist(c, p) <= r);
@@ -212,6 +215,28 @@ for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTie
       expect(box.minX).toBeGreaterThanOrEqual(w.arena.minX);
       expect(box.maxZ).toBeLessThanOrEqual(w.arena.maxZ);
     }
+    if (w.hair) {
+      const { strands, center } = w.hair;
+      expect(strands).toHaveLength(8);
+      for (const p of strands) { expect(near(p, 0.8), JSON.stringify(p)).toBe(true); expect(dist(p, center)).toBeGreaterThan(2.4); }
+      strands.forEach((p, i) => strands.slice(i + 1).forEach((q) => expect(dist(p, q)).toBeGreaterThan(1.6)));
+      expect(near(center, 1)).toBe(true);
+    }
+    if (w.dice) {
+      const { table, mats } = w.dice;
+      expect(mats).toHaveLength(3);
+      for (const p of mats) { expect(near(p, 0.15), JSON.stringify(p)).toBe(true); expect(dist(p, table)).toBeLessThan(3); }
+      expect(dist(mats[0]!, mats[1]!)).toBeGreaterThan(1.1);
+      // Ô thứ mấy thì bát thứ mấy, xếp từ trái sang phải
+      expect(mats[0]!.x).toBeLessThan(mats[1]!.x);
+      expect(mats[1]!.x).toBeLessThan(mats[2]!.x);
+    }
+    if (w.fish) {
+      const { shore, landing } = w.fish;
+      expect(near(landing, 0.7)).toBe(true);
+      // Hai bên bến đủ rộng để ghì ngược hướng, đủ sâu để lùi khỏi sóng
+      for (const x of [-2.6, -1.4, 0, 1.4, 2.6]) for (const z of [-0.6, 0.6, 1.6]) expect(near({ x: shore.x + x, z: shore.z + z }, 0.4), `${x},${z}`).toBe(true);
+    }
     const m = w.mirror?.box;
     if (m) for (const x of [m.minX, 0, m.maxX]) for (const z of [m.minZ, m.maxZ]) expect(near({ x, z }, 1.7), `${x},${z}`).toBe(true);
     for (const p of w.people) if (p.thrall) expect(blocked(p.thrall, w.walls)).toBe(false);
@@ -226,8 +251,8 @@ for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTie
     }
     expect(stuck).toEqual([]);
   });
-  test('vụ 7–15 có đúng chỗ làm nghi thức của mình', () => {
-    expect([!!w.blade, !!w.souls && !!w.papers, !!w.head, !!w.nails, !!w.tide, !!w.salt, !!w.calls, !!w.skin, !!w.pack]).toEqual([7, 8, 9, 10, 11, 12, 13, 14, 15].map((n) => n === (id as number)));
+  test('vụ 7–18 có đúng chỗ làm nghi thức của mình', () => {
+    expect([!!w.blade, !!w.souls && !!w.papers, !!w.head, !!w.nails, !!w.tide, !!w.salt, !!w.calls, !!w.skin, !!w.pack, !!w.hair, !!w.dice, !!w.fish]).toEqual([7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((n) => n === (id as number)));
   });
   test('không quá năm đèn điểm', () => {
     let n = 0;

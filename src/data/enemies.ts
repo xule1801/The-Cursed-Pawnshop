@@ -149,9 +149,40 @@ export const AM_KHUYEN: EnemyDef = {
   ],
 };
 
+/** Âm thai trong tường phòng 404, nuôi bằng tóc của người mẹ bị giấu ở đó. Hình người chỉ là lớp tóc nó bện ra. */
+export const TO_MAU_AM_THAI: EnemyDef = {
+  id: 'to-mau-am-thai', name: 'Tử Mẫu Âm Thai', he: 'sat', satKhi: 1000, speed: 2.7, vanish: { every: 9, gone: 1.4 },
+  attacks: [
+    { id: 'quat-toc', name: 'Bím tóc quất ngang', telegraph: 0.7, range: 2.7, duongKhi: 15, tamTri: 0, cooldown: 2.3 },
+    { id: 'toc-tran', name: 'Tóc tràn khỏi tường', telegraph: 1.1, range: 4, duongKhi: 12, tamTri: 5, cooldown: 8, latch: 5 },
+    { id: 'quy-che-mat', name: 'Quỷ che mắt', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 22, cooldown: 12 },
+  ],
+};
+
+/** Hạt xúc xắc bằng xương có ý thức riêng, kéo hồn mấy con bạc quanh nó thành một nhà cái ba tay. */
+export const QUY_CO_BAC: EnemyDef = {
+  id: 'quy-co-bac', name: 'Quỷ Cờ Bạc', he: 'khi-linh', satKhi: 700, speed: 2.8, vanish: { every: 12, gone: 1.3 },
+  attacks: [
+    { id: 'vo-tien', name: 'Vơ tiền', telegraph: 0.7, range: 2.5, duongKhi: 15, tamTri: 0, cooldown: 3.8, again: 1.05 },
+    { id: 'nem-bat', name: 'Hất cả chiếu bạc', telegraph: 1.1, range: 4, duongKhi: 21, tamTri: 0, cooldown: 7 },
+    { id: 'ru-choi', name: 'Rủ thêm ván nữa', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 22, cooldown: 12 },
+  ],
+};
+
+/** Cá trê thành tinh ở Hồ Phủ Tiên, lên cạn thì mượn hình một người đàn bà váy đen. */
+export const NGU_YEU: EnemyDef = {
+  id: 'ngu-yeu', name: 'Ngư Yêu', he: 'yeu', satKhi: 1090, speed: 2.7,
+  attacks: [
+    { id: 'quat-rong', name: 'Rong quất', telegraph: 0.7, range: 2.6, duongKhi: 16, tamTri: 0, cooldown: 2.3 },
+    { id: 'rong-quan', name: 'Rong quấn cổ', telegraph: 1.1, range: 3.8, duongKhi: 13, tamTri: 4, cooldown: 8, latch: 5 },
+    { id: 'tra-con', name: 'Trả con cho ta', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 22, cooldown: 12 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
   'bup-be-bun': BUP_BE_BUN, 'huyet-thuy-quy': HUYET_THUY_QUY, 'luon-mat-nguoi': LUON_MAT_NGUOI,
+  'to-mau-am-thai': TO_MAU_AM_THAI, 'quy-co-bac': QUY_CO_BAC, 'ngu-yeu': NGU_YEU,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

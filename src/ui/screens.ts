@@ -411,6 +411,88 @@ Object.assign(TO_GIA, {
   ],
 });
 
+export const INTRO_HOP_NHAN = [
+  { who: 'Quách Hải Đào', say: 'Phi, tớ muốn cầm cái hộp này. Trong đó có chiếc nhẫn tớ chưa kịp đeo cho người ta.' },
+  { who: 'Lục Phi', say: 'Cậu mất rồi, tiền tôi đưa cậu cũng không tiêu được. Nói đi, cậu cần gì?' },
+  { who: 'Quách Hải Đào', say: 'Cô ấy ở phòng 404 ký túc xá cũ, bảy năm rồi không ra được. Có thứ gì đó lấy tóc cô ấy bện thành kén, nuôi cái bên trong bằng cả tòa nhà.' },
+  { who: 'Hổ Tử', say: 'Ngưng Tuyết sốt ba hôm nay rồi, cũng từ cái phòng đó ra. Cô ấy dặn máy quay còn bỏ trên giường tầng.' },
+  { who: 'Quách Hải Đào', say: 'Tóc thật tóc giả mắt cậu không phân biệt được đâu, máy quay thì được. Nghe sột soạt sau gáy thì đừng động đậy.' },
+  { who: 'Lục Phi', say: 'Phiếu này tôi viết một đời một kiếp. Đi thôi, tôi đưa cậu tới gặp cô ấy.' },
+];
+
+export const INTRO_CO_BAC = [
+  { who: 'Giả Bán Tiên', say: 'Cháu nội Lục Thanh Phong đấy à? Đứng xa ta ba bước, ai lại gần ta là xui cả tháng.' },
+  { who: 'Hổ Tử', say: 'Ái chà! Tôi vừa bước vào đã vấp ngưỡng cửa.' },
+  { who: 'Giả Bán Tiên', say: 'Thấy chưa. Ta biết ông nội cậu từng đi đâu, gặp ai. Muốn nghe thì đổi bằng một hạt xúc xắc xương ngoài bãi tha ma phía bắc.' },
+  { who: 'Lục Phi', say: 'Hạt xúc xắc của ai?' },
+  { who: 'Giả Bán Tiên', say: 'Của một con bạc cược luôn bộ xương mình. Nó có ý thức rồi, rủ cả bãi mộ ngồi chơi với nó. Nó tráo bát nhanh lắm, mà đếm cho kỹ, nhà cái ấy có tới ba tay.' },
+  { who: 'Lục Phi', say: 'Tôi không biết đánh bạc. Nhưng bắt gian thì được.' },
+];
+
+export const INTRO_CAU_CA = [
+  { who: 'Kinh Kiếm', say: 'Hồ Phủ Tiên vừa kéo lên hai đứa trẻ. Cứu được rồi. Chúng nói có em gái váy đỏ rủ xuống chơi.' },
+  { who: 'Lục Phi', say: 'Em ấy là trành quỷ. Có thứ gì dưới hồ giữ chân, bắt em đi gọi người.' },
+  { who: 'Kinh Kiếm', say: 'Ngư yêu. Đêm trước ta bắt được con nhỏ, lột da rồi. Đêm nay con lớn đang tìm tới đòi, mưa chỉ đổ xuống đúng cái hồ ấy.' },
+  { who: 'Hổ Tử', say: 'Vậy là mình đi câu nó, hay nó câu mình?' },
+  { who: 'Kinh Kiếm', say: 'Áo khoác của tôi, viết bát tự, nhét tro nhang vào túi. Nó ngửi thấy hơi người là cắn. Dây tôi buộc rồi, ai kéo khỏe thì cầm.' },
+  { who: 'Lục Phi', say: 'Để tôi. Nó bơi hướng nào thì ghì ngược hướng đó. Hổ Tử mua giùm tôi một đôi giày đỏ, cỡ trẻ con.' },
+];
+
+export const INTRO_NAM_QUAN_TAI = [
+  { who: 'Giả Bán Tiên', say: 'Cậu lấy được cả ngư kinh thạch à? Xem ra vận xui của ta không lây sang cậu.' },
+  { who: 'Lục Phi', say: 'Côn Luân Thai ở đâu?' },
+  { who: 'Giả Bán Tiên', say: 'Ta chỉ đọc được chữ, không đọc được đường. Muốn biết nữa thì chữa cho ta đôi chân này đã. Cần một cây nấm quan tài, mọc trên Đại Âm Sơn.' },
+  { who: 'Hổ Tử', say: 'Đại Âm Sơn? Người làng tôi nói lên đó ban ngày còn lạc.' },
+  { who: 'Lục Phi', say: 'Thì đi ban đêm. Đằng nào tiệm mình cũng chỉ mở ban đêm.' },
+];
+
+Object.assign(TO_GIA, {
+  'kho-dang': [
+    { who: 'Khổ Đăng', say: 'A di đà phật. Bần tăng tụng ba biến kinh, chưa siêu độ được ai mà chuỗi hạt đã đứt hai lần.' },
+    { who: 'Lục Phi', say: 'Đại sư đừng tụng nữa, hồn trong này không tự chủ được. Có thứ khác giật dây.' },
+    { who: 'Khổ Đăng', say: 'Vậy bần tăng giữ cầu thang. Hồ nước dưới kia cong như lưỡi liềm, thí chủ nhìn qua cửa sổ mà xem, nó chém thẳng vào phòng 404.' },
+  ],
+  'doan-linh-nguyet': [
+    { who: 'Đoạn Linh Nguyệt', say: 'Năm lá cờ của tôi cắm xuống là gãy cán hết. Anh định vào đó với cái ô với cây roi thôi sao?' },
+    { who: 'Lục Phi', say: 'Thêm một cái máy ảnh nữa. Cô đứng ngoài giữ hành lang, đừng để ai vào.' },
+    { who: 'Đoạn Linh Nguyệt', say: 'Lúc tóc buông xuống sau lưng thì đứng yên. Nó mù, chỉ biết ai đang nhúc nhích. Tôi mất một bím tóc mới biết được đấy.' },
+  ],
+  'ho-tu-lau': [
+    { who: 'Hổ Tử', say: 'Tôi đếm bốn lần rồi, tầng này có mười hai phòng. Sao đếm cửa lại ra mười ba?' },
+    { who: 'Lục Phi', say: 'Đừng đếm nữa. Trò bốn góc cũng bắt đầu từ chỗ thừa một người.' },
+    { who: 'Hổ Tử', say: 'Hải Đào đi cạnh cậu suốt nãy giờ phải không? Tôi không thấy cậu ấy, mà vai trái tôi lạnh.' },
+  ],
+  'gia-ban-tien': [
+    { who: 'Giả Bán Tiên', say: 'Ta ngồi đây thôi. Ta mà bước vào bãi, cậu thua sạch ngay ván đầu.' },
+    { who: 'Lục Phi', say: 'Hồi trước ông nội tôi có tới đây không?' },
+    { who: 'Giả Bán Tiên', say: 'Tới một lần, không thèm chơi, chỉ ngồi nhìn. Lúc về ông ấy bảo ta: "Nó thua chỗ tay áo." Ta nghĩ mười năm mới hiểu.' },
+    { who: 'Lục Phi', say: 'Đợi nó thò tay ra rồi mới quất.' },
+    { who: 'Giả Bán Tiên', say: 'Quất sớm là nó kêu oan, cả bãi mộ hùa theo nó. Nhìn cho rõ hẵng ra tay.' },
+  ],
+  'ho-tu-mo': [
+    { who: 'Hổ Tử', say: 'Tôi rắc tro nhang chặn đường rồi. Mấy dấu chân tới đó thì quay lại, không theo mình nữa.' },
+    { who: 'Lục Phi', say: 'Anh có mang tiền không?' },
+    { who: 'Hổ Tử', say: 'Còn đúng hai trăm. Cậu đừng nói là cậu tính chơi thật nha?' },
+    { who: 'Lục Phi', say: 'Chơi thật nó mới chịu đem hạt xúc xắc ra. Tôi cược dương khí, không cược tiền.' },
+  ],
+  'cuu-ho': [
+    { who: 'Người cứu hộ', say: 'Hôm nào cũng có người kêu cứu ngoài kia. Tôi bơi ra thì không có ai. Tôi bơi vào thì lại nghe.' },
+    { who: 'Lục Phi', say: 'Anh có thấy một em gái váy đỏ không?' },
+    { who: 'Người cứu hộ', say: 'Có. Em hay đứng ở bến lúc sẩm tối, chân đi có một chiếc giày. Tôi hỏi nhà ở đâu, em chỉ xuống hồ.' },
+    { who: 'Lục Phi', say: 'Đêm nay anh đừng xuống nước, nghe ai gọi cũng đừng. Sáng mai em ấy sẽ không phải đứng đó nữa.' },
+  ],
+  'kinh-kiem-ho': [
+    { who: 'Kinh Kiếm', say: 'Áo thế thân ở trong túi, cái móc tôi rèn từ hồi mười sáu tuổi. Làm mất thì anh đền.' },
+    { who: 'Lục Phi', say: 'Con này mấy tuổi rồi?' },
+    { who: 'Kinh Kiếm', say: 'Trăm năm có lẻ. Nó giả tiếng người giỏi lắm, nếu nó đòi con thì đừng trả lời. Lúc sóng dựng lên thì tránh, đừng tiếc sợi dây.' },
+  ],
+  'ho-tu-ho': [
+    { who: 'Hổ Tử', say: 'Tôi mua giày rồi, đỏ, có nơ. Người bán hỏi con anh mấy tuổi, tôi không biết trả lời sao.' },
+    { who: 'Lục Phi', say: 'Để trong túi cho khô. Xong việc rồi đặt cạnh mép nước.' },
+    { who: 'Hổ Tử', say: 'Nãy giờ có mấy cái bong bóng cứ đi theo tôi dọc bờ. Cậu câu nhanh nhanh giùm.' },
+  ],
+});
+
 Object.assign(TO_GIA, {
   'phan-lam-khai': [
     { who: 'Phan Lâm Khải', say: 'Đừng đứng xa tớ. Cậu... đúng là Lục Phi thật chứ? Lúc nãy ngoài cửa cũng có giọng cậu.' },

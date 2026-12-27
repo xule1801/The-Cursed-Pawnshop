@@ -177,6 +177,16 @@ export class AudioEngine {
       case 'gu': t(78, 62, 0.7, 0.4, 'sawtooth', 0, 27); n(0.6, 320, 200, 1.5, 0.3, 'lowpass'); break;
       case 'cho-kieu': t(880, 420, 0.3, 0.2, 'sawtooth'); t(760, 380, 0.26, 0.15, 'sawtooth', 0.24); break;
       case 'mo-long': n(0.05, 3200, 2400, 5, 0.5); t(640, 480, 0.5, 0.1, 'sawtooth', 0.06, 17); n(0.12, 1800, 700, 2, 0.5, 'bandpass', 0.5); break;
+      case 'chup-anh': n(0.03, 4200, 3000, 4, 0.5); n(0.05, 2600, 1500, 4, 0.35, 'bandpass', 0.07); t(2400, 5200, 0.7, 0.05, 'sine', 0.15); break;
+      case 'toc-sot': for (let i = 0; i < 6; i++) n(0.16, 3600 - i * 260, 2200, 2.4, 0.26, 'bandpass', i * 0.09); break;
+      case 'cat-toc': n(0.05, 5600, 4200, 5, 0.5); n(0.09, 3800, 5200, 4, 0.45, 'bandpass', 0.07); break;
+      case 'bat-up': t(1650, 1610, 0.28, 0.16, 'triangle'); t(2740, 2700, 0.2, 0.08, 'sine'); n(0.05, 900, 420, 1.6, 0.5); break;
+      case 'bat-truot': n(0.26, 1500, 2700, 2.6, 0.24); t(1720, 1700, 0.07, 0.05, 'triangle', 0.24); break;
+      case 'xuc-xac': [0, 0.09, 0.16, 0.21, 0.25].forEach((d, i) => { t(980 - i * 60, 700, 0.045, 0.2, 'triangle', d); n(0.02, 3000, 2000, 4, 0.3, 'bandpass', d); }); break;
+      case 'tien-keu': for (let i = 0; i < 5; i++) t(2300 + (i % 3) * 420, 2280 + (i % 3) * 420, 0.22, 0.07, 'sine', i * 0.055); break;
+      case 'day-cau': t(210, 420, 0.35, 0.13, 'sawtooth', 0, 20); break;
+      case 'day-dut': t(900, 120, 0.22, 0.3, 'sawtooth'); n(0.12, 3400, 900, 1.6, 0.6); break;
+      case 'ca-quay': for (let i = 0; i < 4; i++) { n(0.09, 700, 260, 1.2, 0.55, 'lowpass', i * 0.13); t(120, 64, 0.09, 0.3, 'sine', i * 0.13); } break;
       case 'cuu-keu': t(520, 470, 0.55, 0.16, 'sawtooth', 0, 13); break;
       case 'menu': t(520, 500, 0.05, 0.07, 'triangle'); break;
       case 'tu-choi': t(150, 118, 0.16, 0.18, 'square'); break;

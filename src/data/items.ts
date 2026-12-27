@@ -86,4 +86,16 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'bot-tieu', name: 'Lọ bột tiêu', price: 200, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Loại rắc nồi lẩu. Mũi chó thính gấp vạn lần mũi người, hít một nhúm là hắt hơi văng cả hồn ra ngoài.',
   },
+  'may-anh': {
+    id: 'may-anh', name: 'Máy ảnh quay đêm', price: 700, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Máy của Tô Ngưng Tuyết. Mắt người không phân biệt được sợi tóc nào đang sống, ống kính hồng ngoại thì thấy.',
+  },
+  'xuc-xac-vo': {
+    id: 'xuc-xac-vo', name: 'Xúc xắc vỏ cây', price: 300, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Lục Phi đẽo vội từ vỏ cây chết, sáu mặt chấm chu sa. Ma cờ bạc nghe tiếng lăn là không đi nổi.',
+  },
+  'moc-cau': {
+    id: 'moc-cau', name: 'Móc câu buộc thế thân', price: 600, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Móc sắt to bằng bàn tay, buộc vào áo khoác của Kinh Kiếm có viết bát tự, trong túi nhét tro nhang.',
+  },
 };
