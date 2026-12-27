@@ -13,6 +13,8 @@ import {
 export interface CombatConfig {
   stats: Stats; max: Stats; enemy: EnemyDef; enemyPos: Vec2; difficulty: Difficulty; angry: boolean;
   count: (id: ItemId | TalismanId) => number; rng: () => number; relicCooldownScale?: number;
+  /** Giữ chỗ tà vật hiện ra nằm trong phòng đấu. */
+  place?: (p: Vec2) => Vec2;
 }
 /** facing: góc yaw, hướng nhìn = (sin, cos) trên mặt phẳng x, z. */
 export interface CombatInput {
@@ -29,6 +31,7 @@ export type CombatEvent =
   | { type: 'itemUsed'; id: ItemId } | { type: 'talismanUsed'; id: TalismanId } | { type: 'relicUsed'; id: RelicId }
   | { type: 'castStart'; seconds: number } | { type: 'interrupted' } | { type: 'refused'; reason: string }
   | { type: 'charmed'; seconds: number } | { type: 'bitten' } | { type: 'charmEnd' }
+  | { type: 'vanished' } | { type: 'appeared' } | { type: 'latched'; seconds: number } | { type: 'tug'; left: number } | { type: 'shaken' }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'backlashStart' } | { type: 'backlashEnd' } | { type: 'playerDown' };
 
@@ -41,9 +44,15 @@ export const DODGE = { iframe: 0.3, cooldown: 1 };
 const BACKLASH = { decay: 2, decayDelay: 3, duration: 5, dps: 4 };
 const MADNESS_DPS = 2;
 const CHARM_DPS = 3;
+const LATCH_DPS = 3;
+const TUGS = 3;
+/** Yếu tới mức này thì không còn sức mà lẩn. */
+const TOO_WEAK = 0.2;
+const BEHIND = 2;
 const ENEMY_STOP = 1.3;
 const ENEMY_RECOVER = 0.6;
 const EPS = 1e-9;
+const LOST = 'Nó đang lẩn mất. Chờ nó hiện ra';
 
 export class CombatSim {
   stats: Stats;
@@ -63,6 +72,11 @@ export class CombatSim {
 
   /** Số giây còn bị mê: không đánh, không né, chân tự bước về phía nó. */
   charm = 0;
+  /** Số giây tà vật còn lẩn mất: không thấy, không đánh trúng. */
+  hidden = 0;
+  /** Số giây nó còn bám trên người, và số lần phải giật nữa mới ra. */
+  latched = 0;
+  tugs = 0;
 
   private angry: boolean;
   private attackCd = 0;
@@ -74,6 +88,7 @@ export class CombatSim {
   private relicCd = new Map<RelicId, number>();
   private enemyCd = new Map<string, number>();
   private down = false;
+  private nextVanish: number;
   private out: CombatEvent[] = [];
 
   constructor(private cfg: CombatConfig) {
@@ -82,6 +97,7 @@ export class CombatSim {
     this.angry = cfg.angry;
     this.satKhiMax = cfg.enemy.satKhi * (cfg.angry ? ANGRY : 1);
     this.satKhi = this.satKhiMax;
+    this.nextVanish = cfg.enemy.vanish?.every ?? Infinity;
   }
 
   get dodging(): boolean { return this.iframe > EPS; }
@@ -106,13 +122,47 @@ export class CombatSim {
     this.tick(dt);
     this.player(dt, input);
     if (this.guard && (this.guard.left -= dt) <= 0) this.guard = null;
-    this.enemy(dt, this.guard?.pos ?? input.playerPos);
+    if (!this.lurk(dt, input)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
     if (this.stats.duongKhi <= 0) {
       this.stats.duongKhi = 0;
       this.down = true;
       this.out.push({ type: 'playerDown' });
     }
     return this.out;
+  }
+
+  /** Lẩn mất rồi hiện ra sau lưng. Trả về true khi đang không thấy nó đâu. */
+  private lurk(dt: number, { playerPos: p, facing }: CombatInput): boolean {
+    const v = this.cfg.enemy.vanish;
+    if (!v) return false;
+    if (this.hidden > 0) {
+      this.hidden = Math.max(0, this.hidden - dt);
+      if (this.hidden > 0) return true;
+      const at = { x: p.x - Math.sin(facing) * BEHIND, z: p.z - Math.cos(facing) * BEHIND };
+      Object.assign(this.enemyPos, this.cfg.place?.(at) ?? at);
+      this.appear();
+      return false;
+    }
+    this.nextVanish -= dt;
+    const busy = this.stun > EPS || this.root > EPS || this.exposed > EPS || this.telegraph || this.casting || this.charm > 0 || this.latched > 0 || this.guard;
+    if (this.nextVanish > 0 || busy || this.satKhi < this.satKhiMax * TOO_WEAK) return false;
+    this.hidden = v.gone;
+    this.out.push({ type: 'vanished' });
+    return true;
+  }
+
+  private appear(): void {
+    this.hidden = 0;
+    this.nextVanish = this.cfg.enemy.vanish!.every;
+    this.recover = Math.max(this.recover, ENEMY_RECOVER);
+    this.out.push({ type: 'appeared' });
+  }
+
+  /** Tiếng sủa: đang lẩn cũng phải hiện ra, rồi hở sườn. */
+  bark(seconds: number): void {
+    if (this.hidden > 0) this.appear();
+    this.telegraph = null;
+    this.exposed = Math.max(this.exposed, seconds);
   }
 
   private tick(dt: number): void {
@@ -144,6 +194,19 @@ export class CombatSim {
   }
 
   private player(dt: number, input: CombatInput): void {
+    if (this.latched > 0) {
+      this.stats.duongKhi -= LATCH_DPS * dt;
+      if (input.bite && --this.tugs <= 0) {
+        // Giật được nó ra, quật xuống đất
+        this.latched = 0;
+        this.exposed = Math.max(this.exposed, EXPOSE.seconds);
+        this.out.push({ type: 'shaken' });
+        return;
+      }
+      if (input.bite) this.out.push({ type: 'tug', left: this.tugs });
+      this.latched = Math.max(0, this.latched - dt);
+      return;
+    }
     if (this.charm > 0) {
       if (input.bite) {
         this.charm = 0;
@@ -183,6 +246,7 @@ export class CombatSim {
   }
 
   private inCone({ playerPos, facing }: CombatInput): boolean {
+    if (this.hidden > 0) return false;
     const dx = this.enemyPos.x - playerPos.x;
     const dz = this.enemyPos.z - playerPos.z;
     const d = Math.hypot(dx, dz);
@@ -207,6 +271,7 @@ export class CombatSim {
     if (t.locked) return this.refuse('Chưa học được bùa này');
     if (t.guide) return this.refuse('Bùa dẫn lộ không dùng khi đấu pháp');
     if (this.cfg.count(id) < 1) return this.refuse(`Hết bùa ${t.name.toLowerCase()}`);
+    if (t.range && this.hidden > 0) return this.refuse(LOST);
     if (t.range && dist(from, this.enemyPos) > t.range) return this.refuse('Tà vật ở quá xa');
     const paid = payMana(this.stats, t.mana);
     if (!paid) return this.refuse('Không đủ pháp lực, dương khí quá thấp');
@@ -221,6 +286,7 @@ export class CombatSim {
     const r = RELICS[id];
     if (this.backlashLeft > 0) return this.refuse('Tà vật đang phản phệ');
     if (this.relicCooldown(id) > EPS) return this.refuse('Tà vật chưa hồi');
+    if (this.hidden > 0 && (r.root || r.bite)) return this.refuse(LOST);
     const paid = payMana(this.stats, r.mana);
     if (!paid) return this.refuse('Không đủ pháp lực, dương khí quá thấp');
     this.stats = paid;
@@ -229,6 +295,8 @@ export class CombatSim {
     this.sinceRelic = 0;
     this.out.push({ type: 'relicUsed', id });
     if (r.bite) this.damage(r.bite, null, id);
+    if (r.shield) this.shield = Math.max(this.shield, r.shield);
+    if (r.mind) this.stats.tamTri = Math.min(this.cfg.max.tamTri, this.stats.tamTri + r.mind);
     if (r.heal) this.stats.duongKhi = Math.min(this.cfg.max.duongKhi, this.stats.duongKhi + r.heal);
     this.backlash = Math.min(100, this.backlash + r.backlash);
     if (this.backlash >= 100) {
@@ -241,6 +309,7 @@ export class CombatSim {
     const it = ITEMS[id];
     if (!it.usable) return this.refuse('Món này không dùng trong trận');
     if (this.cfg.count(id) < 1) return this.refuse(`Hết ${it.name.toLowerCase()}`);
+    if (it.damage && this.hidden > 0) return this.refuse(LOST);
     this.casting = { id, left: it.castTime, total: it.castTime };
     this.out.push({ type: 'castStart', seconds: it.castTime });
   }
@@ -262,6 +331,14 @@ export class CombatSim {
 
   private enemy(dt: number, player: Vec2): void {
     if (this.stun > EPS) return;
+    if (this.latched > 0) {
+      const d = dist(player, this.enemyPos);
+      if (d > 1.2) {
+        this.enemyPos.x = player.x + ((this.enemyPos.x - player.x) / d) * 1.2;
+        this.enemyPos.z = player.z + ((this.enemyPos.z - player.z) / d) * 1.2;
+      }
+      return;
+    }
     if (this.telegraph) {
       this.telegraph.left -= dt;
       if (this.telegraph.left <= EPS) {
@@ -302,6 +379,7 @@ export class CombatSim {
     this.stats.tamTri = Math.max(0, this.stats.tamTri - def.tamTri * k);
     this.out.push({ type: 'playerHit', attack: def.id });
     if (def.charm) { this.charm = def.charm; this.out.push({ type: 'charmed', seconds: def.charm }); }
+    if (def.latch) { this.latched = def.latch; this.tugs = TUGS; this.out.push({ type: 'latched', seconds: def.latch }); }
     if (def.feed) {
       this.satKhi = Math.min(this.satKhiMax, this.satKhi + def.feed);
       this.out.push({ type: 'fed', amount: def.feed });

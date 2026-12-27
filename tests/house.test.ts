@@ -6,6 +6,9 @@ import type { World } from '../src/world/kit';
 import { Watch } from '../src/core/stealth';
 import { createHoangGiac } from '../src/world/hoangGiac';
 import { createToGia } from '../src/world/toGia';
+import { createChungCu } from '../src/world/chungCu';
+import { createTiemDem } from '../src/world/tiemDem';
+import { createToGiaLau } from '../src/world/toGiaLau';
 import { createShop } from '../src/world/shop';
 import { createTaDaoHouse } from '../src/world/taDaoHouse';
 
@@ -39,7 +42,7 @@ function reachable(w: World): Vec2[] {
   return out;
 }
 
-for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21], ['biệt thự họ Tô', createToGia, 10]] as const) {
+for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21], ['biệt thự họ Tô', createToGia, 10], ['lầu trên nhà họ Tô', createToGiaLau, 10], ['chung cư', createChungCu, 10], ['tiệm nửa đêm', createTiemDem, 12.5]] as const) {
   test(`${name}: đi được từ cửa tới mọi điểm tương tác, không lọt ra ngoài`, () => {
     const w = make();
     expect(blocked(w.spawn, w.walls)).toBe(false);
@@ -122,6 +125,41 @@ describe('biệt thự họ Tô', () => {
       expect(inside.some((c) => dist(c, p) < 0.6), JSON.stringify(p)).toBe(true);
     }
     for (const p of w.people) if (p.thrall) expect(blocked(p.thrall, w.walls)).toBe(false);
+  });
+});
+
+for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTiemDem]] as const) describe(`cảnh vụ ${id}`, () => {
+  const w = make();
+  const inside = reachable({ ...w, spawn: w.fightStart, walls: [...w.walls, w.door] });
+  const near = (p: Vec2, r: number) => inside.some((c) => dist(c, p) <= r);
+  test('đủ manh mối, món mấu chốt, chỗ gọi tà vật; ai đứng đó cũng nói chuyện được', () => {
+    const ids = w.interactables.map((i) => i.id);
+    const c = caseById(id);
+    const people = w.people.filter((p) => !p.thrall).map((p) => p.id);
+    for (const x of [...c.clues.map((q) => q.id), c.key!.spot, c.summon.spot, 'cua-ra', ...people]) expect(ids).toContain(x);
+    expect(ids.length).toBe(new Set(ids).size);
+  });
+  test('đóng cửa thì không ra được, chỗ bắt đầu không kẹt trong đồ đạc', () => {
+    expect(blocked(w.fightStart, w.walls)).toBe(false);
+    expect(inside.length).toBeGreaterThan(200);
+    expect(inside.every((c) => inBox(c, w.arena, 0.3))).toBe(true);
+  });
+  test('mọi chỗ của nghi thức đều tới được', () => {
+    for (const s of w.hunt?.spots ?? []) expect(near(s, 0.6), JSON.stringify(s)).toBe(true);
+    if (w.herd) {
+      expect(near(w.herd.urn, 0.75)).toBe(true);
+      const { body, box } = w.herd;
+      expect(near({ x: body.x, z: body.z }, 0.5)).toBe(true);
+      for (const x of [box.minX, box.maxX]) for (const z of [box.minZ, box.maxZ]) expect(near({ x, z }, 1.5), `${x},${z}`).toBe(true);
+    }
+    const m = w.mirror?.box;
+    if (m) for (const x of [m.minX, 0, m.maxX]) for (const z of [m.minZ, m.maxZ]) expect(near({ x, z }, 1.7), `${x},${z}`).toBe(true);
+    for (const p of w.people) if (p.thrall) expect(blocked(p.thrall, w.walls)).toBe(false);
+  });
+  test('không quá năm đèn điểm', () => {
+    let n = 0;
+    w.scene.traverse((o) => { if ((o as { isPointLight?: boolean }).isPointLight) n++; });
+    expect(n).toBeLessThanOrEqual(5);
   });
 });
 

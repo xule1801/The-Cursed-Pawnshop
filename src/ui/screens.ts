@@ -147,7 +147,40 @@ export const INTRO_LUU = [
   { who: 'Lục Phi', say: 'Phật thật thì không đòi mạng. Đi, để tôi xem nó là thứ gì.' },
 ];
 
-/** Người trong biệt thự họ Tô, theo id của họ. */
+export const INTRO_DA_CON = [
+  { who: 'Hổ Tử', say: 'Cậu chủ, tôi giũ tấm da rắn ra phơi, bên trong rơi ra một tấm nữa. Dài cỡ một mét, mỏng như giấy.' },
+  { who: 'Lục Phi', say: 'Da lồng trong da... Con lớn không ở một mình. Nó có con.' },
+  { who: 'Hổ Tử', say: 'Vậy con nhỏ đâu? Hôm đó trong nhà họ Tô mình chỉ thấy một con thôi mà.' },
+  { who: 'Lục Phi', say: 'Cậu con trai nhà ấy vừa xuất viện về hôm nay. Rắn nhớ thù. Lấy con dao răng chó cho tôi, đi ngay.' },
+];
+
+export const INTRO_LO_LO = [
+  { who: 'Lộ Lộ', say: 'Băng Băng chỉ tôi tới. Cậu tắt bớt đèn được không? Tôi... dạo này không chịu được sáng.' },
+  { who: 'Lục Phi', say: 'Trời ba mươi mấy độ mà cô trùm kín từ đầu tới chân. Xịt bao nhiêu nước hoa cũng không át được mùi đâu.' },
+  { who: 'Lộ Lộ', say: 'Tôi chỉ thỉnh một tấm bài để livestream đông người xem. Đông thật. Rồi hôm qua đang phát sóng, miệng tôi tự nói những câu tôi không hề nghĩ.' },
+  { who: 'Lục Phi', say: 'Người ta bán cho cô có hỏi ngày giờ sinh không?' },
+  { who: 'Lộ Lộ', say: 'Có. Hỏi kỹ lắm... Sao cậu biết?' },
+  { who: 'Lục Phi', say: 'Nó không giúp cô nổi tiếng. Nó đang dọn chỗ để vào ở. Về nhà cô, để tôi mang theo một con bù nhìn.' },
+];
+
+export const INTRO_AO_DEN = [
+  { who: 'Lão áo đen', say: 'Khúc gỗ âm trầm trong kho nhà cậu, ta trả mười nghìn.' },
+  { who: 'Lục Phi', say: 'Mười triệu. Ông muốn lấy thì đặt tiền lên quầy.' },
+  { who: 'Lão áo đen', say: 'Người trẻ hay nói đùa. Ông nội cậu biến mất cũng vì không chịu bán đúng lúc đấy.' },
+  { who: 'Lục Phi', say: 'Ông biết ông nội tôi ở đâu?' },
+  { who: 'Lão áo đen', say: 'Ta chỉ biết đêm nay kho nhà cậu sẽ mất đồ. Ngủ cho ngon.' },
+];
+
+/** Người phải hỏi chuyện mới ra manh mối: Lộ Lộ ngồi trên nệm. */
+export const LO_LO = [
+  { who: 'Lộ Lộ', say: 'Đừng kéo rèm! Đừng nhìn mặt tôi... Cậu thấy tôi có đẹp không?' },
+  { who: 'Lục Phi', say: 'Câu đó là cô hỏi, hay nó hỏi? Đưa tôi xem mặt dây chuyền.' },
+  { who: 'Lộ Lộ', say: 'Tỷ tỷ bảo không được tháo. Mỗi đêm tôi cho tỷ tỷ một giọt máu, tỷ tỷ thương tôi lắm...' },
+  { who: 'Lục Phi', say: 'Cô gái trong ảnh này cô có quen không?' },
+  { who: 'Lộ Lộ', say: 'Không. Không quen. Chưa gặp bao giờ!' },
+];
+
+/** Người trong các cảnh, theo id của họ. */
 export const TO_GIA: Record<string, { who: string; say: string }[]> = {
   'to-lap-quoc': [
     { who: 'Tô Lập Quốc', say: 'Mẹ tôi, anh chị tôi, rồi tới vợ tôi. Bác sĩ nói mỗi người hỏng một thứ trong bụng, không ai giống ai.' },
@@ -167,6 +200,26 @@ export const TO_GIA: Record<string, { who: string; say: string }[]> = {
     { who: 'Dương đại sư', say: 'Bần đạo đã trấn yêu xong rồi! Chỉ là... kiếm đồng tiền hơi mòn một chút.' },
     { who: 'Lục Phi', say: 'Kiếm của ông chảy mất nửa lưỡi, trên cổ còn hằn vết siết. Thứ siết ông to cỡ cổ tay, có vảy.' },
     { who: 'Dương đại sư', say: 'Cậu... cậu đừng nói lớn. Hùng hoàng ta rắc cả nắm mà nó có sợ đâu.' },
+  ],
+  'to-lap-quoc-lau': [
+    { who: 'Tô Lập Quốc', say: 'Tôi nghe tiếng con gái cười trong phòng thằng Hiên. Mở cửa ra thì nó bóp cổ tôi. Mắt nó xanh lè, cậu ạ.' },
+    { who: 'Lục Phi', say: 'Không phải con ông làm đâu. Có thứ đứng sau lưng cậu ấy. Ông đứng ngoài này, nghe gì cũng đừng vào.' },
+    { who: 'Tô Lập Quốc', say: 'Nó tuổi Tỵ, từ nhỏ đã không sợ rắn... Cậu cứu nó giúp tôi.' },
+  ],
+  'lao-truong-lau': [
+    { who: 'Quản gia Trương', say: 'Tôi bị cậu Hiên quăng vào tường, gãy mấy cái xương rồi. Kệ tôi, xem con mèo với con gà kìa.' },
+    { who: 'Lục Phi', say: 'Chúng nhìn về cuối hành lang. Bác lấy giúp tôi tro nhang ở bàn thờ tổ được không?' },
+    { who: 'Quản gia Trương', say: 'Cậu cứ xúc, ngay trong lư hương. Tro thờ mấy đời nhà họ Tô, tổ tiên không trách đâu.' },
+  ],
+  'ho-tu-cc': [
+    { who: 'Hổ Tử', say: 'Bù nhìn tôi bện xong rồi, để trong túi trên bếp. Bát tự với chỉ đỏ cũng ở đó.' },
+    { who: 'Lục Phi', say: 'Tốt. Nó tưởng bù nhìn là Lộ Lộ thì sẽ chui sang. Lúc đó tôi quất nó về phía cái hũ.' },
+    { who: 'Hổ Tử', say: 'Còn tôi thì canh cửa. Mà nãy giờ... tóc ai cứ rơi xuống cổ tôi hoài vậy?' },
+  ],
+  'ho-tu-kho': [
+    { who: 'Hổ Tử', say: 'Tôi nghe tiếng con nít khóc ngoài tường. Nửa đêm nửa hôm, con nít nhà ai?' },
+    { who: 'Lục Phi', say: 'Không phải con nhà ai cả. Kim bạc ở hộp trên quầy, gương bát quái tôi cầm. Cậu coi chừng cổ chân.' },
+    { who: 'Hổ Tử', say: 'Nó nhanh lắm, tôi vừa chớp mắt là mất. Cậu cứ đứng yên cho nó vồ, rồi giơ gương ra!' },
   ],
 };
 
@@ -423,9 +476,10 @@ export function pauseMenu(g: Game): Screen {
 export function resultScreen(g: Game, firstTime: boolean, caseId: number, levels: [number, number], then: () => void): Screen {
   const { reward } = caseById(caseId);
   const lines = firstTime
-    ? [`Tà vật: ${RELICS[reward.relic as RelicId].name}`, `Tu vi +${reward.tuVi}`, `${caseById(caseId).client} trả công: +${vnd(reward.money)}`,
-      ...(reward.staff ? [`${STAFF[reward.staff].name} xin theo làm cho tiệm. ${STAFF[reward.staff].skill} Phím Z khi đấu pháp.`] : []),
-      ...(levels[1] > levels[0] ? [`Lên cấp ${levels[1]}. Dương khí, pháp lực, tâm trí đều tăng.`] : []), '',
+    ? [`Tà vật: ${RELICS[reward.relic as RelicId].name}`, `Tu vi +${reward.tuVi}`, ...(reward.money ? [`${caseById(caseId).client} trả công: +${vnd(reward.money)}`] : []),
+      ...(reward.staff ? [`${STAFF[reward.staff].name} xin theo làm cho tiệm. ${STAFF[reward.staff].skill} Phím ${keyName(g.input.codeOf(Object.keys(STAFF).indexOf(reward.staff) ? 'staff2' : 'staff1'))} khi đấu pháp.`] : []),
+      ...(levels[1] > levels[0] ? [`Lên cấp ${levels[1]}. Dương khí, pháp lực, tâm trí đều tăng.`] : []),
+      ...(caseById(caseId).after ? ['', caseById(caseId).after!] : []), '',
       'Món này giờ là của tiệm. Mang theo để chiến đấu, bán ở quầy, hoặc luyện hóa ở kệ tà vật.']
     : [`Tàn dư đã tan. Tiền công: +${vnd(reward.replayMoney)}`];
   return menu(g, { title: 'Thu phục thành công', intro: lines.join('\n'), items: [{ label: 'Về tiệm', action: then }], onBack: then, foot: 'E về tiệm' });

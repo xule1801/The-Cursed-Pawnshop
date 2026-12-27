@@ -1,6 +1,6 @@
 # Tiệm Cầm Đồ Tà Vật
 
-Game kinh dị 3D chạy trên trình duyệt, phỏng theo truyện cùng tên. Đã chơi được: tiệm Tà Tự Hào, màn 1 (dây chuyền xương người), màn 2 (tiền ngậm miệng người chết) và màn 3 (Bão Tài Phật Mẫu).
+Game kinh dị 3D chạy trên trình duyệt, phỏng theo truyện cùng tên. Đã chơi được: tiệm Tà Tự Hào, màn 1 (dây chuyền xương người), màn 2 (tiền ngậm miệng người chết), màn 3 (Bão Tài Phật Mẫu), màn 4 (Tử Mẫu Xà Thuế), màn 5 (âm bài chuyển vận) và màn 6 (tiểu quỷ da xanh).
 
 Mô tả đầy đủ: [mo-ta-game.md](mo-ta-game.md). Ảnh các cảnh: `docs/anh/`.
 
@@ -23,16 +23,16 @@ Kiểm tra: `npm test` và `npm run typecheck`. Thêm `?debug` vào địa chỉ
 |---|---|
 | W A S D, Shift | Đi, chạy |
 | ← → | Xoay camera |
-| E | Tương tác, chọn, thắp đèn, thả hoặc bế gà |
+| E | Tương tác, chọn, thắp đèn, thả hoặc bế gà, rắc tro nhang |
 | Q | Âm Nhãn (tốn 2 pháp lực mỗi giây) |
 | Tab | Sổ tay, nhận diện |
-| J | Quất roi liễu (đánh thường) |
+| J | Quất roi liễu; trong nghi thức: đâm rắn, giơ gương bát quái |
 | K, I | Dùng bùa, đổi loại bùa |
 | 1 2 3 | Tà vật đang mang |
 | 4 5 6 | Vật phẩm |
-| Z X C | Gọi nhân viên (Hổ Tử theo về sau vụ 2) |
+| Z X C | Gọi nhân viên (Hổ Tử theo về sau vụ 2, Hắc Tử sau vụ 4) |
 | Space | Né |
-| F | Thu phục, ném gạo nếp trong nghi thức, cắn đầu lưỡi khi bị mê |
+| F | Thu phục, ném gạo nếp trong nghi thức, cắn đầu lưỡi khi bị mê, giật tiểu quỷ ra, cắm kim bạc |
 | R | Khóa hoặc thả mục tiêu |
 | M (ở tiệm) | Bản đồ |
 | Esc | Tạm dừng |
@@ -47,11 +47,11 @@ Lưu trong trình duyệt, tự động sau mỗi thay đổi. Xóa dữ liệu 
 
 Bản build, 1920×1080, Edge chạy ẩn cửa sổ, đang trong trận:
 
-| Card | Hình ảnh | Màn 1 | Màn 2 | Màn 3 |
-|---|---|---|---|---|
-| Radeon RX 560X | Cao | 60 (giới hạn màn hình) | 60 | 60 |
-| Radeon Vega 8 (tích hợp) | Cao | 24 | 21 (đường làng 18) | 25 |
-| Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 | 60 | 45 |
+| Card | Hình ảnh | Màn 1 | Màn 2 | Màn 3 | Màn 4 | Màn 5 | Màn 6 |
+|---|---|---|---|---|---|---|---|
+| Radeon RX 560X | Cao | 60 (giới hạn màn hình) | 60 | 60 | 57 | 57 | 57 |
+| Radeon Vega 8 (tích hợp) | Cao | 24 | 21 (đường làng 18) | 25 | 28 | 30 | 30 |
+| Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 | 60 | 45 | 57 | 56 | 56 |
 
 `dist/` nặng 2,8 MB, trong đó hình khuôn mặt khoảng 2,2 MB.
 
@@ -59,19 +59,22 @@ Bản build, 1920×1080, Edge chạy ẩn cửa sổ, đang trong trận:
 
 Mọi khuôn mặt trích từ [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (giấy phép MIT, xem `public/nhan-vat/LICENSE.txt`). Giữ tệp giấy phép này khi phát hành game.
 
-Hổ Tử, dân làng, lão Triệu, Ngạ Quỷ và bốn người ở nhà họ Tô đang dùng chung mẫu mặt nam với Lục Phi, đổi màu da, đốm, tóc, mũ, râu, kính. Phật Mẫu dùng mẫu mặt của Tạ Dao.
+Hổ Tử, dân làng, lão Triệu, Ngạ Quỷ và bốn người ở nhà họ Tô đang dùng chung mẫu mặt nam với Lục Phi, đổi màu da, đốm, tóc, mũ, râu, kính. Tô Minh Hiên và lão áo đen cũng dùng mẫu mặt nam đó. Phật Mẫu, Lộ Lộ và Tỷ Tỷ Bài dùng mẫu mặt của Tạ Dao.
 
 ## Giá trị tạm, chờ đối chiếu với truyện
 
-Cốt truyện màn 2 và 3 lấy từ phụ đề tập 1 của [danh sách truyện đọc trên YouTube](https://youtube.com/playlist?list=PLdcSm6G08DYnxdZHMS35cZptJkKCmCJg6), chương 8–28; lời thoại và manh mối viết lại, không chép. Từ chương 29 trở đi chưa đọc nội dung, mới có tên chương. Các phần sau là số tôi đặt để chơi cân bằng, không phải số trong truyện:
+Cốt truyện màn 2 tới 6 lấy từ phụ đề tập 1 của [danh sách truyện đọc trên YouTube](https://youtube.com/playlist?list=PLdcSm6G08DYnxdZHMS35cZptJkKCmCJg6), chương 8–56; lời thoại và manh mối viết lại, không chép. Từ chương 57 trở đi chưa đọc nội dung, mới có tên chương. Các phần sau là số tôi đặt để chơi cân bằng, không phải số trong truyện:
 
 - Giá mua vật phẩm (`src/data/items.ts`), giá bán dây chuyền xương 3.000 và tỉ lệ chuộc lại (`src/data/relics.ts`).
-- Tiền công của Tạ Dao, Hổ Tử và Tô Lập Quốc và mức thưởng khi chơi lại (`src/data/cases.ts`).
+- Tiền công của khách và mức thưởng khi chơi lại (`src/data/cases.ts`).
 - Tên hệ, chỉ số, đòn đánh của Quỷ Đa Ảnh, Ngạ Quỷ và Phật Mẫu (`src/data/enemies.ts`), nghi thức tách bóng ba đèn, thời gian phơi nắng.
 - Đường tuần của dân làng thôn Hoàng Giác, thể lực và cách đỡ đòn của Hổ Tử.
 - Màn 3: thời gian bị mê, giá của máu đầu lưỡi, nhịp phun nọc, thời gian gà mổ vỡ tượng, tác dụng của Da rắn mẹ. Truyện chỉ gọi con này là rắn; xếp nó vào hệ Trùng cổ (để nến trắng khắc được) là chủ ý của game.
-- Cấp cần và món mấu chốt của màn 4–20 (`src/data/cases.ts`).
+- Màn 4: truyện có vết da rắn con lồng trong da rắn mẹ, Tô Minh Hiên bị mê, tro nhang, nhát đâm bảy tấc. Phần tôi thêm: năm chỗ nấp, phải đâm ba nhát, rắn hay lẩn ra sau lưng, và Hắc Tử về làm sớm (trong truyện chưa có ở đoạn này).
+- Màn 5: truyện có âm bài, bù nhìn rơm, hũ gỗ âm trầm, Tiểu Cầm và Trương Sơn. Phần tôi thêm: lùa hồn ba lượt, vòng gió âm. Đoạn quỷ nha cướp hũ và tìm Trương Sơn chỉ kể ở màn hình kết quả, chưa chơi được. Truyện để hũ bị cướp mất; game cho giữ lại làm phần thưởng.
+- Màn 6: chương 53–56 mới chỉ nhắc tới Quỷ Thị; chuyện xảy ra ở ngay tiệm, nên màn này đặt tại tiệm lúc nửa đêm. Gương bát quái, ba kim bạc, quỷ nha là của truyện; nhịp vồ và giờ giơ gương là tôi đặt.
+- Cấp cần và món mấu chốt của màn 7–20 (`src/data/cases.ts`).
 
 ## Chưa có trong bản này
 
-Màn 4–20, các nhân viên sau Hổ Tử, Quỷ Thị, chuỗi cấp tà vật, bùa lôi.
+Màn 7–20, các nhân viên sau Hắc Tử, việc Hắc Tử đánh hơi manh mối, Quỷ Thị, chuỗi cấp tà vật, bùa lôi.

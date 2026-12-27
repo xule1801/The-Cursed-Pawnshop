@@ -148,6 +148,12 @@ export class AudioEngine {
       case 'ga-mo': n(0.05, 2400, 1400, 3, 0.3); t(300, 180, 0.06, 0.12, 'triangle'); break;
       case 'meo': t(620, 980, 0.28, 0.14, 'sawtooth', 0, 5); t(980, 480, 0.55, 0.14, 'sawtooth', 0.26, 6); break;
       case 'can-luoi': n(0.08, 900, 300, 2, 0.45, 'lowpass'); t(210, 520, 0.35, 0.2, 'triangle', 0.05); break;
+      case 'qua-keu': for (let i = 0; i < 2; i++) { t(760, 520, 0.24, 0.13, 'sawtooth', i * 0.32, 38); n(0.22, 1700, 1100, 3, 0.22, 'bandpass', i * 0.32); } break;
+      case 'tre-khoc': for (let i = 0; i < 3; i++) t(430, 610 - i * 40, 0.34, 0.15, 'sawtooth', i * 0.42, 8); break;
+      case 'guong': t(1180, 1176, 1.5, 0.12, 'sine'); t(1770, 1762, 1.1, 0.07, 'sine', 0.02); n(0.12, 5200, 3000, 2, 0.2); break;
+      case 'cho-sua': for (let i = 0; i < 3; i++) { t(330, 150, 0.13, 0.32, 'sawtooth', i * 0.24); n(0.11, 900, 420, 1.4, 0.3, 'bandpass', i * 0.24); } break;
+      case 'cuoi-lanh': for (let i = 0; i < 6; i++) t(760 - i * 34, 640 - i * 34, 0.11, 0.1, 'triangle', i * 0.15, 6); break;
+      case 'gio-am': n(1.2, 260, 1500, 1.4, 0.45); t(98, 62, 1.1, 0.16, 'sine', 0, 5); break;
       case 'menu': t(520, 500, 0.05, 0.07, 'triangle'); break;
       case 'tu-choi': t(150, 118, 0.16, 0.18, 'square'); break;
     }
@@ -180,6 +186,10 @@ export class AudioEngine {
       case 'de-keu': for (let i = 0; i < 4; i++) this.tone(4300, 4250, 0.05, 0.008, pan, 'sine', i * 0.08); break;
       case 'dong-ho': this.noise(0.03, 2600, 1800, 6, 0.05, 0.4); break;
       case 'mo-ca': for (let i = 0; i < 4; i++) this.tone(620, 420, 0.09, 0.045, 0, 'triangle', i * 0.42); break;
+      case 'nho-giot': this.tone(1500, 720, 0.07, 0.03, pan, 'sine'); this.tone(980, 1400, 0.05, 0.018, pan, 'sine', 0.07); break;
+      case 'tu-lanh': this.tone(100, 100, 3, 0.03, 0.5, 'sawtooth', 0, 2); break;
+      case 'qua-xa': for (let i = 0; i < 3; i++) this.noise(0.17, 1500, 1050, 5, 0.06, pan, 'bandpass', i * 0.3); break;
+      case 'cuoi-khe': for (let i = 0; i < 5; i++) this.tone(720 - i * 30, 610 - i * 30, 0.11, 0.022 + this.tension * 0.02, pan, 'triangle', i * 0.17, 6); break;
       case 'trong': this.tone(74, 38, 0.32, 0.2 + this.tension * 0.2, 0, 'sine'); break;
     }
   }

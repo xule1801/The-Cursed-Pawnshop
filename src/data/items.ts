@@ -30,4 +30,20 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'ga-trong', name: 'Gà trống đỏ', price: 400, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Nuôi trên năm năm, mào đỏ như máu. Thấy sâu bọ, rắn rết là mổ.',
   },
+  'phi-dao': {
+    id: 'phi-dao', name: 'Phi đao răng chó', price: 150, dong: 'sat-khi', damage: 45, castTime: 0.7, mana: 0, usable: true, from: 4,
+    desc: 'Lưỡi mài từ răng chó mực, bôi máu ngón giữa rồi phóng. Khắc yêu và oán hồn.',
+  },
+  'tro-nhang': {
+    id: 'tro-nhang', name: 'Tro nhang', price: 90, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Một túi tro trong lư hương thờ tổ. Rắc trúng thì thứ đang nấp phải lộ ra.',
+  },
+  'bu-nhin': {
+    id: 'bu-nhin', name: 'Bù nhìn rơm', price: 300, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Viết bát tự, thổi một hơi vào thì hồn ma tưởng là người.',
+  },
+  'kim-bac': {
+    id: 'kim-bac', name: 'Kim bạc', price: 120, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Cắm ba cây vào trán tiểu quỷ thì nó tan.',
+  },
 };

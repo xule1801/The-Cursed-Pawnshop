@@ -5,7 +5,7 @@ import * as tex from './textures';
 
 export type EffectName =
   | 'bua-chay' | 'nep-vang' | 'lua-nen' | 'trung-don' | 'khoa-bong' | 'thu-phuc' | 'lo-ho-than' | 'vet-dan-lo'
-  | 'hien-hinh' | 'xiem-xich' | 'phun-noc' | 'mau-luoi' | 'manh-vo';
+  | 'hien-hinh' | 'xiem-xich' | 'phun-noc' | 'mau-luoi' | 'manh-vo' | 'tro-bay';
 
 interface P { x: number; y: number; z: number; vx: number; vy: number; vz: number; g: number; drag: number; life: number; max: number; size: number; c: THREE.Color; to: THREE.Vector3 | null }
 
@@ -28,6 +28,8 @@ export class Effects {
   private papers: { m: THREE.Mesh; from: THREE.Vector3; to: Vec2; t: number; done: () => void }[] = [];
   private paperGeo = new THREE.PlaneGeometry(0.13, 0.27);
   private paperMat: THREE.MeshBasicMaterial;
+  private bladeGeo = new THREE.ConeGeometry(0.035, 0.34, 6);
+  private bladeMat = new THREE.MeshBasicMaterial({ color: 0xffd9c0 });
   private windup = 0;
   private motes: number;
 
@@ -73,8 +75,8 @@ export class Effects {
     if (at) this.shieldMesh.position.set(at.x, 1, at.z);
   }
 
-  throwPaper(from: Vec2, to: Vec2, done: () => void): void {
-    const m = new THREE.Mesh(this.paperGeo, this.paperMat);
+  throwPaper(from: Vec2, to: Vec2, done: () => void, blade = false): void {
+    const m = new THREE.Mesh<THREE.BufferGeometry, THREE.Material>(blade ? this.bladeGeo : this.paperGeo, blade ? this.bladeMat : this.paperMat);
     this.scene.add(m);
     this.papers.push({ m, from: new THREE.Vector3(from.x, 1.3, from.z), to, t: 0, done });
   }
@@ -99,6 +101,7 @@ export class Effects {
       case 'khoa-bong': burst(60, 0xffd98a, 0.4, 1.7, 3, 1.2, 0.05, 1.6); break;
       case 'phun-noc': burst(110, 0x58c02a, 1.3, 3.2, 1.8, 1.1, 0.075, 4.5, 0.8, 0.3); break;
       case 'mau-luoi': burst(46, 0xd0140a, 1.45, 2.2, 1.0, 0.7, 0.045, 4, 1, 0.1); break;
+      case 'tro-bay': burst(80, 0x9a938a, 0.5, 1.9, 1.5, 1.4, 0.06, 0.8, 1.6, 0.5); break;
       case 'manh-vo': burst(120, 0xe0a040, 1.5, 3.4, 2.4, 1.3, 0.05, 6, 0.6, 0.5); break;
       case 'vet-dan-lo':
         if (to) for (let i = 0; i < 26; i++) {
@@ -173,6 +176,8 @@ export class Effects {
       (m.material as THREE.Material | undefined)?.dispose();
     });
     this.paperGeo.dispose();
+    this.bladeGeo.dispose();
+    this.bladeMat.dispose();
     this.paperMat.map?.dispose();
     this.paperMat.dispose();
   }

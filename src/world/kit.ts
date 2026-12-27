@@ -2,10 +2,13 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { ThemeName } from '../audio/themes';
 import type { Patrol } from '../core/stealth';
+import type { HerdRitual } from '../core/herdRitual';
+import type { HuntRitual } from '../core/huntRitual';
+import type { MirrorRitual } from '../core/mirrorRitual';
 import type { RoosterRitual } from '../core/roosterRitual';
 import type { Vec2 } from '../core/types';
 import type { Box } from '../engine/collision';
-import type { Outfit } from './actors';
+import type { ActorState, Outfit } from './actors';
 import * as tex from './textures';
 
 export interface Interactable { id: string; pos: Vec2; radius: number; label: string; needsAmNhan?: boolean }
@@ -24,7 +27,9 @@ export interface CaseWorld extends World {
   sun?: { center: Vec2; spread: Vec2 };
   patrols: Patrol[];
   /** thrall: chỗ người này đứng trong phòng đấu khi bị tà vật mê. */
-  people: { id: string; outfit: Outfit; pos: Vec2; yaw: number; tied?: boolean; thrall?: Vec2 }[];
+  people: { id: string; outfit: Outfit; pos: Vec2; yaw: number; tied?: boolean; thrall?: Vec2;
+    /** Tư thế lúc điều tra, độ cao chỗ nằm; fight: vẫn ở trong phòng lúc đấu, với tư thế này. */
+    pose?: ActorState; y?: number; fight?: ActorState }[];
   /** Tượng của nghi thức thả gà: chỗ đứng trước bệ, tâm và mặt bệ. */
   statue?: { front: Vec2; spread: Vec2; at: Vec2; top: number };
   /** Phòng đấu tỏa hương mê khi chưa đấu. */
@@ -39,6 +44,16 @@ export interface CaseWorld extends World {
   setSun(at: Vec2 | null, progress: number): void;
   /** Gà, mèo, rắn con của nghi thức; null là cất đi. */
   setRooster?(r: RoosterRitual | null, carrier: Vec2, yaw: number, dt: number): void;
+  /** Các chỗ rắn con nấp. */
+  hunt?: { spots: Vec2[]; names: string[] };
+  /** Chỗ Lộ Lộ nằm và chỗ đặt hũ. */
+  herd?: { body: Vec2; urn: Vec2; box: Box };
+  /** Chân tường tiểu quỷ bò quanh. */
+  mirror?: { box: Box };
+  setHunt?(r: HuntRitual | null): void;
+  setHerd?(r: HerdRitual | null): void;
+  /** Gương cầm trên tay người chơi. */
+  setMirror?(r: MirrorRitual | null, at: Vec2, yaw: number): void;
   /** Tượng đã vỡ hẳn. */
   setBroken?(): void;
 }
@@ -68,6 +83,9 @@ export function makeMaterials() {
     paper: std(null, { color: 0xd9c79a }),
     brass: std(null, { color: 0xb08a3e, metalness: 0.7, roughness: 0.35 }),
     black: std(null, { color: 0x0d0a09, roughness: 0.6 }),
+    white: std(null, { color: 0xb9b4aa, roughness: 0.55 }),
+    pink: std(null, { color: 0x9a5a66, roughness: 0.9 }),
+    steel: std(null, { color: 0x6d7378, metalness: 0.7, roughness: 0.35 }),
     ceramic: std(null, { color: 0x49625c, roughness: 0.3 }),
     flame: new THREE.MeshBasicMaterial({ color: 0xff8a2c }),
     coldFlame: new THREE.MeshBasicMaterial({ color: 0x8fd8c8 }),

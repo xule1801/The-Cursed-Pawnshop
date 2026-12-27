@@ -4,20 +4,16 @@ import * as tex from './textures';
 
 export interface Shop extends World { taDaoSpot: { x: number; z: number }; setRelicShown(on: boolean): void }
 
-export function createShop(): Shop {
-  const b = new WorldBuilder();
-  const { scene } = b;
-  scene.background = new THREE.Color(0x0a0f18);
-  scene.fog = new THREE.FogExp2(0x0c0d12, 0.045);
-
+/** Tường, quầy, tủ thuốc, kệ, bàn vẽ bùa: dùng chung cho tiệm ban ngày và màn đêm. back: chừa cửa thông ra sân sau. */
+export function furnishShop(b: WorldBuilder, back: boolean): void {
   b.block('floorWood', 0, -0.1, 0, 12, 0.1, 9, { solid: false });
   b.block('ceiling', 0, 3, 0, 12, 0.1, 9, { solid: false });
-  b.wall('wallWarm', 'x', -4.5, -6, 6);
+  b.wall('wallWarm', 'x', -4.5, -6, 6, back ? [[1.8, 1.1]] : []);
   b.wall('wallWarm', 'z', -6, -4.5, 4.5);
   b.wall('wallWarm', 'z', 6, -4.5, 4.5);
   b.wall('wallWarm', 'x', 4.5, -6, 6, [[0, 2]]);
   b.walls.push({ minX: -1, maxX: 1, minZ: 4.6, maxZ: 5 }); // ngưỡng cửa: thấy phố nhưng người và máy quay không ra
-  for (const x of [-5.85, -2, 2, 5.85]) b.block('redWood', x, 0, -4.36, 0.22, 3, 0.2, { solid: false });
+  for (const x of back ? [-5.85, -2, 5.85] : [-5.85, -2, 2, 5.85]) b.block('redWood', x, 0, -4.36, 0.22, 3, 0.2, { solid: false });
   for (const z of [-3, 0, 3]) b.block('darkWood', 0, 2.8, z, 12, 0.18, 0.2, { solid: false });
 
   // Quầy gỗ cao
@@ -45,18 +41,6 @@ export function createShop(): Shop {
   b.block('black', 5.35, 0.55, 0.5, 0.2, 0.16, 0.34, { solid: false });
   b.cylinder('ceramic', 5.35, 1.75, 0.1, 0.1, 0.05, 0.22);
   b.block('redCloth', 5.36, 1.15, 0.6, 0.24, 0.05, 0.4, { solid: false });
-  const relic = new THREE.Group();
-  const bone = new THREE.MeshStandardMaterial({ color: 0xe6dcc2, roughness: 0.5, emissive: 0x3a2a12 });
-  const bead = new THREE.SphereGeometry(0.026, 7, 5);
-  for (let i = 0; i < 18; i++) {
-    const a = (i / 18) * Math.PI * 2;
-    const m = new THREE.Mesh(bead, bone);
-    m.position.set(Math.cos(a) * 0.1, 0, Math.sin(a) * 0.15);
-    relic.add(m);
-  }
-  relic.position.set(5.34, 1.23, 0.6);
-  relic.visible = false;
-  scene.add(relic);
 
   // Bàn vẽ bùa bên trái phía trước
   b.block('redWood', -4.7, 0.72, 2.2, 1.6, 0.07, 0.85, { solid: false });
@@ -78,6 +62,27 @@ export function createShop(): Shop {
 
   // Biển hiệu treo trong nhà, trên quầy
   b.plane(tex.sign('TÀ TỰ HÀO', '#241109', '#d8a94a'), 0, 2.55, -2.12, 2.6, 0.62);
+}
+
+export function createShop(): Shop {
+  const b = new WorldBuilder();
+  const { scene } = b;
+  scene.background = new THREE.Color(0x0a0f18);
+  scene.fog = new THREE.FogExp2(0x0c0d12, 0.045);
+  furnishShop(b, false);
+
+  const relic = new THREE.Group();
+  const bone = new THREE.MeshStandardMaterial({ color: 0xe6dcc2, roughness: 0.5, emissive: 0x3a2a12 });
+  const bead = new THREE.SphereGeometry(0.026, 7, 5);
+  for (let i = 0; i < 18; i++) {
+    const a = (i / 18) * Math.PI * 2;
+    const m = new THREE.Mesh(bead, bone);
+    m.position.set(Math.cos(a) * 0.1, 0, Math.sin(a) * 0.15);
+    relic.add(m);
+  }
+  relic.position.set(5.34, 1.23, 0.6);
+  relic.visible = false;
+  scene.add(relic);
 
   // Phố ngoài cửa và cây hòe già
   b.block('stone', 0, -0.12, 9.5, 22, 0.1, 10, { solid: false });

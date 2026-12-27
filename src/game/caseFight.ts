@@ -1,5 +1,8 @@
 import { CombatSim, type CombatEvent, type CombatInput } from '../core/combat';
 import { captureBlockers, type Blocker } from '../core/investigation';
+import { HerdRitual, type HerdEvent } from '../core/herdRitual';
+import { HuntRitual, type HuntEvent } from '../core/huntRitual';
+import { MirrorRitual, type MirrorEvent } from '../core/mirrorRitual';
 import { ShadowRitual, type RitualEvent } from '../core/ritual';
 import { RoosterRitual, type RoosterEvent } from '../core/roosterRitual';
 import { GRAB_DAMAGE, Thralls } from '../core/thralls';
@@ -13,19 +16,28 @@ import { ENEMIES } from '../data/enemies';
 import { STAFF } from '../data/staff';
 
 export type FightPhase = 'combat' | 'ritual' | 'won' | 'lost';
+type Area = { minX: number; maxX: number; minZ: number; maxZ: number };
 export interface FightOptions {
   caseId: number; stats: Stats; difficulty: Difficulty; lamps: Vec2[];
   /** Vùng vệt nắng trôi qua; có thì nghi thức là phơi nắng thay cho tách bóng. */
   sun?: { center: Vec2; spread: Vec2 };
   /** Chỗ đứng trước tượng: có thì nghi thức là thả gà mổ tượng. */
   statue?: { front: Vec2; spread: Vec2 };
+  /** Các chỗ rắn con nấp. */
+  hunt?: { spots: Vec2[] };
+  /** Chỗ Lộ Lộ nằm, chỗ đặt hũ và vùng hồn trôi. */
+  herd?: { body: Vec2; urn: Vec2; box: Area };
+  /** Chân tường tiểu quỷ bò quanh. */
+  mirror?: { box: Area };
+  /** Giữ chỗ tà vật hiện ra nằm trong phòng. */
+  place?: (p: Vec2) => Vec2;
   /** Người trong nhà bị mê, đứng sẵn ở đâu lúc vào trận. */
   thralls?: { at: Vec2[]; move: (from: Vec2, d: Vec2) => Vec2 };
   enemyPos: Vec2; rng: () => number;
 }
 export type FightInput = CombatInput & { capture: boolean; interact: boolean };
 export type FightEvent =
-  | CombatEvent | RitualEvent | SunEvent | RoosterEvent | { type: 'thrallGrab'; index: number } | { type: 'thrallWoken'; index: number } | { type: 'staffCalled'; id: StaffId } | { type: 'captureRefused'; blockers: Blocker[] } | { type: 'ritualStart' };
+  | HuntEvent | HerdEvent | MirrorEvent | CombatEvent | RitualEvent | SunEvent | RoosterEvent | { type: 'thrallGrab'; index: number } | { type: 'thrallWoken'; index: number } | { type: 'staffCalled'; id: StaffId } | { type: 'captureRefused'; blockers: Blocker[] } | { type: 'ritualStart' };
 
 /** Một trận: đấu pháp, rồi nghi thức thu phục riêng của từng vụ. */
 export class CaseFight {
@@ -33,6 +45,9 @@ export class CaseFight {
   ritual: ShadowRitual | null = null;
   sun: SunRitual | null = null;
   rooster: RoosterRitual | null = null;
+  hunt: HuntRitual | null = null;
+  herd: HerdRitual | null = null;
+  mirror: MirrorRitual | null = null;
   readonly thralls: Thralls | null;
   private staffCd = new Map<StaffId, number>();
   readonly combat: CombatSim;
@@ -47,6 +62,7 @@ export class CaseFight {
     this.combat = new CombatSim({
       stats: opts.stats, max: statsAt(levelOf(s.tuVi)), enemy: ENEMIES[caseById(opts.caseId).enemy!], enemyPos: opts.enemyPos,
       difficulty: opts.difficulty, angry: progressOf(s, opts.caseId).wrong, rng: opts.rng,
+      ...(opts.place ? { place: opts.place } : {}),
       count: (id) => {
         const st = getState();
         return id in st.items ? st.items[id as ItemId] : st.talismans[id as TalismanId];
@@ -70,14 +86,16 @@ export class CaseFight {
     if (!canCall(this.getState(), id)) return no(`${STAFF[id].name} kiệt sức rồi, để qua đêm sau`);
     this.commit(tire(this.getState(), id));
     this.staffCd.set(id, STAFF[id].cooldown);
-    this.combat.guard = { pos: { ...at }, left: STAFF[id].seconds };
+    const { bark } = STAFF[id];
+    if (bark) this.combat.bark(bark);
+    else this.combat.guard = { pos: { ...at }, left: STAFF[id].seconds };
     return { type: 'staffCalled', id };
   }
 
   private stepCombat(dt: number, input: FightInput): FightEvent[] {
     const { caseId } = this.opts;
     this.combat.setAngry(progressOf(this.getState(), caseId).wrong);
-    const charmed = this.combat.charm > 0;
+    const charmed = this.combat.charm > 0 || this.combat.latched > 0;
     const out: FightEvent[] = [...this.combat.step(dt, { ...input, bite: input.capture })];
     const th = this.thralls;
     if (th) {
@@ -99,7 +117,12 @@ export class CaseFight {
         this.combat.telegraph = null;
         this.combat.guard = null;
         this.combat.charm = 0;
-        if (this.opts.statue) this.rooster = new RoosterRitual(this.opts.statue.front, this.opts.statue.spread, this.opts.rng);
+        this.combat.hidden = 0;
+        const { hunt, herd, mirror } = this.opts;
+        if (hunt) this.hunt = new HuntRitual(hunt.spots, this.opts.rng);
+        else if (herd) this.herd = new HerdRitual(herd.body, herd.urn, herd.box);
+        else if (mirror) this.mirror = new MirrorRitual(mirror.box, this.opts.rng);
+        else if (this.opts.statue) this.rooster = new RoosterRitual(this.opts.statue.front, this.opts.statue.spread, this.opts.rng);
         else if (this.opts.sun) this.sun = new SunRitual(this.opts.sun.center, this.opts.sun.spread);
         else this.ritual = new ShadowRitual(this.opts.lamps);
         out.push({ type: 'ritualStart' });
@@ -109,14 +132,15 @@ export class CaseFight {
   }
 
   private stepRitual(dt: number, input: FightInput): FightEvent[] {
-    const own = this.rooster ?? this.sun;
-    if (own) {
-      const es: FightEvent[] = this.rooster
-        ? this.rooster.step(dt, { player: input.playerPos, facing: input.facing, interact: input.interact, attack: input.attack })
+    const own = this.rooster ?? this.hunt ?? this.herd ?? this.mirror;
+    if (own || this.sun) {
+      const es: FightEvent[] = own
+        ? own.step(dt, { player: input.playerPos, facing: input.facing, interact: input.interact, attack: input.attack, capture: input.capture })
         : this.sun!.step(dt, input.playerPos);
       for (const e of es) {
         if (e.type === 'success') {
-          this.commit(consume(this.getState(), 'item', caseById(this.opts.caseId).key!.item));
+          const { item, qty } = caseById(this.opts.caseId).key!;
+          for (let i = 0; i < qty; i++) this.commit(consume(this.getState(), 'item', item));
           this.phase = 'won';
         }
         if (e.type === 'fail') this.breakRitual();
@@ -139,7 +163,7 @@ export class CaseFight {
     this.phase = 'combat';
     this.ritual = null;
     this.sun = null;
-    this.rooster = null;
+    this.rooster = this.hunt = this.herd = this.mirror = null;
     this.combat.restoreSatKhi(0.4);
   }
 }

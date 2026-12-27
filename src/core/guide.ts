@@ -10,17 +10,21 @@ import { progressOf, type GameState } from './state';
 import type { ItemDef } from './types';
 
 export interface GuideStep { title: string; text: string; have?: string; short?: boolean }
-export interface HintView { ratio: number; exposed: boolean; charmed?: boolean;
-  ritual: 'light' | 'throw' | 'sun' | 'inSun' | 'place' | 'pick' | 'take' | 'guard' | null;
+export interface HintView { ratio: number; exposed: boolean; charmed?: boolean; latched?: boolean; hidden?: boolean;
+  ritual: 'light' | 'throw' | 'sun' | 'inSun' | 'place' | 'pick' | 'take' | 'guard'
+    | 'seek' | 'ash' | 'stab' | 'herd' | 'gust' | 'mirror' | 'raise' | 'needle' | null;
 }
 
 const strongItems = (caseId: number): ItemDef[] =>
-  Object.values(ITEMS).filter((i) => i.usable && i.damage > 0 && affinity(i.dong, caseById(caseId).he) > 1);
-const VERB: Partial<Record<ItemDef['id'], string>> = { 'nen-trang': 'Đốt', 'long-ga': 'Ghim' };
+  Object.values(ITEMS).filter((i) => i.usable && i.damage > 0 && (i.from ?? 1) <= caseId && affinity(i.dong, caseById(caseId).he) > 1);
+const VERB: Partial<Record<ItemDef['id'], string>> = { 'nen-trang': 'Đốt', 'long-ga': 'Ghim', 'phi-dao': 'Phóng' };
 const RITUAL: Record<number, string> = {
   1: 'Thắp từng cây đèn để tách bóng, rồi ném gạo nếp vào bóng. Khóa đủ ba bóng là xong.',
   2: 'Chôn đồng tiền vào đất mộ, tưới dầu ăn, rồi bưng ra vệt nắng sớm mà phơi. Nắng trôi tới đâu thì theo tới đó, né những bàn tay thò lên từ đất.',
   3: 'Nó chui về tượng. Thả gà trống lên cho mổ nứt đá. Vòng đỏ hiện trước bệ thì bế gà lùi ra, tránh nọc. Quất rắn con bò tới. Cầm cự tới khi mèo đen chạy vào.',
+  4: 'Nó bỏ chạy, chui từ chỗ nấp này sang chỗ nấp khác. Nhìn theo bóng nó, tới đúng chỗ rắc tro nhang thì nó lộ ra, đâm ngay vào bảy tấc. Đủ ba nhát là xong. Rắc nhầm chỗ thì mất thời gian.',
+  5: 'Hồn bị nhử sang bù nhìn, cứ trôi về phía xác Lộ Lộ. Đứng chắn phía Lộ Lộ mà quất nó lùi vào hũ gỗ. Đủ ba hồn thì đậy nắp. Vòng đỏ hiện quanh nó là gió âm sắp nổi, lùi ra.',
+  6: 'Nó bò quanh tường rồi vồ tới. Vòng đỏ gần đầy thì giơ gương bát quái bằng phím đánh. Nó đập vào gương, nằm đờ ra, chạy tới cắm kim bạc vào trán. Đủ ba kim là tan.',
 };
 const stock = (n: number, where: string) => (n > 0 ? { have: `Đang có ${n}` } : { have: `Hết. ${where}`, short: true });
 
@@ -32,20 +36,29 @@ export function treatment(s: GameState, caseId: number): GuideStep[] {
   const have = s.items[key.item];
   const name = ITEMS[key.item].name.toLowerCase();
   const slotless = (id: ItemDef['id']) => (s.loadout.items.includes(id) ? '' : ' Nhớ xếp vào ô mang theo ở kệ tà vật.');
+  const strong = strongItems(caseId);
   return [
-    ...strongItems(caseId).map((i): GuideStep => ({
-      title: `Cách 1: ${i.name} + ${ROI_LIEU.name}`,
+    ...strong.map((i, n): GuideStep => ({
+      title: `Cách ${n + 1}: ${i.name} + ${ROI_LIEU.name}`,
       text: `${VERB[i.id] ?? 'Dùng'} ${i.name.toLowerCase()} cho nó hở sườn 4 giây, rồi áp sát quất roi liễu. Lúc này roi đánh gấp đôi.${slotless(i.id)}`,
       ...stock(s.items[i.id], 'Mua ở quầy'),
     })),
     {
-      title: `Cách 2: Bùa trấn quỷ + ${ROI_LIEU.name}`,
+      title: `Cách ${strong.length + 1}: Bùa trấn quỷ + ${ROI_LIEU.name}`,
       text: 'Dán bùa trấn quỷ, nó đứng yên 3 giây. Quất roi liễu liên tục, không sợ bị đánh trả.',
       ...stock(s.talismans['tran-quy'], 'Vẽ ở bàn vẽ bùa'),
     },
     ...(ENEMIES[caseById(caseId).enemy!].attacks.some((a) => a.charm) ? [{
-      title: `Cách 3: Máu đầu lưỡi + ${ROI_LIEU.name}`,
+      title: `Cách ${strong.length + 2}: Máu đầu lưỡi + ${ROI_LIEU.name}`,
       text: `Khi bị nó mê, cắn đầu lưỡi cho tỉnh (phím thu phục, mất ${BITE_COST} dương khí). Máu phun trúng thì nó hở sườn 4 giây. Ai trong nhà bị mê lao tới, quất một roi là tỉnh.`,
+    }] : []),
+    ...(ENEMIES[caseById(caseId).enemy!].vanish ? [{
+      title: 'Khi nó lẩn mất',
+      text: 'Nó sẽ hiện ra ngay sau lưng. Chạy đi vài bước hoặc quay người lại, chờ vòng đỏ để né.',
+    }] : []),
+    ...(ENEMIES[caseById(caseId).enemy!].attacks.some((a) => a.latch) ? [{
+      title: 'Khi nó bám vào người',
+      text: 'Nhấn phím thu phục ba lần để giật nó ra quật xuống đất. Lúc ấy nó hở sườn 4 giây.',
     }] : []),
     {
       title: 'Thu phục',
@@ -60,6 +73,15 @@ export function treatment(s: GameState, caseId: number): GuideStep[] {
 export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Action) => string): string {
   if (v.ritual === 'light') return `Tới gần đèn chưa thắp, nhấn ${key('interact')} để tách bóng`;
   if (v.ritual === 'throw') return `Ném gạo nếp vào bóng: ${key('capture')}`;
+  if (v.latched) return `Nó bám chặt rồi! Nhấn ${key('capture')} liên tục để giật ra`;
+  if (v.ritual === 'seek') return 'Nhìn theo bóng nó, xem nó chui vào đâu';
+  if (v.ritual === 'ash') return `Tới chỗ nó nấp, nhấn ${key('interact')} rắc tro nhang`;
+  if (v.ritual === 'stab') return `Nó lộ ra rồi! Áp sát, nhấn ${key('attack')} đâm vào bảy tấc`;
+  if (v.ritual === 'herd') return `Đứng phía Lộ Lộ, quất hồn về phía hũ: ${key('attack')}`;
+  if (v.ritual === 'gust') return 'Gió âm sắp nổi! Lùi khỏi vòng đỏ';
+  if (v.ritual === 'mirror') return 'Chờ nó vồ. Đừng giơ gương sớm';
+  if (v.ritual === 'raise') return `Vòng đỏ gần đầy thì nhấn ${key('attack')} giơ gương`;
+  if (v.ritual === 'needle') return `Nó nằm đờ rồi! Chạy tới nhấn ${key('capture')} cắm kim`;
   if (v.charmed) return `Đang bị mê! Nhấn ${key('capture')} cắn đầu lưỡi cho tỉnh`;
   if (v.ritual === 'place') return `Bế gà tới trước tượng, nhấn ${key('interact')} thả cho nó mổ`;
   if (v.ritual === 'pick') return `Gà rơi rồi. Chạy tới nhấn ${key('interact')} bế lên`;
@@ -68,6 +90,7 @@ export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Ac
   if (v.ritual === 'sun') return 'Bưng đất mộ vào vệt nắng';
   if (v.ritual === 'inSun') return 'Giữ yên trong nắng. Vòng đỏ hiện dưới chân thì bước ra ngay';
   if (!progressOf(s, caseId).identified) return 'Chưa nhận diện: đánh được nhưng không thu phục được';
+  if (v.hidden) return 'Nó lẩn mất rồi. Coi chừng sau lưng';
   if (v.ratio < CAPTURE_RATIO) return `Nó đã yếu. Nhấn ${key('capture')} để thu phục`;
   if (v.exposed) return `Nó đang hở sườn! Quất roi liễu: giữ ${key('attack')}`;
   const ways: string[] = [];

@@ -244,3 +244,74 @@ export const glow = (): THREE.CanvasTexture | null =>
     g.fillStyle = gr;
     g.fillRect(0, 0, w, h);
   }, false);
+
+/** Dấu bàn tay rải theo một đường bò. small: tay trẻ sơ sinh. */
+export const handPrints = (color: string, small = false): THREE.CanvasTexture | null =>
+  canvasTexture(512, 256, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = color;
+    const k = small ? 0.62 : 1;
+    const n = small ? 9 : 6;
+    for (let i = 0; i < n; i++) {
+      g.save();
+      g.translate(34 + (i * (w - 68)) / (n - 1), h / 2 + (i % 2 ? 48 : -48) * (small ? 0.8 : 1));
+      g.rotate(Math.PI / 2 + Math.sin(i * 2.1) * 0.35);
+      g.scale(k, k);
+      g.beginPath(); g.ellipse(0, 8, 17, 19, 0, 0, 7); g.fill();
+      for (let f = 0; f < 4; f++) { g.beginPath(); g.ellipse(-14 + f * 9.4, -25 - (f === 1 || f === 2 ? 6 : 0), small ? 4.6 : 3.8, small ? 11 : 17, (f - 1.5) * 0.13, 0, 7); g.fill(); }
+      g.beginPath(); g.ellipse(24, 0, 4.4, 13, 0.85, 0, 7); g.fill();
+      g.restore();
+    }
+  }, false);
+
+/** Thành phố nhìn từ tầng 14. */
+export const cityNight = (): THREE.CanvasTexture | null =>
+  canvasTexture(512, 256, (g, w, h, rnd) => {
+    const sky = g.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#070a16');
+    sky.addColorStop(1, '#2b2436');
+    g.fillStyle = sky;
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) {
+      const bw = 18 + rnd() * 34;
+      const bh = 40 + rnd() * 150;
+      const x = rnd() * w - 10;
+      g.fillStyle = i % 2 ? '#0b0d15' : '#10121c';
+      g.fillRect(x, h - bh, bw, bh);
+      for (let y = h - bh + 6; y < h; y += 8) for (let q = x + 4; q < x + bw - 4; q += 7) if (rnd() > 0.72) { g.fillStyle = rnd() > 0.3 ? 'rgba(255,196,110,.75)' : 'rgba(150,200,255,.6)'; g.fillRect(q, y, 3, 4); }
+    }
+  }, false);
+
+/** Màn hình livestream đã bị khóa. */
+export const deadStream = (): THREE.CanvasTexture | null =>
+  canvasTexture(512, 288, (g, w, h, rnd) => {
+    g.fillStyle = '#140a16';
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = '#d8cfd6';
+    g.beginPath(); g.ellipse(170, 128, 50, 64, 0, 0, 7); g.fill();
+    g.fillStyle = '#b81a24';
+    for (const s of [-1, 1]) { g.beginPath(); g.arc(170 + s * 29, 146, 12, 0, 7); g.fill(); }
+    g.fillStyle = '#050305';
+    for (const s of [-1, 1]) { g.beginPath(); g.ellipse(170 + s * 19, 116, 9, 6, 0, 0, 7); g.fill(); }
+    g.strokeStyle = '#7c0f18'; g.lineWidth = 3; g.beginPath(); g.arc(170, 150, 20, 0.35, 2.8); g.stroke();
+    for (let i = 0; i < 9; i++) { g.fillStyle = `rgba(255,255,255,${0.2 + rnd() * 0.3})`; g.fillRect(330, 34 + i * 20, 50 + rnd() * 110, 7); }
+    g.fillStyle = 'rgba(180,16,20,.92)';
+    g.fillRect(0, h - 56, w, 40);
+    g.fillStyle = '#fff';
+    g.font = '700 24px "Segoe UI", Arial, sans-serif';
+    g.textAlign = 'center';
+    g.fillText('TÀI KHOẢN ĐÃ BỊ KHÓA', w / 2, h - 28);
+  }, false);
+
+/** Ảnh thờ đen trắng: cô gái bị ép cười. */
+export const deadPortrait = (): THREE.CanvasTexture | null =>
+  canvasTexture(192, 256, (g, w, h, rnd) => {
+    g.fillStyle = '#77756f'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#121214'; g.beginPath(); g.ellipse(96, 104, 58, 74, 0, 0, 7); g.fill(); g.fillRect(40, 104, 112, 110);
+    g.fillStyle = '#c4c2ba'; g.beginPath(); g.ellipse(96, 112, 38, 50, 0, 0, 7); g.fill();
+    g.fillStyle = '#c4c2ba'; g.fillRect(84, 150, 24, 40);
+    g.fillStyle = '#2a2a2e'; g.beginPath(); g.moveTo(16, h); g.quadraticCurveTo(30, 184, 96, 180); g.quadraticCurveTo(162, 184, 176, h); g.fill();
+    g.fillStyle = '#0a0a0c'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(96 + s * 15, 106, 6, 4, 0, 0, 7); g.fill(); }
+    g.strokeStyle = '#3a2024'; g.lineWidth = 2.4; g.beginPath(); g.arc(96, 124, 19, 0.3, 2.84); g.stroke();
+    speckle(g, w, h, rnd, 900, 0.18);
+  }, false);

@@ -29,4 +29,36 @@ export const XA_MAU: EnemyDef = {
   ],
 };
 
-export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU };
+/** Rắn con trả thù cho mẹ. Hay lẩn xuống gầm rồi trồi lên sau lưng; tiếng cười làm người ta mụ đi. */
+export const RAN_CON: EnemyDef = {
+  id: 'ran-con', name: 'Rắn Con Đội Lốt', he: 'yeu', satKhi: 700, speed: 2.8, vanish: { every: 9, gone: 1.3 },
+  attacks: [
+    { id: 'mo-can', name: 'Mổ cắn', telegraph: 0.65, range: 2.3, duongKhi: 10, tamTri: 0, cooldown: 2.2 },
+    { id: 'quan-siet', name: 'Quấn siết', telegraph: 1.05, range: 3.2, duongKhi: 17, tamTri: 0, cooldown: 7 },
+    { id: 'cuoi-lanh', name: 'Tiếng cười lạnh', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 5, cooldown: 13, charm: 4 },
+  ],
+};
+
+/** Hồn người bị ép vào âm bài. Bám trần nhà, thả tóc xuống. */
+export const TY_TY_BAI: EnemyDef = {
+  id: 'ty-ty-bai', name: 'Tỷ Tỷ Bài', he: 'oan-hon', satKhi: 780, speed: 2.5, vanish: { every: 11, gone: 1.7 },
+  attacks: [
+    { id: 'mong-tay', name: 'Móng tay', telegraph: 0.65, range: 2.2, duongKhi: 11, tamTri: 0, cooldown: 2.2 },
+    { id: 'gio-am', name: 'Gió âm', telegraph: 1.15, range: 4.2, duongKhi: 17, tamTri: 4, cooldown: 7 },
+    { id: 'co-dep-khong', name: 'Ta có đẹp không', telegraph: 1.3, range: 8, duongKhi: 0, tamTri: 17, cooldown: 11 },
+  ],
+};
+
+/** Thai nhi chưa thành hình bị người ta nuôi. Nhỏ, nhanh, cắn là không nhả. */
+export const TIEU_QUY: EnemyDef = {
+  id: 'tieu-quy', name: 'Tiểu Quỷ Da Xanh', he: 'oan-hon', satKhi: 760, speed: 3.3,
+  attacks: [
+    { id: 'cao-chan', name: 'Cào cổ chân', telegraph: 0.6, range: 1.9, duongKhi: 10, tamTri: 0, cooldown: 1.9 },
+    { id: 'vo-bam', name: 'Vồ bám', telegraph: 0.95, range: 3.6, duongKhi: 9, tamTri: 0, cooldown: 7, latch: 5 },
+    { id: 'khoc-oa', name: 'Tiếng khóc oa oa', telegraph: 1.25, range: 8, duongKhi: 0, tamTri: 17, cooldown: 11 },
+  ],
+};
+
+export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
+  'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
+};
