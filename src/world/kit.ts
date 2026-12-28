@@ -22,6 +22,10 @@ import type { WellRitual } from '../core/wellRitual';
 import type { WyrmRitual } from '../core/wyrmRitual';
 import type { InkRitual } from '../core/inkRitual';
 import type { WaterRitual } from '../core/waterRitual';
+import type { FeedRitual } from '../core/feedRitual';
+import type { BindRitual } from '../core/bindRitual';
+import type { TradeRitual } from '../core/tradeRitual';
+import type { RulerRitual } from '../core/rulerRitual';
 import type { TideRitual } from '../core/tideRitual';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
@@ -95,6 +99,21 @@ export interface CaseWorld extends World {
   ink?: { strokes: Vec2[][] };
   /** Vòng xà nhà, các chum nước, chỗ lão Căn đứng. */
   ladle?: { track: Vec2[]; vats: Vec2[]; ward: Vec2 };
+  /** Xô xương, chỗ đứng trước bể, chậu than. */
+  feed?: { bucket: Vec2; tank: Vec2; fire: Vec2 };
+  /** Chỗ con nhện bị trói. */
+  bind?: { center: Vec2 };
+  /** Chỗ đứng trước bệ đặt giá. */
+  trade?: { plinth: Vec2 };
+  /** Bốn chỗ rối chui ra, chỗ người bị trù đứng, chỗ đứng đập rối cái. */
+  ruler?: { doors: Vec2[]; ward: Vec2; master: Vec2 };
+  /** at, yaw: người chơi, để cầm khúc xương hay thanh kiếm. */
+  setFeed?(r: FeedRitual | null, at: Vec2, yaw: number): void;
+  /** at: người chơi, để căng dây. */
+  setBind?(r: BindRitual | null, at: Vec2): void;
+  setTrade?(r: TradeRitual | null): void;
+  /** at, yaw: người chơi, để cầm thước. */
+  setRuler?(r: RulerRitual | null, at: Vec2, yaw: number): void;
   setWyrm?(r: WyrmRitual | null): void;
   setInk?(r: InkRitual | null): void;
   /** at, yaw: người chơi, để cầm gáo và ngắm. */

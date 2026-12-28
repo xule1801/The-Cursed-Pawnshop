@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Quality } from '../core/settings';
 import type { Vec2 } from '../core/types';
+import { merged } from './props';
 import * as tex from './textures';
 
 export type EffectName =
@@ -12,6 +13,11 @@ interface P { x: number; y: number; z: number; vx: number; vy: number; vz: numbe
 const VERT = `attribute float size; attribute vec4 tint; varying vec4 vC;
 void main(){ vC=tint; vec4 p=modelViewMatrix*vec4(position,1.0); gl_PointSize=size*420.0/max(0.3,-p.z); gl_Position=projectionMatrix*p; }`;
 const FRAG = `varying vec4 vC; void main(){ float d=length(gl_PointCoord-0.5); if(d>0.5) discard; gl_FragColor=vec4(vC.rgb, vC.a*smoothstep(0.5,0.05,d)); }`;
+
+/** Chùm móng cong mọc quanh một vòng, cao thấp khác nhau. */
+function nailBurst(): THREE.BufferGeometry {
+  return merged(Array.from({ length: 15 }, (_, i) => { const a = i * 2.4; const r = 0.18 + 0.62 * Math.sqrt(i / 15); const h = 0.5 + (i % 4) * 0.1; const g = new THREE.ConeGeometry(0.075, h, 9); g.scale(1, 1, 0.45); g.translate(0, h / 2, 0); g.rotateX(0.28 + (i % 3) * 0.08); g.rotateY(a); g.translate(Math.sin(a) * r, 0, Math.cos(a) * r); return g; }));
+}
 
 /** Hạt, vòng báo đòn và lá bùa bay. Hạt dùng lại từ một bể cố định. */
 export class Effects {
@@ -30,7 +36,14 @@ export class Effects {
   private paperMat: THREE.MeshBasicMaterial;
   private bladeGeo = new THREE.ConeGeometry(0.035, 0.34, 6);
   private bladeMat = new THREE.MeshBasicMaterial({ color: 0xffd9c0 });
+  private strip: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+  private fill: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+  private webGeo = new THREE.PlaneGeometry(2, 2);
+  private webMat: THREE.MeshBasicMaterial;
+  private webPool: THREE.Mesh[] = [];
+  private nails: { m: THREE.Mesh; t: number }[] = [];
   private windup = 0;
+  private nailMat: THREE.MeshStandardMaterial;
   private motes: number;
 
   constructor(private scene: THREE.Scene, quality: Quality, private dust: number) {
@@ -54,6 +67,15 @@ export class Effects {
     this.shieldMesh.visible = false;
     const map = tex.talisman();
     this.paperMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, ...(map ? { map } : {}) });
+    // Vệt lưỡi phóng thẳng: gốc ở chỗ nó đứng, dài theo +z
+    const long = () => { const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); g.translate(0, 0, 0.5); return g; };
+    this.strip = new THREE.Mesh(long(), flat(0xff3a1c, 0.3)); this.fill = new THREE.Mesh(long(), flat(0xff2408, 0.42));
+    for (const m of [this.strip, this.fill]) { m.visible = false; m.renderOrder = 3; m.rotation.order = 'YXZ'; }
+    this.webGeo.rotateX(-Math.PI / 2);
+    const web = tex.webPatch();
+    this.webMat = new THREE.MeshBasicMaterial({ color: 0xd8d2c0, transparent: true, opacity: 0.85, depthWrite: false, ...(web ? { map: web } : {}) });
+    this.nailMat = new THREE.MeshStandardMaterial({ color: 0xd8c49c, roughness: 0.3, emissive: 0x2a1c0c });
+    this.group.add(this.strip, this.fill);
     this.group.add(pts, this.ring, this.disc, this.shieldMesh);
     scene.add(this.group);
   }
@@ -68,6 +90,25 @@ export class Effects {
     this.disc.position.set(at.x, 0.055, at.z);
     this.ring.scale.setScalar(range);
     this.disc.scale.setScalar(Math.max(0.01, range * progress));
+  }
+
+  /** Đường lưỡi sắp phóng, phần đỏ đậm dâng dần tới lúc ra đòn. */
+  lane(l: { from: Vec2; yaw: number; length: number; half: number } | null, progress = 0): void {
+    this.strip.visible = this.fill.visible = !!l;
+    if (!l) return;
+    for (const [m, k, y] of [[this.strip, 1, 0.055], [this.fill, Math.max(0.01, progress), 0.06]] as const) { m.position.set(l.from.x, y, l.from.z); m.rotation.y = l.yaw; m.scale.set(l.half * 2, 1, l.length * k); }
+  }
+
+  /** Các đám tơ dính còn trên nền, sắp tan thì thu nhỏ lại. */
+  webs(list: readonly { at: Vec2; radius: number; left: number }[]): void {
+    while (this.webPool.length < list.length) { const m = new THREE.Mesh(this.webGeo, this.webMat); m.renderOrder = 2; this.webPool.push(m); this.group.add(m); }
+    this.webPool.forEach((m, i) => { const w = list[i]; m.visible = !!w; if (w) { m.position.set(w.at.x, 0.045 + i * 0.002, w.at.z); m.rotation.y = i * 1.3; m.scale.setScalar(w.radius * Math.min(1, w.left)); } });
+  }
+
+  /** Móng tay đâm lên khỏi nền rồi rụt xuống. */
+  spikes(at: Vec2): void {
+    const m = new THREE.Mesh(nailBurst(), this.nailMat); m.position.set(at.x, -0.8, at.z); m.castShadow = true;
+    this.group.add(m); this.nails.push({ m, t: 0 });
   }
 
   shield(at: Vec2 | null): void {
@@ -131,6 +172,7 @@ export class Effects {
       const d = 0.8 + Math.random() * 4;
       this.spawn({ x: center.x + Math.cos(a) * d, y: 0.3 + Math.random() * 2, z: center.z + Math.sin(a) * d, vx: (Math.random() - 0.5) * 0.12, vy: 0.04, vz: (Math.random() - 0.5) * 0.12, g: 0, drag: 0, max: 4, size: 0.013, c: new THREE.Color(this.dust) });
     }
+    this.nails = this.nails.filter((q) => { q.t += dt; const k = q.t < 0.1 ? q.t / 0.1 : q.t < 0.55 ? 1 : 1 - (q.t - 0.55) / 0.3; q.m.position.y = -0.8 * (1 - k); if (q.t < 0.85) return true; this.group.remove(q.m); q.m.geometry.dispose(); return false; });
     this.ps = this.ps.filter((p) => (p.life += dt) < p.max);
     this.ps.forEach((p, i) => {
       if (p.to) {
@@ -178,6 +220,10 @@ export class Effects {
     this.paperGeo.dispose();
     this.bladeGeo.dispose();
     this.bladeMat.dispose();
+    this.webGeo.dispose();
+    this.webMat.map?.dispose();
+    this.webMat.dispose();
+    this.nailMat.dispose();
     this.paperMat.map?.dispose();
     this.paperMat.dispose();
   }

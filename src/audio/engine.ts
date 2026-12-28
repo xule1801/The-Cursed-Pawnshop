@@ -210,6 +210,20 @@ export class AudioEngine {
       case 'meo-gao': t(420, 880, 0.35, 0.22, 'sawtooth', 0, 22); t(860, 330, 0.6, 0.24, 'sawtooth', 0.33, 26); n(0.7, 1700, 900, 3, 0.16, 'bandpass', 0.2); break;
       case 'tat-nuoc': n(0.28, 900, 3200, 0.9, 0.5); for (let i = 0; i < 4; i++) t(900 - i * 90, 480, 0.05, 0.1, 'sine', 0.24 + i * 0.05); break;
       case 'muc-nuoc': n(0.2, 500, 1100, 1.5, 0.4, 'lowpass'); t(300, 620, 0.16, 0.18, 'sine', 0.08); t(360, 760, 0.12, 0.12, 'sine', 0.2); break;
+      case 'xuong-roi': for (let i = 0; i < 4; i++) { t(1150 - i * 130, 820 - i * 90, 0.05, 0.22, 'triangle', i * 0.075); n(0.03, 2600 - i * 300, 1500, 4, 0.3, 'bandpass', i * 0.075); } break;
+      case 'sanh-nut': n(0.05, 5200, 2600, 3, 0.55); t(2350, 2310, 0.5, 0.12, 'sine', 0.01); t(3120, 3070, 0.35, 0.07, 'sine', 0.03); n(0.2, 3400, 1500, 2, 0.25, 'bandpass', 0.06); break;
+      case 'hat-binh': [392, 466, 440, 349].forEach((f, i) => { t(f, f * 0.985, 0.55, 0.11, 'sine', i * 0.34, 5); t(f * 2.01, f * 1.98, 0.5, 0.03, 'sine', i * 0.34, 5); }); n(1.4, 500, 900, 2, 0.1, 'lowpass'); break;
+      case 'nho-to': n(0.16, 1100, 3600, 1.6, 0.45); n(0.22, 2600, 600, 1.2, 0.32, 'bandpass', 0.14); break;
+      case 'to-chay': n(0.6, 1500, 4200, 0.9, 0.4); for (let i = 0; i < 6; i++) n(0.03, 4200, 2600, 3, 0.25, 'bandpass', 0.1 + i * 0.07); break;
+      case 'day-gai': for (let i = 0; i < 4; i++) { t(96 + i * 9, 122 + i * 11, 0.11, 0.18, 'sawtooth', i * 0.08, 18); n(0.09, 900, 1500, 4, 0.22, 'bandpass', i * 0.08); } break;
+      case 'coc-keu': t(118, 82, 0.34, 0.5, 'sawtooth', 0, 34); n(0.32, 420, 260, 3, 0.4, 'lowpass'); break;
+      case 'coc-hai': for (const d of [0, 0.46]) { t(118, 82, 0.34, 0.5, 'sawtooth', d, 34); n(0.32, 420, 260, 3, 0.4, 'lowpass', d); } break;
+      case 'luoi-coc': n(0.12, 700, 3400, 1.1, 0.5); t(260, 90, 0.16, 0.3, 'sine', 0.08); n(0.14, 900, 300, 1.4, 0.45, 'lowpass', 0.12); break;
+      case 'hang-sang': [523, 659, 784, 1047].forEach((f, i) => t(f, f, 1.3, 0.1, 'sine', i * 0.07)); break;
+      case 'thuoc-go': t(880, 640, 0.045, 0.16, 'triangle'); n(0.02, 2200, 1500, 4, 0.18); break;
+      case 'moc-vo': t(330, 150, 0.09, 0.32, 'triangle'); n(0.07, 1900, 700, 2, 0.5); n(0.05, 2700, 1300, 3, 0.3, 'bandpass', 0.09); break;
+      case 'mong-dam': n(0.12, 900, 3800, 1.4, 0.5); t(140, 60, 0.16, 0.35, 'triangle'); break;
+      case 'gai-ngua': for (let i = 0; i < 9; i++) n(0.045, 3300 - (i % 3) * 420, 2200, 3, 0.26, 'bandpass', i * 0.07); break;
       case 'gieng-hut': n(1.2, 1300, 160, 1.2, 0.5, 'lowpass'); t(90, 38, 1.1, 0.28, 'sine'); break;
       case 'mo-go': t(520, 380, 0.13, 0.4, 'triangle'); t(1040, 800, 0.05, 0.14, 'sine'); n(0.03, 1600, 900, 3, 0.35); break;
       case 'chuong-xa-le': t(196, 185, 0.9, 0.08, 'sawtooth', 0, 4); t(293, 277, 0.8, 0.05, 'sawtooth', 0.1, 5); break;
@@ -264,6 +278,10 @@ export class AudioEngine {
       case 'rong-ngay': this.noise(2.8, 300, 110, 1, 0.09 + this.tension * 0.05, pan * 0.4, 'lowpass'); this.tone(48, 36, 2.6, 0.05, pan * 0.4, 'sine', 0, 2); break;
       case 'kim-xam': this.tone(118, 122, 1.1, 0.012, pan, 'sawtooth', 0, 40); break;
       case 'mong-meo': for (let i = 0; i < 4; i++) this.noise(0.03, 2600 - i * 150, 1500, 4, 0.07 + this.tension * 0.05, pan, 'bandpass', i * 0.12); break;
+      case 'hat-xa': [392, 466, 440, 349].forEach((f, i) => this.tone(f, f * 0.985, 0.6, 0.012 + this.tension * 0.01, pan, 'sine', i * 0.4, 5)); break;
+      case 'may-khau': for (let i = 0; i < 9; i++) this.noise(0.03, 1500, 900, 4, 0.05 + this.tension * 0.04, pan, 'bandpass', i * 0.075); break;
+      case 'coc-xa': this.tone(112, 80, 0.32, 0.05, pan, 'sawtooth', 0, 34); if (Math.random() < 0.4) this.tone(150, 110, 0.2, 0.025, -pan, 'sawtooth', 0.5, 30); break;
+      case 'gai-xa': for (let i = 0; i < 7; i++) this.noise(0.045, 3100 - (i % 3) * 400, 2100, 3, 0.05 + this.tension * 0.05, pan, 'bandpass', i * 0.08); break;
       case 'cuu-xa': this.tone(500, 455, 0.5, 0.022, pan, 'sawtooth', 0, 12); break;
       case 'trong': this.tone(74, 38, 0.32, 0.2 + this.tension * 0.2, 0, 'sine'); break;
     }

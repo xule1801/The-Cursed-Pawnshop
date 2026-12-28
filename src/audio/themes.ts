@@ -1,4 +1,4 @@
-export type ThemeName = 'tiem' | 'nha-ta-dao' | 'lang-hoang' | 'biet-thu' | 'lau-dem' | 'chung-cu' | 'tiem-dem' | 'da-bao-hien' | 'thien-long' | 'tieu-my' | 'cong-truong' | 'ho-mau' | 'son-trang' | 'can-ho-khai' | 'duong-vang' | 'trai-cho' | 'ky-tuc-xa' | 'bai-tha-ma' | 'ho-phu-tien' | 'bai-am-mieu' | 'hong-ngoc' | 'linh-van-quan' | 'hoang-mieu' | 'tay-son' | 'lac-long' | 'tiem-xam' | 'thon-han' | 'dau-phap' | 'im-lang';
+export type ThemeName = 'tiem' | 'nha-ta-dao' | 'lang-hoang' | 'biet-thu' | 'lau-dem' | 'chung-cu' | 'tiem-dem' | 'da-bao-hien' | 'thien-long' | 'tieu-my' | 'cong-truong' | 'ho-mau' | 'son-trang' | 'can-ho-khai' | 'duong-vang' | 'trai-cho' | 'ky-tuc-xa' | 'bai-tha-ma' | 'ho-phu-tien' | 'bai-am-mieu' | 'hong-ngoc' | 'linh-van-quan' | 'hoang-mieu' | 'tay-son' | 'lac-long' | 'tiem-xam' | 'thon-han' | 'khu-tap-the' | 'xuong-may' | 'hang-vang' | 'nha-ho-lam' | 'dau-phap' | 'im-lang';
 
 export const SFX_NAMES = [
   'buoc-chan', 'danh', 'bua', 'nep', 'nen', 'trung-don', 'bao-vuot', 'bao-keo', 'bao-khoc', 'goi-sau-lung',
@@ -12,6 +12,7 @@ export const SFX_NAMES = [
   'mo-go', 'chuong-xa-le', 'mong-cao-da', 'lua-bung', 'mo-o', 'ngui',
   'xeo-thit', 'thit-khep', 'tim-dap', 'than-hong', 'hat-ru', 'giay-go', 'keo-cat', 'da-nut', 'vet-keu', 'nem-toi', 'day-ken', 'gieng-hut',
   'nuoc-xoay', 'bit-da', 'sung-gay', 'but-muc', 'muc-nhoe', 'cua-quan', 'nap-quan', 'may-xam', 'mong-xa', 'meo-gao', 'tat-nuoc', 'muc-nuoc',
+  'xuong-roi', 'sanh-nut', 'hat-binh', 'nho-to', 'to-chay', 'day-gai', 'coc-keu', 'coc-hai', 'luoi-coc', 'hang-sang', 'thuoc-go', 'moc-vo', 'mong-dam', 'gai-ngua',
 ] as const;
 export type SfxName = (typeof SFX_NAMES)[number];
 
@@ -21,7 +22,7 @@ export const SCARY = new Set<SfxName>(['bao-khoc', 'goi-sau-lung', 'hien-hinh', 
 export const tensionFor = (distance: number): number => Math.min(1, Math.max(0, (12 - distance) / 10));
 
 export interface Theme { notes: number[]; type: OscillatorType; cutoff: number; drone: number; wind: number; events: [ThemeEvent, number][] }
-export type ThemeEvent = 'chuong-gio' | 'go-keu' | 'lach-tach' | 'khoc-xa' | 'thi-tham' | 'trong' | 'cho-tru' | 'de-keu' | 'dong-ho' | 'mo-ca' | 'nho-giot' | 'tu-lanh' | 'qua-xa' | 'cuoi-khe' | 'trong-xa' | 'tieng-nuoc' | 'coc-go' | 'ung-uc' | 'cuu-xa' | 'bip-xa' | 're-song' | 'cho-sua-xa' | 'rong-ngay' | 'kim-xam' | 'mong-meo';
+export type ThemeEvent = 'chuong-gio' | 'go-keu' | 'lach-tach' | 'khoc-xa' | 'thi-tham' | 'trong' | 'cho-tru' | 'de-keu' | 'dong-ho' | 'mo-ca' | 'nho-giot' | 'tu-lanh' | 'qua-xa' | 'cuoi-khe' | 'trong-xa' | 'tieng-nuoc' | 'coc-go' | 'ung-uc' | 'cuu-xa' | 'bip-xa' | 're-song' | 'cho-sua-xa' | 'rong-ngay' | 'kim-xam' | 'mong-meo' | 'hat-xa' | 'may-khau' | 'coc-xa' | 'gai-xa';
 
 /** events: [loại, số giây trung bình giữa hai lần]. */
 export const THEMES: Record<ThemeName, Theme> = {
@@ -52,6 +53,10 @@ export const THEMES: Record<ThemeName, Theme> = {
   'tiem-xam': { notes: [41.2, 43.7, 61.7], type: 'triangle', cutoff: 250, drone: 0.06, wind: 0.03, events: [['kim-xam', 7], ['qua-xa', 8], ['go-keu', 5], ['khoc-xa', 17], ['thi-tham', 10]] },
   'thon-han': { notes: [36.7, 55, 73.4], type: 'triangle', cutoff: 240, drone: 0.06, wind: 0.1, events: [['mong-meo', 4.6], ['de-keu', 3.5], ['go-keu', 6], ['cho-tru', 16], ['cho-sua-xa', 13]] },
   'tay-son': { notes: [32.7, 41.2, 69.3], type: 'sine', cutoff: 230, drone: 0.08, wind: 0.09, events: [['go-keu', 3.2], ['qua-xa', 9], ['nho-giot', 4], ['cuoi-khe', 15], ['chuong-gio', 10]] },
+  'khu-tap-the': { notes: [46.2, 55, 87.3], type: 'sine', cutoff: 270, drone: 0.065, wind: 0.02, events: [['nho-giot', 1.9], ['hat-xa', 9], ['tu-lanh', 13], ['tieng-nuoc', 7], ['go-keu', 15]] },
+  'xuong-may': { notes: [38.9, 41.2, 82.4], type: 'triangle', cutoff: 220, drone: 0.07, wind: 0.04, events: [['may-khau', 6], ['thi-tham', 9], ['go-keu', 7], ['khoc-xa', 16], ['nho-giot', 8]] },
+  'hang-vang': { notes: [49, 65.4, 98], type: 'sine', cutoff: 330, drone: 0.07, wind: 0.03, events: [['coc-xa', 4.5], ['nho-giot', 2.2], ['tieng-nuoc', 5], ['chuong-gio', 12]] },
+  'nha-ho-lam': { notes: [43.7, 46.2, 92.5], type: 'triangle', cutoff: 230, drone: 0.07, wind: 0.025, events: [['dong-ho', 1], ['gai-xa', 5.5], ['go-keu', 9], ['thi-tham', 12]] },
   'dau-phap': { notes: [41.2, 43.7, 61.7], type: 'sawtooth', cutoff: 260, drone: 0.1, wind: 0.05, events: [['trong', 0.75], ['thi-tham', 5]] },
   'im-lang': { notes: [], type: 'sine', cutoff: 100, drone: 0, wind: 0, events: [] },
 };

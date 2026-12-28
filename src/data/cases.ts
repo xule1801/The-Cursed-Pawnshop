@@ -362,6 +362,62 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Nước tạt tới lần thứ bảy thì nó không chạy nữa. Lục Phi lắc cái chuông đồng, nó bước lại gần, cuộn mình dưới bàn thờ, đúng chỗ bà cụ vẫn ngồi nhặt rau. Lão Căn quỳ xuống trước di ảnh, lần đầu tiên sau sáu năm gọi một tiếng mẹ.\nSáng ra cả thôn đào lại mộ, thấy dưới hũ tro có một cái xác khác, lông xanh mọc kín. Đốt xong thì mây kéo tới, mưa một ngày một đêm. Dưới lớp đất cháy, có thứ gì vàng xanh to bằng cái đầu người gặp nước thì vọt đi, mất hút về phía dãy núi xa. Bố mẹ Hổ Tử hạ sốt. Mẹ cậu gói cho hai chục trứng gà, dặn mang lên phố, đi đường đừng ngồi lên.',
   },
+  {
+    id: 27, name: 'Bình Nữ', place: 'Khu tập thể cũ, nhà Đại Xỏa', he: 'thuy-tuy', level: 27, need: '1 kiếm gỗ đào', playable: true,
+    key: { item: 'kiem-go-dao', qty: 1, spot: 'ban-moc', where: 'Mượn ở bàn mộc của Mặc đại sư ngoài hành lang' }, enemy: 'binh-nu',
+    summon: { spot: 'tam-rem', note: 'Kéo tấm rèm che bể kính trong phòng ngủ' }, client: 'Mặc đại sư, hàng xóm của Đại Xỏa',
+    reward: { tuVi: 100, money: 2800, replayMoney: 3400, relic: 'binh-hoa-nut' },
+    clues: [
+      { id: 'bang-khen', title: 'Tường bằng khen', text: 'Mười hai tấm giấy khen, tấm cuối đề lớp sáu. Sau trận sốt năm ấy, người ta quên tên thật của anh, chỉ gọi là Đại Xỏa. Cha mẹ mất, dặn lại ông thợ mộc bên cạnh trông hộ. Ông trông ba mươi năm rồi.' },
+      { id: 'giay-do', title: 'Đôi giày cao gót đỏ', text: 'Váy hoa, giày đỏ cỡ chân đàn ông, đế mòn vẹt. Hàng xóm kể đêm nào cũng nghe tiếng gót giày lau nhà, nấu bếp. Anh ta sống một mình, sáng dậy lại hỏi ai dọn mà sạch thế.' },
+      { id: 'noi-canh', title: 'Nồi canh nửa đêm', text: 'Nồi còn ấm, thơm mùi xương hầm. Đại Xỏa không mua thịt bao giờ. Dưới đáy nồi có cặn trắng như vôi, mùi bùn sông lẫn trong mùi thơm.' },
+      { id: 'xo-do', title: 'Xô đỏ đựng cá', text: 'Chiều nào anh cũng đạp xe ra Tụ Âm Hà, cắn ngón tay nhỏ máu xuống nước, xách về một xô cá. Trong xô không có con cá nào. Là xương người chết đuối, rửa rất sạch, xếp theo dài ngắn.' },
+      { id: 'vet-nuoc', title: 'Nước rỉ qua khe cửa', text: 'Dưới Âm Nhãn, vệt nước không chảy xuống dốc mà bò ngược vào phòng ngủ, tới chân bể kính. Trong nước có tóc dài. Có ai bị đặt vào chỗ chật từ lúc còn bé xíu, lớn lên chỉ xin lại tay chân của mình.' },
+    ],
+    after: 'Kiếm gỗ đào cắm tới nhát thứ ba thì bình sứ nứt, nước tràn ra lạnh như nước giếng. Nàng không kêu. Nàng nhìn mấy khúc xương nằm quanh, khẽ bảo là chưa đủ, rồi khép mắt lại như người buồn ngủ.\nĐại Xỏa ngồi bệt giữa nhà, nôn thốc nôn tháo, xong ngẩng lên hỏi sao đông người thế. Anh chỉ nhớ mình có một người bạn hát rất hay. Mặc đại sư đun cho anh bát cháo, mắng một câu, quay đi lau mắt. Xương trong xô được trả về bờ sông, có hương có giấy. Cái bình thì Lục Phi đem về tiệm, trả cho Đại Xỏa một đồng bạc để anh khỏi hỏi nó đâu.',
+  },
+  {
+    id: 28, name: 'Bạch Phát Quỷ', place: 'Xưởng may Cẩm Hồng, thị trấn Thái Bình', he: 'trung-co', level: 28, need: '1 sợi dây của A Hương', playable: true,
+    key: { item: 'day-thong-long', qty: 1, spot: 'cuon-day', where: 'Cuộn trên đinh ở góc sân xưởng' }, enemy: 'bach-phat-quy',
+    summon: { spot: 'ken-to', note: 'Thắp nến trước cái kén tơ trong kho vải' }, client: 'Hiệp hội của Từ Bắc, đi cùng Trương Mặc Lân',
+    reward: { tuVi: 100, money: 2900, replayMoney: 3500, relic: 'to-vang' },
+    clues: [
+      { id: 'may-khau', title: 'Máy khâu số mười bốn', text: 'Cả xưởng phủ bụi, riêng máy số mười bốn thì sạch, kim còn xỏ chỉ. A Hương ngồi máy này sáu năm, may giỏi nhất xưởng. Trong ngăn có gói kẹo mừng, thiệp đề tên cô với cậu chủ nhỏ, chưa ghi ngày.' },
+      { id: 'tro-nhang', title: 'Chữ trong tro nhang', text: 'Không ai đụng vào mà tro trong bát hương tự lõm thành nét. Chỉ có bốn chữ, xiêu vẹo như người vừa học viết: trả mạng cho tôi. Xóa đi, lát sau lại hiện ra y như cũ.' },
+      { id: 'hu-den', title: 'Cái hũ đen', text: 'Hũ sành nhỏ, bên trong lót lông tơ, có mùi thuốc nam lẫn mùi tanh. Quà cậu chủ nhỏ đưa cho A Hương, dặn ôm lúc ngủ. Dưới đáy có chữ của người Nam Dương. Đây là đồ nuôi nhện.' },
+      { id: 'tham-to', title: 'Mẫu tơ vàng', text: 'Ông chủ Kim đặt giá trước cho loại vải dao không đứt, lửa không cháy. Đơn đặt hàng ký ba tháng trước khi A Hương mất tích. Người ta tính sẵn cả số mét tơ mà một mạng người nhả ra được.' },
+      { id: 'cua-ham', title: 'Đường hầm dưới kho', text: 'Dưới Âm Nhãn, sợi chỉ đỏ chạy từ kho vải xuống một ngôi mộ cũ. Hai anh em nhà lão Chu nằm trong đó, một người còn thở. Sợi dây gai thì sáng lên: hồn cô gái ở lại trong dây, cái đang bò trên kia chỉ còn là xác bị sâu bọ mượn.' },
+    ],
+    after: 'Vòng dây thứ ba siết lại, tám con mắt lần lượt nhắm. Mái tóc trắng đen dần từ chân tới ngọn. A Hương nằm nghiêng giữa kho vải, như người may ca đêm ngủ quên.\nGã pháp sư tên Sa Lì định thổi còi gọi trùng thì trùng của gã quay đầu bò về phía chủ. Cha con ông chủ Kim chạy ra cổng, sợi dây gai trườn theo, không ai gỡ giúp. Tiểu Trụ được kéo lên khỏi mộ, còn thở; lão Chu ôm hai con, một đứa ấm một đứa lạnh. Cậu bé đưa cho Lục Phi cuộn tơ vàng, bảo chị A Hương dặn đừng để ai mặc nó. Lục Phi trả hai vạn, đưa tận tay. Xa lắm về phía nam, có người đang ngủ bỗng ngồi bật dậy.',
+  },
+  {
+    id: 29, name: 'Tam Túc Kim Thiềm', place: 'Hang vàng dưới cầu treo kiếm', he: 'yeu', level: 29, need: '1 đôi ngọc bội', playable: true,
+    key: { item: 'ngoc-boi', qty: 1, spot: 'trap-ngoc', where: 'Trong tráp của vợ chồng họ Lại, bên bờ đầm' }, enemy: 'kim-thiem',
+    summon: { spot: 'be-da', note: 'Đặt tay lên bệ đá trước tượng cóc trong hang' }, client: 'Vợ chồng Lại tiên sinh',
+    reward: { tuVi: 100, money: 3000, replayMoney: 3600, relic: 'tien-kim-thiem' },
+    clues: [
+      { id: 'vo-ruou', title: 'Vò rượu cầu con', text: 'Tám mươi mốt con cóc sống ngâm rượu, bài thuốc của một ông lang chợ huyện. Vợ chồng họ Lại lấy nhau mười mấy năm không con, uống cạn cả vò. Con cuối cùng mua đắt gấp trăm lần, da vàng như thoa mỡ.' },
+      { id: 'mo-coc', title: 'Ngôi mộ tám mươi mốt con', text: 'Lại tiên sinh khóc thật, làm ma chay đủ lễ cho đàn cóc. Tám mươi con nằm yên. Chỗ con thứ tám mươi mốt thì đất cứ bị đội lên, sáng ra lại có vết nhỏ nhảy về phía đầm. Nó không đòi mạng. Nó đòi về nhà.' },
+      { id: 'cau-kiem', title: 'Thanh kiếm dưới gầm cầu', text: 'Cầu đá mấy trăm năm, dưới gầm treo một thanh kiếm sắt gỉ, mũi chúc xuống nước. Người xưa treo để rồng đi ngang không dám làm lụt. Mũi kiếm chỉ đúng vào miệng hang, chỗ nước xoáy cả khi trời lặng.' },
+      { id: 'dau-chan-ba', title: 'Dấu chân ba ngón', text: 'In sâu vào đá, to bằng cái nón. Hai chân trước, một chân sau. Quanh mỗi dấu có vài đồng tiền cổ dính chặt, cạy không ra. Có thứ rất nặng từng bước ở đây, và nó không đánh rơi đồng nào.' },
+      { id: 'guong-dam', title: 'Bóng dưới đầm sen', text: 'Dưới Âm Nhãn, đáy đầm sáng vàng. Con cóc nhỏ ngồi trên lưng tượng cóc lớn, kêu một tiếng thì tượng đáp một tiếng. Thú thành tinh, giữ của mấy trăm năm. Kêu một tiếng là chưa bằng lòng, bằng lòng thật thì cả hang sáng lên.' },
+    ],
+    after: 'Lần thứ ba cả hang sáng vàng, cóc đá há miệng, thả xuống một chiếc chìa khóa bằng ngọc có vân xoáy, rồi thêm một đồng tiền, như người bán hàng cho thêm cọng hành. Con cóc nhỏ nhảy lên lưng tượng, không quay lại nhìn ai.\nBụng vợ chồng họ Lại xẹp dần ngay trên bờ đầm. Bà Lại không khóc, chỉ hỏi con cóc nhỏ về được tới nhà chưa. Đôi ngọc bội mất rồi, ông Lại bảo mất thì thôi, còn người. Lục Phi soi chiếc chìa lên trăng: trong sổ tay của ông nội có vẽ đúng cái vân này, bên cạnh đề hai chữ Côn Luân. Dưới đáy đầm, lúc nước rút, cậu còn thấy góc một cỗ quan tài.',
+  },
+  {
+    id: 30, name: 'Yếm Thắng', place: 'Biệt thự nhà họ Lâm', he: 'oan-hon', level: 30, need: '1 túi thơm', playable: true,
+    key: { item: 'tui-thom', qty: 1, spot: 'ao-khoac', where: 'Trong túi áo khoác của Lâm Hàn, treo ở sảnh' }, enemy: 'mong-tay-quy',
+    summon: { spot: 'tu-giay', note: 'Gỡ tấm gương bát quái giấu trên nóc tủ phòng khách' }, client: 'Lâm Hàn, người đã chết bảy hôm',
+    reward: { tuVi: 100, money: 3100, replayMoney: 3700, relic: 'thuoc-lo-ban' },
+    clues: [
+      { id: 'mong-goi', title: 'Móng tay trên gối', text: 'Gối của Lâm Hàn lẫn đầy móng tay, mảnh nào cũng còn mới. Bác sĩ ghi là dị ứng. Ngứa ba hôm, gãi ba đêm, càng gãi càng mọc. Tới hôm thứ bảy thì không ai nhận ra mặt.' },
+      { id: 'thu-nhan', title: 'Lá thư chưa gửi', text: 'Ngô Lệ Nhạn viết rồi gạch, viết rồi gạch. Cô có bỏ lá yêu vào túi thơm, chỉ mong Lâm Hàn nhìn mình một lần. Túi ấy không hại ai được. Cả nhà nghi cô bảy hôm nay, còn cô thì ngồi ngoài cổng khóc.' },
+      { id: 'hop-dong', title: 'Tờ góp vốn', text: 'Công ty của Lâm Hàn với Lưu Kiệt, hai người bạn thân. Chữ Lưu Kiệt ký đậm tới rách giấy. Có điều khoản: một người mất thì phần còn lại về tay người kia. Mép giấy dính một vệt đen, như của móng tay thâm.' },
+      { id: 'vet-dao', title: 'Vết chém ngoài sảnh', text: 'Bà Lâm nửa đêm cầm dao bổ xuống giường cậu út Lâm Thần, tỉnh ra thì không nhớ gì. Bà ấy là mẹ kế, ai cũng tin ngay. Nhưng nhát dao nào cũng lệch về một hướng: phía cái tủ cao trong phòng khách.' },
+      { id: 'dinh-go', title: 'Đinh gỗ dưới thảm', text: 'Dưới Âm Nhãn, mấy cây đinh gỗ đóng xuyên qua dấu chân Lâm Hàn, ghim người chết lại trong nhà. Oan mà không đi được. Trên nóc tủ có con rối ngậm lưỡi dao soi vào gương bát quái: thợ mộc gọi trò này là yếm thắng.' },
+    ],
+    after: 'Rối cái vỡ làm đôi, lưỡi dao rơi xuống gạch kêu một tiếng rất khô. Móng tay trên người Lâm Hàn bong ra từng lớp, tới khi lộ lại khuôn mặt hai mươi sáu tuổi. Anh gãi thử cổ tay theo thói quen, rồi cười, vì hết ngứa rồi.\nLưu Kiệt đứng ở cửa, mười móng tay của gã đen kịt, bắt đầu gãi. Ông nội gã, thợ mộc già nhà họ Lưu, quỳ xuống trước ban thờ, xin gánh thay cũng không được. Ngô Lệ Nhạn được gọi vào thắp hương, cha Lâm Hàn đỡ tận tay. Khổ Đăng đọc kinh lần này thì người đi thật. Lâm Thần hỏi anh ấy có quay lại nữa không. Lục Phi trả cái túi thơm cho cậu bé, bảo giữ hộ anh.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {

@@ -160,4 +160,28 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Lắc chuông: hồi 50 tâm trí, địch đứng yên 3 giây.',
     price: 48000, refine: 100, mana: 40, root: 3, cooldown: 22, backlash: 40, bite: 0, heal: 0, mind: 50,
   },
+  'binh-hoa-nut': {
+    id: 'binh-hoa-nut', name: 'Bình hoa nứt của Thủy Tiên',
+    desc: 'Cái bình sứ có ba vết nứt, cắm hoa gì cũng tươi được một tháng. Tối tối trong bình có tiếng hát rất khẽ, ngừng ngay khi có người lại gần.',
+    skill: 'Tiếng hát trong bình: địch ngẩn ra, hở sườn 5 giây, hồi 20 tâm trí.',
+    price: 52000, refine: 100, mana: 45, root: 0, cooldown: 24, backlash: 45, bite: 0, heal: 0, expose: 5, mind: 20,
+  },
+  'to-vang': {
+    id: 'to-vang', name: 'Cuộn tơ vàng',
+    desc: 'Tơ của con nhện tám mắt, dao không đứt, lửa không cháy. Để cạnh món đồ sứt mẻ nào thì sáng ra vết sứt tự liền.',
+    skill: 'Tơ vàng trói: địch đứng yên 5 giây, mất 60 sát khí.',
+    price: 66000, refine: 100, mana: 45, root: 5, cooldown: 25, backlash: 50, bite: 60, heal: 0,
+  },
+  'tien-kim-thiem': {
+    id: 'tien-kim-thiem', name: 'Đồng tiền kim thiềm',
+    desc: 'Đồng tiền có hình con cóc ba chân. Tung lên, cóc ngửa là lời thật, cóc sấp là lời dối. Chưa ai thấy nó đứng.',
+    skill: 'Tiền kêu một tiếng: đỡ một đòn trong 10 giây, địch hở sườn 4 giây.',
+    price: 70000, refine: 100, mana: 45, root: 0, cooldown: 25, backlash: 50, bite: 0, heal: 0, shield: 10, expose: 4,
+  },
+  'thuoc-lo-ban': {
+    id: 'thuoc-lo-ban', name: 'Thước Lỗ Ban nứt',
+    desc: 'Tám cung đỏ đen, cung nào cũng có chữ. Đồ giả làm khéo, nhưng đã gõ vỡ được yếm thắng thật thì từ nay nó là đồ thật.',
+    skill: 'Gõ cung đỏ: mất 110 sát khí, hở sườn 3 giây.',
+    price: 60000, refine: 100, mana: 50, root: 0, cooldown: 26, backlash: 50, bite: 110, heal: 0, expose: 3,
+  },
 };

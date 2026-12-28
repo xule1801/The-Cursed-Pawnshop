@@ -130,4 +130,20 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'gao-dua', name: 'Gáo dừa của bà cụ', price: 400, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Cán tre vá hai lần. Bà cụ vẫn dùng nó đổ nước cho mèo uống. Tạt nước bằng gáo này thì nó nhận ra.',
   },
+  'kiem-go-dao': {
+    id: 'kiem-go-dao', name: 'Kiếm gỗ đào của Mặc đại sư', price: 950, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Gỗ đào bị sét đánh, chuốt suốt một mùa đông. Đâm vào sành sứ thì sành sứ nứt, đâm vào người thường thì chỉ đau.',
+  },
+  'day-thong-long': {
+    id: 'day-thong-long', name: 'Sợi dây của A Hương', price: 500, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Dây gai cũ, một đầu còn thắt nút. Hồn cô gái ở lại trong sợi dây chứ không ở lại trong xác.',
+  },
+  'ngoc-boi': {
+    id: 'ngoc-boi', name: 'Đôi ngọc bội nhà họ Lại', price: 1100, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Hai nửa một con cá, vợ chồng đeo mười mấy năm. Thứ quý nhất trong nhà thì mới đem ra trả giá được.',
+  },
+  'tui-thom': {
+    id: 'tui-thom', name: 'Túi thơm của Lâm Hàn', price: 450, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Thêu tên Lâm Hàn bằng chỉ xanh. Bên trong chỉ có lá ngải và một lời tỏ tình không dám nói, không có thứ gì hại người.',
+  },
 };

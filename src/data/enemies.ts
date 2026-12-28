@@ -285,6 +285,47 @@ export const MIEU_SAT: EnemyDef = {
   ],
 };
 
+/** Người con gái chỉ còn cái đầu trên miệng bình. Nàng đòi lại tay chân từng khúc một. */
+export const BINH_NU: EnemyDef = {
+  id: 'binh-nu', name: 'Bình Nữ Thủy Tiên', he: 'thuy-tuy', satKhi: 1240, speed: 2.3, shell: { plates: 4, guard: 0.35, open: 4, regrow: 7 },
+  attacks: [
+    { id: 'xuong-bay', name: 'Xương quật', telegraph: 0.8, range: 3, duongKhi: 17, tamTri: 0, cooldown: 2.7 },
+    { id: 'nuoc-binh', name: 'Nước trào khỏi bình', telegraph: 1.15, range: 4.4, duongKhi: 20, tamTri: 0, cooldown: 7.5 },
+    { id: 'hat-binh', name: 'Giọng hát trong bình', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 22, cooldown: 13, charm: 3 },
+  ],
+};
+
+/** Xác A Hương hóa nhện tóc trắng tám mắt. Hồn cô còn trong sợi dây, vẫn nhớ mình tên gì. */
+export const BACH_PHAT_QUY: EnemyDef = {
+  id: 'bach-phat-quy', name: 'Bạch Phát Quỷ A Hương', he: 'trung-co', satKhi: 780, speed: 2.6, whiff: 2,
+  attacks: [
+    { id: 'chan-nhen', name: 'Chân nhện bổ xuống', telegraph: 0.9, range: 3, duongKhi: 17, tamTri: 0, cooldown: 3.2 },
+    { id: 'nho-to', name: 'Nhổ tơ', telegraph: 1.05, range: 8, duongKhi: 14, tamTri: 0, cooldown: 6, web: 1.3 },
+    { id: 'vo-toc', name: 'Rơi từ dây tơ', telegraph: 1.35, range: 9, duongKhi: 24, tamTri: 3, cooldown: 10, pounce: 1.7 },
+  ],
+};
+
+/** Cóc vàng ba chân giữ kho dưới đầm. Nó không ác, chỉ là chưa từng chịu lỗ. */
+export const KIM_THIEM: EnemyDef = {
+  id: 'kim-thiem', name: 'Tam Túc Kim Thiềm', he: 'yeu', satKhi: 1500, speed: 2, whiff: 2,
+  attacks: [
+    { id: 'dam-chan', name: 'Giậm chân đá', telegraph: 0.9, range: 3.1, duongKhi: 18, tamTri: 0, cooldown: 3 },
+    { id: 'luoi-coc', name: 'Phóng lưỡi', telegraph: 1, range: 8.5, duongKhi: 20, tamTri: 0, cooldown: 5.5, lane: 0.75 },
+    { id: 'nhay-coc', name: 'Nhảy đè', telegraph: 1.35, range: 9.5, duongKhi: 26, tamTri: 0, cooldown: 9, pounce: 1.9 },
+    { id: 'tieng-coc', name: 'Tiếng cóc vọng hang', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 24, cooldown: 15 },
+  ],
+};
+
+/** Người chết vì yếm thắng, khắp mình mọc đầy móng tay. Càng gãi càng mọc. */
+export const MONG_TAY_QUY: EnemyDef = {
+  id: 'mong-tay-quy', name: 'Người Mọc Đầy Móng Tay', he: 'oan-hon', satKhi: 1540, speed: 2.7,
+  attacks: [
+    { id: 'cao-mong', name: 'Cào hai lượt', telegraph: 0.8, range: 2.8, duongKhi: 14, tamTri: 0, cooldown: 3.4, again: 1 },
+    { id: 'mong-moc', name: 'Móng mọc dưới chân', telegraph: 0.9, range: 9, duongKhi: 15, tamTri: 0, cooldown: 9, volley: 4 },
+    { id: 'gai-ngua', name: 'Tiếng gãi', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 25, cooldown: 13 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -293,5 +334,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'bach-mao-cuong': BACH_MAO_CUONG, 'hong-bach-sat': HONG_BACH_SAT,
   'linh-chi': LINH_CHI, 'uyen-uong': UYEN_UONG, 'tinh-sat': TINH_SAT,
   'hac-giao': HAC_GIAO, 'ngu-quy': NGU_QUY, 'mieu-sat': MIEU_SAT,
+  'binh-nu': BINH_NU, 'bach-phat-quy': BACH_PHAT_QUY, 'kim-thiem': KIM_THIEM, 'mong-tay-quy': MONG_TAY_QUY,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

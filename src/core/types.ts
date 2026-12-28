@@ -9,7 +9,8 @@ export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | '
   | 'may-anh' | 'xuc-xac-vo' | 'moc-cau'
   | 'dui-go-tao' | 'tien-giay'
   | 'bot-xuong' | 'keo-cu' | 'toi'
-  | 'bat-me' | 'muc-chu-sa' | 'gao-dua';
+  | 'bat-me' | 'muc-chu-sa' | 'gao-dua'
+  | 'kiem-go-dao' | 'day-thong-long' | 'ngoc-boi' | 'tui-thom';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
   | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau'
@@ -18,7 +19,8 @@ export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ra
   | 'hop-nhan' | 'xuc-xac-xuong' | 'ngu-kinh-thach'
   | 'nguyen-luc-thach' | 'chu-hy-chay'
   | 'tim-linh-chi' | 'giay-uyen-uong' | 'lo-phong-hon'
-  | 'sung-giao' | 'da-ngu-quy' | 'chuong-meo';
+  | 'sung-giao' | 'da-ngu-quy' | 'chuong-meo'
+  | 'binh-hoa-nut' | 'to-vang' | 'tien-kim-thiem' | 'thuoc-lo-ban';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
@@ -27,7 +29,8 @@ export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-b
   | 'to-mau-am-thai' | 'quy-co-bac' | 'ngu-yeu'
   | 'bach-mao-cuong' | 'hong-bach-sat'
   | 'linh-chi' | 'uyen-uong' | 'tinh-sat'
-  | 'hac-giao' | 'ngu-quy' | 'mieu-sat';
+  | 'hac-giao' | 'ngu-quy' | 'mieu-sat'
+  | 'binh-nu' | 'bach-phat-quy' | 'kim-thiem' | 'mong-tay-quy';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }
@@ -78,6 +81,12 @@ export interface AttackDef {
   burden?: boolean;
   /** Nhảy lên cao rồi rơi xuống đúng chỗ người chơi đứng lúc báo, trúng ai trong từng này mét. Rơi hụt thì hở sườn. */
   pounce?: number;
+  /** Nhổ tơ vào chỗ người chơi đứng lúc báo, trúng ai trong từng này mét; tơ dính lại đó làm chậm chân. */
+  web?: number;
+  /** Phóng thẳng một đường khóa hướng từ lúc báo, rộng từng này mét về mỗi bên; trúng thì bị kéo về phía nó. */
+  lane?: number;
+  /** Cắm tay xuống nền: từng này đợt móng mọc lên lần lượt ngay dưới chân người chơi. */
+  volley?: number;
 }
 export interface EnemyDef {
   id: EnemyId; name: string; he: He; satKhi: number; speed: number; attacks: AttackDef[];
@@ -95,6 +104,8 @@ export interface EnemyDef {
   mend?: { after: number; rate: number };
   /** Trước mặt là vảy cứng, sau lưng là chỗ mềm: hệ số của roi liễu. Nó quay người tối đa turn rad mỗi giây, lúc sắp ra đòn thì đứng im hướng. */
   flank?: { front: number; back: number; turn: number };
+  /** Vòng xương che thân: còn khúc nào thì roi chỉ ăn guard phần, mỗi roi rụng một khúc. Rụng hết thì hở open giây, để yên regrow giây thì mọc lại đủ. */
+  shell?: { plates: number; guard: number; open: number; regrow: number };
   /** Sát khí xuống dưới từng mốc thì đổi bộ đòn và tốc độ. */
   phases?: { below: number; speed: number; attacks: AttackDef[] }[];
 }

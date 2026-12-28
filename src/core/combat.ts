@@ -34,6 +34,8 @@ export type CombatEvent =
   | { type: 'vanished' } | { type: 'appeared' } | { type: 'latched'; seconds: number } | { type: 'tug'; left: number } | { type: 'shaken' }
   | { type: 'opened'; seconds: number } | { type: 'talismanSlid'; id: TalismanId }
   | { type: 'burdened'; level: number } | { type: 'unburdened'; level: number }
+  | { type: 'plateBroken'; left: number } | { type: 'platesGrown' } | { type: 'webLaid'; at: Vec2 } | { type: 'websBurnt' }
+  | { type: 'yanked'; to: Vec2 } | { type: 'spikeWarn'; at: Vec2 } | { type: 'spike'; at: Vec2 }
   | { type: 'mending' } | { type: 'pinched'; seconds: number }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'phase'; index: number } | { type: 'kept' } | { type: 'scentLost'; seconds: number } | { type: 'scentFound' }
@@ -63,6 +65,14 @@ const STILL_SPEED = 0.25;
 const BURDEN = { max: 3, whip: 0.22, dodge: 0.5 };
 /** Rơi hụt thì hở sườn từng này giây. */
 const POUNCE_DAZE = 2.3;
+/** Tơ dính lại trên nền bấy lâu. */
+export const WEB_LIFE = 12;
+/** Mỗi đợt móng báo trước từng này giây, mọc rộng từng này mét; xong thì tay nó kẹt lại một lúc. */
+export const SPIKE_WARN = 0.8;
+export const SPIKE_RADIUS = 1;
+const SPIKE_DAZE = 2.4;
+/** Bị lưỡi kéo tới cách nó chừng này. */
+const YANK_TO = 1.7;
 /** Lệch hướng nó nhìn tới mức nào thì tính là trước mặt, sau lưng (cos góc). */
 const SIDE = 0.25;
 const EPS = 1e-9;
@@ -105,6 +115,18 @@ export class CombatSim {
   /** Chỗ nó sắp rơi xuống; null là nó đang ở dưới đất. */
   mark: Vec2 | null = null;
 
+  /** Số khúc xương còn che thân. */
+  plates: number;
+  /** Chỗ nó sắp nhổ tơ vào. */
+  spit: Vec2 | null = null;
+  /** Các đám tơ còn dính trên nền. */
+  webs: { at: Vec2; radius: number; left: number }[] = [];
+  /** Đường lưỡi sắp phóng. */
+  lane: { from: Vec2; yaw: number; length: number; half: number } | null = null;
+  /** Đợt móng sắp mọc, và còn mấy đợt nữa sau nó. */
+  spike: { at: Vec2; left: number; rest: number; def: AttackDef } | null = null;
+
+  private bare = 0;
   private unhurt = 0;
   private angry: boolean;
   private attackCd = 0;
@@ -134,6 +156,7 @@ export class CombatSim {
     this.satKhi = this.satKhiMax;
     this.nextVanish = cfg.enemy.vanish?.every ?? Infinity;
     this.enemyFacing = Number.NaN;
+    this.plates = cfg.enemy.shell?.plates ?? 0;
   }
 
   /** Bộ đòn và tốc độ của giai đoạn hiện tại. */
@@ -167,15 +190,32 @@ export class CombatSim {
     this.sniff(dt, input.playerPos);
     if (this.guard && (this.guard.left -= dt) <= 0) this.guard = null;
     this.heal(dt);
+    this.regrow(dt);
+    this.webs = this.webs.filter((w) => (w.left -= dt) > 0);
     this.turn(dt, this.guard?.pos ?? input.playerPos);
     if (!this.lurk(dt, input)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
-    if (!this.telegraph) this.mark = null;
+    if (!this.telegraph) this.mark = this.spit = this.lane = null;
     if (this.stats.duongKhi <= 0) {
       this.stats.duongKhi = 0;
       this.down = true;
       this.out.push({ type: 'playerDown' });
     }
     return this.out;
+  }
+
+  /** Chân đang dính tơ. */
+  webbed(p: Vec2): boolean { return this.webs.some((w) => dist(w.at, p) <= w.radius); }
+  /** Dọn mọi thứ đang nằm trên nền khi sang nghi thức. */
+  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; }
+
+  private regrow(dt: number): void {
+    const s = this.cfg.enemy.shell;
+    if (!s || this.plates >= s.plates) { this.bare = 0; return; }
+    if (this.exposed > EPS && this.plates > 0) return;
+    if ((this.bare += dt) < s.regrow || this.exposed > EPS) return;
+    this.plates = s.plates;
+    this.bare = 0;
+    this.out.push({ type: 'platesGrown' });
   }
 
   private turn(dt: number, p: Vec2): void {
@@ -432,12 +472,19 @@ export class CombatSim {
   private damage(base: number, dong: Dong | null, source: string, side = 1): void {
     const factor = affinity(dong, this.cfg.enemy.he);
     const hard = source === ROI_LIEU.id && this.exposed <= EPS ? this.cfg.enemy.armor ?? 1 : 1;
-    const amount = base * factor * hard * side;
+    const shell = source === ROI_LIEU.id && this.exposed <= EPS && this.plates > 0 ? this.cfg.enemy.shell! : null;
+    const amount = base * factor * hard * side * (shell?.guard ?? 1);
     if (factor > 1 && source !== ROI_LIEU.id) this.exposed = Math.max(this.exposed, EXPOSE.seconds);
     const next = this.cfg.enemy.phases?.[this.phase];
     const floor = Math.min(this.satKhi, next ? next.below * this.satKhiMax : 1);
     this.satKhi = Math.max(floor, this.satKhi - amount);
-    this.out.push({ type: 'enemyHit', amount, source, factor: hard < 1 ? hard : side !== 1 ? side : factor });
+    this.out.push({ type: 'enemyHit', amount, source, factor: shell ? shell.guard : hard < 1 ? hard : side !== 1 ? side : factor });
+    if (dong === 'duong-hoa' && this.webs.length) { this.webs = []; this.out.push({ type: 'websBurnt' }); }
+    if (shell) {
+      this.bare = 0;
+      this.out.push({ type: 'plateBroken', left: --this.plates });
+      if (!this.plates) { this.exposed = shell.open; this.out.push({ type: 'opened', seconds: shell.open }); }
+    }
     if (this.lost > 0 && this.cfg.enemy.breath) {
       // Đánh trúng lúc nó còn ngơ ngác
       const { open, rest } = this.cfg.enemy.breath;
@@ -459,7 +506,8 @@ export class CombatSim {
   }
 
   private enemy(dt: number, player: Vec2): void {
-    if (this.stun > EPS || this.lost > 0) return;
+    if (this.stun > EPS || this.lost > 0) { this.spike = null; return; }
+    if (this.spike) return this.sprout(dt, player);
     if (this.latched > 0) {
       const d = dist(player, this.enemyPos);
       if (d > 1.2) {
@@ -485,16 +533,18 @@ export class CombatSim {
     }
     const d = dist(player, this.enemyPos);
     if (this.recover <= EPS) {
-      const ready = this.form.attacks.filter((a) => d <= a.range && (this.enemyCd.get(a.id) ?? 0) <= EPS);
+      const ready = this.form.attacks.filter((a) => d <= a.range && !(a.web && this.webbed(player)) && (this.enemyCd.get(a.id) ?? 0) <= EPS);
       const pick = ready.sort((a, b) => b.cooldown - a.cooldown)[0];
       if (pick) {
         const seconds = pick.telegraph * TELEGRAPH[this.cfg.difficulty];
         this.telegraph = { def: pick, left: seconds, total: seconds };
         this.spoke = false;
         this.mark = pick.pounce ? { ...(this.cfg.place?.(player) ?? player) } : null;
+        this.spit = pick.web ? { ...player } : null;
+        this.lane = pick.lane ? { from: { ...this.enemyPos }, yaw: Math.atan2(player.x - this.enemyPos.x, player.z - this.enemyPos.z), length: pick.range, half: pick.lane } : null;
         // Thời gian chờ lệch ±15% để nhịp đòn không đều như máy.
         this.enemyCd.set(pick.id, seconds + pick.cooldown * (0.85 + 0.3 * this.cfg.rng()));
-        this.out.push({ type: 'telegraph', attack: pick.id, seconds, range: pick.pounce ?? pick.range });
+        this.out.push({ type: 'telegraph', attack: pick.id, seconds, range: pick.pounce ?? pick.web ?? pick.range });
         return;
       }
     }
@@ -505,7 +555,35 @@ export class CombatSim {
     }
   }
 
+  /** Móng mọc lần lượt dưới chân người chơi; hết đợt thì tay nó kẹt dưới nền. */
+  private sprout(dt: number, player: Vec2): void {
+    const s = this.spike!;
+    if ((s.left -= dt) > EPS) return;
+    this.out.push({ type: 'spike', at: { ...s.at } });
+    if (dist(player, s.at) <= SPIKE_RADIUS) {
+      if (this.guard) this.out.push({ type: 'guarded' });
+      else if (this.dodging) this.out.push({ type: 'dodged' });
+      else this.land(s.def);
+    }
+    if (s.rest > 0) { this.dig(s.def, player, s.rest - 1); return; }
+    this.spike = null;
+    this.recover = ENEMY_RECOVER;
+    this.exposed = Math.max(this.exposed, SPIKE_DAZE);
+    this.out.push({ type: 'opened', seconds: SPIKE_DAZE });
+  }
+  private dig(def: AttackDef, player: Vec2, rest: number): void {
+    this.spike = { at: { ...player }, left: SPIKE_WARN * TELEGRAPH[this.cfg.difficulty], rest, def };
+    this.out.push({ type: 'spikeWarn', at: { ...player } });
+  }
+  private inLane(p: Vec2): boolean {
+    const l = this.lane!;
+    const dx = p.x - l.from.x; const dz = p.z - l.from.z;
+    const along = dx * Math.sin(l.yaw) + dz * Math.cos(l.yaw);
+    return along >= -0.3 && along <= l.length && Math.abs(dx * Math.cos(l.yaw) - dz * Math.sin(l.yaw)) <= l.half;
+  }
+
   private strike(def: AttackDef, player: Vec2): void {
+    if (def.volley) return this.dig(def, player, def.volley - 1);
     if (this.mark) Object.assign(this.enemyPos, this.mark);
     this.mark = null;
     const open = (type: 'missed' | 'guarded' | 'dodged') => {
@@ -516,12 +594,21 @@ export class CombatSim {
       this.out.push({ type: 'opened', seconds });
     };
     if (def.hush && !this.spoke) { this.out.push({ type: 'kept' }); return; }
+    if (def.web && this.spit) { this.webs.push({ at: { ...this.spit }, radius: def.web, left: WEB_LIFE }); this.out.push({ type: 'webLaid', at: { ...this.spit } }); }
     if (!def.hush) {
-      if (dist(player, this.enemyPos) > (def.pounce ?? def.range)) return open('missed');
+      if (def.lane ? !this.inLane(player) : def.web ? dist(player, this.spit!) > def.web : dist(player, this.enemyPos) > (def.pounce ?? def.range)) return open('missed');
       if (this.guard) return open('guarded');
       if (this.dodging) return open('dodged');
     }
-    if (this.shield > 0) { this.shield = 0; this.out.push({ type: 'blocked' }); return; }
+    if (this.land(def) && def.lane) {
+      const { yaw } = this.lane!;
+      this.out.push({ type: 'yanked', to: { x: this.enemyPos.x + Math.sin(yaw) * YANK_TO, z: this.enemyPos.z + Math.cos(yaw) * YANK_TO } });
+    }
+  }
+
+  /** Đòn trúng người. Trả về false khi có thứ đỡ hộ. */
+  private land(def: AttackDef): boolean {
+    if (this.shield > 0) { this.shield = 0; this.out.push({ type: 'blocked' }); return false; }
     const k = DAMAGE_TAKEN[this.cfg.difficulty] * (this.angry ? ANGRY : 1);
     this.stats.duongKhi -= def.duongKhi * k;
     this.stats.tamTri = Math.max(0, this.stats.tamTri - def.tamTri * k);
@@ -535,5 +622,6 @@ export class CombatSim {
       this.out.push({ type: 'fed', amount: def.feed });
     }
     if (this.casting) { this.casting = null; this.out.push({ type: 'interrupted' }); }
+    return true;
   }
 }

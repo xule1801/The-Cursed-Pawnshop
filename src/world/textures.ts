@@ -804,3 +804,51 @@ export const catToes = (): THREE.CanvasTexture | null =>
     g.clearRect(0, 0, w, h);
     for (let k = 0; k < 6; k++) { const x = 44 + k * 84; const y = k % 2 ? 48 : 112; g.fillStyle = 'rgba(120,255,140,.8)'; for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(x + 20 - Math.abs(i - 2) * 4, y - 22 + i * 11, 6, 5, 0, 0, 7); g.fill(); } g.beginPath(); g.ellipse(x - 2, y, 13, 23, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(8,30,12,.95)'; g.beginPath(); g.ellipse(x - 5, y, 7, 8, 0, 0, 7); g.fill(); for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(x + 5, y - 11 + i * 7.4, 3, 0, 7); g.fill(); } }
   }, false);
+
+/** Giấy khen cũ ố vàng, khung đỏ. */
+export const praise = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 184, (g, w, h, rnd) => {
+    g.fillStyle = '#d2bd86'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a02a1c'; g.lineWidth = 9; g.strokeRect(9, 9, w - 18, h - 18); g.lineWidth = 2; g.strokeRect(20, 20, w - 40, h - 40);
+    g.textAlign = 'center'; g.fillStyle = '#a02a1c'; g.font = '700 31px "Times New Roman", serif'; g.fillText('GIẤY KHEN', w / 2, 66);
+    g.fillStyle = '#3a2c1a'; g.font = 'italic 17px "Times New Roman", serif'; g.fillText('Học sinh giỏi toàn trường', w / 2, 98); g.fillText('Lớp Sáu', w / 2, 122);
+    g.fillStyle = 'rgba(176,32,22,.7)'; g.beginPath(); g.arc(196, 140, 19, 0, 7); g.fill(); speckle(g, w, h, rnd, 600, 0.22);
+  }, false);
+
+/** Bốn chữ lõm trong tro nhang. */
+export const ashWords = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.fillStyle = '#8f897f'; g.fillRect(0, 0, w, h); speckle(g, w, h, rnd, 2600, 0.3);
+    g.fillStyle = '#2a2521'; g.textAlign = 'center'; g.font = 'italic 700 44px "Times New Roman", serif'; g.fillText('trả mạng', 128, 118); g.fillText('cho tôi', 122, 170);
+  }, false);
+
+/** Đám tơ nhện dính trên nền. */
+export const webPatch = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.clearRect(0, 0, w, h); g.strokeStyle = 'rgba(244,240,226,.9)'; g.lineCap = 'round';
+    const rays = Array.from({ length: 13 }, (_, i) => ({ a: (i / 13) * 6.283 + rnd() * 0.25, l: 96 + rnd() * 30 }));
+    for (const r of rays) { g.lineWidth = 2.6; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.cos(r.a) * r.l, 128 + Math.sin(r.a) * r.l); g.stroke(); }
+    for (let k = 1; k < 8; k++) { g.lineWidth = 1.7; g.beginPath(); rays.forEach((r, i) => { const n = rays[(i + 1) % rays.length]!; const q = k / 8; const x = 128 + Math.cos(r.a) * r.l * q; const y = 128 + Math.sin(r.a) * r.l * q; const m = (r.a + n.a + (n.a < r.a ? 6.283 : 0)) / 2; if (!i) g.moveTo(x, y); g.quadraticCurveTo(128 + Math.cos(m) * r.l * q * 0.84, 128 + Math.sin(m) * r.l * q * 0.84, 128 + Math.cos(n.a) * n.l * q, 128 + Math.sin(n.a) * n.l * q); }); g.stroke(); }
+    const c = g.createRadialGradient(128, 128, 0, 128, 128, 120); c.addColorStop(0, 'rgba(240,236,220,.55)'); c.addColorStop(1, 'rgba(240,236,220,0)'); g.fillStyle = c; g.fillRect(0, 0, w, h);
+  }, false);
+
+/** Gương bát quái: tám quẻ quanh mặt gương. */
+export const bagua = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.translate(128, 128); g.fillStyle = '#7a1c14'; g.beginPath(); for (let i = 0; i < 8; i++) { const a = (i + 0.5) * 0.7854; g.lineTo(Math.cos(a) * 126, Math.sin(a) * 126); } g.fill();
+    g.fillStyle = '#d8b04a'; for (let i = 0; i < 8; i++) { g.save(); g.rotate(i * 0.7854); for (let k = 0; k < 3; k++) { const y = -108 + k * 13; if ((i >> k) & 1) g.fillRect(-25, y, 50, 7); else { g.fillRect(-25, y, 21, 7); g.fillRect(4, y, 21, 7); } } g.restore(); }
+    const c = g.createRadialGradient(-16, -18, 4, 0, 0, 62); c.addColorStop(0, '#e6f2ee'); c.addColorStop(0.6, '#7c948e'); c.addColorStop(1, '#22302e'); g.fillStyle = c; g.beginPath(); g.arc(0, 0, 61, 0, 7); g.fill();
+  }, false);
+
+/** Tơ và vải cuộn: sọc ngang mờ. */
+export const wovenGold = (): THREE.CanvasTexture | null =>
+  canvasTexture(128, 128, (g, w, h, rnd) => {
+    g.fillStyle = '#c89a34'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { const y = rnd() * h; g.strokeStyle = i % 3 ? 'rgba(255,232,150,.38)' : 'rgba(80,46,6,.35)'; g.lineWidth = 0.6 + rnd(); g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(40, y + rnd() * 9 - 4, 90, y + rnd() * 9 - 4, w, y); g.stroke(); }
+  });
+
+/** Mạch vàng chạy trong vách đá. */
+export const goldVein = (): THREE.CanvasTexture | null =>
+  canvasTexture(512, 256, (g, w, h, rnd) => {
+    g.clearRect(0, 0, w, h); g.lineCap = 'round';
+    for (let k = 0; k < 9; k++) { let x = rnd() * w; let y = rnd() * h; let a = rnd() * 6.283; for (let i = 0; i < 70; i++) { a += (rnd() - 0.5) * 0.7; const nx = x + Math.cos(a) * 5; const ny = y + Math.sin(a) * 3.4; g.strokeStyle = `rgba(255,${176 + rnd() * 50},${60 + rnd() * 50},${0.25 + rnd() * 0.6})`; g.lineWidth = 0.6 + rnd() * 2 * Math.sin((i / 70) * Math.PI); g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke(); x = nx; y = ny; } }
+  }, false);

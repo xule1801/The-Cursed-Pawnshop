@@ -1,6 +1,6 @@
 # Tiệm Cầm Đồ Tà Vật
 
-Game kinh dị 3D chạy trên trình duyệt, phỏng theo truyện cùng tên. Đã chơi được: tiệm Tà Tự Hào, màn 1 (dây chuyền xương người), màn 2 (tiền ngậm miệng người chết), màn 3 (Bão Tài Phật Mẫu), màn 4 (Tử Mẫu Xà Thuế), màn 5 (âm bài chuyển vận), màn 6 (tiểu quỷ da xanh), màn 7 (đao của đao phủ), màn 8 (tân nương trong tranh), màn 9 (người phụ nữ quàng khăn), màn 10 (cọc đánh hồn), màn 11 (hố máu), màn 12 (Tam Vị Trà Lâu), màn 13 (tin nhắn người chết), màn 14 (quỷ da người), màn 15 (âm khuyển), màn 16 (quỷ lâu trường cũ), màn 17 (mộ quỷ cờ bạc), màn 18 (Hồ Phủ Tiên), màn 19 (Bái Âm Miếu), màn 20 (Hồng Bạch Sát), đoạn kết phần một; giai đoạn 2 có màn 21 (Huyết Nhục Linh Chi), màn 22 (Hồn Giày Uyên Ương), màn 23 (Tỉnh Sát), màn 24 (Hắc Giao), màn 25 (Ngũ Quỷ Khiêng Quan), màn 26 (Miêu Sát).
+Game kinh dị 3D chạy trên trình duyệt, phỏng theo truyện cùng tên. Đã chơi được: tiệm Tà Tự Hào, màn 1 (dây chuyền xương người), màn 2 (tiền ngậm miệng người chết), màn 3 (Bão Tài Phật Mẫu), màn 4 (Tử Mẫu Xà Thuế), màn 5 (âm bài chuyển vận), màn 6 (tiểu quỷ da xanh), màn 7 (đao của đao phủ), màn 8 (tân nương trong tranh), màn 9 (người phụ nữ quàng khăn), màn 10 (cọc đánh hồn), màn 11 (hố máu), màn 12 (Tam Vị Trà Lâu), màn 13 (tin nhắn người chết), màn 14 (quỷ da người), màn 15 (âm khuyển), màn 16 (quỷ lâu trường cũ), màn 17 (mộ quỷ cờ bạc), màn 18 (Hồ Phủ Tiên), màn 19 (Bái Âm Miếu), màn 20 (Hồng Bạch Sát), đoạn kết phần một; giai đoạn 2 có màn 21 (Huyết Nhục Linh Chi), màn 22 (Hồn Giày Uyên Ương), màn 23 (Tỉnh Sát), màn 24 (Hắc Giao), màn 25 (Ngũ Quỷ Khiêng Quan), màn 26 (Miêu Sát), màn 27 (Bình Nữ), màn 28 (Bạch Phát Quỷ), màn 29 (Tam Túc Kim Thiềm), màn 30 (Yếm Thắng).
 
 Mô tả đầy đủ: [mo-ta-game.md](mo-ta-game.md). Ảnh các cảnh: `docs/anh/`.
 
@@ -23,10 +23,10 @@ Kiểm tra: `npm test` và `npm run typecheck`. Thêm `?debug` vào địa chỉ
 |---|---|
 | W A S D, Shift | Đi, chạy |
 | ← → | Xoay camera |
-| E | Tương tác, chọn, thắp đèn, thả hoặc bế gà, rắc tro nhang, xoay và giữ gương đồng, che nến, rót nước bùa vào lỗ đinh, dựng đá trấn, giơ album, cắt tóc, đeo nhẫn, đặt cược, chắp tay lạy, rải tiền giấy, giữ để hơ dao, rắc bột trắng, giữ để kéo lọ khỏi giếng, giữ để bịt khe đá, giữ để vẽ nét mực, múc nước |
+| E | Tương tác, chọn, thắp đèn, thả hoặc bế gà, rắc tro nhang, xoay và giữ gương đồng, che nến, rót nước bùa vào lỗ đinh, dựng đá trấn, giơ album, cắt tóc, đeo nhẫn, đặt cược, chắp tay lạy, rải tiền giấy, giữ để hơ dao, rắc bột trắng, giữ để kéo lọ khỏi giếng, giữ để bịt khe đá, giữ để vẽ nét mực, múc nước, giật khúc xương, ném xương vào lửa, ghì dây, đặt giá và chốt giá |
 | Q | Âm Nhãn (tốn 2 pháp lực mỗi giây) |
 | Tab | Sổ tay, nhận diện |
-| J | Quất roi liễu; trong nghi thức: đâm rắn, giơ gương bát quái, gạt tay tân nương, chặn và quất cái đầu bay, giữ để nhổ đinh quan tài, đánh mặt quỷ khi nó gục, chụp máy ảnh, bắt quả tang quỷ gian, giữ để kéo cá, giữ để mở ô che lửa, cắt thịt bằng dao nóng, cắt gót giày, ném tỏi, đánh gãy sừng, đuổi quạ, tạt nước |
+| J | Quất roi liễu; trong nghi thức: đâm rắn, giơ gương bát quái, gạt tay tân nương, chặn và quất cái đầu bay, giữ để nhổ đinh quan tài, đánh mặt quỷ khi nó gục, chụp máy ảnh, bắt quả tang quỷ gian, giữ để kéo cá, giữ để mở ô che lửa, cắt thịt bằng dao nóng, cắt gót giày, ném tỏi, đánh gãy sừng, đuổi quạ, tạt nước, cắm kiếm gỗ, gõ thước Lỗ Ban |
 | K, I | Dùng bùa, đổi loại bùa |
 | 1 2 3 | Dùng ngay tà vật đã gắn phím tắt |
 | B | Mở túi tà vật: W A S D chọn, Tab đổi nhóm công dụng, 1 2 3 gắn phím tắt, E dùng ngay khi đang đấu. Giữa trận thời gian chậm lại chứ không dừng |
@@ -48,15 +48,15 @@ Lưu trong trình duyệt, tự động sau mỗi thay đổi. Xóa dữ liệu 
 
 Bản build, 1920×1080, Edge chạy ẩn cửa sổ, đang trong trận:
 
-| Card | Hình ảnh | Màn 1 | Màn 2 | Màn 3 | Màn 4 | Màn 5 | Màn 6 | Màn 7 | Màn 8 | Màn 9 | Màn 10 | Màn 11 | Màn 12 | Màn 13 | Màn 14 | Màn 15 | Màn 16 | Màn 17 | Màn 18 | Màn 19 | Màn 20 | Màn 21 | Màn 22 | Màn 23 | Màn 24 | Màn 25 | Màn 26 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Radeon RX 560X | Cao | 60 (giới hạn màn hình) | 60 | 60 | 57 | 57 | 57 | 58 | 57 | 57 | 60 | 60 | 60 | 60 | 60 | 60 | 60 | 58 | 60 | 60 | 59 | 60 | 60 | 60 | 60 | 60 | 60 |
-| Radeon Vega 8 (tích hợp) | Cao | 24 | 21 (đường làng 18) | 25 | 28 | 30 | 30 | 32 | 27 | 30 | 24 | 23 | 24 | 26 | 27 | 27 (đi lại 23) | 25 | 27 (đi lại 25) | 26 | 27 | 25 (đi lại 23) | 26 | 29 | 21 (đi lại 20) | 20 | 28 | 24 (đi lại 23) |
-| Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 | 60 | 45 | 57 | 56 | 56 | 57 | 57 | 57 | 59 | 56 | 60 | 60 | 58 | 60 | 59 | 60 | 60 | 59 | 60 | 60 | 60 | 60 | 58 | 60 | 59 |
+| Card | Hình ảnh | Màn 1 | Màn 2 | Màn 3 | Màn 4 | Màn 5 | Màn 6 | Màn 7 | Màn 8 | Màn 9 | Màn 10 | Màn 11 | Màn 12 | Màn 13 | Màn 14 | Màn 15 | Màn 16 | Màn 17 | Màn 18 | Màn 19 | Màn 20 | Màn 21 | Màn 22 | Màn 23 | Màn 24 | Màn 25 | Màn 26 | Màn 27 | Màn 28 | Màn 29 | Màn 30 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Radeon RX 560X | Cao | 60 (giới hạn màn hình) | 60 | 60 | 57 | 57 | 57 | 58 | 57 | 57 | 60 | 60 | 60 | 60 | 60 | 60 | 60 | 58 | 60 | 60 | 59 | 60 | 60 | 60 | 60 | 60 | 60 | 57 | 57 | 57 | 57 |
+| Radeon Vega 8 (tích hợp) | Cao | 24 | 21 (đường làng 18) | 25 | 28 | 30 | 30 | 32 | 27 | 30 | 24 | 23 | 24 | 26 | 27 | 27 (đi lại 23) | 25 | 27 (đi lại 25) | 26 | 27 | 25 (đi lại 23) | 26 | 29 | 21 (đi lại 20) | 20 | 28 | 24 (đi lại 23) | 24 | 26 | 24 | 30 (đi lại 27) |
+| Radeon Vega 8 (tích hợp) | Thấp (vẽ ở 85% độ phân giải) | 60 | 60 | 45 | 57 | 56 | 56 | 57 | 57 | 57 | 59 | 56 | 60 | 60 | 58 | 60 | 59 | 60 | 60 | 59 | 60 | 60 | 60 | 60 | 58 | 60 | 59 | 56 | 56 | 56 | 56 |
 
 Tà vật được vẽ thử lúc nạp màn, nên vào trận lần đầu không còn khựng.
 
-`dist/` nặng 3,6 MB, trong đó hình khuôn mặt khoảng 2,2 MB.
+`dist/` nặng 3,7 MB, trong đó hình khuôn mặt khoảng 2,2 MB.
 
 ## Nguồn khuôn mặt
 
@@ -66,7 +66,7 @@ Hổ Tử, dân làng, lão Triệu, Ngạ Quỷ và bốn người ở nhà h�
 
 ## Giá trị tạm, chờ đối chiếu với truyện
 
-Cốt truyện màn 2 tới 26 lấy từ phụ đề của [danh sách truyện đọc trên YouTube](https://youtube.com/playlist?list=PLdcSm6G08DYnxdZHMS35cZptJkKCmCJg6), chương 8–358; lời thoại và manh mối viết lại, không chép. Chương 196–226 không dùng tới. Từ chương 359 trở đi chưa dựng. Các phần sau là số tôi đặt để chơi cân bằng, không phải số trong truyện:
+Cốt truyện màn 2 tới 30 lấy từ phụ đề của [danh sách truyện đọc trên YouTube](https://youtube.com/playlist?list=PLdcSm6G08DYnxdZHMS35cZptJkKCmCJg6), chương 8–405; lời thoại và manh mối viết lại, không chép. Chương 196–226 không dùng tới. Từ chương 406 trở đi chưa dựng. Các phần sau là số tôi đặt để chơi cân bằng, không phải số trong truyện:
 
 - Giá mua vật phẩm (`src/data/items.ts`), giá bán dây chuyền xương 3.000 và tỉ lệ chuộc lại (`src/data/relics.ts`).
 - Tiền công của khách và mức thưởng khi chơi lại (`src/data/cases.ts`).
@@ -97,9 +97,14 @@ Cốt truyện màn 2 tới 26 lấy từ phụ đề của [danh sách truyện
 - Màn 24: truyện có Hạ Vân Tùng đi tìm gỗ nối xương, làng thờ Long Thần, chú Tần dẫn đường, Lạc Long động, đống xương trắng hóa vàng, người phụ nữ cổ dài, Trấn Long Thạch và con hắc giao bên dưới. Phần tôi thêm: vảy trước cứng lưng mềm, bịt khe long khí, nấp sau cột đá, đánh gãy sừng.
 - Màn 25: truyện có hình xăm ngũ quỷ của Hoàng Mao, giấc mơ thấy quan tài, tiệm xăm có quạ, ông chủ nuôi quỷ và người học việc Trương Sơn. Phần tôi thêm: năm con quỷ khiêng quan ra đánh, vai nặng dần, vẽ lại năm nét mực. Đoạn quỷ thai trong truyện được bỏ.
 - Màn 26: truyện có quê Hổ Tử hạn hán, bố mẹ sốt, đạo sĩ chỉ mộ, mộ mẹ lão Căn bị đào lên, và một thứ ôm xà nhà vặn ngược đầu. Phần tôi thêm: thứ đó là con mèo của bà cụ nhập vào xác vợ lão Căn, nó sợ nước, cái gáo dừa, màn tạt nước. Trong truyện không có con mèo này.
+- Màn 27: truyện có Mặc đại sư trông Đại Xỏa, cái bình vớt dưới sông, chuyện cắn ngón tay câu "cá", nồi canh nửa đêm. Phần tôi thêm: xương bay vòng che thân, giật xương đem đốt, quay mặt đi khi nàng mở mắt, cắm kiếm gỗ ba nhát.
+- Màn 28: truyện có hai anh em bảo vệ nhà lão Chu, ông chủ Kim đặt hàng tơ, A Hương, pháp sư Nam Dương Sa Lì. Phần tôi thêm: đám tơ dính trên nền, chân nhện cắm sàn, chạy ba vòng trói bằng chính sợi dây. Cái chết của A Hương chỉ được nhắc tới, không dựng cảnh.
+- Màn 29: truyện có vợ chồng họ Lại uống rượu cóc, đám tang cho đàn cóc, chuyện mặc cả, chìa khóa ngọc vân xoáy. Phần tôi thêm: lưỡi phóng theo vệt thẳng, luật kêu một tiếng, hai tiếng, hang sáng vàng.
+- Màn 30: truyện có Lâm Hàn chết bảy hôm mà không biết, Khổ Đăng tiễn hồn không xong, Lưu Kiệt và thước Lỗ Ban. Phần tôi thêm: móng đâm lên từ nền, bảy con rối gỗ, nhịp cung đỏ cung đen.
+- Cuốn sổ giờ sinh do Trương Sơn đem tới sau màn 30 có tên Lục Phi là lời dẫn tôi đặt để nối sang đợt sau.
 - Ông đạo sĩ và người khắc triện cùng thuận tay trái là lời dẫn tôi đặt để nối sang đợt sau.
-- Gỗ táo sét đánh là vật phẩm ném dùng một lần do tôi đặt; Hổ Tử tặng ba thanh trước mỗi vụ 10, 11, 12, và khách tặng ba thanh trước các vụ 15, 16, 18, 19, 20, 24.
+- Gỗ táo sét đánh là vật phẩm ném dùng một lần do tôi đặt; Hổ Tử tặng ba thanh trước mỗi vụ 10, 11, 12, và khách tặng ba thanh trước các vụ 15, 16, 18, 19, 20, 24, 27.
 
 ## Chưa có trong bản này
 
-Phần truyện sau chương 358, các nhân viên sau Hắc Tử (trong truyện, tới chương 157 Hắc Tán vẫn chỉ là một cái ô, nên game cho nó làm tà vật mang theo chứ chưa phải nhân viên), con cún đen nhận nuôi ở màn 15, việc Hắc Tử đánh hơi manh mối, Quỷ Thị, chuỗi cấp tà vật, bùa lôi.
+Phần truyện sau chương 405, các nhân viên sau Hắc Tử (trong truyện, tới chương 157 Hắc Tán vẫn chỉ là một cái ô, nên game cho nó làm tà vật mang theo chứ chưa phải nhân viên), con cún đen nhận nuôi ở màn 15, việc Hắc Tử đánh hơi manh mối, Quỷ Thị, chuỗi cấp tà vật, bùa lôi.
