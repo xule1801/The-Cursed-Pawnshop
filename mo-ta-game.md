@@ -276,6 +276,7 @@ Kiểu đánh trực tiếp, góc nhìn thứ ba là bạn đã chốt **[B]**; 
 - **Thu phục:** khi sát khí dưới 20%, nhấn F để bắt đầu nghi thức. Thất bại thì tà vật hồi lại 40% sát khí.
 - **Nhịp trận:** 1–3 phút với màn thường, 4–6 phút với màn trùm (18–20).
 - **Độ khó:** ba mức, chỉ đổi sát thương nhận vào và thời gian báo trước, không đổi luật tương khắc.
+- **Đường dốc:** tà vật màn 1 chỉ có nửa máu, đòn đau 40%, báo trước lâu gấp rưỡi, ra đòn thưa hơn, nghi thức chậm hơn 30%. Các hệ số tiến đều về sức gốc ở màn 20, để người chơi quen tay dần.
 
 ## 12. Hình ảnh và âm thanh
 

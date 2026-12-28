@@ -32,6 +32,7 @@ import { JarRitual, type JarEvent } from '../core/jarRitual';
 import { SmokeRitual, type SmokeEvent } from '../core/smokeRitual';
 import { KnotRitual, type KnotEvent } from '../core/knotRitual';
 import { HoleRitual, type HoleEvent } from '../core/holeRitual';
+import { easeAt, eased } from '../core/ramp';
 import { ShadowRitual, type RitualEvent } from '../core/ritual';
 import { RoosterRitual, type RoosterEvent } from '../core/roosterRitual';
 import { GRAB_DAMAGE, Thralls } from '../core/thralls';
@@ -180,7 +181,7 @@ export class CaseFight {
     this.thralls = opts.thralls ? new Thralls(opts.thralls.at, opts.thralls.move) : null;
     this.papers = opts.papers ? new PaperMen(opts.papers.doors, opts.papers.move, opts.rng) : null;
     this.combat = new CombatSim({
-      stats: opts.stats, max: statsAt(levelOf(s.tuVi)), enemy: ENEMIES[caseById(opts.caseId).enemy!], enemyPos: opts.enemyPos,
+      stats: opts.stats, max: statsAt(levelOf(s.tuVi)), enemy: eased(ENEMIES[caseById(opts.caseId).enemy!], opts.caseId), enemyPos: opts.enemyPos,
       difficulty: opts.difficulty, angry: progressOf(s, opts.caseId).wrong, rng: opts.rng,
       ...(opts.place ? { place: opts.place } : {}),
       count: (id) => {
@@ -193,7 +194,7 @@ export class CaseFight {
   step(dt: number, input: FightInput): FightEvent[] {
     if (this.phase === 'won' || this.phase === 'lost') return [];
     for (const [k, v] of this.staffCd) this.staffCd.set(k, Math.max(0, v - dt));
-    return this.phase === 'ritual' ? this.stepRitual(dt, input) : this.stepCombat(dt, input);
+    return this.phase === 'ritual' ? this.stepRitual(dt * easeAt(this.opts.caseId).ritual, input) : this.stepCombat(dt, input);
   }
 
   staffCooldown(id: StaffId): number { return this.staffCd.get(id) ?? 0; }

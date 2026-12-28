@@ -301,7 +301,7 @@ for (const { id, enemy, item, strong, say } of PLAN) describe(`vụ ${id}`, () =
     fight.combat.satKhi = 10;
     fight.step(DT, { ...base, capture: true });
     expect(fight.phase).toBe('ritual');
-    for (let t = 0; t < 100 && fight.phase === 'ritual'; t += DT) fight.step(DT, base);
+    for (let t = 0; t < 110 && fight.phase === 'ritual'; t += DT) fight.step(DT, base);
     expect(fight.phase).toBe('combat');
     expect(fight.combat.satKhi / fight.combat.satKhiMax).toBeGreaterThan(0.39);
     expect(b.state.items[item]).toBe(1);

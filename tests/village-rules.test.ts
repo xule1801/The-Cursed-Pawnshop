@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { easeAt } from '../src/core/ramp';
 import { addClue, captureBlockers, guess } from '../src/core/investigation';
 import { treatment } from '../src/core/guide';
 import { exportSave, importSave } from '../src/core/save';
@@ -88,7 +89,7 @@ describe('vụ 2', () => {
     fight.combat.satKhi = fight.combat.satKhiMax * 0.1;
     fight.step(DT, { ...base, capture: true });
     expect(fight.phase).toBe('ritual');
-    for (let t = 0; t < SUN_TIME + 1 && fight.phase === 'ritual'; t += DT) fight.step(DT, base);
+    for (let t = 0; t < (SUN_TIME + 1) / easeAt(2).ritual && fight.phase === 'ritual'; t += DT) fight.step(DT, base);
     expect(fight.phase).toBe('combat');
     expect(box.state.items['dau-an']).toBe(1);
     fight.combat.satKhi = fight.combat.satKhiMax * 0.1;

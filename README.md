@@ -68,6 +68,7 @@ Hổ Tử, dân làng, lão Triệu, Ngạ Quỷ và bốn người ở nhà h�
 
 Cốt truyện màn 2 tới 34 lấy từ phụ đề của [danh sách truyện đọc trên YouTube](https://youtube.com/playlist?list=PLdcSm6G08DYnxdZHMS35cZptJkKCmCJg6), chương 8–430; lời thoại và manh mối viết lại, không chép. Chương 196–226 không dùng tới. Từ chương 431 trở đi chưa dựng. Các phần sau là số tôi đặt để chơi cân bằng, không phải số trong truyện:
 
+- Đường dốc độ khó màn 1–20 (`src/core/ramp.ts`): màn 1 tà vật còn 50% máu, 40% sát thương, báo đòn lâu gấp 1,5, tăng đều tới sức gốc ở màn 20. Số trong `src/data/enemies.ts` là sức gốc.
 - Giá mua vật phẩm (`src/data/items.ts`), giá bán dây chuyền xương 3.000 và tỉ lệ chuộc lại (`src/data/relics.ts`).
 - Tiền công của khách và mức thưởng khi chơi lại (`src/data/cases.ts`).
 - Tên hệ, chỉ số, đòn đánh của Quỷ Đa Ảnh, Ngạ Quỷ và Phật Mẫu (`src/data/enemies.ts`), nghi thức tách bóng ba đèn, thời gian phơi nắng.

@@ -43,13 +43,13 @@ test('đủ điều kiện: thắp đèn, ném gạo ba lần thì thắng và t
   expect(box.state.items['gao-nep']).toBe(2);
 });
 
-test('nghi thức thất bại: về combat, sát khí tăng 240', () => {
+test('nghi thức thất bại: về combat, sát khí hồi thêm 40% (màn 1 nhịp nghi thức chậm hơn 0,7 lần)', () => {
   const { fight } = setup(ready());
   weaken(fight);
   fight.step(DT, { ...base, capture: true });
-  for (let i = 0; i < 31 / DT && fight.phase === 'ritual'; i++) fight.step(DT, base);
+  for (let i = 0; i < 31 / 0.7 / DT && fight.phase === 'ritual'; i++) fight.step(DT, base);
   expect(fight.phase).toBe('combat');
-  expect(fight.combat.satKhi).toBeCloseTo(300, 0);
+  expect(fight.combat.satKhi).toBeCloseTo(150, 0);
 });
 
 test('mỗi vật phẩm và bùa dùng xong trừ đúng 1 trong GameState', () => {
@@ -66,10 +66,10 @@ test('nhận diện sai làm nó giận; nhận diện đúng giữa trận thì
   let s = ['bong-thua', 'dau-got', 'hop-trang-suc'].reduce((a, c) => addClue(a, 1, c), newGame());
   s = guess(s, 1, 'yeu').state;
   const { box, fight } = setup(s);
-  expect(fight.combat.satKhiMax).toBe(750);
+  expect(fight.combat.satKhiMax).toBe(375);
   box.state = guess(addClue(box.state, 1, 'bang-bien-nhan'), 1, 'oan-hon').state;
   fight.step(DT, base);
-  expect(fight.combat.satKhiMax).toBe(600);
+  expect(fight.combat.satKhiMax).toBe(300);
 });
 
 test('playerDown → lost, manh mối còn nguyên, các bước sau im lặng', () => {
