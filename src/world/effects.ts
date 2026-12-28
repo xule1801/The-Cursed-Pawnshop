@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { loft } from './body';
 import type { Quality } from '../core/settings';
 import type { Vec2 } from '../core/types';
 import { merged } from './props';
@@ -20,6 +21,9 @@ function nailBurst(): THREE.BufferGeometry {
 }
 
 /** Hạt, vòng báo đòn và lá bùa bay. Hạt dùng lại từ một bể cố định. */
+/** Thỏi vàng hình thuyền. */
+function ingotGeometry(): THREE.BufferGeometry { const g = loft([[-0.12, 0.05, 0.05], [-0.07, 0.075, 0.034], [0, 0.08, 0.04], [0.07, 0.075, 0.034], [0.12, 0.05, 0.05]], { rows: 16, seg: 22, square: 3 }); g.rotateZ(Math.PI / 2); return g; }
+
 export class Effects {
   readonly group = new THREE.Group();
   private readonly n: number;
@@ -38,6 +42,12 @@ export class Effects {
   private bladeMat = new THREE.MeshBasicMaterial({ color: 0xffd9c0 });
   private strip: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
   private fill: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+  private quake: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private goldPool: THREE.Mesh[] = [];
+  private goldGeo = ingotGeometry();
+  private goldMat = new THREE.MeshStandardMaterial({ color: 0xf0bc48, metalness: 0.75, roughness: 0.24, emissive: 0x5a3a06 });
+  private haloGeo = new THREE.RingGeometry(0.42, 0.55, 32);
+  private haloMat = new THREE.MeshBasicMaterial({ color: 0xffc040, transparent: true, opacity: 0.5, depthWrite: false });
   private webGeo = new THREE.PlaneGeometry(2, 2);
   private webMat: THREE.MeshBasicMaterial;
   private webPool: THREE.Mesh[] = [];
@@ -75,7 +85,8 @@ export class Effects {
     const web = tex.webPatch();
     this.webMat = new THREE.MeshBasicMaterial({ color: 0xd8d2c0, transparent: true, opacity: 0.85, depthWrite: false, ...(web ? { map: web } : {}) });
     this.nailMat = new THREE.MeshStandardMaterial({ color: 0xd8c49c, roughness: 0.3, emissive: 0x2a1c0c });
-    this.group.add(this.strip, this.fill);
+    this.quake = new THREE.Mesh(new THREE.TorusGeometry(1, 0.045, 8, 90), flat(0xff6a2c, 0.9)); this.quake.geometry.rotateX(Math.PI / 2); this.quake.visible = false; this.quake.renderOrder = 3;
+    this.group.add(this.strip, this.fill, this.quake);
     this.group.add(pts, this.ring, this.disc, this.shieldMesh);
     scene.add(this.group);
   }
@@ -100,6 +111,19 @@ export class Effects {
   }
 
   /** Các đám tơ dính còn trên nền, sắp tan thì thu nhỏ lại. */
+  /** Vòng chấn động lan trên đất. */
+  ripple(w: { at: Vec2; r: number } | null, far = 1): void {
+    this.quake.visible = !!w;
+    if (!w) return;
+    this.quake.position.set(w.at.x, 0.07, w.at.z); this.quake.scale.set(w.r, w.r, w.r); this.quake.material.opacity = 0.95 - 0.55 * Math.min(1, w.r / far);
+  }
+
+  /** Vàng vay nằm lấp lánh trên nền; sắp tan thì nhấp nháy. */
+  gold(list: readonly { at: Vec2; left: number; id: number }[], t: number): void {
+    while (this.goldPool.length < list.length) { const m = new THREE.Mesh(this.goldGeo, this.goldMat); m.castShadow = true; const h = new THREE.Mesh(this.haloGeo, this.haloMat); h.rotation.x = -Math.PI / 2; h.position.y = -0.05; h.renderOrder = 2; m.add(h); this.goldPool.push(m); this.group.add(m); }
+    this.goldPool.forEach((m, i) => { const c = list[i]; m.visible = !!c && (c.left > 1.5 || Math.sin(t * 22) > -0.2); if (c) { m.position.set(c.at.x, 0.09 + Math.max(0, Math.sin(t * 2.4 + c.id)) * 0.03, c.at.z); m.rotation.y = c.id * 1.7 + t * 0.5; } });
+  }
+
   webs(list: readonly { at: Vec2; radius: number; left: number }[]): void {
     while (this.webPool.length < list.length) { const m = new THREE.Mesh(this.webGeo, this.webMat); m.renderOrder = 2; this.webPool.push(m); this.group.add(m); }
     this.webPool.forEach((m, i) => { const w = list[i]; m.visible = !!w; if (w) { m.position.set(w.at.x, 0.045 + i * 0.002, w.at.z); m.rotation.y = i * 1.3; m.scale.setScalar(w.radius * Math.min(1, w.left)); } });
@@ -220,6 +244,7 @@ export class Effects {
     this.paperGeo.dispose();
     this.bladeGeo.dispose();
     this.bladeMat.dispose();
+    this.goldGeo.dispose(); this.goldMat.dispose(); this.haloGeo.dispose(); this.haloMat.dispose();
     this.webGeo.dispose();
     this.webMat.map?.dispose();
     this.webMat.dispose();

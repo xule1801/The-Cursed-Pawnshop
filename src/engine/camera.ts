@@ -47,7 +47,12 @@ export class FollowCamera {
     // Khi khóa mục tiêu, camera lệch qua vai phải để nhân vật không che địch.
     const back = { x: player.x - sx * this.d, z: player.z - sz * this.d };
     let side = lookAt ? SHOULDER : 0;
-    while (side > 0 && tall.some((w) => inBox({ x: back.x - sz * side, z: back.z + sx * side }, w, 0.18))) side = Math.max(0, side - 0.1);
+    // Dò cả đường từ nhân vật tới camera: cột đứng chéo sau vai cũng che mất hình.
+    const blocked = (s: number) => [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1].some((k) => {
+      const p = { x: player.x + (back.x - sz * s - player.x) * k, z: player.z + (back.z + sx * s - player.z) * k };
+      return tall.some((w) => inBox(p, w, k < 1 ? 0.08 : 0.18));
+    });
+    while (side > 0 && blocked(side)) side = Math.max(0, side - 0.1);
     this.side = side < this.side && lookAt ? side : this.side + (side - this.side) * Math.min(1, dt * 4);
     const ahead = 1.2 + this.side * 1.4;
     this.shake = Math.max(0, this.shake - dt * 0.9);

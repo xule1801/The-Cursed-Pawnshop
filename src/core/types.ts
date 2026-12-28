@@ -11,7 +11,8 @@ export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | '
   | 'bot-xuong' | 'keo-cu' | 'toi'
   | 'bat-me' | 'muc-chu-sa' | 'gao-dua'
   | 'kiem-go-dao' | 'day-thong-long' | 'ngoc-boi' | 'tui-thom'
-  | 'lo-thuy-tinh' | 'huong-dan' | 'khoa-am' | 'vo-dau-me';
+  | 'lo-thuy-tinh' | 'huong-dan' | 'khoa-am' | 'vo-dau-me'
+  | 'guong-dong' | 'gio-tao' | 'den-dau' | 'cui-kho';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
   | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau'
@@ -22,7 +23,8 @@ export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ra
   | 'tim-linh-chi' | 'giay-uyen-uong' | 'lo-phong-hon'
   | 'sung-giao' | 'da-ngu-quy' | 'chuong-meo'
   | 'binh-hoa-nut' | 'to-vang' | 'tien-kim-thiem' | 'thuoc-lo-ban'
-  | 'goi-tang' | 'chia-khoa-xe' | 'dong-tam-toa' | 'den-cong-duc';
+  | 'goi-tang' | 'chia-khoa-xe' | 'dong-tam-toa' | 'den-cong-duc'
+  | 'luan-hoi-kinh' | 'qua-can' | 'dao-cao' | 'tu-am-bon';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
@@ -33,7 +35,8 @@ export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-b
   | 'linh-chi' | 'uyen-uong' | 'tinh-sat'
   | 'hac-giao' | 'ngu-quy' | 'mieu-sat'
   | 'binh-nu' | 'bach-phat-quy' | 'kim-thiem' | 'mong-tay-quy'
-  | 'tang-sat' | 'xe-ma' | 'phung-ba' | 'lao-chuot';
+  | 'tang-sat' | 'xe-ma' | 'phung-ba' | 'lao-chuot'
+  | 'doi-yeu' | 'can-quy' | 'thien-dien' | 'chau-am';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }
@@ -96,6 +99,16 @@ export interface AttackDef {
   brood?: number;
   /** Trúng đòn này thì bị thu nhỏ từng này giây: roi còn nửa sức, bước chậm. */
   shrink?: number;
+  /** Gào khắp phòng: chỉ nấp sau cột mới thoát, cột đỡ được ít lần rồi vỡ. Gào hụt thì nó hụt hơi. */
+  wave?: boolean;
+  /** Nện xuống đất: vòng chấn động lan ra từng này mét mỗi giây, tới chân mới đau. */
+  ripple?: number;
+  /** Cắt trộm lọn tóc rồi bỏ chạy: không giành lại trong từng này giây thì bị cạo âm đầu. */
+  snip?: number;
+  /** Vãi từng này thỏi vàng giả quanh người chơi; giẫm vào là mắc nợ. */
+  gild?: number;
+  /** Đòi nợ: mỗi thỏi vàng đã nhận mất từng này dương khí, né không được. */
+  collect?: number;
 }
 export interface EnemyDef {
   id: EnemyId; name: string; he: He; satKhi: number; speed: number; attacks: AttackDef[];

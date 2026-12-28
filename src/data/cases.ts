@@ -474,6 +474,62 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Cái bóng còng tan ra như khói, để lại một chiếc giày thêu đỏ. Phùng nhị bà nhắm cây đèn từ đầu, đám cưới chỉ là cái cớ để đưa Lục Phi tới tận nơi. Lão chuột bị Hắc Tử ngậm đuôi, khai một mạch: đèn trộm ở đạo quán, vàng là của người đặt hàng, còn người đặt hàng thì lão chưa từng thấy mặt.\nHổ Tử vẫn mặc nguyên áo cô dâu, ngồi trên mái phủ nay chỉ còn là tường đổ, ăn nốt cái bánh dầu mè duy nhất chưa bị gặm. Tôn Mạch cười tới chảy nước mắt. Đường về lại có đinh rải trên mặt đất, và trong bụi cỏ có mấy đôi mắt vàng nhìn theo, không phải mắt chuột.',
   },
+  {
+    id: 35, name: 'Dơi Yêu Mượn Thọ', place: 'Mộ cổ trong hang dơi', he: 'yeu', level: 35, need: '1 gương đồng', playable: true,
+    key: { item: 'guong-dong', qty: 1, spot: 'be-da', where: 'Trên bệ đá sau vòng xương khô' }, enemy: 'doi-yeu',
+    summon: { spot: 'quan-tai-tam', note: 'Đẩy nắp cỗ quan tài đồng thứ tám' }, client: 'La Hưng Phát, cha của bé Hạo Hạo',
+    reward: { tuVi: 100, money: 3600, replayMoney: 4200, relic: 'luan-hoi-kinh' },
+    clues: [
+      { id: 'toc-bac', title: 'Lọn tóc bạc của Hạo Hạo', text: 'Tóc của một đứa bé năm tuổi mà bạc như tóc cụ già. Bé vẫn chạy nhảy, vẫn đòi kẹo, chỉ là mỗi sáng lại thêm một nếp nhăn ở khóe mắt. Không phải bệnh. Có kẻ đang tiêu dần tuổi thọ của bé.' },
+      { id: 'vong-xuong', title: 'Vòng xương khô', text: 'Mười mấy bộ xương cầm giáo ngồi quay lưng vào nhau, mặt hướng ra ngoài. Họ không canh kho báu. Mũi giáo nào cũng chĩa vào trong, về phía mấy cỗ quan tài.' },
+      { id: 'tam-quan', title: 'Tám cỗ quan tài đồng', text: 'Bảy cỗ đựng bảy đạo sĩ, áo mũ tề chỉnh, nắp đóng kín. Cỗ thứ tám nắp hé, đệm bên trong lõm sâu và ấm. Có người từng nằm đây chờ thành tiên, chờ hỏng, rồi thứ khác ngồi dậy.' },
+      { id: 'dau-trom', title: 'Đường hầm mới đào', text: 'Đất hầm còn tươi, vứt lại một đôi găng thêu chữ La. Trên vách khắc tám chữ ngày sinh của Hạo Hạo. Người ngoài làm sao biết giờ sinh của bé: kẻ dâng tuổi thọ là người trong họ.' },
+      { id: 'vet-mang', title: 'Dấu bám trên trần', text: 'Dưới Âm Nhãn, trần hang in đầy vết vuốt móc ngược, to bằng bàn tay người. Dưới nền là phân dơi khô và mấy sợi lông xám cứng. Thú nghe kinh lâu năm mà thành tinh: yêu.' },
+    ],
+    after: 'Con dơi cuối cùng trên lưng gương tan thành bụi, chữ thọ bong ra, bên dưới là chữ hồi. Trong gương là một ông đạo già đứng ngơ ngác, hỏi năm nay là năm nào. Nghe xong ông ta ngồi xuống, tan như khói nhang.\nSáng hôm sau chân tóc Hạo Hạo mọc ra màu đen. Người anh họ La Hữu Lương thì ngược lại, soi gương một cái là gọi vợ không ra tiếng: tuổi vay của ai, trả lại cho người ấy, cả lãi. Hổ Tử xách về nửa bao phân dơi, bảo thầy lang mua giá cao. Lục Phi bắt bao ấy ngồi ghế sau.',
+  },
+  {
+    id: 36, name: 'Quả Cân Đè Quỷ', place: 'Đồi Bách Điểu, sau nhà Kim Hoa Thẩm', he: 'khi-linh', level: 36, need: '1 giỏ táo giòn', playable: true,
+    key: { item: 'gio-tao', qty: 1, spot: 'mang-an', where: 'Trong chái nhà Kim Hoa Thẩm, cạnh máng của Hoa Tỷ' }, enemy: 'can-quy',
+    summon: { spot: 'nap-quan', note: 'Đặt tay lên nắp cỗ quan tài khiêng không nổi' }, client: 'Cát Tuệ Vân, đưa cha về đất mới',
+    reward: { tuVi: 100, money: 3700, replayMoney: 4300, relic: 'qua-can' },
+    clues: [
+      { id: 'don-khieng', title: 'Đòn khiêng gãy', text: 'Tám người khỏe nhất làng, ba lần nhấc, gãy ba cây đòn. Lần đầu quan tài lên được một gang rồi rơi xuống, như có ai ngồi thêm lên nắp. Càng nhiều người khiêng thì càng nặng.' },
+      { id: 'dau-can', title: 'Vết tròn trên nắp', text: 'Giữa nắp quan tài có vết lõm tròn bằng miệng chén, bụi quanh đó không bám. Đặt cái lá lên, lá dán chặt xuống gỗ. Có một vật rất nhỏ mà rất nặng đang nằm ở đó, mắt thường không thấy.' },
+      { id: 'quat-xep', title: 'Chiếc quạt xếp', text: 'Quạt của Viên tiên sư, bỏ quên trên gò. Nan quạt kẹp một tờ biên nhận: tiền của Mã Vĩnh Minh, việc là giữ cho cỗ quan tài đừng xuống được huyệt. Chữ ký run, chắc ông ta cũng sợ thứ mình thả ra.' },
+      { id: 'nhan-vang', title: 'Nhẫn cầu hôn', text: 'Mã Vĩnh Minh tặng Cát Tuệ Vân chiếc nhẫn này. Hoa Tỷ ngửi một cái là hắt hơi, dẫm bẹp. Trong lòng nhẫn quấn một sợi tóc tẩm bùa mê. Hắn không thương ai cả, hắn thương miếng đất.' },
+      { id: 'chim-bo-cay', title: 'Bầy chim bỏ cây', text: 'Đất trăm chim chầu phượng mà không còn con chim nào. Dưới Âm Nhãn, một sợi dây cân buông từ trên trời xuống nắp quan tài, đầu dây là quả cân sắt có mặt người. Không phải hồn, không phải xác. Đồ vật tự biết ghét: khí linh.' },
+    ],
+    after: 'Quả cân rơi xuống cỏ, kêu một tiếng bé tí. Tám người khiêng nhấc đòn lên, suýt ngã ngửa vì nhẹ quá. Quan tài xuống huyệt đúng giờ, và trên ngọn cây có tiếng chim đầu tiên.\nCát Tuệ Vân tháo nhẫn trả cho Mã Vĩnh Minh trước mặt cả làng. Hắn thử nhấc quả cân lên ném, nhấc không nổi. Hoa Tỷ ăn hết giỏ táo, đi một vòng quanh Lục Phi, dụi mũi vào vạt áo. Kim Hoa Thẩm nheo mắt dịch giùm: ba ngày nữa, cháu coi chừng người có vết sẹo trên mặt.',
+  },
+  {
+    id: 37, name: 'Yêu Nữ Ngàn Mặt', place: 'Tiệm cắt tóc cũ ngoại ô', he: 'thi', level: 37, need: '1 đèn dầu thợ cạo', playable: true,
+    key: { item: 'den-dau', qty: 1, spot: 'quay-thu', where: 'Trên quầy thu tiền, sau dãy lọ nước hoa' }, enemy: 'thien-dien',
+    summon: { spot: 'ghe-giua', note: 'Ngồi xuống chiếc ghế cắt tóc giữa tiệm' }, client: 'Hồng tỷ ở trà lâu, bán một tin và đòi một lời hứa',
+    reward: { tuVi: 100, money: 3800, replayMoney: 4400, relic: 'dao-cao' },
+    clues: [
+      { id: 'danh-thiep', title: 'Danh thiếp Lôi tiên sinh', text: 'Lôi tiên sinh hẹn mua lại tà vật của tiệm với giá gấp ba. Địa chỉ trên thiếp là tiệm cắt tóc này, đóng cửa đã tám năm. Mặt sau có vết phấn hình nửa khuôn mặt, bóc ra được như bóc nhãn.' },
+      { id: 'guong-mo', title: 'Dãy gương phủ hơi', text: 'Trong tiệm không có nước nóng mà năm tấm gương lúc nào cũng mờ. Lau một góc thì thấy mình, thấy Hổ Tử, và thấy một bộ quần áo ngồi trên ghế, phía trên cổ áo không có gì.' },
+      { id: 'tu-toc', title: 'Ngăn kéo tóc', text: 'Mấy chục ngăn, mỗi ngăn một lọn tóc buộc chỉ, dán nhãn tên người. Ai có tên ở đây đều kể cùng một giấc mơ: có người đứng sau lưng, cạo đầu cho cái bóng của mình. Ngăn cuối cùng còn trống, nhãn đề tên Lục Phi.' },
+      { id: 'linh-duong', title: 'Ban thờ sau tấm rèm', text: 'Ba tấm ảnh ba người học trò, cùng tuổi hai mươi, cùng nghề thợ cạo. Nhang cháy đều, ghế trước ban thờ mòn vẹt. Người thờ là ông chủ có vết sẹo dài trên má. Nghề cạo âm đầu, học trò lần lượt trả giá trước thầy.' },
+      { id: 'khuon-mat', title: 'Hơi lạnh trên giá mặt nạ', text: 'Dưới Âm Nhãn, sương hồng không bay ra từ lọ nước hoa mà từ một hàng khuôn mặt treo trên giá, mềm và nguội. Người đeo chúng không thở, không có hơi ấm, đi tới đâu có mùi phấn át mùi khác. Xác mà không chịu nằm: thi.' },
+    ],
+    after: 'Lớp mặt cuối cùng rơi xuống, dưới đó là một cô gái rất trẻ, đứng nhìn mình trong gương như nhìn người lạ. Cô ta quơ tay làm tắt đèn, lúc đèn sáng lại thì ghế đã trống.\nÔng thợ cạo mặt sẹo ngồi trước ban thờ ba người học trò, không chạy. Ông đưa hai tay ra, đẩy con dao về phía Lục Phi: nghề này cuối cùng chỉ phản chủ, cầm đi giùm tôi. Đứa con gái nuôi, ông nói, học nghề của người khác, không phải của tôi. Mấy chục lọn tóc trong tủ được trả lại, sáng mai cả phố ngủ dậy thấy nhẹ đầu. Ở trà lâu, Hồng tỷ rót hai chén, chén kia để nguội.',
+  },
+  {
+    id: 38, name: 'Chậu Tụ Bảo', place: 'Làng gốm bên hố vạn người', he: 'oan-hon', level: 38, need: '1 bó củi thông khô', playable: true,
+    key: { item: 'cui-kho', qty: 1, spot: 'chai-cui', where: 'Trong chái củi sau nhà lão thợ gốm' }, enemy: 'chau-am',
+    summon: { spot: 'cai-chau', note: 'Thả một đồng xu vào lòng chậu sứ trắng' }, client: 'Đại Trụ, người đào được cái chậu',
+    reward: { tuVi: 100, money: 3900, replayMoney: 4500, relic: 'tu-am-bon' },
+    clues: [
+      { id: 'vang-doi', title: 'Hai thỏi vàng giống hệt', text: 'Bỏ một thỏi vào chậu, sáng ra có hai. Giống tới từng vết xước. Cân lên thì thỏi thứ hai nhẹ như cục than, bẻ ra thấy tro trắng. Chậu không đẻ ra vàng, nó cho vay.' },
+      { id: 'so-no', title: 'Sổ của Viên tiên sư', text: 'Ông ta mua chậu của Đại Trụ rồi mở quầy nhân đôi vàng ở phố đồ cổ. Trang bên trái ghi ai được bao nhiêu, trang bên phải ghi nhà người ấy mất gì: đúng gấp đôi. Trang cuối là tên ông ta, chữ mỗi dòng một yếu.' },
+      { id: 'ba-lo', title: 'Ba lò nung', text: 'Làng có ba lò. Hai lò ngoài đồng bỏ hoang, tro xám, vách nứt. Lò thứ ba nằm sau nhà lão thợ gốm, cửa trát kín bằng đất mới. Hỏi tới lò ấy thì lão làm rơi chén trà.' },
+      { id: 'dat-trang', title: 'Hố đất trắng', text: 'Đất gốm ở đây màu vàng, riêng hố này trắng như bột. Bia mòn, còn đọc được năm có dịch: cả làng trên không ai kịp có mộ riêng. Người ta lấy đất này nung thành sứ, khen sứ trắng chưa từng thấy.' },
+      { id: 'tieng-goi', title: 'Tiếng gọi trong lòng chậu', text: 'Dưới Âm Nhãn, lòng chậu sâu như giếng, có vô số bàn tay áp vào men sứ từ phía trong. Không ai đòi vàng. Họ chỉ gọi một câu: thả chúng tôi ra. Nhiều hồn, chết oan, bị giữ lại: oán hồn.' },
+    ],
+    after: 'Lửa thông cháy hết khúc cuối, men sứ kêu tách một tiếng rất khẽ. Từ miệng lò bay lên từng đốm sáng, đi thành hàng ra phía hố đất trắng. Lần này có người khấn cho họ, có hương, có tên làng trên bia mới.\nLão thợ gốm quỳ trước cái lò mà ông nội lão để lại, cả đời lão giữ kín cửa vì sợ, tới tối nay mới dám khóc. Đại Trụ trả đủ tiền thuốc cho cha bằng tiền công làm mộ, không nhận thêm đồng nào. Hổ Tử lén bỏ một tờ tiền vào chậu, sáng ra vẫn đúng một tờ. Trên điện thoại có tin nhắn của Kinh Kiếm: ở một nhà trẻ ngoại thành, mặt trăng tối qua màu đỏ.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {

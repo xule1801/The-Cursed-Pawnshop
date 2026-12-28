@@ -369,6 +369,49 @@ export const LAO_CHUOT: EnemyDef = {
   ],
 };
 
+/** Đạo sĩ thi giải hỏng, hồn nhập vào con dơi già, sống bằng tuổi thọ người khác dâng. */
+export const DOI_YEU: EnemyDef = {
+  id: 'doi-yeu', name: 'Dơi Yêu Mượn Thọ', he: 'yeu', satKhi: 1250, speed: 2.8,
+  attacks: [
+    { id: 'quat-canh', name: 'Quạt cánh', telegraph: 0.85, range: 3, duongKhi: 17, tamTri: 0, cooldown: 3 },
+    { id: 'gao-hang', name: 'Gào vỡ đá', telegraph: 1.9, range: 16, duongKhi: 25, tamTri: 10, cooldown: 11, wave: true },
+    { id: 'bo-nhao', name: 'Bổ nhào', telegraph: 1.35, range: 9, duongKhi: 22, tamTri: 0, cooldown: 9, pounce: 1.8 },
+    { id: 'hut-tho', name: 'Hút thọ', telegraph: 1.2, range: 4.5, duongKhi: 14, tamTri: 6, cooldown: 13, feed: 45 },
+  ],
+};
+
+/** Quả cân sắt nung bằng oán khí, đè lên nắp quan tài thì tám người khiêng không nổi. */
+export const CAN_QUY: EnemyDef = {
+  id: 'can-quy', name: 'Quả Cân Đè Quỷ', he: 'khi-linh', satKhi: 1080, speed: 1.9, armor: 0.75, girth: 0.3,
+  attacks: [
+    { id: 'vung-can', name: 'Vung quả cân', telegraph: 0.95, range: 3.3, duongKhi: 19, tamTri: 0, cooldown: 3.4 },
+    { id: 'nen-dat', name: 'Nện đất', telegraph: 1.3, range: 9, duongKhi: 23, tamTri: 0, cooldown: 9, ripple: 6 },
+    { id: 'de-vai', name: 'Đè vai', telegraph: 1.2, range: 5, duongKhi: 12, tamTri: 8, cooldown: 12, burden: true },
+  ],
+};
+
+/** Yêu nữ mượn mặt người, con nuôi của ông thợ cạo âm đầu. */
+export const THIEN_DIEN: EnemyDef = {
+  id: 'thien-dien', name: 'Yêu Nữ Ngàn Mặt', he: 'thi', satKhi: 1180, speed: 2.7,
+  attacks: [
+    { id: 'keo-lia', name: 'Kéo lia ngang', telegraph: 0.8, range: 2.8, duongKhi: 17, tamTri: 0, cooldown: 3 },
+    { id: 'cat-toc', name: 'Cắt trộm tóc', telegraph: 1.15, range: 4.2, duongKhi: 6, tamTri: 4, cooldown: 15, snip: 6 },
+    { id: 'suong-hong', name: 'Sương hồng', telegraph: 1.4, range: 7, duongKhi: 0, tamTri: 12, cooldown: 16, charm: 2.2 },
+    { id: 'phi-dao-cao', name: 'Phóng dao cạo', telegraph: 1.05, range: 9, duongKhi: 18, tamTri: 0, cooldown: 8 },
+  ],
+};
+
+/** Chậu sứ xương nung từ tro hố vạn người. Cho một trả hai, rồi đòi lại gấp bội. */
+export const CHAU_AM: EnemyDef = {
+  id: 'chau-am', name: 'Tụ Âm Bồn', he: 'oan-hon', satKhi: 1240, speed: 2.1,
+  attacks: [
+    { id: 'tay-tro', name: 'Tay tro', telegraph: 0.95, range: 3.2, duongKhi: 17, tamTri: 0, cooldown: 3.2 },
+    { id: 'vai-vang', name: 'Vãi vàng', telegraph: 1.1, range: 9, duongKhi: 0, tamTri: 0, cooldown: 9, gild: 5 },
+    { id: 'doi-no', name: 'Đòi nợ', telegraph: 1.5, range: 12, duongKhi: 11, tamTri: 5, cooldown: 12, collect: 11 },
+    { id: 'chau-hut', name: 'Miệng chậu hút', telegraph: 1.6, range: 5.5, duongKhi: 24, tamTri: 4, cooldown: 10, pull: 1.9 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -379,5 +422,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'hac-giao': HAC_GIAO, 'ngu-quy': NGU_QUY, 'mieu-sat': MIEU_SAT,
   'binh-nu': BINH_NU, 'bach-phat-quy': BACH_PHAT_QUY, 'kim-thiem': KIM_THIEM, 'mong-tay-quy': MONG_TAY_QUY,
   'tang-sat': TANG_SAT, 'xe-ma': XE_MA, 'phung-ba': PHUNG_BA, 'lao-chuot': LAO_CHUOT,
+  'doi-yeu': DOI_YEU, 'can-quy': CAN_QUY, 'thien-dien': THIEN_DIEN, 'chau-am': CHAU_AM,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

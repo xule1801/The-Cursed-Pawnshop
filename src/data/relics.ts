@@ -208,4 +208,28 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Thắp đèn: hồi 40 dương khí, 20 tâm trí, mất 60 sát khí.',
     price: 90000, refine: 100, mana: 50, root: 0, cooldown: 30, backlash: 45, bite: 60, heal: 40, mind: 20,
   },
+  'luan-hoi-kinh': {
+    id: 'luan-hoi-kinh', name: 'Luân Hồi Kính',
+    desc: 'Chữ thọ bong ra, dưới là chữ hồi. Gương soi được mặt thật của người, của yêu, và của kẻ đang cầm nó.',
+    skill: 'Soi chân tướng: mất 70 sát khí, hở sườn 5 giây, hồi 15 tâm trí.',
+    price: 96000, refine: 100, mana: 50, root: 0, cooldown: 28, backlash: 50, bite: 70, heal: 0, mind: 15, expose: 5,
+  },
+  'qua-can': {
+    id: 'qua-can', name: 'Quả cân đè quỷ',
+    desc: 'Quả cân sắt bằng nắm tay, đặt lên bàn thì bàn kêu. Người ngay cầm nhẹ tênh, kẻ gian cầm không nhấc nổi.',
+    skill: 'Đè xuống: mất 90 sát khí, trói chân địch 5 giây.',
+    price: 88000, refine: 100, mana: 50, root: 5, cooldown: 29, backlash: 50, bite: 90, heal: 0,
+  },
+  'dao-cao': {
+    id: 'dao-cao', name: 'Dao cạo âm đầu',
+    desc: 'Lưỡi dao mỏng, cán sừng đen bóng mồ hôi tay. Cạo cho người sống thì sạch, cạo cho cái bóng thì cái bóng đau. Nghề này rốt cuộc chọn chính chủ của nó.',
+    skill: 'Một đường dao: mất 150 sát khí.',
+    price: 84000, refine: 100, mana: 50, root: 0, cooldown: 27, backlash: 60, bite: 150, heal: 0,
+  },
+  'tu-am-bon': {
+    id: 'tu-am-bon', name: 'Tụ Âm Bồn',
+    desc: 'Nung lại đúng lò cũ thì oán khí tan, còn trơ cái chậu trắng biết hút âm khí. Bỏ một đồng vào, sáng ra vẫn là một đồng.',
+    skill: 'Úp chậu: mất 100 sát khí, hồi 35 dương khí, đỡ một đòn trong 6 giây.',
+    price: 99000, refine: 100, mana: 50, root: 0, cooldown: 30, backlash: 50, bite: 100, heal: 35, shield: 6,
+  },
 };

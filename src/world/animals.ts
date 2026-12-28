@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { loft } from './body';
-import { disposeTree } from './kit';
+import { disposeTree, joined } from './kit';
 import { canvasTexture } from './textures';
 
 /** Ống thon dần chạy theo một đường cong: thân rắn, đuôi mèo, lông đuôi gà. */
@@ -306,6 +306,44 @@ export function createDog(): Beast {
       body.rotation.x = -bark * 0.05;
       body.position.y = bark * 0.02;
       tail.rotation.z = Math.sin(t * (state === 'attack' ? 2 : 7)) * 0.35;
+    },
+    dispose: () => disposeTree(object),
+  };
+}
+
+/** Hoa Tỷ: heo nái già, da hồng nhăn, móng năm ngón, khoác áo hoa, cổ đeo chuông. Mặt hướng +z. */
+export function createSow(): Beast {
+  const object = new THREE.Group(); const body = new THREE.Group(); object.add(body);
+  const hide = mat(0xb88878, 0.75, { emissive: 0x120806 }); const nose = mat(0xa06a62, 0.45); const dark = mat(0x140c0a, 0.2); const hoof = mat(0x4a3830, 0.5); const brass = mat(0xc8983a, 0.3, { metalness: 0.8 }); const bristle = mat(0xd8c8b4, 0.8);
+  const print = canvasTexture(512, 512, (g, w, h, rnd) => { g.fillStyle = '#9a2430'; g.fillRect(0, 0, w, h); for (let i = 0; i < 34; i++) { const x = rnd() * w; const y = rnd() * h; const r = 16 + rnd() * 15; for (let k = 0; k < 5; k++) { g.fillStyle = i % 3 ? '#e8c8b0' : '#e0a838'; g.beginPath(); g.arc(x + Math.sin(k * 1.257) * r * 0.62, y + Math.cos(k * 1.257) * r * 0.62, r * 0.5, 0, 7); g.fill(); } g.fillStyle = '#5a6a2a'; g.beginPath(); g.arc(x, y, r * 0.34, 0, 7); g.fill(); } });
+  const vest = mat(print ? 0xffffff : 0x9a2430, 0.95, { side: THREE.DoubleSide, ...(print ? { map: print } : {}) });
+  const sag = (q: number, y: number) => 0.012 * Math.sin(y * 34) * Math.max(0, Math.cos(q)) + 0.004 * Math.sin(q * 9 + y * 22);
+  const trunk = part(body, loft([[-0.62, 0.05, 0.05], [-0.54, 0.2, 0.2], [-0.3, 0.285, 0.29], [0, 0.3, 0.33], [0.3, 0.27, 0.285], [0.5, 0.19, 0.2], [0.6, 0.11, 0.12]], { rows: 54, seg: 50, fold: sag }), hide, 0, 0.55, 0); trunk.rotation.x = Math.PI / 2;
+  const coat = part(body, loft([[-0.36, 0.29, 0.295], [-0.1, 0.318, 0.338], [0.2, 0.31, 0.33], [0.4, 0.255, 0.265]], { rows: 30, seg: 60, from: 0.75, to: Math.PI * 2 - 0.75, fold: (q, y) => 0.006 * Math.sin(q * 11 + y * 18) }), vest, 0, 0.555, 0); coat.rotation.x = Math.PI / 2;
+  const head = new THREE.Group(); head.position.set(0, 0.62, 0.58); body.add(head);
+  part(head, new THREE.SphereGeometry(0.185, 30, 22), hide).scale.set(0.95, 0.96, 1.08);
+  const snout = part(head, loft([[0, 0.125, 0.115], [0.1, 0.092, 0.082], [0.19, 0.072, 0.063], [0.235, 0.076, 0.066], [0.245, 0.02, 0.02]], { rows: 26, seg: 26, fold: (_q, y) => 0.004 * Math.sin(y * 90) }), nose, 0, -0.035, 0.1); snout.rotation.x = Math.PI / 2 + 0.12;
+  for (const s of [-1, 1]) {
+    part(head, new THREE.SphereGeometry(0.014, 10, 8), dark, s * 0.026, -0.062, 0.342).scale.z = 0.4;
+    part(head, new THREE.SphereGeometry(0.018, 14, 10), dark, s * 0.088, 0.055, 0.155); part(head, new THREE.TorusGeometry(0.024, 0.006, 8, 18, Math.PI), hide, s * 0.088, 0.058, 0.158);
+  }
+  const ears = [-1, 1].map((s) => { const e = new THREE.Group(); e.position.set(s * 0.115, 0.13, 0.02); head.add(e); const g = new THREE.SphereGeometry(0.1, 18, 12); g.scale(0.72, 1.25, 0.16); g.translate(0, 0.075, 0.03); part(e, g, hide); e.rotation.set(1.05, 0, -s * 0.5); return e; });
+  const jaw = new THREE.Group(); jaw.position.set(0, -0.1, 0.1); head.add(jaw); part(jaw, new THREE.SphereGeometry(0.075, 18, 12), hide, 0, -0.01, 0.05).scale.set(0.85, 0.45, 1.35);
+  part(body, new THREE.TorusGeometry(0.2, 0.013, 8, 40), vest, 0, 0.57, 0.46).rotation.x = -0.25; part(body, new THREE.SphereGeometry(0.036, 16, 12), brass, 0, 0.36, 0.5);
+  part(body, joined(Array.from({ length: 34 }, (_, i) => { const g = new THREE.ConeGeometry(0.003, 0.06, 4); g.rotateX(-0.7); g.translate(Math.sin(i * 2.4) * 0.03, 0.885 - Math.abs(i - 17) * 0.0035, -0.46 + i * 0.028); return g; })), bristle);
+  const tail = part(body, taperTube(Array.from({ length: 16 }, (_, i) => v3(Math.sin(i * 0.8) * 0.035, Math.cos(i * 0.8) * 0.035, -i * 0.009)), (t) => 0.012 - 0.008 * t, 60, 7), hide, 0, 0.68, -0.6);
+  const legs = [[-1, 0.34], [1, 0.34], [-1, -0.36], [1, -0.36]].map(([s, z]) => { const l = new THREE.Group(); l.position.set(s! * 0.165, 0.38, z!); body.add(l); part(l, loft([[-0.33, 0.045, 0.05], [-0.2, 0.05, 0.055], [0, 0.085, 0.1], [0.08, 0.06, 0.07]], { rows: 18, seg: 18 }), hide); for (let i = 0; i < 5; i++) { const a = (i - 2) * 0.42; part(l, new THREE.SphereGeometry(0.02, 10, 8), hoof, Math.sin(a) * 0.055, -0.355, 0.012 + Math.cos(a) * 0.045).scale.set(0.8, 0.9, 1.35); } return l; });
+  let t = 0;
+  return {
+    object,
+    animate(dt, state, speed = 0) {
+      t += dt; const s = Math.sin(t * 12) * Math.min(0.7, speed * 0.2); legs.forEach((l, i) => { l.rotation.x = i === 0 || i === 3 ? s : -s; });
+      // attack: giậm chân kêu ụt vì đúng nắp thật; hurt: lắc đầu quầy quậy vì nắp giả
+      const stomp = state === 'attack' ? Math.abs(Math.sin(t * 11)) : 0; const no = state === 'hurt' ? Math.sin(t * 15) * 0.5 : 0;
+      if (stomp) { legs[0]!.rotation.x = -stomp * 0.9; legs[1]!.rotation.x = -(1 - stomp) * 0.9; }
+      head.rotation.x = state === 'attack' ? -0.3 + stomp * 0.25 : state === 'held' ? 0.55 + Math.sin(t * 9) * 0.05 : 0.1 + Math.sin(t * 1.3) * 0.05; head.rotation.y = no + (state === 'idle' ? Math.sin(t * 0.6) * 0.15 : 0);
+      jaw.rotation.x = state === 'attack' ? stomp * 0.4 : state === 'held' ? Math.abs(Math.sin(t * 9)) * 0.25 : 0.02; ears.forEach((e, i) => { e.rotation.x = 1.05 + Math.sin(t * 2.1 + i * 2) * 0.08; });
+      body.position.y = stomp * 0.035 + Math.abs(s) * 0.03; tail.rotation.z = Math.sin(t * 6) * 0.3;
     },
     dispose: () => disposeTree(object),
   };

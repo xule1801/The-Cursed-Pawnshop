@@ -15,6 +15,8 @@ export interface CombatConfig {
   count: (id: ItemId | TalismanId) => number; rng: () => number; relicCooldownScale?: number;
   /** Giữ chỗ tà vật hiện ra nằm trong phòng đấu. */
   place?: (p: Vec2) => Vec2;
+  /** Các cột đá nấp được khi nó gào. */
+  cover?: Vec2[];
 }
 /** facing: góc yaw, hướng nhìn = (sin, cos) trên mặt phẳng x, z. */
 export interface CombatInput {
@@ -40,6 +42,9 @@ export type CombatEvent =
   | { type: 'charge' } | { type: 'crashed'; at: Vec2 } | { type: 'tossed'; to: Vec2 }
   | { type: 'split'; spots: Vec2[] } | { type: 'unmasked' } | { type: 'fakeBurnt'; at: Vec2 } | { type: 'ringFire' }
   | { type: 'shrunk'; seconds: number } | { type: 'grown' }
+  | { type: 'coverHeld'; at: Vec2 } | { type: 'coverBroken'; at: Vec2; index: number } | { type: 'quake'; at: Vec2 }
+  | { type: 'snipped'; seconds: number } | { type: 'lockTug'; left: number } | { type: 'lockBack' } | { type: 'shaved' }
+  | { type: 'goldOut'; count: number } | { type: 'goldTaken'; debt: number; at: Vec2 } | { type: 'goldBroken'; at: Vec2 } | { type: 'debtPaid'; debt: number } | { type: 'noDebt' }
   | { type: 'mending' } | { type: 'pinched'; seconds: number }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'phase'; index: number } | { type: 'kept' } | { type: 'scentLost'; seconds: number } | { type: 'scentFound' }
@@ -88,6 +93,21 @@ const CRASH_DAZE = 3;
 const TOSS = 1.7;
 /** Bị thu nhỏ thì roi còn từng này phần. */
 const SMALL_WHIP = 0.5;
+/** Mỗi cột đá đỡ được từng này tiếng gào; phải đứng sát sau lưng cột. */
+export const COVER_HITS = 2;
+const COVER = { behind: 2.4, side: 0.65 };
+const WAVE_DAZE = 2.6;
+/** Nện xong thì nó lún xuống từng này giây. */
+const QUAKE_DAZE = 2.4;
+/** Giành lại lọn tóc phải trúng từng này roi; mất hẳn thì tụt từng này tâm trí. */
+export const LOCK_HITS = 2;
+const SHAVED = 26;
+const LOCK_DAZE = 3.2;
+/** Vàng giả nằm lại bấy lâu; giẫm vào thì được chút dương khí, mắc một phần nợ. */
+export const GOLD_LIFE = 9;
+export const DEBT_MAX = 5;
+const GOLD = { touch: 0.55, ring: 1.7, heal: 5, pay: 0.5 };
+const HUNGRY = 3.2;
 /** Lệch hướng nó nhìn tới mức nào thì tính là trước mặt, sau lưng (cos góc). */
 const SIDE = 0.25;
 const EPS = 1e-9;
@@ -150,6 +170,16 @@ export class CombatSim {
   /** Số giây còn bị thu nhỏ. */
   small = 0;
 
+  /** Các cột còn đứng, đỡ được mấy lần nữa. */
+  covers: { at: Vec2; left: number }[];
+  /** Vòng chấn động đang lan. */
+  ripple: { at: Vec2; r: number; def: AttackDef } | null = null;
+  /** Nó đang cầm lọn tóc của mình mà chạy. */
+  lock: { left: number; hits: number } | null = null;
+  /** Vàng giả trên nền, và đang nợ mấy thỏi. */
+  coins: { at: Vec2; left: number; id: number }[] = [];
+  debt = 0;
+
   private nextSplit: number;
   private bred = 0;
   private bare = 0;
@@ -184,6 +214,7 @@ export class CombatSim {
     this.nextSplit = cfg.enemy.decoy?.every ?? Infinity;
     this.enemyFacing = Number.NaN;
     this.plates = cfg.enemy.shell?.plates ?? 0;
+    this.covers = (cfg.cover ?? []).map((at) => ({ at: { ...at }, left: COVER_HITS }));
   }
 
   /** Bộ đòn và tốc độ của giai đoạn hiện tại. */
@@ -221,6 +252,8 @@ export class CombatSim {
     this.webs = this.webs.filter((w) => (w.left -= dt) > 0);
     this.turn(dt, this.guard?.pos ?? input.playerPos);
     this.crawl(dt, input.playerPos);
+    this.spread(dt, input.playerPos);
+    this.glitter(dt, input.playerPos);
     if (!this.lurk(dt, input) && !this.masks(dt, input.playerPos)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
     if (!this.telegraph) this.mark = this.spit = this.lane = null;
     if (this.stats.duongKhi <= 0) {
@@ -234,7 +267,70 @@ export class CombatSim {
   /** Chân đang dính tơ. */
   webbed(p: Vec2): boolean { return this.webs.some((w) => dist(w.at, p) <= w.radius); }
   /** Dọn mọi thứ đang nằm trên nền khi sang nghi thức. */
-  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = null; this.small = 0; }
+  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; }
+
+  /** Đứng khuất sau cột nào, hoặc -1. */
+  sheltered(p: Vec2): number {
+    return this.covers.findIndex(({ at, left }) => {
+      if (left <= 0) return false;
+      const dx = at.x - this.enemyPos.x; const dz = at.z - this.enemyPos.z; const d = Math.hypot(dx, dz);
+      if (d < 0.2) return false;
+      const px = p.x - at.x; const pz = p.z - at.z;
+      const along = (px * dx + pz * dz) / d;
+      return along > 0.2 && along <= COVER.behind && Math.abs(px * dz - pz * dx) / d <= COVER.side;
+    });
+  }
+
+  /** Vòng chấn động lan ra; chạm chân đúng một lần. */
+  private spread(dt: number, p: Vec2): void {
+    const w = this.ripple;
+    if (!w) return;
+    const was = w.r;
+    w.r += w.def.ripple! * dt;
+    const d = dist(p, w.at);
+    if (d > was && d <= w.r) {
+      if (this.dodging) this.out.push({ type: 'dodged' });
+      else this.land(w.def);
+    }
+    if (w.r >= w.def.range) this.ripple = null;
+  }
+
+  /** Vàng giả: chạm vào thì nhận, để lâu thì tan. */
+  private glitter(dt: number, p: Vec2): void {
+    this.coins = this.coins.filter((c) => {
+      if (dist(c.at, p) <= GOLD.touch && !this.dodging) {
+        this.debt = Math.min(DEBT_MAX, this.debt + 1);
+        this.stats.duongKhi = Math.min(this.cfg.max.duongKhi, this.stats.duongKhi + GOLD.heal);
+        this.out.push({ type: 'goldTaken', debt: this.debt, at: { ...c.at } });
+        return false;
+      }
+      return (c.left -= dt) > 0;
+    });
+  }
+
+  /** Cầm lọn tóc chạy, chọn hướng nào xa người chơi nhất. */
+  private flee(dt: number, p: Vec2): void {
+    const l = this.lock!;
+    if ((l.left -= dt) <= EPS) {
+      this.lock = null;
+      this.recover = ENEMY_RECOVER;
+      if (this.shield > 0) { this.shield = 0; this.out.push({ type: 'blocked' }); return; }
+      this.stats.tamTri = Math.max(0, this.stats.tamTri - SHAVED * DAMAGE_TAKEN[this.cfg.difficulty]);
+      this.out.push({ type: 'shaved' });
+      return;
+    }
+    if (this.root > EPS) return;
+    const move = this.form.speed * 1.25 * dt;
+    const away = Math.atan2(this.enemyPos.x - p.x, this.enemyPos.z - p.z);
+    let best: Vec2 | null = null; let far = -1;
+    for (const turn of [0, 0.6, -0.6, 1.2, -1.2, 1.7, -1.7]) {
+      const q = { x: this.enemyPos.x + Math.sin(away + turn) * move, z: this.enemyPos.z + Math.cos(away + turn) * move };
+      const at = this.cfg.place?.(q) ?? q;
+      const score = dist(at, p) - (dist(at, q) > 0.01 ? 1 : 0);
+      if (score > far + 1e-6 || !best) { best = at; far = score; }
+    }
+    Object.assign(this.enemyPos, best);
+  }
 
   /** Đàn nhỏ bò theo, tới chân thì cắn một miếng rồi tan. */
   private crawl(dt: number, p: Vec2): void {
@@ -478,6 +574,12 @@ export class CombatSim {
         if (crushed) this.out.push({ type: 'broodCrushed', at: { ...b.at } });
         return !crushed;
       });
+      this.coins = this.coins.filter((c) => {
+        const d = dist(c.at, input.playerPos);
+        const broken = d <= BROOD_REACH && ((c.at.x - input.playerPos.x) * Math.sin(input.facing) + (c.at.z - input.playerPos.z) * Math.cos(input.facing)) / (d || 1) >= Math.cos(ROI_LIEU.halfAngle);
+        if (broken) this.out.push({ type: 'goldBroken', at: { ...c.at } });
+        return !broken;
+      });
       const spot = this.ring ? this.spotIn(input) : -1;
       if (this.ring && spot !== this.ring.real) {
         if (spot < 0) return;
@@ -489,9 +591,22 @@ export class CombatSim {
       }
       if (this.ring || this.inCone(input)) {
         if (this.burden > 0 && this.exposed > EPS) this.out.push({ type: 'unburdened', level: --this.burden });
-        this.damage(ROI_LIEU.damage * (this.small > 0 ? SMALL_WHIP : 1) * (this.exposed > EPS ? EXPOSE.whip : 1), ROI_LIEU.dong, ROI_LIEU.id, this.flank(input.playerPos));
+        const owing = this.debt > 0;
+        if (owing) this.debt--;
+        if (this.lock) this.regain();
+        this.damage(ROI_LIEU.damage * (owing ? GOLD.pay : 1) * (this.small > 0 ? SMALL_WHIP : 1) * (this.exposed > EPS ? EXPOSE.whip : 1), ROI_LIEU.dong, ROI_LIEU.id, this.flank(input.playerPos));
       }
     }
+  }
+
+  /** Quất trúng lúc nó cầm lọn tóc: đủ số roi thì nó buông. */
+  private regain(): void {
+    const l = this.lock!;
+    if (--l.hits > 0) { this.out.push({ type: 'lockTug', left: l.hits }); return; }
+    this.lock = null;
+    this.exposed = Math.max(this.exposed, LOCK_DAZE);
+    this.recover = ENEMY_RECOVER;
+    this.out.push({ type: 'lockBack' }, { type: 'opened', seconds: LOCK_DAZE });
   }
 
   private inCone({ playerPos, facing }: CombatInput): boolean {
@@ -616,6 +731,7 @@ export class CombatSim {
     if (this.stun > EPS || this.lost > 0) { this.spike = this.rush = null; return; }
     if (this.rush) return this.dash(dt, player);
     if (this.spike) return this.sprout(dt, player);
+    if (this.lock) return this.flee(dt, player);
     if (this.latched > 0) {
       const d = dist(player, this.enemyPos);
       if (d > 1.2) {
@@ -641,7 +757,7 @@ export class CombatSim {
     }
     const d = dist(player, this.enemyPos);
     if (this.recover <= EPS) {
-      const ready = this.form.attacks.filter((a) => d <= a.range && !(a.web && this.webbed(player)) && !(a.brood && this.broods.length) && !(a.shrink && this.small > 0) && (this.enemyCd.get(a.id) ?? 0) <= EPS);
+      const ready = this.form.attacks.filter((a) => d <= a.range && !(a.web && this.webbed(player)) && !(a.brood && this.broods.length) && !(a.gild && this.coins.length) && !(a.shrink && this.small > 0) && (this.enemyCd.get(a.id) ?? 0) <= EPS);
       const pick = ready.sort((a, b) => b.cooldown - a.cooldown)[0];
       if (pick) {
         const seconds = pick.telegraph * TELEGRAPH[this.cfg.difficulty];
@@ -724,6 +840,25 @@ export class CombatSim {
       this.out.push({ type: 'charge' });
       return;
     }
+    if (def.wave) return this.howl(def, player);
+    if (def.ripple) {
+      this.ripple = { at: { ...this.enemyPos }, r: 0.3, def };
+      this.exposed = Math.max(this.exposed, QUAKE_DAZE);
+      this.out.push({ type: 'quake', at: { ...this.enemyPos } }, { type: 'opened', seconds: QUAKE_DAZE });
+      return;
+    }
+    if (def.gild) {
+      const turn = this.cfg.rng() * Math.PI * 2;
+      for (let i = 0; i < def.gild; i++) {
+        const a = turn + (i / def.gild) * Math.PI * 2;
+        const q = { x: player.x + Math.sin(a) * GOLD.ring, z: player.z + Math.cos(a) * GOLD.ring };
+        this.coins.push({ at: { ...(this.cfg.place?.(q) ?? q) }, left: GOLD_LIFE, id: this.bred++ });
+      }
+      this.coins = this.coins.filter((c) => dist(c.at, player) > GOLD.touch + 0.2);
+      this.out.push({ type: 'goldOut', count: this.coins.length });
+      return;
+    }
+    if (def.collect) return this.claim(def);
     if (def.brood) {
       for (let i = 0; i < def.brood; i++) {
         const a = (i / def.brood) * Math.PI * 2 + this.cfg.rng();
@@ -748,10 +883,38 @@ export class CombatSim {
       if (this.guard) return open('guarded');
       if (this.dodging) return open('dodged');
     }
-    if (this.land(def) && def.lane) {
+    if (this.land(def) && def.snip) { this.lock = { left: def.snip, hits: LOCK_HITS }; this.out.push({ type: 'snipped', seconds: def.snip }); }
+    else if (this.lane && def.lane && this.out.some((e) => e.type === 'playerHit')) {
       const { yaw } = this.lane!;
       this.out.push({ type: 'yanked', to: { x: this.enemyPos.x + Math.sin(yaw) * YANK_TO, z: this.enemyPos.z + Math.cos(yaw) * YANK_TO } });
     }
+  }
+
+  /** Gào khắp phòng. */
+  private howl(def: AttackDef, player: Vec2): void {
+    const n = this.sheltered(player);
+    if (n >= 0) {
+      const c = this.covers[n]!;
+      this.out.push({ type: 'coverHeld', at: { ...c.at } });
+      if (--c.left <= 0) this.out.push({ type: 'coverBroken', at: { ...c.at }, index: n });
+    } else if (this.guard) this.out.push({ type: 'guarded' });
+    else if (this.dodging) this.out.push({ type: 'dodged' });
+    else { this.land(def); return; }
+    this.exposed = Math.max(this.exposed, WAVE_DAZE);
+    this.out.push({ type: 'opened', seconds: WAVE_DAZE });
+  }
+
+  /** Đòi nợ: nhận bao nhiêu trả gấp bấy nhiêu, không nợ thì nó đói lả. */
+  private claim(def: AttackDef): void {
+    if (this.debt <= 0) {
+      this.exposed = Math.max(this.exposed, HUNGRY);
+      this.out.push({ type: 'noDebt' }, { type: 'opened', seconds: HUNGRY });
+      return;
+    }
+    const debt = this.debt;
+    this.debt = 0;
+    this.out.push({ type: 'debtPaid', debt });
+    this.land({ ...def, duongKhi: def.collect! * debt });
   }
 
   /** Đòn trúng người. Trả về false khi có thứ đỡ hộ. */

@@ -30,6 +30,10 @@ import type { JarRitual } from '../core/jarRitual';
 import type { SmokeRitual } from '../core/smokeRitual';
 import type { KnotRitual } from '../core/knotRitual';
 import type { HoleRitual } from '../core/holeRitual';
+import type { GlassRitual } from '../core/glassRitual';
+import type { WeighRitual } from '../core/weighRitual';
+import type { FogRitual } from '../core/fogRitual';
+import type { KilnRitual } from '../core/kilnRitual';
 import type { TideRitual } from '../core/tideRitual';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
@@ -119,6 +123,22 @@ export interface CaseWorld extends World {
   knots?: { pegs: Vec2[] };
   /** Sáu miệng hang, chỗ đặt cây đèn, chỗ cái bóng bò ra. */
   holes?: { holes: Vec2[]; beg: Vec2; from: Vec2 };
+  /** Các chỗ dơi yêu đậu; các cột đá nấp được khi nó gào. */
+  glass?: { perches: Vec2[] }; cover?: Vec2[];
+  /** Chỗ Hoa Tỷ đứng đợi táo, chỗ đứng cạnh năm nắp quan tài. */
+  weigh?: { pig: Vec2; lids: Vec2[] };
+  /** Chỗ đứng sau năm chiếc ghế cắt tóc. */
+  fog?: { chairs: Vec2[] };
+  /** Chỗ đứng trước ba cửa lò, chỗ lấy củi. */
+  kiln?: { kilns: Vec2[]; wood: Vec2 };
+  /** at, yaw: người chơi, để cầm gương. */
+  setGlass?(r: GlassRitual | null, at: Vec2, yaw: number): void;
+  /** Cột nào nứt, cột nào đã vỡ. */
+  setCovers?(list: readonly { at: Vec2; left: number }[]): void;
+  setWeigh?(r: WeighRitual | null): void;
+  setFog?(r: FogRitual | null, at: Vec2, yaw: number): void;
+  /** at, yaw: người chơi, để bưng chậu hay ôm củi. */
+  setKiln?(r: KilnRitual | null, at: Vec2, yaw: number): void;
   /** at, yaw: người chơi, để cầm cái lọ. */
   setJar?(r: JarRitual | null, at: Vec2, yaw: number): void;
   setSmoke?(r: SmokeRitual | null, at: Vec2): void;

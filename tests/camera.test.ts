@@ -23,4 +23,11 @@ test('không khóa thì nhân vật ở giữa khung hình', () => {
 test('lệch vai không đẩy camera vào tường bên phải', () => {
   const { cam } = run([{ minX: -3, maxX: -0.5, minZ: -9, maxZ: 9 }]);
   expect(cam.position.x).toBeGreaterThan(-0.5);
+});test('cột đá đứng chéo sau vai không lọt vào giữa camera và nhân vật', () => {
+  const post = { minX: -1.1, maxX: -0.5, minZ: -2.9, maxZ: -2.1 };
+  const { cam } = run([post]);
+  for (let k = 0; k <= 1; k += 0.02) {
+    const p = { x: cam.position.x * k, z: cam.position.z * k };
+    expect(p.x > post.minX && p.x < post.maxX && p.z > post.minZ && p.z < post.maxZ).toBe(false);
+  }
 });

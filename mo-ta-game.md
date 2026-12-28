@@ -93,7 +93,7 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Đứng yên cho cương thi mất dấu rồi quất. Lạy ngược sáu lượt: nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới. Cần 1 dùi gỗ táo |
 | 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Hồng Ngọc đại hạ, sảnh tiệc cháy dở | Sát | 20 | Trùm ba giai đoạn: áo cưới, áo tang, hai mặt hợp một; nó hỏi thì im lặng. Giữ cửa 48 giây: lửa đỏ mở ô, lửa trắng rải tiền. Cần 1 bó tiền giấy và bốn người giữ cửa |
 
-**Giai đoạn 2** (đã chơi được màn 21–34):
+**Giai đoạn 2** (đã chơi được màn 21–38):
 
 | # | Vụ (chương) | Dấu vết trong truyện | Bối cảnh | Hệ | Cấp | Cách thu phục và món mấu chốt |
 |---|---|---|---|---|---|---|
@@ -111,8 +111,14 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 32 | Chiếc Xe Chuyển Vận (412–416) | Đầu xe móp ngang gối, chăn gối trên ghế lái, đài tự hát, giấy bán xe rẻ | Bãi xe khu tập thể | Oán hồn | 32 | Xe rú ga thì bước ngang cho nó đâm tường chết máy, còn lại vòng ra đuôi mà quất. Giữ nén hương: mặt khói đen thì quất, nửa mặt trắng thì để qua. Cần 1 nén hương dẫn hồn |
 | 33 | Bà Mối Áo Đỏ (416–424) | Canh thiếp hai màu mực, người giấy trong quan tài, gà không gáy, nữ trang hóa xương | Lò gạch bỏ hoang | Tà thần | 33 | Bốn bà giống hệt, bà không có bóng là thật. Nhớ thứ tự buộc nút rồi gỡ ngược lại, ba lượt ba, bốn, năm nút. Cần 1 chìa khóa vàng |
 | 34 | Lão Chuột Cưới Vợ (424–430) | Thiệp hồng cắn mép, mâm cỗ giả, đèn lồng treo ngang gối, vàng mua mạng | Phủ chuột ở làng hoang | Yêu | 34 | Bị thu nhỏ thì ném gỗ táo. Hun sáu hang, hang hắt ánh vàng thì đón đánh, sập bốn hang. Lão dâng đèn thì đừng cầm, quất cái bóng còng. Cần 1 vò dầu mè |
+| 35 | Dơi Yêu Mượn Thọ | Lọn tóc bạc của bé năm tuổi, vòng xương canh, tám quan tài đồng, đường hầm mới, vết vuốt trên trần | Mộ cổ trong hang dơi | Yêu | 35 | Nó gào thì nấp sau cột đá. Giơ gương đồng soi mặt nó, sắp gào thì hạ gương, tan đủ năm con dơi. Cần 1 gương đồng |
+| 36 | Quả Cân Đè Quỷ | Đòn khiêng gãy, vết tròn trên nắp, quạt xếp, nhẫn tẩm bùa, chim bỏ cây | Đồi Bách Điểu | Khí linh | 36 | Vòng chấn động tới chân mới né. Cho Hoa Tỷ ăn táo, nắp nào nó giậm chân thì lau, ba lần. Cần 1 giỏ táo giòn |
+| 37 | Yêu Nữ Ngàn Mặt | Danh thiếp, gương phủ hơi, tủ tóc, ban thờ ba học trò, giá mặt nạ | Tiệm cắt tóc cũ ngoại ô | Thi | 37 | Bị cắt tóc thì đuổi theo quất hai roi. Lau gương, khách nào không có mặt thì quất, ba lần. Cần 1 đèn dầu thợ cạo |
+| 38 | Chậu Tụ Bảo | Hai thỏi vàng giống hệt, sổ của Viên tiên sư, ba lò nung, hố đất trắng, tiếng gọi trong chậu | Làng gốm bên hố vạn người | Oán hồn | 38 | Đừng giẫm vàng, nợ rồi thì quất trúng nó để trả. Bưng chậu dò đúng lò, thêm củi giữ lửa trong vạch xanh. Cần 1 bó củi thông khô |
 
-**Các đợt sau:** từ chương 431 (Ngũ Hành Quán, bầy chồn chặn đường) trở đi, chưa đọc kỹ để chia màn.
+Màn 35–38 lấy từ chương 471–496. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
+
+**Các đợt sau:** từ chương 497 trở đi (nhà trẻ dưới trăng đỏ), chưa đọc kỹ để chia màn.
 
 Nội dung và lời thoại viết lại bằng lời của game, không chép nguyên văn truyện.
 

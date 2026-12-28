@@ -162,4 +162,20 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'vo-dau-me', name: 'Vò dầu mè', price: 490, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Dầu mè rang thơm cả làng. Chuột ngửi thấy là quên hết phép tắc. Rưới lên rơm thì cháy rất đượm khói.',
   },
+  'guong-dong': {
+    id: 'guong-dong', name: 'Gương đồng năm con dơi', price: 500, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Mặt gương mờ xỉn, sau lưng đúc năm con dơi ôm chữ thọ. Soi người thì không thấy gì, soi yêu thì thấy mặt cũ của nó.',
+  },
+  'gio-tao': {
+    id: 'gio-tao', name: 'Giỏ táo giòn', price: 510, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Táo vừa hái, cắn nghe rõ tiếng. Có một vị ở làng chỉ chịu làm việc khi được mời đúng loại táo này.',
+  },
+  'den-dau': {
+    id: 'den-dau', name: 'Đèn dầu thợ cạo', price: 520, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Đèn dầu tim bông, chụp ám khói. Sương hồng gặp lửa này thì tan, gương mờ hơ lên thì trong.',
+  },
+  'cui-kho': {
+    id: 'cui-kho', name: 'Bó củi thông khô', price: 530, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Củi thông chẻ nhỏ, đượm nhựa. Muốn nung lại đồ gốm thì phải đúng lò cũ và đúng thứ củi cũ.',
+  },
 };

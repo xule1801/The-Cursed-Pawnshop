@@ -27,6 +27,23 @@ export function boneGeometry(len: number, r: number): THREE.BufferGeometry {
   return merged([loft([[-h, r * 1.35, r * 1.2], [-h * 0.7, r * 0.85, r * 0.8], [0, r * 0.7, r * 0.7], [h * 0.7, r * 0.85, r * 0.8], [h, r * 1.35, r * 1.2]], { rows: 18, seg: 16 }), knob(-r, -h), knob(r, -h), knob(-r, h), knob(r, h)].map((g) => { for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv') g.deleteAttribute(k); return g; }));
 }
 
+/** Bộ xương ngồi xếp chân, mặt hướng +z, tay phải nắm cây giáo dựng. */
+export function sittingBones(): THREE.BufferGeometry {
+  const list: THREE.BufferGeometry[] = [];
+  const bone = (a: THREE.Vector3, b: THREE.Vector3, r: number) => { const d = b.clone().sub(a); const g = boneGeometry(d.length(), r); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(v3(0, 1, 0), d.normalize())); g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); list.push(g); };
+  const clean = (g: THREE.BufferGeometry) => { list.push(g); };
+  const skull = new THREE.SphereGeometry(0.098, 24, 18); skull.scale(0.88, 1, 1.08); skull.translate(0, 0.86, 0.02); clean(skull);
+  const jaw = new THREE.SphereGeometry(0.058, 18, 12); jaw.scale(0.95, 0.75, 1); jaw.translate(0, 0.775, 0.065); clean(jaw);
+  for (let i = 0; i < 9; i++) { const g = new THREE.SphereGeometry(0.026, 10, 8); g.scale(1, 0.75, 1); g.translate(0, 0.16 + i * 0.066, -0.035 + Math.sin(i * 0.4) * 0.02); clean(g); }
+  for (let i = 0; i < 6; i++) { const g = new THREE.TorusGeometry(0.105 + Math.sin(i * 0.55) * 0.03, 0.009, 6, 26, Math.PI * 1.72); g.rotateZ(Math.PI * 0.64); g.rotateX(Math.PI / 2 - 0.2); g.translate(0, 0.4 + i * 0.05, 0.035); clean(g); }
+  const hip = new THREE.TorusGeometry(0.09, 0.03, 8, 22); hip.rotateX(1.2); hip.translate(0, 0.13, 0); clean(hip);
+  for (const s of [-1, 1]) {
+    bone(v3(0, 0.67, -0.01), v3(s * 0.17, 0.66, 0), 0.012); bone(v3(s * 0.17, 0.65, 0), v3(s * 0.23, 0.4, 0.06), 0.016); bone(v3(s * 0.23, 0.4, 0.06), v3(s * 0.2, s < 0 ? 0.46 : 0.17, 0.27), 0.013);
+    bone(v3(s * 0.09, 0.12, 0), v3(s * 0.33, 0.12, 0.2), 0.02); bone(v3(s * 0.33, 0.12, 0.2), v3(-s * 0.04, 0.05, 0.3), 0.017);
+  }
+  return merged(list.map((g) => { for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv') g.deleteAttribute(k); return g; }));
+}
+
 /** Rối gỗ một gang rưỡi, khớp tròn, miệng ngậm lưỡi dao. Mặt hướng +z. */
 export function woodPuppet(wood: THREE.Material, dark: THREE.Material, steel: THREE.Material): { object: THREE.Group; walk(t: number): void } {
   const object = new THREE.Group();
