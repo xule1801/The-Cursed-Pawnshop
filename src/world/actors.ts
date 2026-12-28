@@ -23,7 +23,8 @@ export type Outfit = 'luc-phi' | 'ta-dao' | 'ho-tu' | 'dan-lang' | 'lao-trieu'
   | 'trieu-phuong-xuan' | 'duong-thi-nu' | 'em-gai-cam' | 'tu-bac' | 'thiet-thinh-lan' | 'ba-cu'
   | 'dong-than-ba' | 'tieu-luc' | 'quan-chu' | 'ho-tu-anh' | 'huu-lai' | 'hoang-lao-tu' | 'quet-rac'
   | 'ha-van-tung' | 'chu-tan' | 'ong-vu' | 'hoang-mao' | 'chi-hoang-mao' | 'tho-xam' | 'truong-son' | 'lao-can' | 'me-ho-tu'
-  | 'dai-xoa' | 'mac-dai-su' | 'truong-mac-lan' | 'lao-chu' | 'lai-tien-sinh' | 'ba-lai' | 'lam-than' | 'ba-lam' | 'luu-kiet' | 'lam-han';
+  | 'dai-xoa' | 'mac-dai-su' | 'truong-mac-lan' | 'lao-chu' | 'lai-tien-sinh' | 'ba-lai' | 'lam-than' | 'ba-lam' | 'luu-kiet' | 'lam-han'
+  | 'lao-quan' | 'tieu-quan' | 'lao-dich' | 'tieu-dich' | 'vuong-phong' | 'ton-mach' | 'nhi-dan' | 'ho-tu-cuoi';
 
 function put(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
   const mesh = new THREE.Mesh(g, m);
@@ -69,6 +70,8 @@ const COATS = {
   'ha-van-tung': [0x3a3044, 0xa88a4a, 0x201e26], 'chu-tan': [0x2c3a34, 0x151c1a, 0x1c2422], 'ong-vu': [0x5a5140, 0x2a2620, 0x3a342a],
   'hoang-mao': [0xb84a24, 0x20242c, 0x2c3a52], 'tho-xam': [0x232228, 0x6a1a16, 0x18181c], 'truong-son': [0x46586a, 0x222a34, 0x24262c], 'lao-can': [0x4c5a62, 0x262c30, 0x34302a],
   'dai-xoa': [0x565f46, 0x3a4228, 0x4a4438], 'mac-dai-su': [0x5c4632, 0x2a1c12, 0x2e2822], 'truong-mac-lan': [0x4a6a8a, 0x1c2a3c, 0x3a4a5c], 'lao-chu': [0x40464a, 0x1a1e20, 0x24282a],
+  'lao-quan': [0x5a5a4a, 0x2c2a22, 0x2e2a26], 'tieu-quan': [0x3e566a, 0x1e2a36, 0x23262e], 'lao-dich': [0x4a2630, 0xb08a3e, 0x1e1a1c], 'vuong-phong': [0x30343c, 0x8a2a20, 0x1a1c22],
+  'nhi-dan': [0x6a5a2c, 0x2e2616, 0x2a2e30], 'ho-tu-cuoi': [0xa81810, 0xd8a838, 0x7a100c],
   'lai-tien-sinh': [0x8a6a3c, 0x4a2c14, 0x3c3024], 'lam-than': [0x2a3444, 0x10151c, 0x1a1e26], 'luu-kiet': [0x3c2a3c, 0x140e14, 0x1c181e], 'lam-han': [0x5a7284, 0x2a3844, 0x2a2e36],
 } as const;
 
@@ -179,6 +182,13 @@ const GUESTS: Partial<Record<Outfit, { body: [number, number, number]; head: [nu
   'ba-lam': { body: [0.97, 0.98, 0.97], head: [0.93, 0.97, 0.95], tint: [1.04, 0.98, 0.94], grey: 0.12 },
   'luu-kiet': { body: [0.9, 1.0, 0.89], head: [0.9, 1.02, 0.95], tint: [0.86, 0.86, 0.84], grey: 0 },
   'lam-han': { body: [0.94, 1.02, 0.92], head: [0.91, 1.02, 0.95], tint: [0.92, 0.9, 0.9], grey: 0 },
+  'lao-quan': { body: [0.93, 0.94, 0.95], head: [0.92, 1.0, 0.95], tint: [0.88, 0.76, 0.64], grey: 0.65 },
+  'tieu-quan': { body: [0.92, 1.0, 0.91], head: [0.91, 1.0, 0.95], tint: [0.92, 0.88, 0.86], grey: 0 },
+  'lao-dich': { body: [1.12, 0.94, 1.16], head: [0.95, 0.97, 0.95], tint: [0.98, 0.84, 0.74], grey: 0.5 },
+  'tieu-dich': { body: [0.93, 0.96, 0.92], head: [0.92, 0.96, 0.95], tint: [1.04, 0.96, 0.9], grey: 0 },
+  'vuong-phong': { body: [0.95, 1.01, 0.93], head: [0.91, 1.02, 0.95], tint: [0.82, 0.82, 0.82], grey: 0 },
+  'ton-mach': { body: [0.92, 0.97, 0.9], head: [0.92, 0.95, 0.95], tint: [0.96, 0.84, 0.74], grey: 0 },
+  'nhi-dan': { body: [0.88, 0.93, 0.88], head: [0.92, 0.97, 0.96], tint: [0.88, 0.74, 0.62], grey: 0 },
   'me-ho-tu': { body: [1.0, 0.93, 1.02], head: [0.95, 0.96, 0.96], tint: [0.86, 0.72, 0.62], grey: 0.35 },
   'quet-rac': { body: [0.92, 0.92, 0.95], head: [0.9, 1.02, 0.94], tint: [0.52, 0.58, 0.54], grey: 0.7 },
   'em-gai-cam': { body: [0.94, 0.965, 0.94], head: [0.93, 0.95, 0.94], tint: [0.8, 0.98, 1.02], grey: 0 },
@@ -190,6 +200,8 @@ const GUESTS: Partial<Record<Outfit, { body: [number, number, number]; head: [nu
 /** Áo quần của các cô: áo, váy hoặc quần, dây lưng; kín: áo dài tay với quần dài. */
 const GIRLS: Partial<Record<Outfit, { cloth: readonly [number, number, number]; covered: boolean }>> = {
   'chi-hoang-mao': { cloth: [0x54707a, 0x2a2e38, 0x8a5a3a], covered: true },
+  'tieu-dich': { cloth: [0xb08a78, 0x3a3440, 0x7a4a3a], covered: true },
+  'ton-mach': { cloth: [0x9a3a24, 0x2a2a30, 0x2a4a3a], covered: true },
   'ba-lai': { cloth: [0x5a6a4a, 0x2a2a22, 0x7a5a30], covered: true },
   'ba-lam': { cloth: [0x1e1c22, 0x141318, 0xc8c2b4], covered: true },
   'me-ho-tu': { cloth: [0x6a4a3c, 0x26221e, 0x3a2a20], covered: true },
@@ -401,6 +413,17 @@ function beanie(head: THREE.Object3D, color = 0x23262b, size = 1): void {
   cap.scale.set(size, 1 + (size - 1) * 0.6, size);
 }
 
+/** Hổ Tử mặc áo cô dâu: khăn đỏ hất ra sau, hoa cài đầu, má đánh phấn hồng, bông lụa trước ngực. */
+function bridal(torso: THREE.Object3D, head: THREE.Object3D, face: THREE.Object3D): void {
+  const red = fabric(0xb81a12, { side: THREE.DoubleSide }); const gold = new THREE.MeshStandardMaterial({ color: 0xe0b040, metalness: 0.8, roughness: 0.3 });
+  put(head, loft([[-0.2, 0.165, 0.15, -0.045], [0, 0.14, 0.15, -0.03], [0.16, 0.118, 0.138, -0.022], [0.25, 0.085, 0.1, -0.024], [0.292, 0.01, 0.012, -0.028]], { rows: 44, seg: 70, from: 0.95, to: Math.PI * 2 - 0.95, fold: (q, y) => 0.008 * Math.sin(q * 9) * Math.max(0, 0.2 - y) * 3 }), red);
+  put(head, new THREE.TorusGeometry(0.118, 0.009, 8, 50, Math.PI * 1.1), gold, 0, 0.175, -0.01).rotation.set(1.35, 0, -0.16);
+  for (const [x, s] of [[-0.085, 1], [0, 1.35], [0.085, 1]] as const) { for (let i = 0; i < 6; i++) { const a = i * 1.047; put(head, new THREE.SphereGeometry(0.0135 * s, 12, 9), red, x + Math.sin(a) * 0.017 * s, 0.215 + Math.cos(a) * 0.017 * s, 0.108 - Math.abs(x) * 0.35); } put(head, new THREE.SphereGeometry(0.009 * s, 10, 8), gold, x, 0.215, 0.118 - Math.abs(x) * 0.35); }
+  const blush = new THREE.MeshBasicMaterial({ color: 0xe0302c, transparent: true, opacity: 0.5, depthWrite: false });
+  for (const s of [-1, 1]) { const m = put(face, new THREE.CircleGeometry(0.016, 22), blush, s * 0.046, 0.05, 0.081); m.rotation.y = s * 0.75; m.castShadow = false; }
+  for (let i = 0; i < 11; i++) { const a = i * 2.4; const r = 0.012 + i * 0.0048; put(torso, new THREE.SphereGeometry(0.03, 12, 9), red, Math.sin(a) * r, 0.3 + Math.cos(a) * r, 0.15 - i * 0.002).scale.set(1, 1, 0.6); }
+}
+
 /** Người mặt hướng +z khi rotation.y = 0. Lục Phi cầm lồng đèn tay trái, roi liễu tay phải. */
 export function createHuman(who: Outfit): Actor {
   const object = new THREE.Group();
@@ -418,11 +441,11 @@ export function createHuman(who: Outfit): Actor {
   const head = pivot(torso, 0, girl ? 0.522 : 0.560, 0.006);
   head.scale.setScalar(girl ? 0.95 : 0.96);
   if (old) head.scale.set(0.89, 0.99, 0.94);
-  if (who === 'ho-tu') {
+  if (who === 'ho-tu' || who === 'ho-tu-cuoi') {
     head.scale.set(1.04, 0.95, 1.0);
     (face.materials[0]!).color.setRGB(0.80, 0.70, 0.62);
     skin.color.multiplyScalar(0.72);
-    beanie(head);
+    if (who === 'ho-tu') beanie(head); else bridal(torso, head, face.group);
   }
   const guest = GUESTS[who];
   if (guest) {
@@ -461,6 +484,9 @@ export function createHuman(who: Outfit): Actor {
   if (who === 'tho-xam') apron(torso);
   if (who === 'mac-dai-su') { moustache(face.group, 0xd8d4c8, 1.5); apron(torso); }
   if (who === 'truong-mac-lan') { taoist(torso, head, 0x4a6a8a, 0x1c2a3c); woodSword(torso); }
+  if (who === 'lao-quan') moustache(face.group, 0x9a968a, 0.8);
+  if (who === 'lao-dich') { moustache(face.group, 0x5a564e, 1.0); glasses(face.group, face.eyes); }
+  if (who === 'nhi-dan') beanie(head, 0x4a3a1c, 1.03);
   if (who === 'lao-chu') moustache(face.group, 0x6a665e, 1.0);
   if (who === 'lai-tien-sinh') { moustache(face.group, 0x7a7468, 1.2); glasses(face.group, face.eyes); }
   if (who === 'lam-than') glasses(face.group, face.eyes);
@@ -474,7 +500,7 @@ export function createHuman(who: Outfit): Actor {
   const { legL, legR, armL, armR } = lady ? dressTaDao(body, torso, skin, lady.cloth, lady.covered) : dressCoat(who as keyof typeof COATS, body, torso, skin);
   if (girl) object.scale.setScalar(0.965);
   if (old) object.scale.set(0.86, 0.94, 0.88);
-  if (who === 'ho-tu') object.scale.set(1.13, 1.03, 1.12);
+  if (who === 'ho-tu' || who === 'ho-tu-cuoi') object.scale.set(1.13, 1.03, 1.12);
   if (guest) object.scale.set(...guest.body);
   const blank = new THREE.Group();
   blank.visible = false;

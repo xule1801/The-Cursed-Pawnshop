@@ -991,6 +991,50 @@ export const INTRO_SO_GIO_SINH = [
   { who: 'Lục Phi', say: 'Ừ. Chữ nghiêng về bên phải. Người viết thuận tay trái.' },
 ];
 
+export const INTRO_PHUNG_TANG = [
+  { who: 'Từ Bắc', say: 'Đây là bác Quan. Nhà bác có gián, thuê diệt bốn lần rồi, lần nào sáng ra cũng nhiều hơn tối.' },
+  { who: 'Lão Quan', say: 'Gián thì tôi chịu được. Nhưng con dâu tôi ngủ ở phòng khách, đêm nào cũng nghe có người khóc mướn trong tường.' },
+  { who: 'Hổ Tử', say: 'Khóc mướn là khóc sao bác?' },
+  { who: 'Lão Quan', say: 'Khóc to, khóc đều, mà không có nước mắt. Tôi đi đưa đám nhiều, tôi nghe là biết.' },
+  { who: 'Lục Phi', say: 'Nhà mua lại phải không? Bác nhớ xem mặt bằng nhà có chỗ nào không vuông.' },
+  { who: 'Lão Quan', say: 'Sao cậu biết? Kê cái tủ vào vách đông thì vừa, kê vách tây thì thừa ra cả gang.' },
+];
+
+export const INTRO_XE_MA = [
+  { who: 'Lão Dịch', say: 'Lục chưởng quỹ, tôi bán đồ cổ ba mươi năm, chưa cầu ai bao giờ. Hôm nay tôi cầu cậu.' },
+  { who: 'Lục Phi', say: 'Bác ngồi đã. Món gì?' },
+  { who: 'Lão Dịch', say: 'Không phải món đồ, là cái xe. Con rể tôi mua rẻ được một chiếc xe sang. Bảy hôm nay nó ngủ luôn ngoài xe, gọi về ăn cơm nó nhìn con gái tôi như người lạ.' },
+  { who: 'Hổ Tử', say: 'Hay là anh ta mê xe thật?' },
+  { who: 'Lão Dịch', say: 'Tối qua cái xe tự nổ máy, đuổi theo ông hàng xóm. Trên ghế lái, thằng Phong ngủ say.' },
+  { who: 'Lục Phi', say: 'Đêm nay cháu tới. Bác dặn cả nhà đừng ai nói xấu cái xe.' },
+];
+
+export const INTRO_PHUNG_BA = [
+  { who: 'Trương Mặc Lân', say: 'Tôi cần người. Dưới chân núi có nhà họ Tôn, cô con gái bảy hôm nay cứ xẩm tối là ngủ, cả nhà ngủ theo, đến gà cũng ngủ.' },
+  { who: 'Lục Phi', say: 'Có ai mang lễ tới nhà cô ấy không?' },
+  { who: 'Trương Mặc Lân', say: 'Một bà mối áo đỏ, họ Phùng. Bà ấy hỏi cưới, nhà gái từ chối. Hôm sau trước cửa có một tráp nữ trang.' },
+  { who: 'Hổ Tử', say: 'Thằng Nhị Đản đầu xóm em cũng vừa nhặt được một tráp nữ trang đây này!' },
+  { who: 'Lục Phi', say: 'Bảo nó đừng tiêu. Chú rể là người thế nào, anh hỏi chưa?' },
+  { who: 'Trương Mặc Lân', say: 'Hỏi rồi. Mất năm ngoái.' },
+];
+
+export const INTRO_LAO_CHUOT = [
+  { who: 'Tôn Mạch', say: 'Tiệm này nhận đồ tà vật đúng không? Tôi cầm cái này: thiệp cưới của tôi, tôi không gửi, tôi cũng không cưới.' },
+  { who: 'Hổ Tử', say: 'Góc thiệp sao lởm chởm thế? Chuột gặm hả cô?' },
+  { who: 'Tôn Mạch', say: 'Chú rể gặm. Nó bảo bà Phùng nợ nó một cô dâu, bà Phùng không còn thì nó tới đòi tôi. Trăng tròn này kiệu tới cửa.' },
+  { who: 'Lục Phi', say: 'Cứ để kiệu tới. Trong kiệu ngồi ai thì mình chọn.' },
+  { who: 'Tôn Mạch', say: 'Tôi đánh được, nhưng tôi không mặc váy.' },
+  { who: 'Hổ Tử', say: 'Hai người nhìn tôi làm gì? Không. Không đời nào.' },
+];
+
+export const INTRO_MUI_THOI = [
+  { who: 'Từ Bắc', say: 'Cậu Phi, tôi có thằng bạn mắc chứng lạ. Cả tháng nay nó mê mùi thối. Tất chưa giặt nó giữ như giữ vàng.' },
+  { who: 'Hổ Tử', say: 'Hôm ở phủ chuột về, cả đoạn đường cũng thối kinh khủng. Lại còn có ai rải đinh.' },
+  { who: 'Lục Phi', say: 'Mắt vàng, mùi hôi. Không phải họ nhà chuột, là họ nhà chồn. Chúng theo mình từ hôm đó.' },
+  { who: 'Trương Mặc Lân', say: 'Sư phụ tôi nghe tên bà Phùng thì im cả buổi. Sau Ngũ Hành Quán có một ngôi miếu, từ nhỏ tôi đã bị cấm bén mảng.' },
+  { who: 'Lục Phi', say: 'Người đặt hàng bà ấy cần một cây đèn, một chiếc xe, một bức tường. Từng món thì không ra gì. Ghép lại thì giống như đang chuẩn bị một đám cưới lớn.' },
+];
+
 export const INTRO_CON_TIEP = [
   { who: 'Giả Bán Tiên', say: 'Tôi đặt tên cho con vẹt rồi, gọi là Ồn. Nó hết bảo tôi chạy, giờ chỉ đòi kê.' },
   { who: 'Lục Phi', say: 'Cái lọ dưới giếng, đáy có dấu triện. Người quét rác ấy không tự làm ra được thứ này.' },
@@ -1188,7 +1232,86 @@ Object.assign(TO_GIA, {
   ],
 });
 // Hai người này đã có lời ở vụ 14 và 17, tới công viên thì nói chuyện khác
+Object.assign(TO_GIA, {
+  'lao-quan': [
+    { who: 'Lão Quan', say: 'Tôi lát lại nền hai lần, sửa trần một lần. Thợ nào vào cũng bảo nhà đẹp, rồi về không quay lại lấy tiền công.' },
+    { who: 'Lục Phi', say: 'Bác có nuôi gà không?' },
+    { who: 'Lão Quan', say: 'Mượn được con gà trống của ông bạn, nhốt trong phòng khách ấy. Lạ lắm, có nó thì cả đêm trong tường im thin thít.' },
+    { who: 'Lục Phi', say: 'Gián sợ gà. Lát nữa bắt được con nào, bác cứ để cháu cho nó ăn.' },
+  ],
+  'tieu-quan': [
+    { who: 'Tiểu Quan', say: 'Vợ em về bên ngoại rồi. Cô ấy bảo hễ nằm ghế đó là có tay ai luồn từ gầm lên, nắm cổ chân.' },
+    { who: 'Lục Phi', say: 'Cái móc điện thoại búp bê là của ai?' },
+    { who: 'Tiểu Quan', say: 'Không của ai cả. Em vứt ba lần, sáng ra nó lại nằm dưới gầm ghế. Lần nào cũng ướt.' },
+  ],
+  'lao-dich': [
+    { who: 'Lão Dịch', say: 'Tôi sờ đồ cổ cả đời, sờ vào cái nắp máy là rụt tay. Nó ấm. Xe tắt máy từ chiều mà ấm như người.' },
+    { who: 'Lục Phi', say: 'Người bán xe dặn gì không bác?' },
+    { who: 'Lão Dịch', say: 'Dặn đừng rửa gầm. Tôi tưởng ông ta sợ rỉ.' },
+  ],
+  'tieu-dich': [
+    { who: 'Tiểu Dịch', say: 'Anh ấy trước giờ hiền lắm. Hôm qua em gõ cửa kính, anh ấy hạ kính xuống, nói bằng giọng con gái: đừng chạm vào.' },
+    { who: 'Lục Phi', say: 'Cô có nghe nó hát không?' },
+    { who: 'Tiểu Dịch', say: 'Có. Hát hay lắm. Em ghen được một hôm, hôm sau thì em thấy thương. Hát kiểu đó là đang gọi người.' },
+  ],
+  'vuong-phong': [
+    { who: 'Vương Phong', say: 'Xe tôi. Ai cho anh đứng gần xe tôi?' },
+    { who: 'Lục Phi', say: 'Dây an toàn ghế bên cài cho ai thế?' },
+    { who: 'Vương Phong', say: '... Cho cô ấy. Cô ấy sợ lạnh. Cô ấy bảo dưới gầm lạnh lắm.' },
+    { who: 'Lục Phi', say: 'Anh ra ngoài hàng rào ngủ một giấc. Tôi đưa cô ấy lên.' },
+  ],
+  'nhi-dan': [
+    { who: 'Nhị Đản', say: 'Anh ơi cứu em! Vàng em nhặt được sáng ra thành vụn xương. Cổ em có cái vệt đỏ, mỗi hôm nó siết thêm một tí.' },
+    { who: 'Hổ Tử', say: 'Mày nhặt hay mày trộm?' },
+    { who: 'Nhị Đản', say: 'Em... nhặt trong nhà người ta. Bà già áo đỏ bảo cầm rồi thì là người nhà. Cái chìa khóa vàng em giấu lại trong hộp ở quầy nhang, em không dám giữ.' },
+    { who: 'Lục Phi', say: 'Đứng yên đây. Bà ấy có gọi tên thì đừng thưa.' },
+  ],
+});
+
 export const TALK_BY_CASE: Record<number, Record<string, { who: string; say: string }[]>> = {
+  31: {
+    'tu-bac': [
+      { who: 'Từ Bắc', say: 'Tôi đo thử rồi. Vách bên này rộng hơn vách bên kia, trần lại thấp. Tôi học kiến trúc mà không dám nghĩ tiếp.' },
+      { who: 'Lục Phi', say: 'Cậu nghĩ đúng rồi đấy. Đầu to đuôi nhỏ, đóng nắp lại là xong.' },
+      { who: 'Từ Bắc', say: 'Gián chạy về cùng một mảng tường. Cậu nhìn con dẫn đường ấy, đừng gõ bừa. Gõ nhầm là cả tổ xổ ra.' },
+    ],
+  },
+  32: {
+    'ho-tu': [
+      { who: 'Hổ Tử', say: 'Cậu chủ, em để thùng đồ cạnh chòi, hương dẫn hồn trong đó. Em đứng ngoài thanh chắn được không? Em có chê cái xe đâu mà cứ thấy nó nhìn em.' },
+      { who: 'Lục Phi', say: 'Nó mà rú ga thì cậu đứng yên ngoài này.' },
+      { who: 'Hổ Tử', say: 'Hai cái chân đèn trong bãi chắc lắm, đế bê tông. Cho nó húc vào đấy hay tường rào thì có mà bẹp mũi.' },
+    ],
+  },
+  33: {
+    'ho-tu': [
+      { who: 'Hổ Tử', say: 'Gà nhà em mà đậu như thế thì em tưởng gà gỗ. Em chọc một con, nó không thèm mổ em.' },
+      { who: 'Lục Phi', say: 'Trên cổ nó có chỉ đỏ. Đừng giật, lát nữa gỡ một lượt.' },
+    ],
+    'truong-mac-lan': [
+      { who: 'Trương Mặc Lân', say: 'Tôi đuổi bà ta hai lần. Lần nào cũng chém trúng, lần nào cũng chỉ được một tờ giấy đỏ.' },
+      { who: 'Lục Phi', say: 'Anh nhìn mặt mà chém à?' },
+      { who: 'Trương Mặc Lân', say: 'Bốn người bốn khuôn mặt y hệt.' },
+      { who: 'Lục Phi', say: 'Vậy nhìn chân. Ở quầy nhang có bốn bà, chỉ ba cái bóng.' },
+    ],
+  },
+  34: {
+    'ho-tu': [
+      { who: 'Hổ Tử', say: 'Cậu cười đi. Cậu cứ cười đi. Phấn này ngứa kinh khủng, còn cái khăn thì toàn mùi băng phiến.' },
+      { who: 'Lục Phi', say: 'Đẹp mà. Lão kia thích người khỏe.' },
+      { who: 'Hổ Tử', say: 'Lão ngửi mùi dầu mè là quên hết. Em thấy trên bếp cỗ còn nguyên một vò. Lát em ngồi yên trong sân ngoài, cậu làm nhanh lên giùm em.' },
+    ],
+    'ton-mach': [
+      { who: 'Tôn Mạch', say: 'Tôi hai mươi hai rồi, ai cưới ai gả là chuyện của tôi. Một bà già đòi gả tôi cho người chết, giờ tới con chuột.' },
+      { who: 'Lục Phi', say: 'Cô đứng ngoài này giữ cửa. Khách khứa trong sân toàn là chuột con, đừng làm đau chúng.' },
+      { who: 'Tôn Mạch', say: 'Biết rồi. Nhà tôi bẫy chuột, muốn đón đầu thì nhìn đất. Đất rung là nó sắp lên, có ánh đèn là con già.' },
+    ],
+    'truong-mac-lan': [
+      { who: 'Trương Mặc Lân', say: 'Cây đèn lão cầm là đèn công đức của đạo quán tôi. Mất từ lúc nào sư phụ cũng không nói.' },
+      { who: 'Lục Phi', say: 'Lão có dâng thì đừng ai cầm. Người muốn cây đèn không phải lão chuột.' },
+      { who: 'Trương Mặc Lân', say: 'Bùa thu nhỏ của lão là phép vay. Gỗ táo sét đánh trúng lão một nhát là phép tan.' },
+    ],
+  },
   24: {
     'kinh-kiem': [
       { who: 'Kinh Kiếm', say: 'Dưới khe có một cô cổ rất dài cứ gọi tôi là chàng. Tôi niệm kinh cô ấy lại khen hay.' },

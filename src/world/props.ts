@@ -1,11 +1,10 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Vec2 } from '../core/types';
 import { taperTube, v3 } from './animals';
 import { loft } from './body';
-import type { WorldBuilder } from './kit';
+import { joined, type WorldBuilder } from './kit';
 
-export const merged = (list: THREE.BufferGeometry[]): THREE.BufferGeometry => { const g = mergeGeometries(list); list.forEach((x) => x.dispose()); return g; };
+export const merged = (list: THREE.BufferGeometry[]): THREE.BufferGeometry => joined(list);
 
 /** Hình phẳng phát sáng nằm trên nền: vòng nhắc chỗ đứng, vệt cảnh báo. */
 export function mark(scene: THREE.Object3D, g: THREE.BufferGeometry, color: number, at: Vec2 = { x: 0, z: 0 }, y = 0.035): THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial> {

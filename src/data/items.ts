@@ -146,4 +146,20 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'tui-thom', name: 'Túi thơm của Lâm Hàn', price: 450, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Thêu tên Lâm Hàn bằng chỉ xanh. Bên trong chỉ có lá ngải và một lời tỏ tình không dám nói, không có thứ gì hại người.',
   },
+  'lo-thuy-tinh': {
+    id: 'lo-thuy-tinh', name: 'Lọ thủy tinh nắp kín', price: 460, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Lọ dưa muối rửa sạch, nắp vặn kín. Gián sống bỏ vào thì bò quanh thành lọ, không tìm được đường ra.',
+  },
+  'huong-dan': {
+    id: 'huong-dan', name: 'Nén hương dẫn hồn', price: 470, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Hương trộn bột cành du. Khói đứng thẳng khi hồn còn muốn về, cong đi khi có kẻ kéo hồn lại.',
+  },
+  'khoa-am': {
+    id: 'khoa-am', name: 'Chìa khóa vàng khắc chữ âm', price: 480, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Một nửa của ổ khóa âm dương đồng tâm. Khóa cài lên ai thì người ấy bị giữ lại, chìa này là để mở.',
+  },
+  'vo-dau-me': {
+    id: 'vo-dau-me', name: 'Vò dầu mè', price: 490, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Dầu mè rang thơm cả làng. Chuột ngửi thấy là quên hết phép tắc. Rưới lên rơm thì cháy rất đượm khói.',
+  },
 };

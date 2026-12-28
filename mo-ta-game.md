@@ -93,7 +93,7 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Đứng yên cho cương thi mất dấu rồi quất. Lạy ngược sáu lượt: nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới. Cần 1 dùi gỗ táo |
 | 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Hồng Ngọc đại hạ, sảnh tiệc cháy dở | Sát | 20 | Trùm ba giai đoạn: áo cưới, áo tang, hai mặt hợp một; nó hỏi thì im lặng. Giữ cửa 48 giây: lửa đỏ mở ô, lửa trắng rải tiền. Cần 1 bó tiền giấy và bốn người giữ cửa |
 
-**Giai đoạn 2** (đã chơi được màn 21–30):
+**Giai đoạn 2** (đã chơi được màn 21–34):
 
 | # | Vụ (chương) | Dấu vết trong truyện | Bối cảnh | Hệ | Cấp | Cách thu phục và món mấu chốt |
 |---|---|---|---|---|---|---|
@@ -107,8 +107,12 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 28 | Bạch Phát Quỷ (374–389) | Máy khâu số 14, chữ trong tro nhang, hũ nuôi nhện, mẫu tơ vàng | Xưởng may Cẩm Hồng | Trùng cổ | 28 | Né tơ, nến trắng đốt sạch tơ, chân nhện bổ hụt thì hở. Cầm dây chạy ba vòng một chiều, nó giật thì ghì lại. Cần 1 sợi dây của A Hương |
 | 29 | Tam Túc Kim Thiềm (360–361, 390–396) | Vò rượu 81 con cóc, mộ cóc bị đội đất, dấu chân ba ngón | Hang vàng dưới cầu treo kiếm | Yêu | 29 | Lưỡi phóng thì bước ngang. Đặt giá rồi bỏ đi xa, cả hang sáng vàng mới quay lại chốt, đủ ba lượt. Cần 1 đôi ngọc bội |
 | 30 | Yếm Thắng (397–405) | Móng tay trên gối, tờ góp vốn, vết chém lệch về cái tủ, đinh gỗ dưới thảm | Biệt thự nhà họ Lâm | Oán hồn | 30 | Móng mọc dưới chân thì đi liền không dừng. Chặn bảy con rối tới chỗ Lâm Thần, thước xoay cung đỏ mới gõ, rồi gõ rối cái ba nhát. Cần 1 túi thơm |
+| 31 | Khoác Gai Phúng Tang (406–412) | Sợi dây đo nền, móc búp bê ướt, tóc trong cống, giấy sửa nhà, đường gián bò | Căn hộ dáng quan tài nhà lão Quan | Sát | 31 | Quất tan đàn gián bò theo chân, lông gà đuổi sạch cả đàn. Gõ ba nhát đúng mảng tường có gián chui vào, úp lọ bắt bốn con, đem cho gà trống. Cần 1 lọ thủy tinh |
+| 32 | Chiếc Xe Chuyển Vận (412–416) | Đầu xe móp ngang gối, chăn gối trên ghế lái, đài tự hát, giấy bán xe rẻ | Bãi xe khu tập thể | Oán hồn | 32 | Xe rú ga thì bước ngang cho nó đâm tường chết máy, còn lại vòng ra đuôi mà quất. Giữ nén hương: mặt khói đen thì quất, nửa mặt trắng thì để qua. Cần 1 nén hương dẫn hồn |
+| 33 | Bà Mối Áo Đỏ (416–424) | Canh thiếp hai màu mực, người giấy trong quan tài, gà không gáy, nữ trang hóa xương | Lò gạch bỏ hoang | Tà thần | 33 | Bốn bà giống hệt, bà không có bóng là thật. Nhớ thứ tự buộc nút rồi gỡ ngược lại, ba lượt ba, bốn, năm nút. Cần 1 chìa khóa vàng |
+| 34 | Lão Chuột Cưới Vợ (424–430) | Thiệp hồng cắn mép, mâm cỗ giả, đèn lồng treo ngang gối, vàng mua mạng | Phủ chuột ở làng hoang | Yêu | 34 | Bị thu nhỏ thì ném gỗ táo. Hun sáu hang, hang hắt ánh vàng thì đón đánh, sập bốn hang. Lão dâng đèn thì đừng cầm, quất cái bóng còng. Cần 1 vò dầu mè |
 
-**Các đợt sau:** từ chương 406 (nhà ma ám) trở đi, chưa đọc kỹ để chia màn.
+**Các đợt sau:** từ chương 431 (Ngũ Hành Quán, bầy chồn chặn đường) trở đi, chưa đọc kỹ để chia màn.
 
 Nội dung và lời thoại viết lại bằng lời của game, không chép nguyên văn truyện.
 

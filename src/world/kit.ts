@@ -26,6 +26,10 @@ import type { FeedRitual } from '../core/feedRitual';
 import type { BindRitual } from '../core/bindRitual';
 import type { TradeRitual } from '../core/tradeRitual';
 import type { RulerRitual } from '../core/rulerRitual';
+import type { JarRitual } from '../core/jarRitual';
+import type { SmokeRitual } from '../core/smokeRitual';
+import type { KnotRitual } from '../core/knotRitual';
+import type { HoleRitual } from '../core/holeRitual';
 import type { TideRitual } from '../core/tideRitual';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
@@ -107,6 +111,19 @@ export interface CaseWorld extends World {
   trade?: { plinth: Vec2 };
   /** Bốn chỗ rối chui ra, chỗ người bị trù đứng, chỗ đứng đập rối cái. */
   ruler?: { doors: Vec2[]; ward: Vec2; master: Vec2 };
+  /** Chỗ đứng gõ từng mảng tường, các khe gián chui trốn, chỗ đứng trước lồng gà. */
+  jar?: { panels: Vec2[]; cracks: Vec2[]; cage: Vec2 };
+  /** Chỗ cắm hương trước đầu xe, các phía mặt khói trôi tới. */
+  smoke?: { center: Vec2; gates: Vec2[] };
+  /** Sáu cọc buộc chỉ đỏ. */
+  knots?: { pegs: Vec2[] };
+  /** Sáu miệng hang, chỗ đặt cây đèn, chỗ cái bóng bò ra. */
+  holes?: { holes: Vec2[]; beg: Vec2; from: Vec2 };
+  /** at, yaw: người chơi, để cầm cái lọ. */
+  setJar?(r: JarRitual | null, at: Vec2, yaw: number): void;
+  setSmoke?(r: SmokeRitual | null, at: Vec2): void;
+  setKnots?(r: KnotRitual | null): void;
+  setHoles?(r: HoleRitual | null): void;
   /** at, yaw: người chơi, để cầm khúc xương hay thanh kiếm. */
   setFeed?(r: FeedRitual | null, at: Vec2, yaw: number): void;
   /** at: người chơi, để căng dây. */
@@ -207,6 +224,15 @@ export function makeMaterials() {
 export type Mats = ReturnType<typeof makeMaterials>;
 type MatName = keyof Mats;
 
+/** Ghép nhiều hình thành một; hình có và không có chỉ số trộn chung thì gỡ chỉ số hết cho khớp. */
+export function joined(list: THREE.BufferGeometry[]): THREE.BufferGeometry {
+  const flat = list.some((g) => !g.index) && list.some((g) => g.index);
+  const parts = flat ? list.map((g) => (g.index ? g.toNonIndexed() : g)) : list;
+  const g = mergeGeometries(parts);
+  for (const x of new Set([...list, ...parts])) x.dispose();
+  return g;
+}
+
 interface BlockOpts { solid?: boolean; low?: boolean; rotY?: number; tile?: number }
 
 export const WALL_H = 3;
@@ -296,9 +322,7 @@ export class WorldBuilder {
 
   finish(): void {
     for (const [name, list] of this.buckets) {
-      const g = mergeGeometries(list);
-      list.forEach((x) => x.dispose());
-      const m = new THREE.Mesh(g, this.mats[name]);
+      const m = new THREE.Mesh(joined(list), this.mats[name]);
       const glowing = name === 'flame' || name === 'coldFlame';
       m.castShadow = !glowing && name !== 'ceiling';
       m.receiveShadow = !glowing;

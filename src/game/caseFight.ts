@@ -28,6 +28,10 @@ import { FeedRitual, type FeedEvent } from '../core/feedRitual';
 import { BindRitual, type BindEvent } from '../core/bindRitual';
 import { TradeRitual, type TradeEvent } from '../core/tradeRitual';
 import { RulerRitual, type RulerEvent } from '../core/rulerRitual';
+import { JarRitual, type JarEvent } from '../core/jarRitual';
+import { SmokeRitual, type SmokeEvent } from '../core/smokeRitual';
+import { KnotRitual, type KnotEvent } from '../core/knotRitual';
+import { HoleRitual, type HoleEvent } from '../core/holeRitual';
 import { ShadowRitual, type RitualEvent } from '../core/ritual';
 import { RoosterRitual, type RoosterEvent } from '../core/roosterRitual';
 import { GRAB_DAMAGE, Thralls } from '../core/thralls';
@@ -102,6 +106,14 @@ export interface FightOptions {
   trade?: { plinth: Vec2 };
   /** Chỗ rối chui ra, chỗ người bị trù, chỗ rối cái. */
   ruler?: { doors: Vec2[]; ward: Vec2; master: Vec2 };
+  /** Các mảng tường để gõ, khe gián chui trốn, lồng gà. */
+  jar?: { panels: Vec2[]; cracks: Vec2[]; cage: Vec2 };
+  /** Chỗ cắm hương trước đầu xe, các phía khói tràn tới. */
+  smoke?: { center: Vec2; gates: Vec2[] };
+  /** Các cọc buộc chỉ đỏ. */
+  knots?: { pegs: Vec2[] };
+  /** Sáu miệng hang, chỗ lão chuột dâng đèn, chỗ cái bóng bò ra. */
+  holes?: { holes: Vec2[]; beg: Vec2; from: Vec2 };
   /** Đoàn người giấy bước ra từ đâu, từ giai đoạn nào. */
   papers?: { doors: Vec2[]; move: (from: Vec2, d: Vec2) => Vec2; from?: number };
   /** Giữ chỗ tà vật hiện ra nằm trong phòng. */
@@ -112,7 +124,7 @@ export interface FightOptions {
 }
 export type FightInput = CombatInput & { capture: boolean; interact: boolean };
 export type FightEvent =
-  | FeedEvent | BindEvent | TradeEvent | RulerEvent | WyrmEvent | InkEvent | WaterEvent | BowEvent | VigilEvent | EmberEvent | ShoeEvent | WellEvent
+  | JarEvent | SmokeEvent | KnotEvent | HoleEvent | FeedEvent | BindEvent | TradeEvent | RulerEvent | WyrmEvent | InkEvent | WaterEvent | BowEvent | VigilEvent | EmberEvent | ShoeEvent | WellEvent
   | NailEvent | TideEvent | SaltEvent | CallEvent | SkinEvent | PackEvent | HairEvent | DiceEvent | FishEvent
   | BladeEvent | CandleEvent | HeadEvent | { type: 'paperGrab'; index: number } | { type: 'paperTorn'; index: number } | { type: 'soulCut'; index: number }
   | HuntEvent | HerdEvent | MirrorEvent | CombatEvent | RitualEvent | SunEvent | RoosterEvent | { type: 'thrallGrab'; index: number } | { type: 'thrallWoken'; index: number } | { type: 'staffCalled'; id: StaffId } | { type: 'captureRefused'; blockers: Blocker[] } | { type: 'ritualStart' };
@@ -150,6 +162,10 @@ export class CaseFight {
   bind: BindRitual | null = null;
   trade: TradeRitual | null = null;
   ruler: RulerRitual | null = null;
+  jar: JarRitual | null = null;
+  smoke: SmokeRitual | null = null;
+  knots: KnotRitual | null = null;
+  holes: HoleRitual | null = null;
   readonly papers: PaperMen | null;
   readonly thralls: Thralls | null;
   private staffCd = new Map<StaffId, number>();
@@ -236,7 +252,7 @@ export class CaseFight {
         this.combat.sweep();
         this.combat.hidden = 0;
         this.papers?.clear();
-        const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil, ember, shoes, well, wyrm, ink, ladle, feed, bind, trade, ruler } = this.opts;
+        const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil, ember, shoes, well, wyrm, ink, ladle, feed, bind, trade, ruler, jar, smoke, knots, holes } = this.opts;
         if (nails) this.nails = new NailRitual(nails.coffin, nails.posts, this.opts.rng);
         else if (tide) this.tide = new TideRitual(tide.stones, tide.box, this.opts.rng);
         else if (salt) this.salt = new SaltRitual(salt.spots, this.opts.rng);
@@ -258,6 +274,10 @@ export class CaseFight {
         else if (bind) this.bind = new BindRitual(bind.center, this.opts.rng);
         else if (trade) this.trade = new TradeRitual(trade.plinth, this.opts.rng);
         else if (ruler) this.ruler = new RulerRitual(ruler.doors, ruler.ward, ruler.master, this.opts.rng);
+        else if (jar) this.jar = new JarRitual(jar.panels, jar.cracks, jar.cage, this.opts.rng);
+        else if (smoke) this.smoke = new SmokeRitual(smoke.center, smoke.gates, this.opts.rng);
+        else if (knots) this.knots = new KnotRitual(knots.pegs, this.opts.rng);
+        else if (holes) this.holes = new HoleRitual(holes.holes, holes.beg, holes.from, this.opts.rng);
         else if (blade) this.blade = new BladeRitual(blade.center, blade.mirrors, this.opts.rng);
         else if (souls) this.souls = new CandleRitual(souls.gate, souls.candles, souls.box, this.opts.rng);
         else if (head) this.head = new HeadRitual(head.exits, head.box, this.opts.rng);
@@ -274,7 +294,7 @@ export class CaseFight {
   }
 
   private stepRitual(dt: number, input: FightInput): FightEvent[] {
-    const own = this.rooster ?? this.hunt ?? this.herd ?? this.mirror ?? this.blade ?? this.souls ?? this.head ?? this.nails ?? this.tide ?? this.salt ?? this.calls ?? this.skin ?? this.pack ?? this.hair ?? this.dice ?? this.fish ?? this.bow ?? this.vigil ?? this.ember ?? this.shoes ?? this.well ?? this.wyrm ?? this.ink ?? this.ladle ?? this.feed ?? this.bind ?? this.trade ?? this.ruler;
+    const own = this.rooster ?? this.hunt ?? this.herd ?? this.mirror ?? this.blade ?? this.souls ?? this.head ?? this.nails ?? this.tide ?? this.salt ?? this.calls ?? this.skin ?? this.pack ?? this.hair ?? this.dice ?? this.fish ?? this.bow ?? this.vigil ?? this.ember ?? this.shoes ?? this.well ?? this.wyrm ?? this.ink ?? this.ladle ?? this.feed ?? this.bind ?? this.trade ?? this.ruler ?? this.jar ?? this.smoke ?? this.knots ?? this.holes;
     if (own || this.sun) {
       const es: FightEvent[] = own
         ? own.step(dt, { player: input.playerPos, facing: input.facing, interact: input.interact, attack: input.attack, capture: input.capture })
@@ -305,7 +325,7 @@ export class CaseFight {
     this.phase = 'combat';
     this.ritual = null;
     this.sun = null;
-    this.rooster = this.hunt = this.herd = this.mirror = this.blade = this.souls = this.head = this.nails = this.tide = this.salt = this.calls = this.skin = this.pack = this.hair = this.dice = this.fish = this.bow = this.vigil = this.ember = this.shoes = this.well = this.wyrm = this.ink = this.ladle = this.feed = this.bind = this.trade = this.ruler = null;
+    this.rooster = this.hunt = this.herd = this.mirror = this.blade = this.souls = this.head = this.nails = this.tide = this.salt = this.calls = this.skin = this.pack = this.hair = this.dice = this.fish = this.bow = this.vigil = this.ember = this.shoes = this.well = this.wyrm = this.ink = this.ladle = this.feed = this.bind = this.trade = this.ruler = this.jar = this.smoke = this.knots = this.holes = null;
     this.combat.restoreSatKhi(0.4);
   }
 }

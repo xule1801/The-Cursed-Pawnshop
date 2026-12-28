@@ -184,4 +184,28 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Gõ cung đỏ: mất 110 sát khí, hở sườn 3 giây.',
     price: 60000, refine: 100, mana: 50, root: 0, cooldown: 26, backlash: 50, bite: 110, heal: 0, expose: 3,
   },
+  'goi-tang': {
+    id: 'goi-tang', name: 'Gói sát vải gai',
+    desc: 'Vải gai, tiền giấy, tro nhang, buộc lại bằng chỉ đen. Mở ra nhà nào thì nhà ấy nghe tiếng khóc mướn. Đừng mở ở nhà mình.',
+    skill: 'Mở gói sát: mất 120 sát khí, trói chân địch 2 giây.',
+    price: 52000, refine: 100, mana: 50, root: 2, cooldown: 27, backlash: 55, bite: 120, heal: 0,
+  },
+  'chia-khoa-xe': {
+    id: 'chia-khoa-xe', name: 'Chìa khóa xe Mịch Mịch',
+    desc: 'Chìa khóa có treo móc hình nốt nhạc. Xe giờ chở ai cũng may. Thỉnh thoảng đài tự bật một bài hát cũ, nghe không buồn nữa.',
+    skill: 'Vận may đi ngang: hồi 25 dương khí, 25 tâm trí, đỡ một đòn trong 8 giây.',
+    price: 66000, refine: 100, mana: 45, root: 0, cooldown: 28, backlash: 45, bite: 0, heal: 25, mind: 25, shield: 8,
+  },
+  'dong-tam-toa': {
+    id: 'dong-tam-toa', name: 'Khóa âm dương đồng tâm',
+    desc: 'Hai nửa vàng khắc âm và dương. Vốn để buộc người sống với người chết. Khóa vào không khí thì buộc được cái bóng.',
+    skill: 'Khóa bóng: trói chân địch 4 giây, hở sườn 4 giây.',
+    price: 72000, refine: 100, mana: 50, root: 4, cooldown: 28, backlash: 50, bite: 0, heal: 0, expose: 4,
+  },
+  'den-cong-duc': {
+    id: 'den-cong-duc', name: 'Đèn công đức',
+    desc: 'Cây đèn dầu của một đạo quán cũ, ngọn lửa không cần dầu. Ai từng làm việc tốt dưới đèn thì lửa còn nhớ.',
+    skill: 'Thắp đèn: hồi 40 dương khí, 20 tâm trí, mất 60 sát khí.',
+    price: 90000, refine: 100, mana: 50, root: 0, cooldown: 30, backlash: 45, bite: 60, heal: 40, mind: 20,
+  },
 };

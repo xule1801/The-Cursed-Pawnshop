@@ -326,6 +326,49 @@ export const MONG_TAY_QUY: EnemyDef = {
   ],
 };
 
+/** Bọc vải gai, tiền giấy, tro nhang và gián sống chôn trong tường, đắp thành một cái đám ma không có người chết. */
+export const TANG_SAT: EnemyDef = {
+  id: 'tang-sat', name: 'Khoác Gai Phúng Sát', he: 'sat', satKhi: 1240, speed: 2.2,
+  attacks: [
+    { id: 'quat-gai', name: 'Quất vải gai', telegraph: 0.9, range: 3, duongKhi: 17, tamTri: 0, cooldown: 3 },
+    { id: 'tha-gian', name: 'Thả gián', telegraph: 1, range: 10, duongKhi: 0, tamTri: 0, cooldown: 11, brood: 4 },
+    { id: 'tay-gam', name: 'Tay dưới gầm giường', telegraph: 1.1, range: 5.5, duongKhi: 14, tamTri: 0, cooldown: 8, pinch: 2.5 },
+    { id: 'khoc-muon', name: 'Khóc mướn', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 24, cooldown: 14 },
+  ],
+};
+
+/** Xe cũ bị giấu bùa chuyển vận dưới gầm. Đầu xe là sắt, đuôi xe móp sẵn. */
+export const XE_MA: EnemyDef = {
+  id: 'xe-ma', name: 'Chiếc Xe Chuyển Vận', he: 'oan-hon', satKhi: 1150, speed: 2.4, girth: 0.9, flank: { front: 0.5, back: 1.4, turn: 0.95 },
+  attacks: [
+    { id: 'huc-can', name: 'Chồm lên húc', telegraph: 0.9, range: 3.5, duongKhi: 17, tamTri: 0, cooldown: 3.6 },
+    { id: 'dam-thang', name: 'Rú ga đâm thẳng', telegraph: 1.25, range: 13, duongKhi: 26, tamTri: 0, cooldown: 9, lane: 1.1, ram: 12 },
+    { id: 'coi-xe', name: 'Còi rú', telegraph: 1.4, range: 9, duongKhi: 0, tamTri: 24, cooldown: 14 },
+  ],
+};
+
+/** Bà mối áo đỏ chuyên làm mai người sống cho người chết. Có bốn bà, chỉ một bà là thật. */
+export const PHUNG_BA: EnemyDef = {
+  id: 'phung-ba', name: 'Phùng Nhị Bà', he: 'ta-than', satKhi: 700, speed: 2.5,
+  decoy: { every: 9, count: 4, radius: 2.2, hold: 5.5, open: 3.5, burn: 9 },
+  attacks: [
+    { id: 'gay-mai', name: 'Vụt gậy', telegraph: 0.85, range: 2.8, duongKhi: 17, tamTri: 0, cooldown: 3 },
+    { id: 'tien-chay', name: 'Tiền giấy cháy', telegraph: 1.15, range: 8, duongKhi: 15, tamTri: 0, cooldown: 7 },
+    { id: 'lam-mai', name: 'Lời làm mai', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 14, cooldown: 15, charm: 2.5 },
+  ],
+};
+
+/** Chuột trăm tuổi ở phủ hoang, mê dầu mè, mê vàng, mê cưới vợ. */
+export const LAO_CHUOT: EnemyDef = {
+  id: 'lao-chuot', name: 'Lão Chuột', he: 'yeu', satKhi: 1300, speed: 2.9,
+  attacks: [
+    { id: 'gam-xe', name: 'Gặm', telegraph: 0.8, range: 2.7, duongKhi: 15, tamTri: 0, cooldown: 3 },
+    { id: 'thu-nho', name: 'Bùa thu nhỏ', telegraph: 1.3, range: 7, duongKhi: 5, tamTri: 8, cooldown: 14, shrink: 5 },
+    { id: 'goi-chau', name: 'Gọi đàn cháu', telegraph: 1, range: 9, duongKhi: 0, tamTri: 0, cooldown: 10, brood: 3 },
+    { id: 'vo-chuot', name: 'Nhảy vồ', telegraph: 1.35, range: 9, duongKhi: 23, tamTri: 0, cooldown: 9, pounce: 1.8 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -335,5 +378,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'linh-chi': LINH_CHI, 'uyen-uong': UYEN_UONG, 'tinh-sat': TINH_SAT,
   'hac-giao': HAC_GIAO, 'ngu-quy': NGU_QUY, 'mieu-sat': MIEU_SAT,
   'binh-nu': BINH_NU, 'bach-phat-quy': BACH_PHAT_QUY, 'kim-thiem': KIM_THIEM, 'mong-tay-quy': MONG_TAY_QUY,
+  'tang-sat': TANG_SAT, 'xe-ma': XE_MA, 'phung-ba': PHUNG_BA, 'lao-chuot': LAO_CHUOT,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

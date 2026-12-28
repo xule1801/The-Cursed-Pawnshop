@@ -36,6 +36,10 @@ export type CombatEvent =
   | { type: 'burdened'; level: number } | { type: 'unburdened'; level: number }
   | { type: 'plateBroken'; left: number } | { type: 'platesGrown' } | { type: 'webLaid'; at: Vec2 } | { type: 'websBurnt' }
   | { type: 'yanked'; to: Vec2 } | { type: 'spikeWarn'; at: Vec2 } | { type: 'spike'; at: Vec2 }
+  | { type: 'broodOut'; count: number } | { type: 'broodBite'; at: Vec2 } | { type: 'broodCrushed'; at: Vec2 } | { type: 'broodsFled' }
+  | { type: 'charge' } | { type: 'crashed'; at: Vec2 } | { type: 'tossed'; to: Vec2 }
+  | { type: 'split'; spots: Vec2[] } | { type: 'unmasked' } | { type: 'fakeBurnt'; at: Vec2 } | { type: 'ringFire' }
+  | { type: 'shrunk'; seconds: number } | { type: 'grown' }
   | { type: 'mending' } | { type: 'pinched'; seconds: number }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'phase'; index: number } | { type: 'kept' } | { type: 'scentLost'; seconds: number } | { type: 'scentFound' }
@@ -73,6 +77,17 @@ export const SPIKE_RADIUS = 1;
 const SPIKE_DAZE = 2.4;
 /** Bị lưỡi kéo tới cách nó chừng này. */
 const YANK_TO = 1.7;
+/** Đàn nhỏ bò theo chân: chậm hơn người đi bộ, sống bấy lâu, mỗi miếng cắn mất từng này dương khí. */
+export const BROOD_LIFE = 9;
+export const BROOD_REACH = 2;
+const BROOD_SPEED = 1.9;
+const BROOD_BITE = 5;
+const BROOD_TOUCH = 0.45;
+/** Lao đâm vào tường thì choáng từng này giây; húc trúng ai thì hất sang bên. */
+const CRASH_DAZE = 3;
+const TOSS = 1.7;
+/** Bị thu nhỏ thì roi còn từng này phần. */
+const SMALL_WHIP = 0.5;
 /** Lệch hướng nó nhìn tới mức nào thì tính là trước mặt, sau lưng (cos góc). */
 const SIDE = 0.25;
 const EPS = 1e-9;
@@ -126,6 +141,17 @@ export class CombatSim {
   /** Đợt móng sắp mọc, và còn mấy đợt nữa sau nó. */
   spike: { at: Vec2; left: number; rest: number; def: AttackDef } | null = null;
 
+  /** Các đàn nhỏ đang bò theo người chơi. */
+  broods: { at: Vec2; left: number; id: number }[] = [];
+  /** Nó đang lao dọc một đường. */
+  rush: { yaw: number; left: number; hit: boolean; def: AttackDef } | null = null;
+  /** Vòng bóng giống hệt nhau; real là bóng thật, đứng đúng chỗ enemyPos. */
+  ring: { spots: { at: Vec2; gone: boolean }[]; real: number; left: number } | null = null;
+  /** Số giây còn bị thu nhỏ. */
+  small = 0;
+
+  private nextSplit: number;
+  private bred = 0;
   private bare = 0;
   private unhurt = 0;
   private angry: boolean;
@@ -155,6 +181,7 @@ export class CombatSim {
     this.satKhiMax = cfg.enemy.satKhi * (cfg.angry ? ANGRY : 1);
     this.satKhi = this.satKhiMax;
     this.nextVanish = cfg.enemy.vanish?.every ?? Infinity;
+    this.nextSplit = cfg.enemy.decoy?.every ?? Infinity;
     this.enemyFacing = Number.NaN;
     this.plates = cfg.enemy.shell?.plates ?? 0;
   }
@@ -193,7 +220,8 @@ export class CombatSim {
     this.regrow(dt);
     this.webs = this.webs.filter((w) => (w.left -= dt) > 0);
     this.turn(dt, this.guard?.pos ?? input.playerPos);
-    if (!this.lurk(dt, input)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
+    this.crawl(dt, input.playerPos);
+    if (!this.lurk(dt, input) && !this.masks(dt, input.playerPos)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
     if (!this.telegraph) this.mark = this.spit = this.lane = null;
     if (this.stats.duongKhi <= 0) {
       this.stats.duongKhi = 0;
@@ -206,7 +234,64 @@ export class CombatSim {
   /** Chân đang dính tơ. */
   webbed(p: Vec2): boolean { return this.webs.some((w) => dist(w.at, p) <= w.radius); }
   /** Dọn mọi thứ đang nằm trên nền khi sang nghi thức. */
-  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; }
+  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = null; this.small = 0; }
+
+  /** Đàn nhỏ bò theo, tới chân thì cắn một miếng rồi tan. */
+  private crawl(dt: number, p: Vec2): void {
+    this.broods = this.broods.filter((b) => {
+      const d = dist(b.at, p);
+      if (d <= BROOD_TOUCH) { if (this.hurt(BROOD_BITE)) this.out.push({ type: 'broodBite', at: { ...b.at } }); return false; }
+      const k = Math.min(1, (BROOD_SPEED * dt) / d);
+      b.at = { x: b.at.x + (p.x - b.at.x) * k, z: b.at.z + (p.z - b.at.z) * k };
+      return (b.left -= dt) > 0;
+    });
+  }
+
+  /** Tách thành nhiều bóng quanh người chơi. Trả về true khi vòng bóng đang vây. */
+  private masks(dt: number, p: Vec2): boolean {
+    const d = this.cfg.enemy.decoy;
+    if (!d) return false;
+    if (this.ring) {
+      if ((this.ring.left -= dt) > EPS) return true;
+      const near = this.ring.spots.some((s) => !s.gone && dist(s.at, p) <= d.radius * 1.7);
+      this.ring = null;
+      this.recover = ENEMY_RECOVER;
+      this.out.push({ type: 'ringFire' });
+      if (near) this.hurt(d.burn * 1.6);
+      return true;
+    }
+    if (this.stun > EPS || this.root > EPS || this.exposed > EPS || this.telegraph || this.guard) return false;
+    if ((this.nextSplit -= dt) > 0) return false;
+    this.nextSplit = d.every;
+    const turn = this.cfg.rng() * Math.PI * 2;
+    const spots = Array.from({ length: d.count }, (_, i) => {
+      const a = turn + (i / d.count) * Math.PI * 2;
+      const at = { x: p.x + Math.sin(a) * d.radius, z: p.z + Math.cos(a) * d.radius };
+      return { at: { ...(this.cfg.place?.(at) ?? at) }, gone: false };
+    });
+    const real = Math.floor(this.cfg.rng() * d.count) % d.count;
+    this.ring = { spots, real, left: d.hold };
+    Object.assign(this.enemyPos, spots[real]!.at);
+    this.out.push({ type: 'split', spots: spots.map((s) => ({ ...s.at })) });
+    return true;
+  }
+  /** Bóng gần hướng roi nhất, hoặc -1. */
+  private spotIn(input: CombatInput): number {
+    let best = -1; let c = Math.cos(ROI_LIEU.halfAngle);
+    this.ring!.spots.forEach((s, i) => {
+      const dx = s.at.x - input.playerPos.x; const dz = s.at.z - input.playerPos.z; const d = Math.hypot(dx, dz);
+      const k = d < 0.2 ? 1 : (dx * Math.sin(input.facing) + dz * Math.cos(input.facing)) / d;
+      if (!s.gone && d <= ROI_LIEU.range && k >= c) { best = i; c = k; }
+    });
+    return best;
+  }
+  private unmask(): void {
+    if (!this.ring) return;
+    const { open } = this.cfg.enemy.decoy!;
+    this.ring = null;
+    this.exposed = Math.max(this.exposed, open);
+    this.out.push({ type: 'unmasked' }, { type: 'opened', seconds: open });
+  }
 
   private regrow(dt: number): void {
     const s = this.cfg.enemy.shell;
@@ -318,6 +403,7 @@ export class CombatSim {
     this.exposed = dec(this.exposed);
     this.pinched = dec(this.pinched);
     this.recover = dec(this.recover);
+    if (this.small > 0 && (this.small = dec(this.small)) <= EPS) this.grow();
     for (const [k, v] of this.relicCd) this.relicCd.set(k, dec(v));
     for (const [k, v] of this.enemyCd) this.enemyCd.set(k, dec(v));
 
@@ -335,6 +421,8 @@ export class CombatSim {
       this.backlash = Math.max(0, this.backlash - BACKLASH.decay * dt);
     }
   }
+
+  private grow(): void { this.small = 0; this.out.push({ type: 'grown' }); }
 
   private player(dt: number, input: CombatInput): void {
     if (this.latched > 0) {
@@ -384,9 +472,24 @@ export class CombatSim {
     if (input.attack && !this.casting && this.attackCd <= EPS) {
       this.attackCd = ROI_LIEU.interval * (1 + BURDEN.whip * this.burden);
       this.out.push({ type: 'swing' });
-      if (this.inCone(input)) {
+      this.broods = this.broods.filter((b) => {
+        const d = dist(b.at, input.playerPos);
+        const crushed = d <= BROOD_REACH && (d < 0.5 || ((b.at.x - input.playerPos.x) * Math.sin(input.facing) + (b.at.z - input.playerPos.z) * Math.cos(input.facing)) / d >= Math.cos(ROI_LIEU.halfAngle));
+        if (crushed) this.out.push({ type: 'broodCrushed', at: { ...b.at } });
+        return !crushed;
+      });
+      const spot = this.ring ? this.spotIn(input) : -1;
+      if (this.ring && spot !== this.ring.real) {
+        if (spot < 0) return;
+        const fake = this.ring.spots[spot]!;
+        fake.gone = true;
+        this.out.push({ type: 'fakeBurnt', at: { ...fake.at } });
+        this.hurt(this.cfg.enemy.decoy!.burn);
+        return;
+      }
+      if (this.ring || this.inCone(input)) {
         if (this.burden > 0 && this.exposed > EPS) this.out.push({ type: 'unburdened', level: --this.burden });
-        this.damage(ROI_LIEU.damage * (this.exposed > EPS ? EXPOSE.whip : 1), ROI_LIEU.dong, ROI_LIEU.id, this.flank(input.playerPos));
+        this.damage(ROI_LIEU.damage * (this.small > 0 ? SMALL_WHIP : 1) * (this.exposed > EPS ? EXPOSE.whip : 1), ROI_LIEU.dong, ROI_LIEU.id, this.flank(input.playerPos));
       }
     }
   }
@@ -396,8 +499,9 @@ export class CombatSim {
     const dx = this.enemyPos.x - playerPos.x;
     const dz = this.enemyPos.z - playerPos.z;
     const d = Math.hypot(dx, dz);
-    if (d > ROI_LIEU.range) return false;
-    if (d < 0.2) return true;
+    const girth = this.cfg.enemy.girth ?? 0;
+    if (d > ROI_LIEU.range + girth) return false;
+    if (d < 0.2 + girth) return true;
     return (dx * Math.sin(facing) + dz * Math.cos(facing)) / d >= Math.cos(ROI_LIEU.halfAngle);
   }
 
@@ -424,7 +528,7 @@ export class CombatSim {
     this.stats = paid;
     this.out.push({ type: 'talismanUsed', id });
     if (this.cfg.enemy.bareSkin && (t.stun || t.damage)) { this.out.push({ type: 'talismanSlid', id }); return; }
-    if (t.stun) { this.stun = t.stun; this.exposed = Math.max(this.exposed, t.stun); this.telegraph = null; }
+    if (t.stun) { this.stun = t.stun; this.exposed = Math.max(this.exposed, t.stun); this.telegraph = null; this.unmask(); }
     if (t.shield) this.shield = t.shield;
     if (t.damage) this.damage(t.damage, t.dong, id);
   }
@@ -479,6 +583,9 @@ export class CombatSim {
     const floor = Math.min(this.satKhi, next ? next.below * this.satKhiMax : 1);
     this.satKhi = Math.max(floor, this.satKhi - amount);
     this.out.push({ type: 'enemyHit', amount, source, factor: shell ? shell.guard : hard < 1 ? hard : side !== 1 ? side : factor });
+    this.unmask();
+    if (dong === 'loi' && this.small > 0) this.grow();
+    if (this.broods.length && source !== ROI_LIEU.id && (dong === 'tran' || factor > 1)) { this.broods = []; this.out.push({ type: 'broodsFled' }); }
     if (dong === 'duong-hoa' && this.webs.length) { this.webs = []; this.out.push({ type: 'websBurnt' }); }
     if (shell) {
       this.bare = 0;
@@ -506,7 +613,8 @@ export class CombatSim {
   }
 
   private enemy(dt: number, player: Vec2): void {
-    if (this.stun > EPS || this.lost > 0) { this.spike = null; return; }
+    if (this.stun > EPS || this.lost > 0) { this.spike = this.rush = null; return; }
+    if (this.rush) return this.dash(dt, player);
     if (this.spike) return this.sprout(dt, player);
     if (this.latched > 0) {
       const d = dist(player, this.enemyPos);
@@ -533,7 +641,7 @@ export class CombatSim {
     }
     const d = dist(player, this.enemyPos);
     if (this.recover <= EPS) {
-      const ready = this.form.attacks.filter((a) => d <= a.range && !(a.web && this.webbed(player)) && (this.enemyCd.get(a.id) ?? 0) <= EPS);
+      const ready = this.form.attacks.filter((a) => d <= a.range && !(a.web && this.webbed(player)) && !(a.brood && this.broods.length) && !(a.shrink && this.small > 0) && (this.enemyCd.get(a.id) ?? 0) <= EPS);
       const pick = ready.sort((a, b) => b.cooldown - a.cooldown)[0];
       if (pick) {
         const seconds = pick.telegraph * TELEGRAPH[this.cfg.difficulty];
@@ -548,11 +656,37 @@ export class CombatSim {
         return;
       }
     }
-    if (this.root <= EPS && d > ENEMY_STOP) {
-      const move = Math.min(this.form.speed * dt, d - ENEMY_STOP);
+    const stop = ENEMY_STOP + (this.cfg.enemy.girth ?? 0);
+    if (this.root <= EPS && d > stop) {
+      const move = Math.min(this.form.speed * dt, d - stop);
       this.enemyPos.x += ((player.x - this.enemyPos.x) / d) * move;
       this.enemyPos.z += ((player.z - this.enemyPos.z) / d) * move;
     }
+  }
+
+  /** Lao dọc vệt: húc ai đứng trên đường, gặp tường thì đâm sầm vào rồi choáng. */
+  private dash(dt: number, player: Vec2): void {
+    const r = this.rush!;
+    const move = Math.min(r.left, r.def.ram! * dt);
+    const next = { x: this.enemyPos.x + Math.sin(r.yaw) * move, z: this.enemyPos.z + Math.cos(r.yaw) * move };
+    const wall = !!this.cfg.place && dist(this.cfg.place(next), next) > 0.02;
+    if (!wall) Object.assign(this.enemyPos, next);
+    r.left -= move;
+    if (!r.hit && dist(player, this.enemyPos) <= r.def.lane! + 0.3) {
+      r.hit = true;
+      if (this.guard) this.out.push({ type: 'guarded' });
+      else if (this.dodging) this.out.push({ type: 'dodged' });
+      else if (this.land(r.def)) {
+        const side = (player.x - this.enemyPos.x) * Math.cos(r.yaw) - (player.z - this.enemyPos.z) * Math.sin(r.yaw) < 0 ? -1 : 1;
+        this.out.push({ type: 'tossed', to: { x: player.x + Math.cos(r.yaw) * TOSS * side, z: player.z - Math.sin(r.yaw) * TOSS * side } });
+      }
+    }
+    if (!wall && r.left > EPS) return;
+    this.rush = null;
+    this.recover = ENEMY_RECOVER;
+    const seconds = wall ? CRASH_DAZE : CRASH_DAZE / 2;
+    this.exposed = Math.max(this.exposed, seconds);
+    this.out.push(wall ? { type: 'crashed', at: { ...this.enemyPos } } : { type: 'missed' }, { type: 'opened', seconds });
   }
 
   /** Móng mọc lần lượt dưới chân người chơi; hết đợt thì tay nó kẹt dưới nền. */
@@ -584,6 +718,20 @@ export class CombatSim {
 
   private strike(def: AttackDef, player: Vec2): void {
     if (def.volley) return this.dig(def, player, def.volley - 1);
+    if (def.ram && this.lane) {
+      this.rush = { yaw: this.lane.yaw, left: this.lane.length, hit: false, def };
+      this.enemyFacing = this.lane.yaw;
+      this.out.push({ type: 'charge' });
+      return;
+    }
+    if (def.brood) {
+      for (let i = 0; i < def.brood; i++) {
+        const a = (i / def.brood) * Math.PI * 2 + this.cfg.rng();
+        this.broods.push({ at: { x: this.enemyPos.x + Math.sin(a) * 0.8, z: this.enemyPos.z + Math.cos(a) * 0.8 }, left: BROOD_LIFE, id: this.bred++ });
+      }
+      this.out.push({ type: 'broodOut', count: def.brood });
+      return;
+    }
     if (this.mark) Object.assign(this.enemyPos, this.mark);
     this.mark = null;
     const open = (type: 'missed' | 'guarded' | 'dodged') => {
@@ -615,6 +763,7 @@ export class CombatSim {
     this.out.push({ type: 'playerHit', attack: def.id });
     if (def.charm) { this.charm = def.charm; this.out.push({ type: 'charmed', seconds: def.charm }); }
     if (def.latch) { this.latched = def.latch; this.tugs = TUGS; this.out.push({ type: 'latched', seconds: def.latch }); }
+    if (def.shrink) { this.small = def.shrink; this.out.push({ type: 'shrunk', seconds: def.shrink }); }
     if (def.pinch) { this.pinched = def.pinch; this.out.push({ type: 'pinched', seconds: def.pinch }); }
     if (def.burden && this.burden < BURDEN.max) this.out.push({ type: 'burdened', level: ++this.burden });
     if (def.feed) {

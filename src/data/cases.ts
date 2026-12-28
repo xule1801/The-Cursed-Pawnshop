@@ -418,6 +418,62 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Rối cái vỡ làm đôi, lưỡi dao rơi xuống gạch kêu một tiếng rất khô. Móng tay trên người Lâm Hàn bong ra từng lớp, tới khi lộ lại khuôn mặt hai mươi sáu tuổi. Anh gãi thử cổ tay theo thói quen, rồi cười, vì hết ngứa rồi.\nLưu Kiệt đứng ở cửa, mười móng tay của gã đen kịt, bắt đầu gãi. Ông nội gã, thợ mộc già nhà họ Lưu, quỳ xuống trước ban thờ, xin gánh thay cũng không được. Ngô Lệ Nhạn được gọi vào thắp hương, cha Lâm Hàn đỡ tận tay. Khổ Đăng đọc kinh lần này thì người đi thật. Lâm Thần hỏi anh ấy có quay lại nữa không. Lục Phi trả cái túi thơm cho cậu bé, bảo giữ hộ anh.',
   },
+  {
+    id: 31, name: 'Khoác Gai Phúng Tang', place: 'Căn hộ tầng mười một nhà lão Quan', he: 'sat', level: 31, need: '1 lọ thủy tinh', playable: true,
+    key: { item: 'lo-thuy-tinh', qty: 1, spot: 'tu-bep', where: 'Trong tủ bếp nhà lão Quan' }, enemy: 'tang-sat',
+    summon: { spot: 'tuong-ti-vi', note: 'Áp tay lên bức tường sau ti vi trong phòng khách' }, client: 'Cha con lão Quan, Từ Bắc giới thiệu',
+    reward: { tuVi: 100, money: 3200, replayMoney: 3800, relic: 'goi-tang' },
+    clues: [
+      { id: 'day-do', title: 'Sợi dây đo nền', text: 'Căng dây từ cửa ra ban công, đặt thêm cây thước thủy. Vách bên đông rộng hơn vách bên tây mấy phân, nhìn mắt thường không thấy. Đầu to đuôi nhỏ, trần thấp: cả căn hộ mang dáng một cỗ quan tài.' },
+      { id: 'moc-bup-be', title: 'Búp bê dưới gầm ghế', text: 'Móc điện thoại hình búp bê, không phải đồ của nhà này. Đêm nào nó cũng nằm đúng dưới chân người ngủ trên ghế. Đầu lưỡi vải ướt sũng. Hổ Tử nằm thử một tối, sáng ra búp bê tự lăn ra tận cửa.' },
+      { id: 'cong-tam', title: 'Miệng cống phòng tắm', text: 'Tóc dài quấn đầy nắp cống, kéo ra bao nhiêu lại có bấy nhiêu. Người trong nhà không ai để tóc dài. Nước rút xuống thì nghe như có người húp.' },
+      { id: 'hop-dong-sua', title: 'Giấy sửa nhà', text: 'Chủ đầu tiên thuê thợ đập đi xây lại, rồi chê, trừ gần hết tiền công. Đội thợ vẫn làm nốt bức tường sau ti vi, không lấy thêm đồng nào. Từ đó nhà này không ai ở quá một năm.' },
+      { id: 'vet-gian', title: 'Đường gián bò', text: 'Dưới Âm Nhãn, gián trong nhà không chạy lung tung. Chúng nối đuôi như đoàn đưa tang, đi về một mảng tường. Không có hồn nào ở đây, chỉ có khí dữ do người bày ra: sát.' },
+    ],
+    after: 'Con gà trống mổ con gián cuối cùng, đứng thẳng người gáy một tiếng giữa đêm rồi gục xuống. Bốn con gà, bốn con gián, sòng phẳng. Lão Quan đem chôn gà dưới gốc cây trước khu nhà, đắp mộ hẳn hoi.\nBọc vải gai trong tường chẳng dính tới ai trong nhà họ Quan. Mấy người thợ năm xưa giận người chủ đầu tiên, rồi quên. Chỉ có bức tường là nhớ. Tiểu Quan dọn đồ về nhà cũ, vợ chồng nắm tay nhau xuống thang bộ mười một tầng, không ai muốn đợi thang máy. Lục Phi cất gói sát vào ngăn dưới cùng, bảo Hổ Tử đừng nghịch.',
+  },
+  {
+    id: 32, name: 'Chiếc Xe Chuyển Vận', place: 'Bãi xe khu tập thể nhà lão Dịch', he: 'oan-hon', level: 32, need: '1 nén hương dẫn hồn', playable: true,
+    key: { item: 'huong-dan', qty: 1, spot: 'thung-do', where: 'Trong thùng đồ nghề Hổ Tử để cạnh chòi bảo vệ' }, enemy: 'xe-ma',
+    summon: { spot: 'nap-capo', note: 'Rắc tro nhang xuống gầm chiếc xe đen giữa bãi' }, client: 'Lão Dịch bán đồ cổ, lo cho con gái và con rể',
+    reward: { tuVi: 100, money: 3300, replayMoney: 3900, relic: 'chia-khoa-xe' },
+    clues: [
+      { id: 'dau-xe', title: 'Đầu xe móp', text: 'Vương Phong bảo tối qua chỉ quệt cột điện. Nhưng vết móp thấp ngang đầu gối, có mấy chỗ liền. Hai người hàng xóm phải nhảy xuống rãnh mới thoát. Lần nào cũng là người vừa chê chiếc xe.' },
+      { id: 'ghe-lai', title: 'Chăn gối trên ghế lái', text: 'Cả tuần nay Vương Phong ngủ trong xe. Tiểu Dịch gọi thì anh không nghe, hễ cô chạm vào cửa là còi hú lên. Trên ghế phụ, dây an toàn cài sẵn, như có người đang ngồi.' },
+      { id: 'dai-phat', title: 'Đài phát thanh tự bật', text: 'Tắt máy rồi đài vẫn hát. Giọng con gái, hát rất hay, tới giữa câu thì vỡ ra thành tiếng nấc rồi hát lại từ đầu. Trên thẻ nhân viên rơi dưới ghế có cái tên: Mịch Mịch, ca sĩ phòng trà.' },
+      { id: 'giay-ban', title: 'Giấy bán xe', text: 'Xe sang, chạy chưa bao nhiêu, giá bằng một phần ba. Chủ cũ dặn đi dặn lại: đừng rửa gầm. Từ ngày có xe, ông ta trúng thầu liên tục; bán xe đi rồi vẫn trúng.' },
+      { id: 'gam-xe', title: 'Dưới gầm xe', text: 'Dưới Âm Nhãn, một nửa khuôn mặt con gái áp vào gầm xe, mắt nhắm, miệng bị dán lá bùa vàng. Cô không giữ chiếc xe, chiếc xe giữ cô. Người chết oan, vận may bị rút dần cho kẻ khác: oán hồn.' },
+    ],
+    after: 'Lá bùa vàng rời khỏi gầm xe, nửa khuôn mặt mở mắt. Mịch Mịch hát trọn bài hát, lần này không vỡ giọng. Vương Phong tỉnh dậy trên ghế lái, điều đầu tiên anh hỏi là Tiểu Dịch đâu.\nCùng đêm ấy, ở một phòng tiệc bên kia thành phố, người chủ cũ đang nâng ly thì đèn chùm tắt. Vận may đi mượn phải trả cả lãi. Công an tới gõ cửa trước khi trời sáng, trên tay có tập hồ sơ mất tích của một cô ca sĩ. Lục Phi gửi cho gã thầy bùa một bưu kiện, bên trong là nắm vải gai của nhà lão Quan. Lão Dịch định đốt xe, nhưng đài tự bật một bài vui. Thế là thôi, giữ lại.',
+  },
+  {
+    id: 33, name: 'Bà Mối Áo Đỏ', place: 'Lò gạch bỏ hoang sau rừng dâu', he: 'ta-than', level: 33, need: '1 chìa khóa vàng', playable: true,
+    key: { item: 'khoa-am', qty: 1, spot: 'hop-trang-suc', where: 'Trong hộp trang sức Nhị Đản bỏ lại ở quầy nhang' }, enemy: 'phung-ba',
+    summon: { spot: 'cua-lo', note: 'Gõ ba tiếng vào cửa lò gạch' }, client: 'Trương Mặc Lân, nhờ giúp nhà họ Tôn',
+    reward: { tuVi: 100, money: 3400, replayMoney: 4000, relic: 'dong-tam-toa' },
+    clues: [
+      { id: 'quay-nhang', title: 'Quầy nhang không bán hàng', text: 'Quầy nhang của Phùng nhị bà dời cả ra đây. Nhang xếp thành hàng mà phủ bụi, chỉ có xấp canh thiếp là mới. Mỗi tờ ghi hai cái tên, một mực đỏ, một mực đen. Tên mực đen đều đã chết.' },
+      { id: 'quan-tai-giay', title: 'Cỗ quan tài hé nắp', text: 'Bên trong là người giấy mặc áo đỏ, nếp nhăn trên mặt vẽ kỹ từng nét, giống hệt Phùng nhị bà. Ngực áo có bốn lỗ kim. Người giấy thứ mấy trong bốn người thì không ghi.' },
+      { id: 'sao-ga', title: 'Sào gà không gáy', text: 'Một hàng gà đậu ngay ngắn trên sào, con nào cổ cũng buộc chỉ đỏ, đứng im như đồ mã. Nhà họ Tôn nuôi gà mà bảy hôm không nghe gáy, cả nhà cứ xẩm tối là lăn ra ngủ.' },
+      { id: 'nu-trang', title: 'Nữ trang của Nhị Đản', text: 'Bọn Nhị Đản trộm được một tráp nữ trang, sáng ra vàng thành vụn xương. Cổ đứa nào cũng hằn một đường chỉ đỏ, mỗi ngày thắt thêm một chút. Đồ sính lễ của người chết, ai cầm là nhận lời.' },
+      { id: 'cai-bong', title: 'Người không có bóng', text: 'Dưới Âm Nhãn, có bốn đôi dấu giày thêu đi quanh lò. Ba đôi có vệt bóng kéo theo, một đôi thì không. Bà ta được người ta thắp nhang cầu duyên mấy chục năm, thành ra thứ phải cúng: tà thần. Bà thật thì không có bóng.' },
+    ],
+    after: 'Nút chỉ cuối cùng tuột ra, ổ khóa vàng bật làm hai nửa. Tôn Mạch ngồi dậy trên đống rơm, hai mươi hai tuổi, câu đầu tiên là chửi: ai cho bà đem tên tôi đi hỏi cưới. Cả sào gà trong lò cùng gáy một lượt.\nNhà họ Tôn mở tiệc, nhưng Tôn Mạch không chịu ngồi mâm trên, cô kéo ghế ngồi cạnh Hổ Tử hỏi học quất roi. Roi liễu còn quấn nửa mảnh áo đỏ, dưới nền lò có một cái lỗ đất mới đào, vừa cho một bà già chui lọt. Trương Mặc Lân nhìn cái lỗ rất lâu, nói bà ta chưa bao giờ làm mai một mình. Sau lưng bà ta còn có người đặt hàng.',
+  },
+  {
+    id: 34, name: 'Lão Chuột Cưới Vợ', place: 'Phủ chuột ở làng hoang', he: 'yeu', level: 34, need: '1 vò dầu mè', playable: true,
+    key: { item: 'vo-dau-me', qty: 1, spot: 'bep-co', where: 'Trên bếp cỗ cưới, sau dãy đèn lồng' }, enemy: 'lao-chuot',
+    summon: { spot: 'kieu-hoa', note: 'Vén rèm kiệu hoa giữa sân' }, client: 'Tôn Mạch, bị đòi cưới thay cho Phùng nhị bà',
+    reward: { tuVi: 100, money: 3500, replayMoney: 4100, relic: 'den-cong-duc' },
+    clues: [
+      { id: 'thiep-hong', title: 'Thiệp hồng cắn mép', text: 'Thiệp mời đám cưới, chữ đẹp, nhưng bốn góc bị gặm lởm chởm. Chú rể ghi tuổi là hai trăm mười. Người làm mối: họ Phùng. Tên cô dâu bị cạo đi viết lại ba lần.' },
+      { id: 'mam-co', title: 'Mâm cỗ cưới', text: 'Mười mâm cỗ bày đủ gà vịt, bốc khói. Đụng đũa vào thì gà là cục đất, rượu là nước mưa đọng. Chỉ có đĩa bánh rưới dầu mè là thật, và đã bị ăn sạch trơn.' },
+      { id: 'den-long', title: 'Hàng đèn lồng đỏ', text: 'Đèn treo cao ngang đầu gối. Người gác cổng mặt nhọn, nói câu nào cũng khịt mũi câu ấy. Nhìn thẳng thì đây là phủ lớn, nhìn chéo qua kẽ tay thì chỉ có tường đổ với cỏ dại.' },
+      { id: 'goi-vang', title: 'Gói vàng buộc chỉ đỏ', text: 'Sính lễ là một gói vàng thật, buộc chỉ đỏ, kẹp mấy sợi lông xám. Vàng mua mạng: ai cầm về tiêu là bán bớt tuổi mình cho kẻ gói. Hổ Tử tiếc đứt ruột, vẫn phải đặt lại chỗ cũ.' },
+      { id: 'hang-ngam', title: 'Sáu miệng hang', text: 'Dưới Âm Nhãn, nền sân thủng lỗ chỗ, có sáu miệng hang thông nhau. Dấu chân bốn ngón đi vào, dấu giày quan đi ra. Thú sống lâu thành tinh, học làm người mà học chưa tới: yêu.' },
+    ],
+    after: 'Cái bóng còng tan ra như khói, để lại một chiếc giày thêu đỏ. Phùng nhị bà nhắm cây đèn từ đầu, đám cưới chỉ là cái cớ để đưa Lục Phi tới tận nơi. Lão chuột bị Hắc Tử ngậm đuôi, khai một mạch: đèn trộm ở đạo quán, vàng là của người đặt hàng, còn người đặt hàng thì lão chưa từng thấy mặt.\nHổ Tử vẫn mặc nguyên áo cô dâu, ngồi trên mái phủ nay chỉ còn là tường đổ, ăn nốt cái bánh dầu mè duy nhất chưa bị gặm. Tôn Mạch cười tới chảy nước mắt. Đường về lại có đinh rải trên mặt đất, và trong bụi cỏ có mấy đôi mắt vàng nhìn theo, không phải mắt chuột.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {

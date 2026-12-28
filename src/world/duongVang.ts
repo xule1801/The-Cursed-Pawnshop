@@ -10,7 +10,7 @@ const VICTIM: Vec2 = { x: 0, z: -5.2 };
 const RIVER: Vec2 = { x: -5.2, z: -8.9 };
 
 /** Ô tô con: thân vuốt cong, kính tối, gầm hở cho thứ khác chui vào. Đầu xe hướng +x. */
-function car(paint: THREE.Material, m: Mats, glassMat: THREE.Material): THREE.Group {
+export function car(paint: THREE.Material, m: Mats, glassMat: THREE.Material): THREE.Group {
   const g = new THREE.Group();
   const add = (geo: THREE.BufferGeometry, k: THREE.Material, x = 0, y = 0, z = 0) => { const q = new THREE.Mesh(geo, k); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; g.add(q); return q; };
   const profile = (pts: readonly (readonly [number, number])[], w: number, bevel: number) => {

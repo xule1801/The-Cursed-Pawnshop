@@ -10,7 +10,8 @@ export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | '
   | 'dui-go-tao' | 'tien-giay'
   | 'bot-xuong' | 'keo-cu' | 'toi'
   | 'bat-me' | 'muc-chu-sa' | 'gao-dua'
-  | 'kiem-go-dao' | 'day-thong-long' | 'ngoc-boi' | 'tui-thom';
+  | 'kiem-go-dao' | 'day-thong-long' | 'ngoc-boi' | 'tui-thom'
+  | 'lo-thuy-tinh' | 'huong-dan' | 'khoa-am' | 'vo-dau-me';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
   | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau'
@@ -20,7 +21,8 @@ export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ra
   | 'nguyen-luc-thach' | 'chu-hy-chay'
   | 'tim-linh-chi' | 'giay-uyen-uong' | 'lo-phong-hon'
   | 'sung-giao' | 'da-ngu-quy' | 'chuong-meo'
-  | 'binh-hoa-nut' | 'to-vang' | 'tien-kim-thiem' | 'thuoc-lo-ban';
+  | 'binh-hoa-nut' | 'to-vang' | 'tien-kim-thiem' | 'thuoc-lo-ban'
+  | 'goi-tang' | 'chia-khoa-xe' | 'dong-tam-toa' | 'den-cong-duc';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
@@ -30,7 +32,8 @@ export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-b
   | 'bach-mao-cuong' | 'hong-bach-sat'
   | 'linh-chi' | 'uyen-uong' | 'tinh-sat'
   | 'hac-giao' | 'ngu-quy' | 'mieu-sat'
-  | 'binh-nu' | 'bach-phat-quy' | 'kim-thiem' | 'mong-tay-quy';
+  | 'binh-nu' | 'bach-phat-quy' | 'kim-thiem' | 'mong-tay-quy'
+  | 'tang-sat' | 'xe-ma' | 'phung-ba' | 'lao-chuot';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }
@@ -87,6 +90,12 @@ export interface AttackDef {
   lane?: number;
   /** Cắm tay xuống nền: từng này đợt móng mọc lên lần lượt ngay dưới chân người chơi. */
   volley?: number;
+  /** Đi cùng lane: chính nó lao dọc vệt, mét mỗi giây. Đâm vào tường thì choáng. */
+  ram?: number;
+  /** Thả ra từng này đàn nhỏ bò theo chân người chơi. */
+  brood?: number;
+  /** Trúng đòn này thì bị thu nhỏ từng này giây: roi còn nửa sức, bước chậm. */
+  shrink?: number;
 }
 export interface EnemyDef {
   id: EnemyId; name: string; he: He; satKhi: number; speed: number; attacks: AttackDef[];
@@ -106,6 +115,10 @@ export interface EnemyDef {
   flank?: { front: number; back: number; turn: number };
   /** Vòng xương che thân: còn khúc nào thì roi chỉ ăn guard phần, mỗi roi rụng một khúc. Rụng hết thì hở open giây, để yên regrow giây thì mọc lại đủ. */
   shell?: { plates: number; guard: number; open: number; regrow: number };
+  /** Thân to: roi với tới từ xa hơn từng này mét, nó cũng dừng xa hơn. */
+  girth?: number;
+  /** Cứ every giây lại tách thành count bóng giống hệt quanh người chơi trong hold giây. Trúng bóng thật thì hở open giây, trúng bóng giả thì bị lửa táp burn dương khí. */
+  decoy?: { every: number; count: number; radius: number; hold: number; open: number; burn: number };
   /** Sát khí xuống dưới từng mốc thì đổi bộ đòn và tốc độ. */
   phases?: { below: number; speed: number; attacks: AttackDef[] }[];
 }
