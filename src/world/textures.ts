@@ -760,3 +760,47 @@ export const wellRune = (): THREE.CanvasTexture | null =>
     g.clearRect(0, 0, w, h); g.strokeStyle = '#a02418'; g.lineCap = 'round'; g.lineWidth = 9;
     for (const s of [[[20, 24], [108, 24]], [[64, 8], [64, 60]], [[30, 60], [98, 60], [98, 96], [30, 96], [30, 60]], [[64, 60], [64, 150]], [[24, 120], [64, 132], [104, 120]], [[64, 150], [36, 184]], [[64, 150], [96, 184]]]) { g.beginPath(); s.forEach(([x, y], i) => (i ? g.lineTo(x!, y!) : g.moveTo(x!, y!))); g.stroke(); }
   }, false);
+
+/** Mẫu xăm năm con quỷ khiêng quan tài, chỗ khiêng thứ sáu để trống. ink: chỉ nét mực trên nền trong. */
+export const coffinBearers = (ink = false): THREE.CanvasTexture | null =>
+  canvasTexture(384, 320, (g, w, h, rnd) => {
+    g.clearRect(0, 0, w, h);
+    if (!ink) { g.fillStyle = '#c8b892'; g.fillRect(0, 0, w, h); speckle(g, w, h, rnd, 900, 0.16); }
+    g.strokeStyle = g.fillStyle = '#12151c'; g.lineWidth = 5; g.lineJoin = g.lineCap = 'round';
+    const path = (p: [number, number][], fill = false) => { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); if (fill) g.fill(); else g.stroke(); };
+    path([[70, 92], [300, 70], [334, 96], [334, 146], [96, 170], [70, 146], [70, 92]]); path([[70, 92], [96, 116], [334, 96]]); path([[96, 116], [96, 170]]);
+    path([[82, 82], [308, 58], [346, 88]]);
+    path([[28, 176], [360, 146]]);
+    [[62, 178], [122, 172], [186, 167], [250, 161], [314, 155]].forEach(([x, y], i) => {
+      const s = 1 + (i % 2) * 0.12;
+      g.beginPath(); g.ellipse(x!, y! + 26 * s, 17, 19 * s, 0, 0, 7); g.fill();
+      path([[x! - 13, y! + 12], [x! - 20, y! - 4], [x! - 5, y! + 8]], true); path([[x! + 13, y! + 12], [x! + 20, y! - 4], [x! + 5, y! + 8]], true);
+      path([[x!, y! + 40], [x!, y! + 78 * s]]); path([[x!, y! + 78 * s], [x! - 15, y! + 112 * s]]); path([[x!, y! + 78 * s], [x! + 17, y! + 106 * s]]); path([[x!, y! + 52], [x! - 19, y! + 30], [x! - 10, y! - 2]]);
+      g.fillStyle = ink ? '#b8281a' : '#c8b892'; for (const k of [-6, 6]) { g.beginPath(); g.arc(x! + k, y! + 24 * s, 3.6, 0, 7); g.fill(); } g.fillStyle = '#12151c';
+    });
+  }, false);
+
+/** Tranh mẫu xăm nhỏ treo kín tường. */
+export const flashSheet = (kind: number): THREE.CanvasTexture | null =>
+  canvasTexture(160, 208, (g, w, h, rnd) => {
+    g.fillStyle = ['#c4b48e', '#b8ab8c', '#cabf9f'][kind % 3]!; g.fillRect(0, 0, w, h); speckle(g, w, h, rnd, 420, 0.18);
+    g.strokeStyle = g.fillStyle = kind % 2 ? '#1a2230' : '#5e1812'; g.lineWidth = 5; g.lineCap = 'round';
+    if (kind % 4 === 0) for (let i = 0; i < 26; i++) { const a = i * 0.42; g.beginPath(); g.arc(80 + Math.cos(a) * (12 + i * 1.9), 104 + Math.sin(a) * (14 + i * 2.6), 6 - i * 0.14, 0, 7); g.stroke(); }
+    else if (kind % 4 === 1) { for (let i = 0; i < 8; i++) { const a = (i / 8) * 6.283; g.beginPath(); g.ellipse(80 + Math.cos(a) * 30, 100 + Math.sin(a) * 30, 22, 13, a, 0, 7); g.stroke(); } g.beginPath(); g.arc(80, 100, 12, 0, 7); g.fill(); g.beginPath(); g.moveTo(80, 132); g.quadraticCurveTo(96, 166, 74, 192); g.stroke(); }
+    else if (kind % 4 === 2) { g.beginPath(); g.ellipse(80, 92, 40, 46, 0, 0, 7); g.stroke(); for (const s of [-1, 1]) { g.beginPath(); g.moveTo(80 + s * 30, 58); g.quadraticCurveTo(80 + s * 58, 30, 80 + s * 40, 12); g.stroke(); g.beginPath(); g.ellipse(80 + s * 16, 86, 9, 6, s * 0.3, 0, 7); g.fill(); g.beginPath(); g.moveTo(80 + s * 14, 118); g.lineTo(80 + s * 10, 140); g.stroke(); } g.beginPath(); g.moveTo(54, 118); g.quadraticCurveTo(80, 132, 106, 118); g.stroke(); }
+    else for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(24, 44 + i * 32); g.bezierCurveTo(56, 14 + i * 32, 92, 82 + i * 32, 136, 40 + i * 32); g.stroke(); }
+  }, false);
+
+/** Bốn vệt móng cào sâu vào gỗ. */
+export const clawMarks = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 128, (g, w, h, rnd) => {
+    g.clearRect(0, 0, w, h);
+    for (let k = 0; k < 3; k++) for (let i = 0; i < 4; i++) { const x = 18 + k * 82 + rnd() * 10; const y = 22 + i * 22; g.strokeStyle = `rgba(236,206,160,${0.5 + rnd() * 0.3})`; g.lineWidth = 7; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 52, y + 12); g.stroke(); g.strokeStyle = 'rgba(10,5,2,.95)'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 50, y + 11); g.stroke(); }
+  }, false);
+
+/** Dấu chân người đi bằng đầu ngón, bên trong mỗi dấu có một dấu chân mèo. */
+export const catToes = (): THREE.CanvasTexture | null =>
+  canvasTexture(512, 160, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    for (let k = 0; k < 6; k++) { const x = 44 + k * 84; const y = k % 2 ? 48 : 112; g.fillStyle = 'rgba(120,255,140,.8)'; for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(x + 20 - Math.abs(i - 2) * 4, y - 22 + i * 11, 6, 5, 0, 0, 7); g.fill(); } g.beginPath(); g.ellipse(x - 2, y, 13, 23, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(8,30,12,.95)'; g.beginPath(); g.ellipse(x - 5, y, 7, 8, 0, 0, 7); g.fill(); for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(x + 5, y - 11 + i * 7.4, 3, 0, 7); g.fill(); } }
+  }, false);

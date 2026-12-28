@@ -8,7 +8,8 @@ export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | '
   | 'phieu-cam' | 'hop-dao' | 'bot-tieu'
   | 'may-anh' | 'xuc-xac-vo' | 'moc-cau'
   | 'dui-go-tao' | 'tien-giay'
-  | 'bot-xuong' | 'keo-cu' | 'toi';
+  | 'bot-xuong' | 'keo-cu' | 'toi'
+  | 'bat-me' | 'muc-chu-sa' | 'gao-dua';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
   | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau'
@@ -16,7 +17,8 @@ export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ra
   | 'dien-thoai-am' | 'dao-lot-da' | 'hac-tan'
   | 'hop-nhan' | 'xuc-xac-xuong' | 'ngu-kinh-thach'
   | 'nguyen-luc-thach' | 'chu-hy-chay'
-  | 'tim-linh-chi' | 'giay-uyen-uong' | 'lo-phong-hon';
+  | 'tim-linh-chi' | 'giay-uyen-uong' | 'lo-phong-hon'
+  | 'sung-giao' | 'da-ngu-quy' | 'chuong-meo';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
@@ -24,7 +26,8 @@ export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-b
   | 'niem-linh' | 'quy-da-nguoi' | 'am-khuyen'
   | 'to-mau-am-thai' | 'quy-co-bac' | 'ngu-yeu'
   | 'bach-mao-cuong' | 'hong-bach-sat'
-  | 'linh-chi' | 'uyen-uong' | 'tinh-sat';
+  | 'linh-chi' | 'uyen-uong' | 'tinh-sat'
+  | 'hac-giao' | 'ngu-quy' | 'mieu-sat';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }
@@ -71,6 +74,10 @@ export interface AttackDef {
   pinch?: number;
   /** Lúc vòng đỏ đang đầy thì hút người chơi về phía nó, mét mỗi giây. */
   pull?: number;
+  /** Trúng đòn này thì vai nặng thêm một bậc: roi chậm, né lâu hồi. */
+  burden?: boolean;
+  /** Nhảy lên cao rồi rơi xuống đúng chỗ người chơi đứng lúc báo, trúng ai trong từng này mét. Rơi hụt thì hở sườn. */
+  pounce?: number;
 }
 export interface EnemyDef {
   id: EnemyId; name: string; he: He; satKhi: number; speed: number; attacks: AttackDef[];
@@ -86,6 +93,8 @@ export interface EnemyDef {
   breath?: { still: number; hold: number; rest: number; open: number };
   /** Không trúng đòn nào trong after giây thì vết thương tự khép, mỗi giây lại rate sát khí. */
   mend?: { after: number; rate: number };
+  /** Trước mặt là vảy cứng, sau lưng là chỗ mềm: hệ số của roi liễu. Nó quay người tối đa turn rad mỗi giây, lúc sắp ra đòn thì đứng im hướng. */
+  flank?: { front: number; back: number; turn: number };
   /** Sát khí xuống dưới từng mốc thì đổi bộ đòn và tốc độ. */
   phases?: { below: number; speed: number; attacks: AttackDef[] }[];
 }

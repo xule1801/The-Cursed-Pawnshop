@@ -919,6 +919,37 @@ export const INTRO_TINH_SAT = [
   { who: 'Lục Phi', say: 'Xách cả lồng theo. Ở đó chỉ có con vẹt là từng thấy mặt nó.' },
 ];
 
+export const INTRO_BAT_LONG = [
+  { who: 'Hạ Vân Tùng', say: 'Tôi sưu tầm đồ cổ bốn mươi năm, giờ đi tìm một khúc gỗ. Người ta gọi là long tức tiếp cốt mộc, nối được xương đã lìa.' },
+  { who: 'Lục Phi', say: 'Tay ông còn đủ cả hai.' },
+  { who: 'Hạ Vân Tùng', say: 'Không phải cho tôi. Có người mất một cánh tay vì kéo tôi ra khỏi hang. Hai mươi năm rồi, tôi chưa dám nhìn cái ống tay áo ấy.' },
+  { who: 'Kinh Kiếm', say: 'Núi đó tên Bát Long, sư phụ tôi dặn đừng lên. Dân dưới chân núi thờ Long Vương, mà lễ vật cứ sáng ra là mất đầu.' },
+  { who: 'Lục Phi', say: 'Thờ thứ gì mà nó ăn đầu trước thì không phải rồng. Mang thêm nước uống, đừng dùng nước suối.' },
+];
+
+export const INTRO_NGU_QUY = [
+  { who: 'Hoàng Mao', say: 'Anh Lục, anh xem hộ em cái lưng... à không, em kể thôi. Em xăm hình năm con quỷ khiêng quan tài, xăm xong là nhặt được tiền.' },
+  { who: 'Hổ Tử', say: 'Có chuyện tốt thế à?' },
+  { who: 'Hoàng Mao', say: 'Nhặt càng nhiều thì vai càng nặng. Chị em bắt đi xóa, máy vừa chạm vào thì trượt, cháy mất năm con nhỏ. Đêm đó em nghe tiếng nắp gỗ cọ ngay sau gáy.' },
+  { who: 'Lục Phi', say: 'Người xăm hỏi giờ sinh của cậu trước hay hỏi kiểu hình trước?' },
+  { who: 'Hoàng Mao', say: 'Giờ sinh. Em bảo rằm tháng bảy, ông ấy cười, xăm không lấy tiền.' },
+];
+
+export const INTRO_MIEU_SAT = [
+  { who: 'Mẹ Hổ Tử', say: 'Hổ Tử! Bố mày sốt nằm trên trạm xá, mẹ cũng vừa dậy được. Nước giếng thôn uống vào ai cũng gục.' },
+  { who: 'Hổ Tử', say: 'Mẹ ngồi xuống đã. Ba tháng không mưa thật à?' },
+  { who: 'Mẹ Hổ Tử', say: 'Có ông đạo sĩ bảo tại mộ bà cụ nhà lão Căn, cả thôn kéo ra đào lên đốt. Đốt xong vẫn nắng. Giờ gà vịt chết hết, vợ lão ấy cũng mất tích.' },
+  { who: 'Lục Phi', say: 'Trong thôn có nhà nào nuôi mèo không bác?' },
+  { who: 'Mẹ Hổ Tử', say: 'Bà cụ ấy có một con tam thể, quấn chủ lắm. Hôm đốt mộ nó ngồi trên tường nhìn, không kêu tiếng nào. Hôm sau chẳng ai thấy nó nữa.' },
+];
+
+export const INTRO_SAU_MUA = [
+  { who: 'Lão Căn', say: 'Mưa ba trận rồi cậu ạ. Tôi dựng lại mộ cho mẹ tôi, bên cạnh có thêm một nấm nhỏ. Tôi đặt hai cái bát.' },
+  { who: 'Hổ Tử', say: 'Bát của mèo bác nhớ bỏ thêm ít cá.' },
+  { who: 'Lão Căn', say: 'Có. Còn ông đạo sĩ chỉ mộ, tôi nhớ ra một chuyện. Ông ta viết bùa bằng tay trái.' },
+  { who: 'Lục Phi', say: 'Lần thứ ba.' },
+];
+
 export const INTRO_CON_TIEP = [
   { who: 'Giả Bán Tiên', say: 'Tôi đặt tên cho con vẹt rồi, gọi là Ồn. Nó hết bảo tôi chạy, giờ chỉ đòi kê.' },
   { who: 'Lục Phi', say: 'Cái lọ dưới giếng, đáy có dấu triện. Người quét rác ấy không tự làm ra được thứ này.' },
@@ -1014,8 +1045,78 @@ Object.assign(TO_GIA, {
     { who: 'Lục Phi', say: 'Ông thò tay vào đúng chỗ người ta bị nhốt. Đứng yên đây, đừng đi theo tiếng hát.' },
   ],
 });
+Object.assign(TO_GIA, {
+  'ha-van-tung': [
+    { who: 'Hạ Vân Tùng', say: 'Nhiều vàng thế kia mà tôi chẳng thấy mừng. Hồi trẻ tôi mà thấy, chắc tôi đã chạy vào rồi.' },
+    { who: 'Lục Phi', say: 'Ông đứng yên ở cửa động. Thứ gì ông muốn nhất thì đó là thứ nó bày ra cho ông xem.' },
+    { who: 'Hạ Vân Tùng', say: 'Vậy khúc gỗ tôi thấy sau tảng đá... cũng là xương à?' },
+  ],
+  'chu-tan': [
+    { who: 'Lục Phi', say: 'Chú dẫn đường nhiều đoàn lên đây rồi, có đoàn nào xuống không?' },
+    { who: 'Chú Tần', say: '...' },
+    { who: 'Lục Phi', say: 'Mai rùa của chú rơi ở góc kia, mốc hai mươi năm rồi.' },
+    { who: 'Chú Tần', say: 'Đừng nhìn vào mặt nó. Đánh sau lưng. Tôi chỉ nói được chừng này thôi.' },
+  ],
+  'hoang-mao': [
+    { who: 'Hoàng Mao', say: 'Đứng trong này vai em nặng gấp đôi. Mấy tờ hình trên tường nó xoay đầu theo em, anh có thấy không?' },
+    { who: 'Lục Phi', say: 'Lát nữa đứng sát chị cậu. Có ai gọi tên thì đừng quay lại.' },
+    { who: 'Hoàng Mao', say: 'Vâng. Em trả lại tiền hết rồi, còn thiếu đúng một bát mì.' },
+  ],
+  'chi-hoang-mao': [
+    { who: 'Chị Hoàng Mao', say: 'Bố mẹ mất sớm, tôi nuôi nó bằng gánh rau. Nó xăm hình ấy vì muốn tôi khỏi phải dậy từ ba giờ sáng.' },
+    { who: 'Lục Phi', say: 'Hình đó không cho tiền ai cả. Nó cho vay.' },
+    { who: 'Chị Hoàng Mao', say: 'Vậy bắt đòi tôi cũng được. Vai tôi quen gánh rồi.' },
+  ],
+  'tho-xam': [
+    { who: 'Thợ xăm', say: 'Khách xem hình nào thì hình ấy chọn khách. Cậu sinh giờ nào? Tôi hỏi cho vui thôi.' },
+    { who: 'Lục Phi', say: 'Hai tháng trước có người tới tiệm tôi lấy trộm một khúc gỗ. Người đó cũng nuôi quạ.' },
+    { who: 'Thợ xăm', say: 'Quạ thì con nào chẳng đen. Mời cậu ra sau, ghế còn trống, chỗ khiêng thứ sáu cũng còn trống.' },
+  ],
+  'truong-son': [
+    { who: 'Trương Sơn', say: 'Tôi chỉ học việc, rửa kim với quét nhà. Mực chu sa thầy cấm đụng vào, bảo thứ đó làm hỏng hình.' },
+    { who: 'Lục Phi', say: 'Hỏng hình thế nào?' },
+    { who: 'Trương Sơn', say: 'Đi lại một lần thì con quỷ trong hình không nhúc nhích được nữa. Tôi nói xong rồi đấy, anh coi như chưa gặp tôi.' },
+  ],
+  'lao-can': [
+    { who: 'Lão Căn', say: 'Đêm nào nó cũng chạy trên đầu tôi. Có chum nước thì nó không xuống, tôi ngủ ngồi giữa hai cái chum bảy hôm nay.' },
+    { who: 'Lục Phi', say: 'Mẹ bác ở chái bếp mấy năm?' },
+    { who: 'Lão Căn', say: 'Sáu năm. Vợ tôi bảo thế, tôi thì... tôi không nói gì cả.' },
+    { who: 'Lục Phi', say: 'Con mèo nó nhớ đúng chỗ bác không nói gì ấy. Lát nữa bác vào nhà với tôi, đừng trốn nữa.' },
+  ],
+  'me-ho-tu': [
+    { who: 'Mẹ Hổ Tử', say: 'Cậu là cậu chủ của thằng Hổ à? Nó viết thư kể cậu gầy, hóa ra gầy thật. Xong việc ở lại ăn cơm.' },
+    { who: 'Lục Phi', say: 'Bà cụ nhà bên ngày trước cho mèo uống nước bằng gì hả bác?' },
+    { who: 'Mẹ Hổ Tử', say: 'Cái gáo dừa treo ở chái bếp. Bà gõ gáo vào chum hai tiếng là nó chạy về, dù đang ở đâu.' },
+  ],
+});
 // Hai người này đã có lời ở vụ 14 và 17, tới công viên thì nói chuyện khác
 export const TALK_BY_CASE: Record<number, Record<string, { who: string; say: string }[]>> = {
+  24: {
+    'kinh-kiem': [
+      { who: 'Kinh Kiếm', say: 'Dưới khe có một cô cổ rất dài cứ gọi tôi là chàng. Tôi niệm kinh cô ấy lại khen hay.' },
+      { who: 'Lục Phi', say: 'Cô ấy có hại ai không?' },
+      { who: 'Kinh Kiếm', say: 'Không, còn chỉ đường cho tôi. Cô ấy dặn lúc nước xoáy thì ôm lấy cột đá, người của cô ấy chết hết vì không ôm kịp.' },
+    ],
+    'doan-linh-nguyet': [
+      { who: 'Đoạn Linh Nguyệt', say: 'Tám ngọn núi quây lại một chỗ trũng, khí tụ mà không thoát. Tảng đá kia là cái đinh, đóng ở đúng họng rồng.' },
+      { who: 'Lục Phi', say: 'Vậy khí vàng ở các khe nứt là của ai?' },
+      { who: 'Đoạn Linh Nguyệt', say: 'Của con rồng nằm bên dưới, sắp tắt rồi. Con đen kia sống nhờ hút trộm. Bịt khe lại là nó hết hơi. Khe nào sáng lên rồi tối đi mới là thật.' },
+    ],
+  },
+  25: {
+    'a-long': [
+      { who: 'A Long', say: 'Thằng nhóc này bốc hàng ở kho nhà tôi. Tháng trước vác một bao còn kêu, tháng này đứng không mà sụm gối.' },
+      { who: 'Lục Phi', say: 'Anh đứng chặn cửa trước. Lão thợ xăm mà ra thì giữ lại.' },
+      { who: 'A Long', say: 'Lão ấy bé bằng nửa tôi. Nhưng mấy con quạ thì tôi không thích.' },
+    ],
+  },
+  26: {
+    'kinh-kiem': [
+      { who: 'Kinh Kiếm', say: 'Tôi xem mộ rồi, dưới hũ tro còn một cái xác nữa. Cái đó mới gây hạn. Bà cụ bị đốt oan.' },
+      { who: 'Lục Phi', say: 'Nên nó mới giận tới vậy.' },
+      { who: 'Kinh Kiếm', say: 'Nó sợ nước. Nhưng trên xà nó chạy nhanh lắm, cậu tạt vào chỗ nó đang đứng thì chỉ ướt cái xà. Tạt vào chỗ nó sắp tới.' },
+    ],
+  },
   23: {
     'gia-ban-tien': [
       { who: 'Giả Bán Tiên', say: 'Từ lúc qua cổng nó im thin thít. Nó mà im là tôi sợ hơn nó kêu.' },

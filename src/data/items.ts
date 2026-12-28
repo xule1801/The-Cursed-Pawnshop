@@ -118,4 +118,16 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'toi', name: 'Túi tỏi', price: 300, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Tỏi khô tám nghìn một túi. Người sống ăn được, người chết mà còn đi lại thì không.',
   },
+  'bat-me': {
+    id: 'bat-me', name: 'Bát mẻ của ông Vu', price: 900, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Bát đá, mẻ một miếng ở miệng. Vết mẻ khớp với vết lõm trên Trấn Long Thạch, rót nước vào thì nước không cạn.',
+  },
+  'muc-chu-sa': {
+    id: 'muc-chu-sa', name: 'Nghiên mực chu sa', price: 850, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Chu sa mài với tro nhang. Nét nào vẽ bằng thứ mực này thì quỷ không bước qua được.',
+  },
+  'gao-dua': {
+    id: 'gao-dua', name: 'Gáo dừa của bà cụ', price: 400, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Cán tre vá hai lần. Bà cụ vẫn dùng nó đổ nước cho mèo uống. Tạt nước bằng gáo này thì nó nhận ra.',
+  },
 };

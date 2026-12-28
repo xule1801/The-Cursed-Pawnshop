@@ -14,6 +14,9 @@ import { VigilRitual, type VigilEvent } from '../core/vigilRitual';
 import { EmberRitual, type EmberEvent } from '../core/emberRitual';
 import { ShoeRitual, type ShoeEvent } from '../core/shoeRitual';
 import { WellRitual, type WellEvent } from '../core/wellRitual';
+import { WyrmRitual, type WyrmEvent } from '../core/wyrmRitual';
+import { InkRitual, type InkEvent } from '../core/inkRitual';
+import { WaterRitual, type WaterEvent } from '../core/waterRitual';
 import { DiceRitual, type DiceEvent } from '../core/diceRitual';
 import { FishRitual, type FishEvent } from '../core/fishRitual';
 import { HairRitual, type HairEvent } from '../core/hairRitual';
@@ -81,6 +84,12 @@ export interface FightOptions {
   shoes?: { box: Area; lock: Vec2 };
   /** Giếng và bốn mốc kẻ quét rác mò tới. */
   well?: { center: Vec2; marks: Vec2[] };
+  /** Năm khe long khí, các cột đá để nấp, chỗ đứng đánh sừng. */
+  wyrm?: { cracks: Vec2[]; pillars: Vec2[]; horn: Vec2 };
+  /** Năm nét mực trên nền, vẽ từ điểm đầu tới điểm cuối. */
+  ink?: { strokes: Vec2[][] };
+  /** Vòng xà nhà mèo chạy, chỗ múc nước, chỗ lão Căn ngồi. */
+  ladle?: { track: Vec2[]; vats: Vec2[]; ward: Vec2 };
   /** Đoàn người giấy bước ra từ đâu, từ giai đoạn nào. */
   papers?: { doors: Vec2[]; move: (from: Vec2, d: Vec2) => Vec2; from?: number };
   /** Giữ chỗ tà vật hiện ra nằm trong phòng. */
@@ -91,7 +100,7 @@ export interface FightOptions {
 }
 export type FightInput = CombatInput & { capture: boolean; interact: boolean };
 export type FightEvent =
-  | BowEvent | VigilEvent | EmberEvent | ShoeEvent | WellEvent
+  | WyrmEvent | InkEvent | WaterEvent | BowEvent | VigilEvent | EmberEvent | ShoeEvent | WellEvent
   | NailEvent | TideEvent | SaltEvent | CallEvent | SkinEvent | PackEvent | HairEvent | DiceEvent | FishEvent
   | BladeEvent | CandleEvent | HeadEvent | { type: 'paperGrab'; index: number } | { type: 'paperTorn'; index: number } | { type: 'soulCut'; index: number }
   | HuntEvent | HerdEvent | MirrorEvent | CombatEvent | RitualEvent | SunEvent | RoosterEvent | { type: 'thrallGrab'; index: number } | { type: 'thrallWoken'; index: number } | { type: 'staffCalled'; id: StaffId } | { type: 'captureRefused'; blockers: Blocker[] } | { type: 'ritualStart' };
@@ -122,6 +131,9 @@ export class CaseFight {
   ember: EmberRitual | null = null;
   shoes: ShoeRitual | null = null;
   well: WellRitual | null = null;
+  wyrm: WyrmRitual | null = null;
+  ink: InkRitual | null = null;
+  ladle: WaterRitual | null = null;
   readonly papers: PaperMen | null;
   readonly thralls: Thralls | null;
   private staffCd = new Map<StaffId, number>();
@@ -204,9 +216,11 @@ export class CaseFight {
         this.combat.guard = null;
         this.combat.charm = 0;
         this.combat.pinched = 0;
+        this.combat.burden = 0;
+        this.combat.mark = null;
         this.combat.hidden = 0;
         this.papers?.clear();
-        const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil, ember, shoes, well } = this.opts;
+        const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil, ember, shoes, well, wyrm, ink, ladle } = this.opts;
         if (nails) this.nails = new NailRitual(nails.coffin, nails.posts, this.opts.rng);
         else if (tide) this.tide = new TideRitual(tide.stones, tide.box, this.opts.rng);
         else if (salt) this.salt = new SaltRitual(salt.spots, this.opts.rng);
@@ -221,6 +235,9 @@ export class CaseFight {
         else if (ember) this.ember = new EmberRitual(ember.fire, ember.tub, ember.starts, this.opts.rng);
         else if (shoes) this.shoes = new ShoeRitual(shoes.box, shoes.lock, this.opts.rng);
         else if (well) this.well = new WellRitual(well.center, well.marks, this.opts.rng);
+        else if (wyrm) this.wyrm = new WyrmRitual(wyrm.cracks, wyrm.pillars, wyrm.horn, this.opts.rng);
+        else if (ink) this.ink = new InkRitual(ink.strokes, this.opts.rng);
+        else if (ladle) this.ladle = new WaterRitual(ladle.track, ladle.vats, ladle.ward, this.opts.rng);
         else if (blade) this.blade = new BladeRitual(blade.center, blade.mirrors, this.opts.rng);
         else if (souls) this.souls = new CandleRitual(souls.gate, souls.candles, souls.box, this.opts.rng);
         else if (head) this.head = new HeadRitual(head.exits, head.box, this.opts.rng);
@@ -237,7 +254,7 @@ export class CaseFight {
   }
 
   private stepRitual(dt: number, input: FightInput): FightEvent[] {
-    const own = this.rooster ?? this.hunt ?? this.herd ?? this.mirror ?? this.blade ?? this.souls ?? this.head ?? this.nails ?? this.tide ?? this.salt ?? this.calls ?? this.skin ?? this.pack ?? this.hair ?? this.dice ?? this.fish ?? this.bow ?? this.vigil ?? this.ember ?? this.shoes ?? this.well;
+    const own = this.rooster ?? this.hunt ?? this.herd ?? this.mirror ?? this.blade ?? this.souls ?? this.head ?? this.nails ?? this.tide ?? this.salt ?? this.calls ?? this.skin ?? this.pack ?? this.hair ?? this.dice ?? this.fish ?? this.bow ?? this.vigil ?? this.ember ?? this.shoes ?? this.well ?? this.wyrm ?? this.ink ?? this.ladle;
     if (own || this.sun) {
       const es: FightEvent[] = own
         ? own.step(dt, { player: input.playerPos, facing: input.facing, interact: input.interact, attack: input.attack, capture: input.capture })
@@ -268,7 +285,7 @@ export class CaseFight {
     this.phase = 'combat';
     this.ritual = null;
     this.sun = null;
-    this.rooster = this.hunt = this.herd = this.mirror = this.blade = this.souls = this.head = this.nails = this.tide = this.salt = this.calls = this.skin = this.pack = this.hair = this.dice = this.fish = this.bow = this.vigil = this.ember = this.shoes = this.well = null;
+    this.rooster = this.hunt = this.herd = this.mirror = this.blade = this.souls = this.head = this.nails = this.tide = this.salt = this.calls = this.skin = this.pack = this.hair = this.dice = this.fish = this.bow = this.vigil = this.ember = this.shoes = this.well = this.wyrm = this.ink = this.ladle = null;
     this.combat.restoreSatKhi(0.4);
   }
 }

@@ -33,6 +33,7 @@ export type CombatEvent =
   | { type: 'charmed'; seconds: number } | { type: 'bitten' } | { type: 'charmEnd' }
   | { type: 'vanished' } | { type: 'appeared' } | { type: 'latched'; seconds: number } | { type: 'tug'; left: number } | { type: 'shaken' }
   | { type: 'opened'; seconds: number } | { type: 'talismanSlid'; id: TalismanId }
+  | { type: 'burdened'; level: number } | { type: 'unburdened'; level: number }
   | { type: 'mending' } | { type: 'pinched'; seconds: number }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'phase'; index: number } | { type: 'kept' } | { type: 'scentLost'; seconds: number } | { type: 'scentFound' }
@@ -58,6 +59,12 @@ const ENEMY_RECOVER = 0.6;
 const PHASE_PAUSE = 1.5;
 /** Nhích chậm hơn từng này mét mỗi giây thì coi như đứng yên. */
 const STILL_SPEED = 0.25;
+/** Mỗi bậc nặng vai: roi chậm thêm, né lâu hồi thêm. */
+const BURDEN = { max: 3, whip: 0.22, dodge: 0.5 };
+/** Rơi hụt thì hở sườn từng này giây. */
+const POUNCE_DAZE = 2.3;
+/** Lệch hướng nó nhìn tới mức nào thì tính là trước mặt, sau lưng (cos góc). */
+const SIDE = 0.25;
 const EPS = 1e-9;
 const LOST = 'Nó đang lẩn mất. Chờ nó hiện ra';
 
@@ -91,6 +98,12 @@ export class CombatSim {
 
   /** Số giây chân còn nặng, bước chậm. */
   pinched = 0;
+  /** Bậc nặng vai, 0 tới 3. */
+  burden = 0;
+  /** Hướng nó đang nhìn, chỉ dùng với loài có mặt trước và lưng. */
+  enemyFacing: number;
+  /** Chỗ nó sắp rơi xuống; null là nó đang ở dưới đất. */
+  mark: Vec2 | null = null;
 
   private unhurt = 0;
   private angry: boolean;
@@ -120,6 +133,7 @@ export class CombatSim {
     this.satKhiMax = cfg.enemy.satKhi * (cfg.angry ? ANGRY : 1);
     this.satKhi = this.satKhiMax;
     this.nextVanish = cfg.enemy.vanish?.every ?? Infinity;
+    this.enemyFacing = Number.NaN;
   }
 
   /** Bộ đòn và tốc độ của giai đoạn hiện tại. */
@@ -146,19 +160,39 @@ export class CombatSim {
   step(dt: number, input: CombatInput): CombatEvent[] {
     if (this.down) return [];
     this.out = [];
+    if (Number.isNaN(this.enemyFacing)) this.enemyFacing = Math.atan2(input.playerPos.x - this.enemyPos.x, input.playerPos.z - this.enemyPos.z);
     this.tick(dt);
     this.player(dt, input);
     if (this.telegraph && this.out.some((e) => e.type === 'swing' || e.type === 'talismanUsed' || e.type === 'relicUsed' || e.type === 'castStart')) this.spoke = true;
     this.sniff(dt, input.playerPos);
     if (this.guard && (this.guard.left -= dt) <= 0) this.guard = null;
     this.heal(dt);
+    this.turn(dt, this.guard?.pos ?? input.playerPos);
     if (!this.lurk(dt, input)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
+    if (!this.telegraph) this.mark = null;
     if (this.stats.duongKhi <= 0) {
       this.stats.duongKhi = 0;
       this.down = true;
       this.out.push({ type: 'playerDown' });
     }
     return this.out;
+  }
+
+  private turn(dt: number, p: Vec2): void {
+    const f = this.cfg.enemy.flank;
+    if (!f || this.telegraph || this.stun > EPS || this.root > EPS) return;
+    const off = Math.atan2(p.x - this.enemyPos.x, p.z - this.enemyPos.z) - this.enemyFacing;
+    const d = Math.atan2(Math.sin(off), Math.cos(off));
+    this.enemyFacing += Math.sign(d) * Math.min(Math.abs(d), f.turn * dt);
+  }
+  /** Roi đánh vào mặt nào của nó thì ăn mấy phần. */
+  flank(from: Vec2): number {
+    const f = this.cfg.enemy.flank;
+    if (!f) return 1;
+    const dx = from.x - this.enemyPos.x;
+    const dz = from.z - this.enemyPos.z;
+    const c = (dx * Math.sin(this.enemyFacing) + dz * Math.cos(this.enemyFacing)) / (Math.hypot(dx, dz) || 1);
+    return c < -SIDE ? f.back : c > SIDE && this.exposed <= EPS ? f.front : 1;
   }
 
   /** Vết thương của nó đang khép lại. */
@@ -292,7 +326,7 @@ export class CombatSim {
     }
     if (input.dodge && this.dodgeCd <= EPS) {
       this.iframe = DODGE.iframe;
-      this.dodgeCd = DODGE.cooldown;
+      this.dodgeCd = DODGE.cooldown + BURDEN.dodge * this.burden;
       if (this.casting) { this.casting = null; this.out.push({ type: 'interrupted' }); }
     }
     if (this.casting) {
@@ -308,14 +342,17 @@ export class CombatSim {
     if (input.relic) this.useRelic(input.relic);
     if (input.item) this.startItem(input.item);
     if (input.attack && !this.casting && this.attackCd <= EPS) {
-      this.attackCd = ROI_LIEU.interval;
+      this.attackCd = ROI_LIEU.interval * (1 + BURDEN.whip * this.burden);
       this.out.push({ type: 'swing' });
-      if (this.inCone(input)) this.damage(ROI_LIEU.damage * (this.exposed > EPS ? EXPOSE.whip : 1), ROI_LIEU.dong, ROI_LIEU.id);
+      if (this.inCone(input)) {
+        if (this.burden > 0 && this.exposed > EPS) this.out.push({ type: 'unburdened', level: --this.burden });
+        this.damage(ROI_LIEU.damage * (this.exposed > EPS ? EXPOSE.whip : 1), ROI_LIEU.dong, ROI_LIEU.id, this.flank(input.playerPos));
+      }
     }
   }
 
   private inCone({ playerPos, facing }: CombatInput): boolean {
-    if (this.hidden > 0) return false;
+    if (this.hidden > 0 || this.mark) return false;
     const dx = this.enemyPos.x - playerPos.x;
     const dz = this.enemyPos.z - playerPos.z;
     const d = Math.hypot(dx, dz);
@@ -392,15 +429,15 @@ export class CombatSim {
     if (it.damage) this.damage(it.damage, it.dong, id);
   }
 
-  private damage(base: number, dong: Dong | null, source: string): void {
+  private damage(base: number, dong: Dong | null, source: string, side = 1): void {
     const factor = affinity(dong, this.cfg.enemy.he);
     const hard = source === ROI_LIEU.id && this.exposed <= EPS ? this.cfg.enemy.armor ?? 1 : 1;
-    const amount = base * factor * hard;
+    const amount = base * factor * hard * side;
     if (factor > 1 && source !== ROI_LIEU.id) this.exposed = Math.max(this.exposed, EXPOSE.seconds);
     const next = this.cfg.enemy.phases?.[this.phase];
     const floor = Math.min(this.satKhi, next ? next.below * this.satKhiMax : 1);
     this.satKhi = Math.max(floor, this.satKhi - amount);
-    this.out.push({ type: 'enemyHit', amount, source, factor: hard < 1 ? hard : factor });
+    this.out.push({ type: 'enemyHit', amount, source, factor: hard < 1 ? hard : side !== 1 ? side : factor });
     if (this.lost > 0 && this.cfg.enemy.breath) {
       // Đánh trúng lúc nó còn ngơ ngác
       const { open, rest } = this.cfg.enemy.breath;
@@ -454,9 +491,10 @@ export class CombatSim {
         const seconds = pick.telegraph * TELEGRAPH[this.cfg.difficulty];
         this.telegraph = { def: pick, left: seconds, total: seconds };
         this.spoke = false;
+        this.mark = pick.pounce ? { ...(this.cfg.place?.(player) ?? player) } : null;
         // Thời gian chờ lệch ±15% để nhịp đòn không đều như máy.
         this.enemyCd.set(pick.id, seconds + pick.cooldown * (0.85 + 0.3 * this.cfg.rng()));
-        this.out.push({ type: 'telegraph', attack: pick.id, seconds, range: pick.range });
+        this.out.push({ type: 'telegraph', attack: pick.id, seconds, range: pick.pounce ?? pick.range });
         return;
       }
     }
@@ -468,16 +506,18 @@ export class CombatSim {
   }
 
   private strike(def: AttackDef, player: Vec2): void {
+    if (this.mark) Object.assign(this.enemyPos, this.mark);
+    this.mark = null;
     const open = (type: 'missed' | 'guarded' | 'dodged') => {
       this.out.push({ type });
-      const seconds = this.cfg.enemy.whiff;
+      const seconds = def.pounce ? POUNCE_DAZE : this.cfg.enemy.whiff;
       if (!seconds) return;
       this.exposed = Math.max(this.exposed, seconds);
       this.out.push({ type: 'opened', seconds });
     };
     if (def.hush && !this.spoke) { this.out.push({ type: 'kept' }); return; }
     if (!def.hush) {
-      if (dist(player, this.enemyPos) > def.range) return open('missed');
+      if (dist(player, this.enemyPos) > (def.pounce ?? def.range)) return open('missed');
       if (this.guard) return open('guarded');
       if (this.dodging) return open('dodged');
     }
@@ -489,6 +529,7 @@ export class CombatSim {
     if (def.charm) { this.charm = def.charm; this.out.push({ type: 'charmed', seconds: def.charm }); }
     if (def.latch) { this.latched = def.latch; this.tugs = TUGS; this.out.push({ type: 'latched', seconds: def.latch }); }
     if (def.pinch) { this.pinched = def.pinch; this.out.push({ type: 'pinched', seconds: def.pinch }); }
+    if (def.burden && this.burden < BURDEN.max) this.out.push({ type: 'burdened', level: ++this.burden });
     if (def.feed) {
       this.satKhi = Math.min(this.satKhiMax, this.satKhi + def.feed);
       this.out.push({ type: 'fed', amount: def.feed });

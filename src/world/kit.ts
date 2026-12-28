@@ -19,6 +19,9 @@ import type { VigilRitual } from '../core/vigilRitual';
 import type { EmberRitual } from '../core/emberRitual';
 import type { ShoeRitual } from '../core/shoeRitual';
 import type { WellRitual } from '../core/wellRitual';
+import type { WyrmRitual } from '../core/wyrmRitual';
+import type { InkRitual } from '../core/inkRitual';
+import type { WaterRitual } from '../core/waterRitual';
 import type { TideRitual } from '../core/tideRitual';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
@@ -86,6 +89,16 @@ export interface CaseWorld extends World {
   shoes?: { box: Box; lock: Vec2 };
   /** Tâm giếng, bốn mốc và tên vẹt gọi. */
   well?: { center: Vec2; marks: Vec2[]; names: string[] };
+  /** Khe long khí, cột đá để nấp, chỗ đứng đánh sừng. */
+  wyrm?: { cracks: Vec2[]; pillars: Vec2[]; horn: Vec2 };
+  /** Năm nét mực phải vẽ lại trên nền. */
+  ink?: { strokes: Vec2[][] };
+  /** Vòng xà nhà, các chum nước, chỗ lão Căn đứng. */
+  ladle?: { track: Vec2[]; vats: Vec2[]; ward: Vec2 };
+  setWyrm?(r: WyrmRitual | null): void;
+  setInk?(r: InkRitual | null): void;
+  /** at, yaw: người chơi, để cầm gáo và ngắm. */
+  setLadle?(r: WaterRitual | null, at: Vec2, yaw: number): void;
   /** at, yaw: người chơi, để cầm dao. */
   setEmber?(r: EmberRitual | null, at: Vec2, yaw: number): void;
   setShoes?(r: ShoeRitual | null): void;

@@ -142,4 +142,22 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Mở nắp lọ: hút 80 sát khí, đỡ một đòn trong 8 giây.',
     price: 58000, refine: 100, mana: 45, root: 0, cooldown: 24, backlash: 50, bite: 80, heal: 0, shield: 8,
   },
+  'sung-giao': {
+    id: 'sung-giao', name: 'Sừng hắc giao',
+    desc: 'Chiếc sừng gãy, đen như than, sờ vào nghe tiếng nước chảy. Nó còn nhớ mình suýt nữa thành rồng, nên không chịu nằm chung kệ với ai.',
+    skill: 'Húc thẳng: mất 95 sát khí, hở sườn 3 giây. Phản phệ nặng.',
+    price: 66000, refine: 100, mana: 50, root: 0, cooldown: 26, backlash: 60, bite: 95, heal: 0, expose: 3,
+  },
+  'da-ngu-quy': {
+    id: 'da-ngu-quy', name: 'Bức ngũ quỷ khiêng quan',
+    desc: 'Hình xăm đã rời khỏi lưng người, giờ nằm trên tờ giấy bản. Đêm nào năm con quỷ cũng đổi chỗ cho nhau, con đi sau cùng luôn nhìn ra ngoài.',
+    skill: 'Quỷ gánh hộ: đỡ một đòn trong 10 giây, hồi 35 dương khí.',
+    price: 62000, refine: 100, mana: 45, root: 0, cooldown: 26, backlash: 50, bite: 0, heal: 35, shield: 10,
+  },
+  'chuong-meo': {
+    id: 'chuong-meo', name: 'Chuông cổ Đại Hoa',
+    desc: 'Cái chuông đồng nhỏ bà cụ đeo cho con mèo tam thể. Lắc lên thì trong nhà có tiếng chân rất khẽ, đi tới rồi nằm xuống cạnh giường.',
+    skill: 'Lắc chuông: hồi 50 tâm trí, địch đứng yên 3 giây.',
+    price: 48000, refine: 100, mana: 40, root: 3, cooldown: 22, backlash: 40, bite: 0, heal: 0, mind: 50,
+  },
 };

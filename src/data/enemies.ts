@@ -248,6 +248,43 @@ export const TINH_SAT: EnemyDef = {
   ],
 };
 
+/** Con giao đen bị đá đè hai nghìn năm, tự xưng Long Thần. Đầu và ngực phủ vảy sắt, chỗ yếu nằm sau lưng. */
+export const HAC_GIAO: EnemyDef = {
+  id: 'hac-giao', name: 'Hắc Giao', he: 'yeu', satKhi: 1290, speed: 2.4, flank: { front: 0.5, back: 1.6, turn: 1.05 },
+  attacks: [
+    { id: 'can-giao', name: 'Bổ đầu cắn', telegraph: 0.85, range: 3, duongKhi: 18, tamTri: 0, cooldown: 2.6 },
+    { id: 'quat-duoi-giao', name: 'Quật đuôi hai lượt', telegraph: 1.05, range: 4.2, duongKhi: 17, tamTri: 0, cooldown: 7.5, again: 1.05 },
+    { id: 'xoay-nuoc', name: 'Xoáy nước', telegraph: 1.5, range: 6, duongKhi: 26, tamTri: 4, cooldown: 11, pull: 1.8 },
+  ],
+};
+
+/** Năm con quỷ mực khiêng cỗ quan tài, bước ra từ hình xăm sau lưng người. Chúng không giết, chúng bắt người ta khiêng thay. */
+export const NGU_QUY: EnemyDef = {
+  id: 'ngu-quy', name: 'Ngũ Quỷ Khiêng Quan', he: 'oan-hon', satKhi: 1330, speed: 2.6, whiff: 1.8,
+  attacks: [
+    { id: 'tay-muc', name: 'Tay mực', telegraph: 0.7, range: 2.8, duongKhi: 16, tamTri: 0, cooldown: 2.5 },
+    { id: 'dat-quan', name: 'Đặt quan tài lên vai', telegraph: 1.1, range: 4, duongKhi: 15, tamTri: 4, cooldown: 6, burden: true },
+    { id: 'mo-nap', name: 'Hé nắp quan', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 25, cooldown: 12 },
+  ],
+  phases: [
+    { below: 0.5, speed: 2.9, attacks: [
+      { id: 'tay-muc', name: 'Tay mực', telegraph: 0.7, range: 2.8, duongKhi: 16, tamTri: 0, cooldown: 2.8, burden: true },
+      { id: 'dat-quan', name: 'Đặt quan tài lên vai', telegraph: 1.05, range: 4.2, duongKhi: 17, tamTri: 4, cooldown: 5.5, burden: true },
+      { id: 'mo-nap', name: 'Hé nắp quan', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 25, cooldown: 11 },
+    ] },
+  ],
+};
+
+/** Hồn con mèo tam thể trung thành, mượn xác mà đòi nợ cho chủ. Nó ở trên xà nhiều hơn dưới đất. */
+export const MIEU_SAT: EnemyDef = {
+  id: 'mieu-sat', name: 'Miêu Sát', he: 'thi', satKhi: 1370, speed: 3.1,
+  attacks: [
+    { id: 'cao-meo', name: 'Cào hai nhát', telegraph: 0.8, range: 2.6, duongKhi: 13, tamTri: 0, cooldown: 3.6, again: 1.0 },
+    { id: 'roi-xa', name: 'Rơi từ xà nhà', telegraph: 1.35, range: 9, duongKhi: 25, tamTri: 0, cooldown: 6.5, pounce: 1.7 },
+    { id: 'gao-dem', name: 'Tiếng gào đêm', telegraph: 1.4, range: 8, duongKhi: 0, tamTri: 25, cooldown: 12.5 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -255,5 +292,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'to-mau-am-thai': TO_MAU_AM_THAI, 'quy-co-bac': QUY_CO_BAC, 'ngu-yeu': NGU_YEU,
   'bach-mao-cuong': BACH_MAO_CUONG, 'hong-bach-sat': HONG_BACH_SAT,
   'linh-chi': LINH_CHI, 'uyen-uong': UYEN_UONG, 'tinh-sat': TINH_SAT,
+  'hac-giao': HAC_GIAO, 'ngu-quy': NGU_QUY, 'mieu-sat': MIEU_SAT,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

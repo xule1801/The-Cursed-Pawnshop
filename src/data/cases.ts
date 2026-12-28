@@ -320,6 +320,48 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Lọ lên khỏi miệng giếng thì gió dưới đó tắt hẳn. Ông lão quét rác ngồi bệt xuống, đếm ngón tay, cứ đếm tới bảy lại quay về một. Ông mất cháu trong một buổi chiều, rồi bắt bảy nhà khác phải mất theo.\nLương ca gọi đồng nghiệp cũ tới. Sáng hôm sau bảy cái đèn cổng ở bảy nơi được tắt đi. Con búp bê quần đỏ không thấy đâu nữa. Giả Bán Tiên ôm lồng vẹt đi tìm người bán chim đòi lại tiền, đòi xong thì mua luôn hai cân hạt kê. Con vẹt gọi "ông nội". Ông lão mắng nó ồn, rồi quay mặt đi rất lâu.',
   },
+  {
+    id: 24, name: 'Bát Long Sơn', place: 'Lạc Long động, đáy Ngọa Long Cốc', he: 'yeu', level: 24, need: '1 bát mẻ của ông Vu', playable: true,
+    key: { item: 'bat-me', qty: 1, spot: 'ong-vu-bat', where: 'Rót nước cho ông Vu ở cửa động, ông cho mượn bát' }, enemy: 'hac-giao',
+    summon: { spot: 'tran-long-thach', note: 'Áp bát mẻ vào vết lõm trên Trấn Long Thạch' }, client: 'Hạ Vân Tùng',
+    reward: { tuVi: 100, money: 2500, replayMoney: 3100, relic: 'sung-giao' },
+    clues: [
+      { id: 'le-vat', title: 'Lễ vật mất đầu', text: 'Trên bàn đá có xương gà, xương dê, xương lợn, con nào cũng thiếu đầu. Dân làng Bát Long cúng Long Thần mỗi tháng, đêm nghe tiếng sột soạt là không ai dám ra xem. Rồng không ăn đồ cúng. Rắn thì có.' },
+      { id: 'vay-den', title: 'Vảy lột', text: 'Một mảng vảy đen to bằng cái mâm, xếp ngói, dính nhựa tanh. Vảy trên lưng mỏng và mềm hơn hẳn vảy ngực. Nó phải cọ lưng vào vách đá để lột, vì chỗ ấy ngứa nhất và cũng yếu nhất.' },
+      { id: 'vet-lom', title: 'Vết lõm hình cái bát', text: 'Tảng đá to bằng căn nhà, đỉnh có một vết lõm tròn, mẻ một miếng. Vết mẻ y hệt cái bát của ông Vu. Người ta đặt đá ở đây để đè một thứ, chứ không phải để thờ.' },
+      { id: 'gay-ruou', title: 'Đồ của người đi trước', text: 'Ba lô, xẻng, một cái mai rùa khắc chữ Tần. Ngày trên cuốn sổ cách đây đã hai mươi năm, vậy mà chú Tần dẫn đường vẫn đi trước đoàn, không đổ một giọt mồ hôi. Có thứ sai người chết đi rủ người sống.' },
+      { id: 'vang-gia', title: 'Đống vàng sau đá', text: 'Dưới Âm Nhãn, vàng ròng với gỗ thơm đều là xương trắng phủ lân tinh. Khí vàng thật mỏng như hơi thở, rỉ lên từ khe nền: bên dưới có một con rồng già sắp tắt. Con đen kia nấp ở đây hút trộm, thú vật mà đòi làm rồng.' },
+    ],
+    after: 'Sừng gãy, con giao đen lăn khỏi tảng đá, ngắn lại từng khúc, tới khi chỉ còn là một con rắn già. Lục Phi thả viên đan đen xuống khe nứt. Lâu lắm mới có tiếng thở dài đáp lại, rồi một luồng sáng vàng đi xuyên qua nóc động.\nBa tiếng sét đánh xuống núi. Chú Tần đứng giữa bãi đá cho sét đánh, mặt như người được về nhà. Ông Vu điên không thấy đâu, chỉ còn vũng nước trong đúng hình cái bát. Hạ Vân Tùng không tìm được gỗ nối xương. Ông ngồi rất lâu, rồi bảo sẽ về nói thật với người bạn mất tay. Trên cổ tay Lục Phi có một cái vảy mờ, rửa không đi.',
+  },
+  {
+    id: 25, name: 'Quỷ Văn Thân', place: 'Tiệm xăm cuối ngõ Ô Nha', he: 'oan-hon', level: 25, need: '1 nghiên mực chu sa', playable: true,
+    key: { item: 'muc-chu-sa', qty: 1, spot: 'nghien-muc', where: 'Mài ở bàn pha mực trong tiệm xăm' }, enemy: 'ngu-quy',
+    summon: { spot: 'ghe-xam', note: 'Trải tấm hình lên ghế xăm, đọc giờ sinh của Hoàng Mao' }, client: 'A Long dẫn Hoàng Mao tới',
+    reward: { tuVi: 100, money: 2600, replayMoney: 3200, relic: 'da-ngu-quy' },
+    clues: [
+      { id: 'xap-tien', title: 'Xấp tiền nhặt được', text: 'Xăm xong ba hôm thì Hoàng Mao ra ngõ là nhặt được tiền, tờ nào cũng ẩm và có mùi nhang. Nhặt thêm một lần thì hai vai nặng thêm một chút. Cân ở hiệu thuốc báo tám mươi hai cân, người thì gầy như que.' },
+      { id: 'mau-hinh', title: 'Mẫu hình trên tường', text: 'Năm con quỷ nhỏ khiêng một cỗ quan tài. Mẫu treo ở đây có sáu chỗ khiêng, chỗ thứ sáu để trống. Ai xăm hình này thì năm con quỷ khiêng tiền tới, đổi lại người đó phải ghé vai vào chỗ còn trống.' },
+      { id: 'so-gio-sinh', title: 'Sổ giờ sinh', text: 'Khách nào cũng bị hỏi giờ sinh trước khi hỏi kiểu hình. Tên Hoàng Mao khoanh đỏ: rằm tháng bảy, giờ Tý, mồ côi, mệnh nghèo. Người ta chọn cậu, không phải cậu chọn hình.' },
+      { id: 'may-tay', title: 'Đơn xóa xăm', text: 'Đơn của thẩm mỹ viện: tia đầu tiên lệch tay, cháy đúng vào năm cái hình nhỏ, chưa kịp chạm tới quan tài. Quỷ khiêng đứt nét thì buông vai. Từ hôm đó nắp quan tài trong hình hé ra, mỗi ngày một chút.' },
+      { id: 'long-qua', title: 'Lồng quạ che vải đen', text: 'Dưới Âm Nhãn, năm sợi mực chạy từ ghế xăm vào lồng, buộc vào chân con quạ mắt xanh. Trong mực có năm cái bóng lùn, không đứa nào có tên. Hồn người chết không ai chôn, bị bắt làm phu khiêng.' },
+    ],
+    after: 'Nét cuối khép lại, năm con quỷ mực cùng quay đầu. Cỗ quan tài đóng nắp đánh cộp một tiếng, rồi cả bức hình bong khỏi lưng Hoàng Mao như lớp giấy ướt. Cậu đứng thẳng người lên, khóc, bảo vai nhẹ quá.\nGã thợ xăm nấp trên gác, ho ra một ngụm mực đen. Pháp của gã dội ngược, tới sáng thì trên người không còn chỗ da nào trống, toàn hình quỷ nhỏ chen nhau. Người học việc tên Trương Sơn đã trèo cửa sổ trốn từ lúc nào, mang theo cuốn sổ giờ sinh. Chị Hoàng Mao trả lại xấp tiền ẩm cho cái chậu than, còn cậu em thì xin được chân bốc hàng, mỗi tối về kêu mỏi vai, kêu mà cười.',
+  },
+  {
+    id: 26, name: 'Miêu Sát', place: 'Thôn Cổ Tỉnh, nhà cũ lão Căn', he: 'thi', level: 26, need: '1 gáo dừa của bà cụ', playable: true,
+    key: { item: 'gao-dua', qty: 1, spot: 'bep-cu', where: 'Treo ở chái bếp nhà lão Căn' }, enemy: 'mieu-sat',
+    summon: { spot: 'di-anh', note: 'Dựng lại di ảnh bà cụ trên bàn thờ' }, client: 'Lão Căn, theo Hổ Tử về quê',
+    reward: { tuVi: 100, money: 2700, replayMoney: 3300, relic: 'chuong-meo' },
+    clues: [
+      { id: 'gieng-thon', title: 'Giếng thôn', text: 'Ba tháng không mưa, giếng chỉ còn một vũng dưới đáy. Người uống nước này đều sốt li bì, bố mẹ Hổ Tử cũng vậy. Vớt lên được một con mèo tam thể, cổ còn sợi chỉ đỏ, chuông thì mất.' },
+      { id: 'bat-meo', title: 'Hai cái bát', text: 'Một bát cho người, một bát cho mèo, để cạnh nhau ngoài chái bếp. Bát của mèo còn dính cơm, bát của bà cụ thì khô. Bà ở chái bếp này sáu năm, con trai ở nhà trên.' },
+      { id: 'mo-khoi', title: 'Mộ bị đốt', text: 'Có ông đạo sĩ chỉ mộ bà cụ, bảo là hạn cốt. Cả thôn đào lên đốt mà trời vẫn không mưa. Tro bỏ trong cái hũ tương, không ai khấn. Đất quanh hũ lại ẩm, như có thứ gì khác nằm bên dưới.' },
+      { id: 'vet-cao', title: 'Vết cào trên xà', text: 'Bốn vệt một, sâu bằng đốt tay, trên xà cao gần ba mét. Vòng quanh nhà mà không vết nào xuống đất. Dưới mỗi chum nước đầy thì không có vết nào cả. Nó tránh nước.' },
+      { id: 'dau-chan-nho', title: 'Dấu chân trên mái', text: 'Dưới Âm Nhãn, dấu chân người đi bằng mười đầu ngón, bên trong mỗi dấu lại có một dấu chân mèo. Người mang xác là vợ lão Căn, mất tích bảy hôm. Xác nặng, tanh, không chịu nằm yên, còn thứ bên trong thì chỉ nhớ có một người.' },
+    ],
+    after: 'Nước tạt tới lần thứ bảy thì nó không chạy nữa. Lục Phi lắc cái chuông đồng, nó bước lại gần, cuộn mình dưới bàn thờ, đúng chỗ bà cụ vẫn ngồi nhặt rau. Lão Căn quỳ xuống trước di ảnh, lần đầu tiên sau sáu năm gọi một tiếng mẹ.\nSáng ra cả thôn đào lại mộ, thấy dưới hũ tro có một cái xác khác, lông xanh mọc kín. Đốt xong thì mây kéo tới, mưa một ngày một đêm. Dưới lớp đất cháy, có thứ gì vàng xanh to bằng cái đầu người gặp nước thì vọt đi, mất hút về phía dãy núi xa. Bố mẹ Hổ Tử hạ sốt. Mẹ cậu gói cho hai chục trứng gà, dặn mang lên phố, đi đường đừng ngồi lên.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {

@@ -62,6 +62,13 @@ import { GUARDS } from '../core/vigilRitual';
 import { CUT_REACH, FIRE_RANGE, HEARTS, LAYERS, MIST_RADIUS } from '../core/emberRitual';
 import { CUTS_EACH, LOCK_HITS, LOCK_REACH, SNIP_REACH } from '../core/shoeRitual';
 import { WELL_REACH } from '../core/wellRitual';
+import { CRACK_REACH, HORN_HITS, HORN_REACH, SEAL_NEED } from '../core/wyrmRitual';
+import { SHOO_REACH, DRAW_WALK } from '../core/inkRitual';
+import { BITES, SPLASH, TOSSES, WET_NEED } from '../core/waterRitual';
+import { createLacLong } from '../world/lacLong';
+import { createTiemXam } from '../world/tiemXam';
+import { BEAM_Y, createNhaLaoCan } from '../world/nhaLaoCan';
+import { createBlackWyrm, createCatFiend, createCoffinImps } from '../world/mountFiends';
 import { createLinhVanQuan } from '../world/linhVanQuan';
 import { createHoangMieu } from '../world/hoangMieu';
 import { createTaySon } from '../world/taySon';
@@ -106,7 +113,7 @@ const BLOCKER_TEXT: Record<Blocker, string> = {
 };
 
 /** Mỗi vụ một cảnh. */
-const WORLDS: Record<number, () => CaseWorld> = { 1: createTaDaoHouse, 2: createHoangGiac, 3: createToGia, 4: createToGiaLau, 5: createChungCu, 6: createTiemDem, 7: createDaBaoHien, 8: createThienLong, 9: createCanSoBon, 10: () => createCongTruong(false), 11: () => createCongTruong(true), 12: createSonTrang, 13: createCanHoKhai, 14: createDuongVang, 15: createTraiCho, 16: createKyTucXa, 17: createBaiThaMa, 18: createHoPhuTien, 19: createBaiAmMieu, 20: createHongNgoc, 21: createLinhVanQuan, 22: createHoangMieu, 23: createTaySon };
+const WORLDS: Record<number, () => CaseWorld> = { 1: createTaDaoHouse, 2: createHoangGiac, 3: createToGia, 4: createToGiaLau, 5: createChungCu, 6: createTiemDem, 7: createDaBaoHien, 8: createThienLong, 9: createCanSoBon, 10: () => createCongTruong(false), 11: () => createCongTruong(true), 12: createSonTrang, 13: createCanHoKhai, 14: createDuongVang, 15: createTraiCho, 16: createKyTucXa, 17: createBaiThaMa, 18: createHoPhuTien, 19: createBaiAmMieu, 20: createHongNgoc, 21: createLinhVanQuan, 22: createHoangMieu, 23: createTaySon, 24: createLacLong, 25: createTiemXam, 26: createNhaLaoCan };
 const GHOSTS: Partial<Record<EnemyId, () => Ghost>> = {
   'nga-quy': createHungryGhost, 'xa-mau': createSerpentBuddha, 'ran-con': createChildSnake, 'ty-ty-bai': createSisterGhost, 'tieu-quy': createImp,
   'quy-dau-dao': createBladeGhost, 'tan-nuong': createPaintedBride, 'tieu-my': createScarfWoman,
@@ -115,9 +122,10 @@ const GHOSTS: Partial<Record<EnemyId, () => Ghost>> = {
   'to-mau-am-thai': createHairMother, 'quy-co-bac': createDiceBanker, 'ngu-yeu': createCatfish,
   'bach-mao-cuong': createWhiteCorpse, 'hong-bach-sat': createWeddingMourner,
   'linh-chi': createFleshAbbot, 'uyen-uong': createShoeDancer, 'tinh-sat': createWellWraith,
+  'hac-giao': createBlackWyrm, 'ngu-quy': createCoffinImps, 'mieu-sat': createCatFiend,
 };
 /** Ngang tầm nào trên người tà vật thì hiện số sát thương. */
-const TALL: Partial<Record<EnemyId, number>> = { 'ran-con': 1.35, 'tieu-quy': 0.75, 'bup-be-bun': 0.75, 'luon-mat-nguoi': 1.75, 'am-khuyen': 1.7, 'bach-mao-cuong': 2.2, 'tinh-sat': 2.2 };
+const TALL: Partial<Record<EnemyId, number>> = { 'ran-con': 1.35, 'tieu-quy': 0.75, 'bup-be-bun': 0.75, 'luon-mat-nguoi': 1.75, 'am-khuyen': 1.7, 'bach-mao-cuong': 2.2, 'tinh-sat': 2.2, 'hac-giao': 2.35, 'ngu-quy': 1.75, 'mieu-sat': 1.25 };
 /** Hỏi chuyện xong mới ra manh mối. */
 const CLUE_TALK: Record<string, { who: string; say: string }[]> = { 'trieu-lao': screens.TRIEU, 'am-bai': screens.LO_LO, 'lao-nong': screens.LAO_NONG, 'linh-linh': screens.LINH_LINH, 'cuong-tu': screens.CUONG_TU };
 
@@ -148,7 +156,11 @@ const VISITS: { after: number; seen: string; who: Outfit; lines: { who: string; 
   { after: 20, seen: 'khach-dong-than-ba', who: 'dong-than-ba', lines: screens.INTRO_LINH_CHI, gift: ['go-tao', 3], hint: 'Vụ 21 ở tranh cuộn. Gỗ táo sét đánh và phi đao răng chó khắc yêu, mua thêm ở quầy.' },
   { after: 21, seen: 'khach-ho-tu-anh', who: 'ho-tu-anh', lines: screens.INTRO_UYEN_UONG, hint: 'Vụ 22 ở tranh cuộn. Nến trắng và phi đao răng chó khắc oán hồn, mua thêm ở quầy.' },
   { after: 22, seen: 'khach-con-vet', who: 'gia-ban-tien', lines: screens.INTRO_TINH_SAT, gift: ['go-tao', 3], hint: 'Vụ 23 ở tranh cuộn. Gỗ táo sét đánh và lông gà trống khắc sát, mua thêm ở quầy.' },
-  { after: 23, seen: 'khach-dau-trien', who: 'gia-ban-tien', lines: screens.INTRO_CON_TIEP, hint: 'Phần hai mới dựng tới đây. Các vụ cũ vẫn chơi lại được ở tranh cuộn.' },
+  { after: 23, seen: 'khach-dau-trien', who: 'gia-ban-tien', lines: screens.INTRO_CON_TIEP, hint: 'Có người đang gõ cửa tiệm.' },
+  { after: 23, seen: 'khach-ha-van-tung', who: 'ha-van-tung', lines: screens.INTRO_BAT_LONG, gift: ['go-tao', 3], hint: 'Vụ 24 ở tranh cuộn. Gỗ táo sét đánh và phi đao răng chó khắc yêu, mua thêm ở quầy.' },
+  { after: 24, seen: 'khach-hoang-mao', who: 'hoang-mao', lines: screens.INTRO_NGU_QUY, hint: 'Vụ 25 ở tranh cuộn. Nến trắng và phi đao răng chó khắc oán hồn, mua thêm ở quầy.' },
+  { after: 25, seen: 'khach-me-ho-tu', who: 'me-ho-tu', lines: screens.INTRO_MIEU_SAT, hint: 'Vụ 26 ở tranh cuộn. Gạo nếp và phi đao răng chó khắc thi quỷ, mua thêm ở quầy.' },
+  { after: 26, seen: 'khach-lao-can', who: 'lao-can', lines: screens.INTRO_SAU_MUA, hint: 'Phần hai mới dựng tới đây. Các vụ cũ vẫn chơi lại được ở tranh cuộn.' },
 ];
 
 const VIGIL_VIEW: Vec2 = { x: 0, z: -4.2 };
@@ -200,6 +212,10 @@ export class Game {
   private fight: CaseFight | null = null;
   private ghost: Ghost | null = null;
   private lockOn = true;
+  /** Vừa quất trúng vảy cứng: nhắc vòng ra sau lưng thêm từng này giây. */
+  private scaled = 0;
+  /** Mèo dữ đang ở trên xà mấy phần, 0 là dưới đất. */
+  private perch = 1;
   private amNhan = false;
   private talisman: TalismanId = 'tru-ta';
   private whisper = { next: 25, left: 0, yaw: 0 };
@@ -367,6 +383,21 @@ export class Game {
     this.audio.setTheme(this.house.theme);
     this.hud.toast(this.house.intro);
     this.settle(this.house);
+    this.rehearse();
+  }
+
+  /** Tà vật dựng sẵn từ lúc vào màn, chờ tới trận mới hiện. */
+  private spare: Ghost | null = null;
+  /** Vẽ thử tà vật hai khung (đặc rồi mờ) để card đồ họa biên dịch trước, vào trận khỏi khựng. */
+  private rehearse(): void {
+    const g = this.spare = (GHOSTS[caseById(this.caseId).enemy!] ?? createGhost)();
+    const culled: THREE.Object3D[] = [];
+    g.object.traverse((o) => { if (o.frustumCulled) { culled.push(o); o.frustumCulled = false; } });
+    this.world.scene.add(g.object);
+    for (const v of [1, 0.5]) { g.setPresence(v); g.animate(0, { speed: 0, state: 'idle' }); this.view.render(); }
+    this.world.scene.remove(g.object);
+    for (const o of culled) o.frustumCulled = true;
+    g.setPresence(0);
   }
 
   leaveCase(msg: string): void {
@@ -500,6 +531,8 @@ export class Game {
     this.speaker = null;
     this.ghost?.dispose();
     this.ghost = null;
+    this.spare?.dispose();
+    this.spare = null;
     this.fight = null;
     this.player.actor.dispose();
     this.player.key.dispose();
@@ -770,6 +803,10 @@ export class Game {
     if (s.id === 'mach-do' || s.id === 'khoa-da' || s.id === 'lo-trong-vach') { this.stats.tamTri = Math.max(1, this.stats.tamTri - 6); this.audio.sfx(({ 'mach-do': 'tim-dap', 'khoa-da': 'hat-ru', 'lo-trong-vach': 'gieng-hut' } as const)[s.id]); this.view.hurtPulse(0.3); }
     if (s.id === 'dao-mau') this.audio.sfx('thit-khep');
     if (s.id === 'dau-chan-tim') this.audio.sfx('giay-go');
+    if (s.id === 'vang-gia' || s.id === 'long-qua' || s.id === 'dau-chan-nho') { this.stats.tamTri = Math.max(1, this.stats.tamTri - 6); this.audio.sfx(({ 'vang-gia': 'nuoc-xoay', 'long-qua': 'qua-keu', 'dau-chan-nho': 'meo-gao' } as const)[s.id]); this.view.hurtPulse(0.3); }
+    if (s.id === 'mau-hinh') this.audio.sfx('nap-quan');
+    if (s.id === 'vet-cao') this.audio.sfx('mong-xa');
+    if (s.id === 'ong-vu-bat') this.audio.sfx('muc-nuoc');
     if (s.id === 'goc-hoe') this.audio.sfx('vet-keu');
     if (s.id === 'vet-keo') this.audio.sfx('da-cang');
     if (s.id === 'dau-chan') this.audio.sfx('gio-am');
@@ -830,6 +867,7 @@ export class Game {
       ...(house.hair ? { hair: house.hair } : {}), ...(house.dice ? { dice: house.dice } : {}), ...(house.fish ? { fish: house.fish } : {}),
       ...(house.bow ? { bow: house.bow } : {}), ...(house.vigil ? { vigil: house.vigil } : {}),
       ...(house.ember ? { ember: house.ember } : {}), ...(house.shoes ? { shoes: house.shoes } : {}), ...(house.well ? { well: house.well } : {}),
+      ...(house.wyrm ? { wyrm: house.wyrm } : {}), ...(house.ink ? { ink: house.ink } : {}), ...(house.ladle ? { ladle: house.ladle } : {}),
       ...(house.papers ? { papers: { doors: house.papers, from: house.papersFrom ?? 0, move: (from, d) => moveCircle(from, d, RADIUS, this.world.walls as Box[]) } } : {}),
       place: (at) => this.clearSpot(at),
       thralls: { at: house.people.flatMap((p) => p.thrall ?? []), move: (from, d) => moveCircle(from, d, RADIUS, this.world.walls as Box[]) },
@@ -839,7 +877,8 @@ export class Game {
     house.setDoor(true);
     this.view.room = house.arena;
     this.guide = null;
-    this.ghost = (GHOSTS[caseById(this.caseId).enemy!] ?? createGhost)();
+    this.ghost = this.spare ?? (GHOSTS[caseById(this.caseId).enemy!] ?? createGhost)();
+    this.spare = null;
     this.shown = 1;
     if (this.crew().includes('ho-tu')) {
       this.helper = createHuman('ho-tu');
@@ -875,14 +914,15 @@ export class Game {
     const f = this.fight!;
     const i = this.input;
     const p = this.player;
+    this.scaled = Math.max(0, this.scaled - dt);
     const enemy = f.combat.enemyPos;
     const ritual = f.phase === 'ritual';
     if (active && i.pressed('target')) this.lockOn = !this.lockOn;
     const dashReady = !f.combat.dodging;
     const charmed = f.combat.charm > 0;
-    const own = f.hunt ?? f.herd ?? f.mirror ?? f.souls ?? f.head ?? f.nails ?? f.tide ?? f.salt ?? f.calls ?? f.skin ?? f.pack ?? f.hair ?? f.dice ?? f.fish ?? f.bow ?? f.vigil ?? f.ember ?? f.shoes ?? f.well;
+    const own = f.hunt ?? f.herd ?? f.mirror ?? f.souls ?? f.head ?? f.nails ?? f.tide ?? f.salt ?? f.calls ?? f.skin ?? f.pack ?? f.hair ?? f.dice ?? f.fish ?? f.bow ?? f.vigil ?? f.ember ?? f.shoes ?? f.well ?? f.wyrm ?? f.ink ?? f.ladle;
     const lost = f.combat.hidden > 0;
-    const prey = f.hunt?.state === 'caught' ? f.hunt.pos : f.herd ? f.herd.soul : f.mirror ? f.mirror.pos : f.souls ? f.souls.soul.pos : f.head ? f.head.pos : f.nails ? f.nails.coffin : f.tide ? (f.tide.state === 'tide' || f.tide.state === 'lure' ? null : f.tide.pos) : f.salt ? f.salt.pos : f.calls ? f.calls.devices.find((q) => dist(q, p.pos) <= DEVICE_RANGE) ?? null : f.skin ? (f.skin.state === 'wait' ? null : f.skin.tip) : f.pack ? (f.pack.state === 'calm' ? f.pack.center : f.pack.hounds[f.pack.sneezable(p.pos)]?.pos ?? null) : f.dice ? f.dice.table : f.fish ? f.fish.pos : f.bow ? f.bow.statue : f.ember ? f.ember.pos : f.shoes ? (f.shoes.state === 'lock' ? f.shoes.lock : f.shoes.shoes.filter((q, n) => n !== f.shoes!.singing && q.cuts < CUTS_EACH).sort((a, b) => dist(a.pos, p.pos) - dist(b.pos, p.pos))[0]?.pos ?? null) : null;
+    const prey = f.hunt?.state === 'caught' ? f.hunt.pos : f.herd ? f.herd.soul : f.mirror ? f.mirror.pos : f.souls ? f.souls.soul.pos : f.head ? f.head.pos : f.nails ? f.nails.coffin : f.tide ? (f.tide.state === 'tide' || f.tide.state === 'lure' ? null : f.tide.pos) : f.salt ? f.salt.pos : f.calls ? f.calls.devices.find((q) => dist(q, p.pos) <= DEVICE_RANGE) ?? null : f.skin ? (f.skin.state === 'wait' ? null : f.skin.tip) : f.pack ? (f.pack.state === 'calm' ? f.pack.center : f.pack.hounds[f.pack.sneezable(p.pos)]?.pos ?? null) : f.dice ? f.dice.table : f.fish ? f.fish.pos : f.bow ? f.bow.statue : f.ember ? f.ember.pos : f.shoes ? (f.shoes.state === 'lock' ? f.shoes.lock : f.shoes.shoes.filter((q, n) => n !== f.shoes!.singing && q.cuts < CUTS_EACH).sort((a, b) => dist(a.pos, p.pos) - dist(b.pos, p.pos))[0]?.pos ?? null) : f.wyrm?.state === 'horn' ? f.wyrm.horn : f.ink ? f.ink.crows.map((q) => q.at).sort((a, b) => dist(a, p.pos) - dist(b, p.pos))[0] ?? null : null;
     const attack = active && (!ritual || !!f.rooster || !!own) && !charmed && (i.held('attack') || i.pressed('attack'));
     if (attack) {
       // Tự quay về mục tiêu gần nhất: tà vật, người bị mê đang ôm tới, hoặc rắn con
@@ -894,10 +934,11 @@ export class Game {
     const item = k.map((n) => (i.pressed(`item${n + 1}` as 'item1') ? this.state.loadout.items[n] : null)).find(Boolean) ?? undefined;
     const relic = k.map((n) => (i.pressed(`relic${n + 1}` as 'relic1') ? this.state.loadout.relics[n] : null)).find(Boolean) ?? this.queued ?? undefined;
     this.queued = null;
+    if (f.ladle) p.yaw = this.cam.yaw;
     const events = f.step(dt, {
       playerPos: p.pos, facing: p.yaw, attack, dodge: active && !ritual && i.pressed('dodge'), item, relic,
       talisman: active && i.pressed('talisman') ? this.talisman : undefined,
-      capture: active && i.pressed('capture'), interact: active && (i.pressed('interact') || (!!(f.ember ?? f.well) && i.held('interact'))),
+      capture: active && i.pressed('capture'), interact: active && (i.pressed('interact') || (!!(f.ember ?? f.well ?? f.wyrm ?? f.ink) && i.held('interact'))),
     });
     this.stats = f.combat.stats;
     if (dashReady && f.combat.dodging) this.startDash();
@@ -909,7 +950,11 @@ export class Game {
     if (f.fish) p.yaw = Math.atan2(f.fish.pos.x - p.pos.x, f.fish.pos.z - p.pos.z);
     if (f.well?.hauling) p.yaw = Math.atan2(f.well.center.x - p.pos.x, f.well.center.z - p.pos.z);
     if (f.ember?.heating) p.yaw = Math.atan2(f.ember.fire.x - 1.1 - p.pos.x, f.ember.fire.z - p.pos.z);
-    this.movePlayer(dt, active, f.combat.casting || f.combat.latched > 0 || f.combat.pinched > 0 ? 1.4 : WALK, !this.lockOn ? null : ritual ? (f.hunt || f.souls || f.calls || f.dice || f.vigil || f.ember || f.shoes || f.well || f.pack?.state === 'pack' ? null : prey) : lost ? null : enemy, charmed && f.phase === 'combat' ? enemy : null);
+    this.movePlayer(dt, active, f.combat.casting || f.combat.latched > 0 || f.combat.pinched > 0 ? 1.4 : f.ink && f.ink.active >= 0 && i.held('interact') ? DRAW_WALK : WALK, !this.lockOn ? null : ritual ? (f.hunt || f.souls || f.calls || f.dice || f.vigil || f.ember || f.shoes || f.well || f.ink || f.wyrm?.state === 'seal' || f.pack?.state === 'pack' ? null : f.ladle ? f.ladle.lead : prey) : lost ? null : enemy, charmed && f.phase === 'combat' ? enemy : null);
+    if (f.ladle) p.yaw = this.cam.yaw;
+    if (f.wyrm && f.wyrm.sealing >= 0) { const q = f.wyrm.cracks[f.wyrm.sealing]!; if (dist(q, p.pos) > 0.3) p.yaw = Math.atan2(q.x - p.pos.x, q.z - p.pos.z); }
+    // Không kịp nấp thì bị nước cuốn về phía đá
+    if (f.wyrm?.dragged && f.wyrm.breath === 'suck') { const h = f.wyrm.horn; const d = dist(p.pos, h); if (d > 2) p.pos = moveCircle(p.pos, { x: ((h.x - p.pos.x) / d) * 5 * dt, z: ((h.z - p.pos.z) / d) * 5 * dt }, RADIUS, this.world.walls as Box[]); this.cam.addShake(dt * 1.6); }
     // Giếng hút lôi người về phía nó, né thì thoát lực hút trong chốc lát
     if (f.phase === 'combat' && f.combat.pull > 0 && !f.combat.dodging) {
       const d = dist(p.pos, enemy) || 1;
@@ -931,7 +976,7 @@ export class Game {
     const g = this.ghost!;
     const c = f.combat;
     this.presence = Math.min(1, this.presence + dt / (this.settings.reduceJumpScare ? 2.2 : 0.7));
-    const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil, ember, shoes, well } = f;
+    const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil, ember, shoes, well, wyrm, ink, ladle } = f;
     const kind = caseById(this.caseId).enemy;
     const water = kind === 'huyet-thuy-quy' || kind === 'linh-chi';
     const me = this.player.pos;
@@ -939,9 +984,18 @@ export class Game {
     this.shown += (seen - this.shown) * Math.min(1, dt * 9);
     g.setPresence(this.presence * this.shown);
     g.object.visible = this.presence * this.shown > 0.02;
-    const at = hunt ? hunt.pos : herd ? herd.soul : mirror ? mirror.pos : blade ? blade.center : souls ? souls.gate : head ? head.pos : nails ? nails.doll?.pos ?? nails.coffin : tide ? tide.pos : salt ? salt.pos : calls ? this.house!.lair : skin ? skin.tip : pack ? pack.center : hair ? hair.center : dice ? this.house!.dice!.banker : fish ? fish.pos : bow || vigil ? this.house!.lair : ember ? ember.pos : shoes ? shoes.lock : well ? well.center : c.enemyPos;
+    const at = hunt ? hunt.pos : herd ? herd.soul : mirror ? mirror.pos : blade ? blade.center : souls ? souls.gate : head ? head.pos : nails ? nails.doll?.pos ?? nails.coffin : tide ? tide.pos : salt ? salt.pos : calls ? this.house!.lair : skin ? skin.tip : pack ? pack.center : hair ? hair.center : dice ? this.house!.dice!.banker : fish ? fish.pos : bow || vigil ? this.house!.lair : ember ? ember.pos : shoes ? shoes.lock : well ? well.center : wyrm ? wyrm.horn : ink ? { x: 0, z: -8.85 } : ladle ? ladle.cat : c.enemyPos;
     g.object.position.set(at.x, 0, at.z);
     g.object.rotation.y = Math.atan2(me.x - at.x, me.z - at.z);
+    if (f.phase === 'combat' && ENEMIES[kind!].flank && !Number.isNaN(c.enemyFacing)) g.object.rotation.y = c.enemyFacing;
+    if (ink) g.object.rotation.y = 0;
+    if (ladle) { g.object.rotation.y = ladle.yaw; this.perch += ((ladle.mode === 'dive' ? Math.min(1, dist(ladle.cat, ladle.ward) / 2.6) : ladle.mode === 'daze' ? 0 : 1) - this.perch) * Math.min(1, dt * 7); g.object.position.y = this.perch * BEAM_Y; }
+    if (c.mark && c.telegraph) {
+      // Nhún nhảy lên xà, bò tới ngay trên đầu rồi thả mình xuống
+      const k = 1 - c.telegraph.left / c.telegraph.total; const up = Math.min(1, k / 0.25); const go = Math.min(1, Math.max(0, (k - 0.2) / 0.55)); const fall = Math.max(0, (k - 0.84) / 0.16);
+      g.object.position.set(at.x + (c.mark.x - at.x) * go, BEAM_Y * (1 - (1 - up) ** 2) * (1 - fall * fall), at.z + (c.mark.z - at.z) * go);
+      if (go > 0 && go < 1) g.object.rotation.y = Math.atan2(c.mark.x - at.x, c.mark.z - at.z + 1e-6);
+    }
     if (blade) g.object.rotation.y = 0;
     if (pack) g.object.rotation.y = pack.nose;
     if (dice || vigil) g.object.rotation.y = 0;
@@ -962,7 +1016,7 @@ export class Game {
     }
     if (c.latched > 0 && !water) g.object.position.set(me.x + Math.sin(this.player.yaw) * 0.2, 0.92, me.z + Math.cos(this.player.yaw) * 0.2);
     if (caseById(this.caseId).enemy === 'ty-ty-bai') g.object.position.y = (1 - Math.min(1, this.shown / 0.6)) * 1.3;
-    g.setMode?.(hunt ? (hunt.state === 'caught' ? 'caught' : 'slither') : herd ? 'bound' : mirror ? mirror.state : blade ? 'stuck' : souls ? (souls.snatch !== null ? 'snatch' : 'gate') : head ? head.state : nails ? 'rush' : tide ? tide.state : salt ? salt.state : pack ? pack.state : dice ? (dice.sleeve ? 'cheat' : dice.state === 'shuffle' ? 'shuffle' : 'deal') : fish ? fish.state : bow ? 'held' : vigil ? 'giu' : c.lost > 0 ? 'lost' : kind === 'linh-chi' ? (c.mending ? 'lanh' : '') : kind === 'uyen-uong' ? (c.phase > 0 ? 'doi' : '') : kind === 'tinh-sat' ? (c.pull > 0 ? 'hut' : '') : caseById(this.caseId).enemy === 'hong-bach-sat' ? (['hy', 'tang', 'hop'] as const)[c.phase]! : c.latched > 0 ? 'cling' : c.hidden > 0 ? 'slither' : caseById(this.caseId).enemy === 'tieu-quy' ? 'crawl' : 'coil');
+    g.setMode?.(hunt ? (hunt.state === 'caught' ? 'caught' : 'slither') : herd ? 'bound' : mirror ? mirror.state : blade ? 'stuck' : souls ? (souls.snatch !== null ? 'snatch' : 'gate') : head ? head.state : nails ? 'rush' : tide ? tide.state : salt ? salt.state : pack ? pack.state : dice ? (dice.sleeve ? 'cheat' : dice.state === 'shuffle' ? 'shuffle' : 'deal') : fish ? fish.state : bow ? 'held' : vigil ? 'giu' : c.lost > 0 ? 'lost' : kind === 'linh-chi' ? (c.mending ? 'lanh' : '') : kind === 'uyen-uong' ? (c.phase > 0 ? 'doi' : '') : wyrm ? (wyrm.state === 'horn' ? 'guc' : wyrm.breath === 'suck' ? 'hit' : '') : ink ? 'nghi' : ladle ? ({ run: 'chay', home: 'chay', warn: '', dive: 'lao', daze: 'uot' } as const)[ladle.mode] : kind === 'mieu-sat' ? (c.mark ? 'nhay' : '') : kind === 'tinh-sat' || kind === 'hac-giao' ? (c.pull > 0 ? 'hut' : '') : caseById(this.caseId).enemy === 'hong-bach-sat' ? (['hy', 'tang', 'hop'] as const)[c.phase]! : c.latched > 0 ? 'cling' : c.hidden > 0 ? 'slither' : caseById(this.caseId).enemy === 'tieu-quy' ? 'crawl' : 'coil');
     g.setNeedles?.(mirror?.needles ?? 0);
     this.house!.setHunt?.(hunt);
     this.house!.setHerd?.(herd);
@@ -984,6 +1038,9 @@ export class Game {
     this.house!.setEmber?.(ember, me, this.player.yaw);
     this.house!.setShoes?.(shoes);
     this.house!.setWell?.(well, me);
+    this.house!.setWyrm?.(wyrm);
+    this.house!.setInk?.(ink);
+    this.house!.setLadle?.(ladle, me, this.player.yaw);
     if (f.papers) this.house!.setPapers?.(f.papers.list);
     const r = f.rooster;
     const st = this.house!.statue;
@@ -994,7 +1051,7 @@ export class Game {
     this.house!.setRooster?.(r, this.player.pos, this.player.yaw, dt);
     const tg = c.telegraph;
     const wind = tg ? 1 - tg.left / tg.total : 0;
-    g.setMood({ rooted: c.root > 0, stunned: c.stun > 0 || (f.phase === 'ritual' && !hunt && !herd && !mirror && !souls && !head && !nails && !tide && !salt && !calls && !skin && !pack && !hair && !dice && !fish && !bow && !vigil && !ember && !shoes && !well), angry: c.satKhiMax > ENEMIES[caseById(this.caseId).enemy!].satKhi, windup: wind, open: c.exposed > 0 });
+    g.setMood({ rooted: c.root > 0, stunned: c.stun > 0 || (f.phase === 'ritual' && !hunt && !herd && !mirror && !souls && !head && !nails && !tide && !salt && !calls && !skin && !pack && !hair && !dice && !fish && !bow && !vigil && !ember && !shoes && !well && !wyrm && !ink && !ladle), angry: c.satKhiMax > ENEMIES[caseById(this.caseId).enemy!].satKhi, windup: ladle?.mode === 'warn' ? 1 - ladle.left / 1.3 : wyrm?.breath === 'warn' ? 0.6 : wind, open: c.exposed > 0 });
     g.setShadows(f.ritual ? f.ritual.lamps.filter((l) => l.state !== 'sealed').length / 3 : 1);
     g.animate(dt, { speed: 0, state: 'idle' });
     const sun = f.sun;
@@ -1006,7 +1063,8 @@ export class Game {
     else if (blade) this.fx.telegraph(blade.chop?.at ?? null, CHOP_RADIUS, 1 - (blade.chop?.left ?? 0) / CHOP_WARN);
     else if (nails) this.fx.telegraph(nails.brick?.at ?? null, BRICK_RADIUS, 1 - (nails.brick?.left ?? 0) / BRICK_WARN);
     else if (tide) this.fx.telegraph(tide.arm?.at ?? null, ARM_RADIUS, 1 - (tide.arm?.left ?? 0) / ARM_WARN);
-    else if (souls || head || salt || calls || skin || pack || hair || dice || fish || bow || vigil || ember || shoes || well) this.fx.telegraph(null);
+    else if (souls || head || salt || calls || skin || pack || hair || dice || fish || bow || vigil || ember || shoes || well || wyrm || ink || ladle) this.fx.telegraph(null);
+    else if (c.mark) this.fx.telegraph(c.mark, tg?.def.pounce, wind);
     else this.fx.telegraph(tg && !tg.def.hush ? c.enemyPos : null, tg?.def.range, wind);
     this.house!.setSun(sun ? sun.sun : null, sun ? sun.progress / SUN_NEED : 0);
     this.barking = Math.max(0, this.barking - dt);
@@ -1041,6 +1099,7 @@ export class Game {
       switch (e.type) {
         case 'swing': this.pose('attack', 0.32); this.audio.sfx('danh'); break;
         case 'enemyHit': {
+          if (def.enemy === 'hac-giao' && e.factor < 1) { this.scaled = 2.2; this.audio.sfx('da-tran'); }
           const show = () => {
             if (!this.ghost) return;
             const kind = e.factor > 1 ? 'strong' : e.factor < 1 ? 'weak' : 'normal';
@@ -1098,7 +1157,7 @@ export class Game {
         case 'impFreed': this.hud.toast('Nó vùng dậy rồi. Chờ lượt sau.', 'bad'); break;
         case 'needleIn': this.pose('attack', 0.32); this.audio.sfx('khoa-bong'); this.fx.play('khoa-bong', e.at); this.hud.toast(`Kim thứ ${e.count} đã cắm.`, 'good'); break;
         case 'lightsOut': this.audio.sfx('qua-keu'); this.hud.toast('Đèn tắt! Bầy quỷ nha ập xuống. Nó vồ nhanh hơn.', 'bad'); break;
-        case 'opened': if (def.enemy === 'bach-mao-cuong') this.hud.number('Hở sườn!', 'strong', () => this.project({ ...enemy }, tall + 0.2)); if (def.enemy === 'tieu-my') this.hud.number('Hở cổ!', 'strong', () => this.project({ ...enemy }, tall + 0.2)); break;
+        case 'opened': if (def.enemy === 'mieu-sat') this.audio.sfx('trung-don'); if (def.enemy === 'bach-mao-cuong' || def.enemy === 'mieu-sat' || def.enemy === 'ngu-quy') this.hud.number('Hở sườn!', 'strong', () => this.project({ ...enemy }, tall + 0.2)); if (def.enemy === 'tieu-my') this.hud.number('Hở cổ!', 'strong', () => this.project({ ...enemy }, tall + 0.2)); break;
         case 'talismanSlid': this.audio.sfx('giay'); this.hud.toast('Lá bùa trượt khỏi người nó. Thứ này không sợ bùa, chỉ sợ bị đánh vào cổ.', 'bad'); break;
         case 'paperGrab': this.audio.sfx('giay'); this.view.hurtPulse(0.5); this.cam.addShake(0.06); break;
         case 'paperTorn': this.audio.sfx('giay'); this.fx.play('tro-bay', f.papers!.list[e.index]!.pos); break;
@@ -1176,6 +1235,31 @@ export class Game {
         case 'fishTurn': this.audio.sfx('song-nuoc', e.dir * 0.6); break;
         case 'lineSnap': this.audio.sfx('day-dut'); this.view.hurtPulse(0.6); this.cam.addShake(0.12); this.hud.toast('Dây căng quá, tuột mất ba mét! Dây đỏ thì thả phím ra.', 'bad'); break;
         case 'waveWarn': this.audio.sfx('gio-am'); break;
+        case 'burdened': this.audio.sfx('cua-quan'); this.view.hurtPulse(0.6); this.hud.toast(e.level === 1 ? 'Vai nặng xuống một bậc! Roi chậm lại, né lâu hồi.' : `Vai nặng ${e.level}/3! Né cho nó đánh hụt rồi quất lúc nó hở sườn.`, 'bad'); break;
+        case 'unburdened': this.audio.sfx('khoa-bong'); this.hud.number(e.level ? `Trút bớt, còn ${e.level}` : 'Nhẹ vai rồi!', 'strong', () => this.project(p, 2)); break;
+        case 'inhaleWarn': this.audio.sfx('nuoc-xoay'); this.hud.toast('Nó sắp hít vào! Chạy tới nấp sát cột đá.', 'bad'); break;
+        case 'inhale': this.audio.sfx('gieng-hut'); this.cam.addShake(0.12); break;
+        case 'sheltered': this.audio.sfx('khoa-bong'); this.hud.number('Trụ được!', 'strong', () => this.project(p, 2)); break;
+        case 'swept': this.audio.sfx('trung-don'); this.audio.sfx('song-nuoc'); this.view.hurtPulse(0.9); this.cam.addShake(0.22); this.hud.toast(e.burst.length ? 'Bị nước cuốn đi! Mất 6 giây, mấy khe đã bịt bung ra hết.' : 'Bị nước cuốn đi! Mất 6 giây.', 'bad'); break;
+        case 'crackShut': this.pose('cast', 0.3); this.audio.sfx('bit-da'); this.fx.play('khoa-bong', f.wyrm!.cracks[e.index]!); this.hud.number(`Kín ${e.count}/${SEAL_NEED}`, 'strong', () => this.project(f.wyrm!.cracks[e.index]!, 1)); break;
+        case 'fakeGold': this.audio.sfx('tien-keu'); this.audio.sfx('cuoi-lanh'); this.view.hurtPulse(0.4); this.hud.toast('Vàng giả! Trong tay chỉ có xương trắng, mất 4 giây. Tìm khe có ánh vàng phập phồng.', 'bad'); break;
+        case 'hornBare': this.audio.sfx('nuoc-xoay'); this.cam.addShake(0.15); this.hud.toast(`Hết long khí rồi, nó gục đầu xuống! Chạy tới nhấn ${keyName(this.input.codeOf('attack'))} đánh gãy sừng.`, 'good'); break;
+        case 'hornHit': this.pose('attack', 0.32); this.audio.sfx(e.count < HORN_HITS ? 'da-nut' : 'sung-gay'); this.fx.play('manh-vo', { ...e.at }); this.cam.addShake(0.13); this.hud.number(`Sừng nứt ${e.count}/${HORN_HITS}`, 'strong', () => this.project(e.at, 1.6)); break;
+        case 'strokeStart': this.pose('cast', 0.3); this.audio.sfx('but-muc'); break;
+        case 'strokeDone': this.audio.sfx('khoa-bong'); this.fx.play('khoa-bong', e.at); this.hud.number(`Nét ${e.count}/${f.ink!.strokes.length}`, 'strong', () => this.project(e.at, 1)); break;
+        case 'smeared': this.audio.sfx('muc-nhoe'); this.view.hurtPulse(0.4); this.hud.toast('Mực nhòe mất, mất 2 giây! Vẽ lại nét này từ đầu.', 'bad'); break;
+        case 'crowLand': this.audio.sfx('qua-keu', this.panTo(e.at)); this.hud.toast('Quạ đậu xuống mổ nét mực! Chạy tới quất đuổi đi.', 'bad'); break;
+        case 'crowShooed': this.pose('attack', 0.32); this.audio.sfx('danh'); this.audio.sfx('qua-keu'); this.fx.play('trung-don', e.at); this.hud.number('Đuổi được!', 'strong', () => this.project(e.at, 1)); break;
+        case 'strokeTorn': this.audio.sfx('da-rach'); this.view.hurtPulse(0.5); this.hud.toast('Quạ mổ đứt một nét rồi! Phải vẽ lại.', 'bad'); break;
+        case 'scooped': this.pose('cast', 0.25); this.audio.sfx('muc-nuoc'); this.hud.number('Đầy gáo', 'normal', () => this.project(p, 2)); break;
+        case 'ladleEmpty': this.audio.sfx('tu-choi'); this.hud.toast(`Gáo cạn rồi! Tới chum nước nhấn ${keyName(this.input.codeOf('interact'))} múc.`, 'bad'); break;
+        case 'toss': this.pose('attack', 0.32); this.audio.sfx('tat-nuoc'); break;
+        case 'splashMiss': this.hud.number('Trượt', 'miss', () => this.project(e.at, 1)); break;
+        case 'soakedCat': this.audio.sfx('meo-gao'); this.audio.sfx('trung-dich'); this.fx.play('trung-don', e.at); this.cam.addShake(0.08); this.ghost!.flash(); this.hud.number(`Ướt ${e.count}/${WET_NEED}`, 'strong', () => this.project(e.at, 1.8)); break;
+        case 'catTurn': this.audio.sfx('mong-xa', this.panTo(e.at)); break;
+        case 'diveWarn': this.audio.sfx('meo-gao', this.panTo(e.at)); this.hud.toast('Nó nhắm vào lão Căn! Tạt chặn ngay.', 'bad'); break;
+        case 'dive': this.audio.sfx('bao-vuot'); break;
+        case 'wardBitten': this.audio.sfx('can-luoi'); this.audio.sfx('trung-don'); this.view.hurtPulse(0.7); this.cam.addShake(0.16); this.hud.toast(e.left ? `Lão Căn bị cào vào chân! Còn chịu được ${e.left} lần.` : 'Lão Căn gục xuống rồi!', 'bad'); break;
         case 'mending': this.audio.sfx('thit-khep'); this.hud.toast('Vết thương nó đang khép lại! Áp sát quất một roi.', 'bad'); break;
         case 'pinched': this.audio.sfx('giay-go'); this.view.hurtPulse(0.5); this.hud.toast(`Giày siết chặt hai chân! ${e.seconds.toLocaleString('vi-VN')} giây tới bước rất chậm, canh vòng đỏ mà né.`, 'bad'); break;
         case 'bladeHot': this.audio.sfx('than-hong'); this.hud.number('Dao đỏ rồi!', 'strong', () => this.project(p, 2)); break;
@@ -1200,6 +1284,7 @@ export class Game {
         case 'dollTrick': this.pose('cast', 0.3); this.audio.sfx('nem-toi'); this.audio.sfx('cuoi-lanh'); this.view.hurtPulse(0.4); this.hud.toast('Chỗ này chỉ có búp bê! Mất 3 giây, lọ tụt xuống một đoạn.', 'bad'); break;
         case 'ropeCut': this.audio.sfx('day-dut'); this.view.hurtPulse(0.7); this.cam.addShake(0.16); this.hud.toast(`Nó cắt dây ở ${lower(this.house!.well!.names[e.mark]!)}! Lọ rơi mất hơn nửa quãng.`, 'bad'); break;
         case 'phase':
+          if (def.enemy === 'ngu-quy') { sfx('hien-hinh'); this.audio.sfx('nap-quan'); this.fx.play('hien-hinh', { ...enemy }); this.view.flashPulse(0.3); this.cam.addShake(0.18); this.hud.toast('Nắp quan tài bật ra! Từ giờ đòn nào của chúng cũng đè nặng lên vai.', 'bad'); break; }
           if (def.enemy === 'uyen-uong') { sfx('hien-hinh'); this.audio.sfx('hat-ru'); this.fx.play('hien-hinh', { ...enemy }); this.view.flashPulse(0.3); this.cam.addShake(0.18); this.hud.toast('Có giọng đàn ông hát theo! Sau lưng nó thêm một cái bóng, từ giờ nó giẫm hai nhát liền.', 'bad'); break; }
           this.house!.setPhase?.(e.index); sfx('hien-hinh'); this.audio.sfx(e.index === 1 ? 'bao-khoc' : 'lua-bung'); this.fx.play('hien-hinh', { ...enemy }); this.view.flashPulse(0.3); this.cam.addShake(0.18);
           this.hud.toast(e.index === 1 ? 'Chữ hỉ lật thành chữ điện! Đèn đỏ hóa trắng, khách giấy đứng dậy khỏi bàn.' : 'Hai chữ hiện cùng lúc! Khí hỷ khí tang nhập làm một, cả sảnh bốc cháy.', 'bad'); break;
@@ -1294,7 +1379,7 @@ export class Game {
         case 'castStart': this.pose('cast', e.seconds); break;
         case 'interrupted': this.hud.toast('Bị ngắt giữa chừng', 'bad'); break;
         case 'refused': this.refuse(e.reason); break;
-        case 'telegraph': sfx(({ 'vuot-bong': 'bao-vuot', 'keo-chan': 'bao-keo', 'tieng-khoc': 'bao-khoc', 'can-xe': 'nhai', 'non-bun': 'bao-keo', 'con-doi': 'bao-khoc', 'quat-duoi': 'bao-vuot', 'phun-noc': 'xi-ran', 'me-than': 'bao-khoc', 'mo-can': 'xi-ran', 'cuoi-lanh': 'cuoi-lanh', 'gio-am': 'gio-am', 'co-dep-khong': 'bao-khoc', 'cao-chan': 'nhai', 'vo-bam': 'bao-keo', 'khoc-oa': 'tre-khoc', 'chem-ngang': 'bao-vuot', 'chem-hai-nhat': 'dao-ngan', 'dau-qua': 'bao-khoc', 'tay-ao': 'bao-vuot', 'khan-voan': 'bao-keo', 'ken-cuoi': 'ken-cuoi', 'vo-tay': 'bao-vuot', 'hat-vang': 'bao-keo', 'huong-thi': 'cuoi-lanh', 'xo-lung': 'bao-vuot', 'nem-gach': 'gach-roi', 'khoc-du': 'tre-khoc', 'quat-nuoc': 'song-nuoc', 'keo-chim': 'bao-keo', 'goi-con': 'bao-khoc', 'can-tay': 'nhai', 'quang-duoi': 'bao-vuot', 'huong-me': 'xi-ran', 'tay-may': 'bao-keo', 'nhieu-song': 'radio', 'cuoc-goi': 'chuong-may', 'lia-dao': 'dao-ngan', 'tay-da': 'da-cang', 'tieng-ren': 'radio', 'can-co': 'gu', 'vo-moi': 'cho-sua', 'tru-dai': 'bao-khoc', 'quat-toc': 'bao-vuot', 'toc-tran': 'toc-sot', 'quy-che-mat': 'thoat-bong', 'vo-tien': 'tien-keu', 'nem-bat': 'bat-up', 'ru-choi': 'cuoi-lanh', 'quat-rong': 'song-nuoc', 'rong-quan': 'bao-keo', 'tra-con': 'bao-khoc', 'mong-den': 'mong-cao-da', 'thi-khi': 'xi-ran', 'hoi-chu-re': 'bao-khoc', 'lua-hy': 'lua-bung', 'keo-quan-tai': 'bao-keo', 'khoc-tang': 'bao-khoc', 'hong-bach-hoa': 'lua-bung', 'tay-thit': 'bao-vuot', 're-mau': 'thit-khep', 'suong-mau': 'xi-ran', 'quat-tay-ao': 'bao-vuot', 'siet-chan': 'giay-go', 'hat-ru': 'hat-ru', 'hai-chiec': 'giay-go', 'hat-doi': 'hat-ru', 'tay-nuoc-den': 'song-nuoc', 'hut-xuong': 'gieng-hut', 'ao-anh': 'goi-sau-lung' } as Record<string, SfxName>)[e.attack] ?? 'bao-vuot'); break;
+        case 'telegraph': sfx(({ 'vuot-bong': 'bao-vuot', 'keo-chan': 'bao-keo', 'tieng-khoc': 'bao-khoc', 'can-xe': 'nhai', 'non-bun': 'bao-keo', 'con-doi': 'bao-khoc', 'quat-duoi': 'bao-vuot', 'phun-noc': 'xi-ran', 'me-than': 'bao-khoc', 'mo-can': 'xi-ran', 'cuoi-lanh': 'cuoi-lanh', 'gio-am': 'gio-am', 'co-dep-khong': 'bao-khoc', 'cao-chan': 'nhai', 'vo-bam': 'bao-keo', 'khoc-oa': 'tre-khoc', 'chem-ngang': 'bao-vuot', 'chem-hai-nhat': 'dao-ngan', 'dau-qua': 'bao-khoc', 'tay-ao': 'bao-vuot', 'khan-voan': 'bao-keo', 'ken-cuoi': 'ken-cuoi', 'vo-tay': 'bao-vuot', 'hat-vang': 'bao-keo', 'huong-thi': 'cuoi-lanh', 'xo-lung': 'bao-vuot', 'nem-gach': 'gach-roi', 'khoc-du': 'tre-khoc', 'quat-nuoc': 'song-nuoc', 'keo-chim': 'bao-keo', 'goi-con': 'bao-khoc', 'can-tay': 'nhai', 'quang-duoi': 'bao-vuot', 'huong-me': 'xi-ran', 'tay-may': 'bao-keo', 'nhieu-song': 'radio', 'cuoc-goi': 'chuong-may', 'lia-dao': 'dao-ngan', 'tay-da': 'da-cang', 'tieng-ren': 'radio', 'can-co': 'gu', 'vo-moi': 'cho-sua', 'tru-dai': 'bao-khoc', 'quat-toc': 'bao-vuot', 'toc-tran': 'toc-sot', 'quy-che-mat': 'thoat-bong', 'vo-tien': 'tien-keu', 'nem-bat': 'bat-up', 'ru-choi': 'cuoi-lanh', 'quat-rong': 'song-nuoc', 'rong-quan': 'bao-keo', 'tra-con': 'bao-khoc', 'mong-den': 'mong-cao-da', 'thi-khi': 'xi-ran', 'hoi-chu-re': 'bao-khoc', 'lua-hy': 'lua-bung', 'keo-quan-tai': 'bao-keo', 'khoc-tang': 'bao-khoc', 'hong-bach-hoa': 'lua-bung', 'tay-thit': 'bao-vuot', 're-mau': 'thit-khep', 'suong-mau': 'xi-ran', 'quat-tay-ao': 'bao-vuot', 'siet-chan': 'giay-go', 'hat-ru': 'hat-ru', 'hai-chiec': 'giay-go', 'hat-doi': 'hat-ru', 'tay-nuoc-den': 'song-nuoc', 'hut-xuong': 'gieng-hut', 'ao-anh': 'goi-sau-lung', 'can-giao': 'nhai', 'quat-duoi-giao': 'bao-vuot', 'xoay-nuoc': 'nuoc-xoay', 'tay-muc': 'bao-vuot', 'dat-quan': 'cua-quan', 'mo-nap': 'nap-quan', 'cao-meo': 'bao-vuot', 'roi-xa': 'mong-xa', 'gao-dem': 'meo-gao' } as Record<string, SfxName>)[e.attack] ?? 'bao-vuot'); break;
         case 'playerHit': if (e.attack === 'phun-noc') this.fx.play('phun-noc', p); this.audio.sfx('trung-don'); this.view.hurtPulse(e.attack === 'tieng-khoc' || e.attack === 'con-doi' || e.attack === 'ken-cuoi' ? 0.45 : 0.9); this.cam.addShake(0.16); break;
         case 'dodged': this.hud.number('Né', 'miss', () => this.project(p, 2)); break;
         case 'blocked': this.hud.number('Chặn', 'miss', () => this.project(p, 2)); this.audio.sfx('khoa-bong'); this.fx.play('lo-ho-than', p); break;
@@ -1308,7 +1393,7 @@ export class Game {
           this.audio.sfx('khoa-bong');
           this.view.flashPulse(0.25);
           if (f.vigil) this.manDoor(f.vigil.lanes);
-          this.hud.toast(f.ember ? 'Quán chủ gục xuống, khối thịt rời khỏi người ông ta! Hơ dao ở bếp than cho đỏ rồi cắt, đừng để nó bò về bể nước.' : f.shoes ? 'Đôi giày tự nhảy khỏi chân nó! Áp sát chiếc im lặng mà cắt gót, tránh chiếc đang hát.' : f.well ? 'Lọ nằm dưới giếng! Giữ phím tương tác kéo dây lên, vẹt gọi chỗ nào thì chạy tới chỗ đó ném tỏi.' : f.bow ? 'Bà ta cất tiếng xướng, tượng thở. Nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới!' : f.vigil ? 'Nó gom cả tòa nhà vào một trận lửa! Giữ cửa tới sáng: lửa đỏ mở ô, lửa trắng rải tiền.' : f.nails ? 'Quan tài thứ hai lộ ra rồi! Giữ phím đánh nhổ từng cây đinh, né vòng đỏ.' : f.tide ? 'Nước dâng! Dựng bốn khối đá trấn ở bốn góc hố.' : f.calls ? 'Nó chui vào một trong bốn cái máy! Tìm máy chớp hai ngắn một dài.' : f.skin ? 'Dao gãy rồi, bao da còn sống! Nó đang thò tay về phía Mã lão Tam.' : f.pack ? 'Tiếng còi gọi cả bầy! Tung bột tiêu khi chúng vồ, mở bốn cái lồng.' : f.hair ? 'Tóc tràn kín phòng! Giơ máy ảnh lên chụp, tìm chùm tóc đang sống.' : f.dice ? 'Nó chịu ngồi xuống chơi rồi! Nhìn kỹ bát nào có hạt xúc xắc.' : f.fish ? 'Nó cắn câu rồi! Đứng ngược phía nó bơi, giữ phím đánh mà kéo.' : f.salt ? 'Nó lặn xuống nền! Chạy theo vệt nhớt, chờ nó ngóc lên thì rắc muối.' : f.blade ? 'Máu bôi lên lưỡi, nó đứng im rồi! Xoay bốn gương cho nắng rọi vào đao.' : f.souls ? 'Khói bốc lên, hồn bắt đầu lạc ra. Dẫn từng hồn về cây nến của nó.' : f.head ? 'Đầu lìa khỏi xác! Đừng để nó chui ra cửa hay cửa sổ.' : f.hunt ? 'Nó bỏ chạy! Nhìn xem nó chui vào đâu, tới rắc tro rồi đâm.' : f.herd ? 'Nó mắc vào bù nhìn rồi! Đứng phía Lộ Lộ, quất nó về phía hũ.' : f.mirror ? 'Cầm gương lên! Đứng yên chờ nó vồ, giơ gương đúng lúc.' : f.rooster ? 'Nó chui về tượng! Bế gà tới trước bệ, thả cho nó mổ.' : f.sun ? 'Mái sập, trời hửng. Bưng đất mộ theo vệt nắng, né bàn tay từ dưới đất.' : 'Thắp đèn bằng E để tách bóng, rồi ném gạo nếp bằng F để khóa.', 'good');
+          this.hud.toast(f.wyrm ? 'Nó quấn lên Trấn Long Thạch, hút long khí qua các khe nứt! Giữ phím tương tác bịt khe, nó hít vào thì nấp sau cột đá.' : f.ink ? 'Năm con quỷ bị kéo về hình xăm! Đi theo năm nét mực trên nền mà vẽ lại, đừng để quạ mổ.' : f.ladle ? 'Nó nhảy lên xà nhà! Múc nước ở chum, tạt đón đầu nó, đừng để nó vồ lão Căn.' : f.ember ? 'Quán chủ gục xuống, khối thịt rời khỏi người ông ta! Hơ dao ở bếp than cho đỏ rồi cắt, đừng để nó bò về bể nước.' : f.shoes ? 'Đôi giày tự nhảy khỏi chân nó! Áp sát chiếc im lặng mà cắt gót, tránh chiếc đang hát.' : f.well ? 'Lọ nằm dưới giếng! Giữ phím tương tác kéo dây lên, vẹt gọi chỗ nào thì chạy tới chỗ đó ném tỏi.' : f.bow ? 'Bà ta cất tiếng xướng, tượng thở. Nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới!' : f.vigil ? 'Nó gom cả tòa nhà vào một trận lửa! Giữ cửa tới sáng: lửa đỏ mở ô, lửa trắng rải tiền.' : f.nails ? 'Quan tài thứ hai lộ ra rồi! Giữ phím đánh nhổ từng cây đinh, né vòng đỏ.' : f.tide ? 'Nước dâng! Dựng bốn khối đá trấn ở bốn góc hố.' : f.calls ? 'Nó chui vào một trong bốn cái máy! Tìm máy chớp hai ngắn một dài.' : f.skin ? 'Dao gãy rồi, bao da còn sống! Nó đang thò tay về phía Mã lão Tam.' : f.pack ? 'Tiếng còi gọi cả bầy! Tung bột tiêu khi chúng vồ, mở bốn cái lồng.' : f.hair ? 'Tóc tràn kín phòng! Giơ máy ảnh lên chụp, tìm chùm tóc đang sống.' : f.dice ? 'Nó chịu ngồi xuống chơi rồi! Nhìn kỹ bát nào có hạt xúc xắc.' : f.fish ? 'Nó cắn câu rồi! Đứng ngược phía nó bơi, giữ phím đánh mà kéo.' : f.salt ? 'Nó lặn xuống nền! Chạy theo vệt nhớt, chờ nó ngóc lên thì rắc muối.' : f.blade ? 'Máu bôi lên lưỡi, nó đứng im rồi! Xoay bốn gương cho nắng rọi vào đao.' : f.souls ? 'Khói bốc lên, hồn bắt đầu lạc ra. Dẫn từng hồn về cây nến của nó.' : f.head ? 'Đầu lìa khỏi xác! Đừng để nó chui ra cửa hay cửa sổ.' : f.hunt ? 'Nó bỏ chạy! Nhìn xem nó chui vào đâu, tới rắc tro rồi đâm.' : f.herd ? 'Nó mắc vào bù nhìn rồi! Đứng phía Lộ Lộ, quất nó về phía hũ.' : f.mirror ? 'Cầm gương lên! Đứng yên chờ nó vồ, giơ gương đúng lúc.' : f.rooster ? 'Nó chui về tượng! Bế gà tới trước bệ, thả cho nó mổ.' : f.sun ? 'Mái sập, trời hửng. Bưng đất mộ theo vệt nắng, né bàn tay từ dưới đất.' : 'Thắp đèn bằng E để tách bóng, rồi ném gạo nếp bằng F để khóa.', 'good');
           break;
         case 'lampLit': this.audio.sfx('nen'); this.fx.play('lua-nen', this.house!.lamps[e.index]!); break;
         case 'shadowSealed': this.pose('attack', 0.32); this.audio.sfx('khoa-bong'); this.audio.sfx('nep'); this.fx.play('khoa-bong', this.house!.lamps[e.index]!); this.fx.play('nep-vang', this.house!.lamps[e.index]!); break;
@@ -1341,13 +1426,18 @@ export class Game {
     if (phase === 'won') {
       this.fight!.combat.enemyPos.x = this.ghost!.object.position.x;
       this.house!.lamps.forEach((_, n) => this.house!.setLamp(n, 'sealed'));
-      const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil, ember, shoes, well } = this.fight!;
+      const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil, ember, shoes, well, wyrm, ink, ladle } = this.fight!;
       this.house!.setHunt?.(null);
-      if (herd || mirror || blade || souls || head || nails || tide || salt || calls || skin || pack || hair || dice || fish || bow || vigil || ember || shoes || well) this.house!.setBroken?.();
+      if (herd || mirror || blade || souls || head || nails || tide || salt || calls || skin || pack || hair || dice || fish || bow || vigil || ember || shoes || well || wyrm || ink || ladle) this.house!.setBroken?.();
+      if (wyrm) this.ghost!.setMode?.('gay');
+      if (ladle) this.ghost!.object.position.y = 0;
       this.house!.setBow?.(null, this.player.pos);
       this.house!.setEmber?.(null, this.player.pos, this.player.yaw);
       this.house!.setShoes?.(null);
       this.house!.setWell?.(null, this.player.pos);
+      this.house!.setWyrm?.(null);
+      this.house!.setInk?.(null);
+      this.house!.setLadle?.(null, this.player.pos, this.player.yaw);
       if (vigil) for (const n of this.npcs) if (n.fight === 'guard') n.fight = 'idle';
       if (hunt) this.fx.play('tro-bay', hunt.pos);
       if (mirror) this.ghost!.setNeedles?.(NEEDLES);
@@ -1647,6 +1737,21 @@ export class Game {
       if (q.at >= 0 && here === q.at) prompt = `${k('attack')}  Ném tỏi`;
       else if (q.at >= 0) prompt = `CHẠY TỚI: ${this.house!.well!.names[q.at]!.toUpperCase()}`;
       else prompt = dist(this.player.pos, q.center) <= WELL_REACH ? `${k('interact')}  Giữ để kéo dây` : 'Quay lại giếng';
+    } else if (f?.wyrm) {
+      const q = f.wyrm; const at = this.player.pos;
+      if (q.state === 'horn') prompt = dist(at, q.horn) <= HORN_REACH ? `${k('attack')}  Đánh gãy sừng` : 'Chạy tới chỗ nó gục đầu';
+      else if (q.breath !== 'calm') prompt = q.covered(at) ? 'Nấp yên ở đây' : 'NẤP SAU CỘT ĐÁ!';
+      else if (q.cracks.some((x, n) => !q.shut[n] && dist(at, x) <= CRACK_REACH)) prompt = `${k('interact')}  Giữ để bịt khe`;
+    } else if (f?.ink) {
+      const q = f.ink; const at = this.player.pos;
+      if (q.active >= 0) prompt = `${k('interact')}  Giữ và bước theo nét`;
+      else if (q.crows.some((x) => dist(at, x.at) <= SHOO_REACH)) prompt = `${k('attack')}  Đuổi quạ`;
+      else if (q.start(at) >= 0) prompt = `${k('interact')}  Đặt bút`;
+    } else if (f?.ladle) {
+      const q = f.ladle; const at = this.player.pos; const a = q.aim(at, this.player.yaw);
+      if (q.vat(at) && q.water < TOSSES) prompt = `${k('interact')}  Múc nước`;
+      else if (q.water && q.hittable && dist(a, q.lead) <= SPLASH) prompt = `${k('attack')}  TẠT NƯỚC!`;
+      else if (!q.water) prompt = 'Gáo cạn, chạy tới chum nước';
     }
     else if (f?.head) { if (f.head.state === 'skull' && dist(this.player.pos, f.head.pos) <= SEAL_RANGE) prompt = `${k('capture')}  Dán bùa khắc quỷ`; }
     else if (f?.mirror) { if (f.mirror.state === 'pinned' && dist(this.player.pos, f.mirror.pos) <= NEEDLE_RANGE) prompt = `${k('capture')}  Cắm kim bạc`; }
@@ -1659,7 +1764,7 @@ export class Game {
     else if (inCase && !f) note = (this.lure?.charmed ?? 0) > 0 ? `Đang bị mê! Nhấn ${k('capture')} cắn đầu lưỡi cho tỉnh` : (this.lure?.level ?? 0) > 0.45 ? 'Mùi hương làm bạn choáng. Lui ra khỏi Phật đường' : (this.watch?.alert ?? 0) > 0 ? 'Có người để ý! Ra khỏi tầm đèn, nấp sau tường' : prog.identified ? def.summon.note : prog.clues.length >= 3 ? 'Mở sổ tay (Tab) để nhận diện' : 'Tìm ít nhất 3 manh mối';
     else if (inCase && f && c && f.phase !== 'won') {
       const ro = f.rooster;
-      const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil, ember, shoes, well } = f;
+      const { hunt, herd, mirror, blade, souls, head, nails, tide, salt, calls, skin, pack, hair, dice, fish, bow, vigil, ember, shoes, well, wyrm, ink, ladle } = f;
       const under = (o: { at: Vec2 } | null, r: number) => !!o && dist(this.player.pos, o.at) <= r;
       const ritual = calls ? ({ jump: 'jump', listen: 'listen', door: 'knock' } as const)[calls.state]
         : skin ? (skin.state === 'tug' ? (skin.jerk === 'calm' ? 'tugPull' as const : 'ease' as const) : ({ wait: 'lurk', reach: 'grab', flee: 'box' } as const)[skin.state])
@@ -1672,12 +1777,15 @@ export class Game {
         : ember ? (ember.state === 'heart' ? 'powder' as const : ember.mist && dist(this.player.pos, ember.pos) <= MIST_RADIUS ? 'mist' as const : ember.hot && !ember.heating ? 'slice' as const : 'heat' as const)
         : shoes ? (shoes.state === 'lock' ? 'lockStone' as const : shoes.warn > 0 ? 'songSwap' as const : 'heel' as const)
         : well ? (well.at >= 0 ? 'garlicRun' as const : 'rope' as const)
+        : wyrm ? (wyrm.state === 'horn' ? 'horn' as const : wyrm.breath === 'calm' ? 'crack' as const : 'shelter' as const)
+        : ink ? (ink.active >= 0 ? 'inkTrace' as const : ink.crows.length ? 'crow' as const : 'inkStart' as const)
+        : ladle ? (!ladle.water ? 'scoop' as const : ladle.mode === 'warn' || ladle.mode === 'dive' ? 'dive' as const : 'splash' as const)
         : nails ? (under(nails.brick, BRICK_RADIUS) ? 'brick' as const : nails.pour !== null ? 'pour' as const : nails.doll ? 'doll' as const : 'pull' as const)
         : tide ? (under(tide.arm, ARM_RADIUS) ? 'arm' as const : ({ tide: 'prop', lure: 'album', aim: 'sidestep', charge: 'sidestep', down: 'source' } as const)[tide.state])
         : salt ? ({ creep: 'trail', pause: 'trail', rise: 'salt', dry: 'dry' } as const)[salt.state] : blade ? (blade.chop && dist(this.player.pos, blade.chop.at) <= CHOP_RADIUS ? 'chop' as const : blade.mirrors.some((m) => m.shake !== null) ? 'steady' as const : blade.lit < 4 ? 'mirrors' as const : 'aim' as const)
         : souls ? (souls.snatch !== null ? 'snatch' as const : souls.candles.some((x, n) => n >= souls.home && (!x.lit || x.flicker !== null)) ? 'relight' as const : souls.soul.state === 'follow' ? 'lead' as const : 'soul' as const)
         : head ? ({ hover: 'watch', aim: 'block', dash: 'block', down: 'lash', skull: 'seal' } as const)[head.state] : hunt ? ({ move: 'seek', hide: 'ash', caught: 'stab' } as const)[hunt.state] : herd ? (herd.gust !== null ? 'gust' as const : 'herd' as const) : mirror ? ({ crawl: 'mirror', leap: 'raise', pinned: 'needle' } as const)[mirror.state] : ro ? (ro.rooster === 'down' ? 'pick' as const : ro.venom !== null && (ro.rooster === 'pecking' || dist(this.player.pos, ro.front) < VENOM_RADIUS) ? 'take' as const : ro.rooster === 'carried' ? 'place' as const : 'guard' as const) : f.sun ? (f.sun.inSun ? 'inSun' as const : 'sun' as const) : f.ritual ? (f.ritual.nearest(this.player.pos, 'lit', THROW_RANGE) >= 0 ? 'throw' as const : 'light' as const) : null;
-      note = fightHint(s, this.caseId, { ratio: c.satKhi / c.satKhiMax, exposed: c.exposed > 0, charmed: c.charm > 0, latched: c.latched > 0, hidden: c.hidden > 0, hush: !!c.telegraph?.def.hush, lost: c.lost > 0, pull: c.pull > 0, mending: c.mending, ritual }, k);
+      note = fightHint(s, this.caseId, { ratio: c.satKhi / c.satKhiMax, exposed: c.exposed > 0, charmed: c.charm > 0, latched: c.latched > 0, hidden: c.hidden > 0, hush: !!c.telegraph?.def.hush, lost: c.lost > 0, pull: c.pull > 0, mending: c.mending, pounce: !!c.mark, burden: c.burden, front: this.scaled > 0, ritual }, k);
     }
     return {
       weapon: { key: k('attack'), name: ROI_LIEU.name },
@@ -1694,7 +1802,7 @@ export class Game {
       }),
       talisman: { key: k('talisman'), name: `Bùa ${TALISMANS[this.talisman].name.toLowerCase()}`, count: s.talismans[this.talisman] },
       casting: c?.casting ? 1 - c.casting.left / c.casting.total : !f && inCase ? (this.watch?.alert || this.lure?.level || null) : null,
-      ritual: this.outro >= 0 ? null : f?.ember ? `Đốt tim linh chi: còn ${Math.ceil(f.ember.timeLeft)} giây\nTim ${f.ember.count}/${HEARTS}   ${f.ember.state === 'heart' ? `TIM HỞ ${f.ember.open.toFixed(1)}` : `Lớp thịt ${f.ember.layers}/${LAYERS}`}   Dao nóng ${Math.round(f.ember.heat * 100)}%${f.ember.hot ? '' : ' (nguội)'}` : f?.shoes ? `Cắt giày: còn ${Math.ceil(f.shoes.timeLeft)} giây\n${f.shoes.state === 'lock' ? `Đá khóa nứt ${f.shoes.hits}/${LOCK_HITS}` : f.shoes.shoes.map((q, n) => `Chiếc ${n ? 'phải' : 'trái'} ${q.cuts}/${CUTS_EACH}${q.cuts >= CUTS_EACH ? ' xong' : n === f.shoes!.singing ? ' ĐANG HÁT' : ''}`).join('   ')}` : f?.well ? `Kéo lọ phong hồn: còn ${Math.ceil(f.well.timeLeft)} giây\nĐã lên ${Math.round(f.well.depth * 100)}%${f.well.at >= 0 ? `   ${this.house!.well!.names[f.well.at]}: dây bị cắt sau ${Math.max(0, f.well.left).toFixed(1)}` : ''}` : f?.bow ? `Lạy ngược: còn ${Math.ceil(f.bow.timeLeft)} giây\nĐã qua ${f.bow.count}/${BOWS} lạy${f.bow.state === 'beat' ? `   Mõ gõ sau ${f.bow.left.toFixed(1)}   ${f.bow.clasped ? 'Đã chắp tay' : 'Chưa chắp tay'}` : ''}` : f?.vigil ? `Giữ cửa: còn ${Math.ceil(f.vigil.timeLeft)} giây nữa thì trời sáng\nNgười giữ cửa ${f.vigil.guards}/${GUARDS}   ${f.vigil.jam > 0 ? `Ô sập, chờ ${f.vigil.jam.toFixed(1)}` : `Ô nóng ${Math.round(f.vigil.heat * 100)}%`}` : f?.nails ? `Khóa hồn đinh: còn ${Math.ceil(f.nails.timeLeft)} giây\nĐã khóa ${f.nails.sealed}/3${f.nails.pull > 0 ? `   Đang nhổ ${Math.round(f.nails.pull * 100)}%` : f.nails.pour !== null ? `   Rót nước: ${f.nails.pour.toFixed(1)}` : ''}` : f?.tide ? `Trấn nước máu: còn ${Math.ceil(f.tide.timeLeft)} giây   Mực nước ${Math.round(f.tide.level * 100)}%\nĐá trấn ${f.tide.standing}/4   Trúng nguồn ${f.tide.hits}/${FACE_HITS}${f.tide.propping !== null ? `   Đang dựng ${Math.round(f.tide.prop * 100)}%` : ''}` : f?.salt ? `Muối rắc lươn: còn ${Math.ceil(f.salt.timeLeft)} giây\nMuối ${f.salt.salts}/${SALT_NEED}   Lồng bị húc ${f.salt.broken}/${CAGES_LOST}` : f?.calls ? `Đừng mở cửa: còn ${Math.ceil(f.calls.timeLeft)} giây\nTrúng máy ${f.calls.hits}/${STRIKES}${f.calls.state === 'door' ? `   Đã nghe ${f.calls.heard}/3 tiếng gõ` : f.calls.state === 'listen' ? `   Nó gọi sau ${Math.ceil(f.calls.ring)} giây` : ''}` : f?.skin ? `Kéo da: còn ${Math.ceil(f.skin.timeLeft)} giây   Mã lão Tam bị quấn ${f.skin.hurt}/${VICTIM_HITS}\nĐã rút ${f.skin.torn}/${PULLS}${f.skin.state === 'tug' ? `   Kéo ${Math.round(f.skin.pull * 100)}%   Căng ${Math.round(f.skin.strain * 100)}%` : ''}` : f?.pack ? `Phá trại chó: còn ${Math.ceil(f.pack.timeLeft)} giây\n${f.pack.left ? `Lồng đã mở ${4 - f.pack.left}/4${f.pack.opening !== null ? `   Đang mở ${Math.round(f.pack.open * 100)}%` : ''}` : `Trúng mũi ${f.pack.hits}/${NOSE_HITS}   Còi ${f.pack.state === 'calm' ? 'nổi' : 'tắt'} sau ${Math.ceil(f.pack.phase)} giây`}` : f?.hair ? `Tìm sợi tóc sống: còn ${Math.ceil(f.hair.timeLeft)} giây\nĐã cắt ${f.hair.cuts}/${CUTS}${f.hair.giving !== null ? `   Đeo nhẫn ${Math.round(f.hair.giving * 100)}%` : f.hair.state === 'ring' ? `   Kén khép sau ${Math.ceil(f.hair.openLeft)} giây` : f.hair.film > 0 ? '   Đèn đang sạc' : '   Máy ảnh sẵn sàng'}` : f?.dice ? `Ván ${f.dice.round}: còn ${Math.ceil(f.dice.timeLeft)} giây\nThắng ${f.dice.chips}/${CHIPS}${f.dice.state === 'bet' ? `   Đặt trong ${Math.ceil(f.dice.left)} giây` : ''}` : f?.fish ? `Kéo ngư yêu: còn ${Math.ceil(f.fish.timeLeft)} giây   Trúng ${f.fish.hits}/${FISH_HITS}\n${f.fish.state === 'beached' ? `Nó nằm trên bờ ${Math.ceil(f.fish.ground)} giây nữa` : `Dây còn ${Math.max(0, f.fish.far).toFixed(1)} m   Căng ${Math.round(f.fish.tension * 100)}%`}` : f?.blade ? `Bốn gương hắt nắng: còn ${Math.ceil(f.blade.timeLeft)} giây\nGương trúng đao ${f.blade.lit}/4   Sát khí tan ${Math.round(f.blade.progress * 100)}%` : f?.souls ? `Đưa hồn về xác: còn ${Math.ceil(f.souls.timeLeft)} giây\nĐã về ${f.souls.home}/${f.souls.candles.length}` : f?.head ? `Chặn cái đầu: còn ${Math.ceil(f.head.timeLeft)} giây\nKhói đen tan ${Math.round(f.head.smoke * 100)}%` : f?.hunt ? `Săn rắn con: còn ${Math.ceil(f.hunt.timeLeft)} giây\nĐã đâm ${f.hunt.stabs}/${STABS}` : f?.herd ? `Khâu hồn vào hũ: còn ${Math.ceil(f.herd.timeLeft)} giây\nĐã vào hũ ${f.herd.caught}/${SOULS}` : f?.mirror ? `Ba kim bạc: còn ${Math.ceil(f.mirror.timeLeft)} giây\nĐã cắm ${f.mirror.needles}/${NEEDLES}` : f?.rooster ? `Nghi thức thả gà: còn ${Math.ceil(f.rooster.timeLeft)} giây\nTượng nứt ${Math.round(f.rooster.crack * 100)}%${f.rooster.cat ? '   Mèo đen đã tới' : ''}` : f?.sun ? `Nghi thức phơi nắng: còn ${Math.ceil(f.sun.timeLeft)} giây\nĐất mộ khô ${Math.round((f.sun.progress / SUN_NEED) * 100)}%` : f?.ritual ? lampText(f.ritual.lamps, f.ritual.timeLeft) : null,
+      ritual: this.outro >= 0 ? null : f?.wyrm ? `Bịt khe long khí: còn ${Math.ceil(f.wyrm.timeLeft)} giây\n${f.wyrm.state === 'horn' ? `Sừng nứt ${f.wyrm.hits}/${HORN_HITS}` : `Đã kín ${f.wyrm.count}/${SEAL_NEED}   ${f.wyrm.breath === 'calm' ? `Nó thở ra, còn ${f.wyrm.breathLeft.toFixed(1)}` : f.wyrm.breath === 'warn' ? `SẮP HÍT ${f.wyrm.breathLeft.toFixed(1)}` : 'ĐANG HÍT'}${f.wyrm.sealing >= 0 ? `   Đang bịt ${Math.round(f.wyrm.work[f.wyrm.sealing]! * 100)}%` : ''}`}` : f?.ink ? `Vẽ lại nét mực: còn ${Math.ceil(f.ink.timeLeft)} giây\nĐã liền ${f.ink.count}/${f.ink.strokes.length}${f.ink.active >= 0 ? `   Đang vẽ ${Math.round((f.ink.drawn[f.ink.active]! / f.ink.length[f.ink.active]!) * 100)}%` : ''}${f.ink.crows.length ? `   Quạ đang mổ: ${f.ink.crows.length}` : ''}` : f?.ladle ? `Tạt nước: còn ${Math.ceil(f.ladle.timeLeft)} giây\nTrúng ${f.ladle.wet}/${WET_NEED}   Gáo còn ${f.ladle.water}/${TOSSES}   Lão Căn ${f.ladle.bites}/${BITES}` : f?.ember ? `Đốt tim linh chi: còn ${Math.ceil(f.ember.timeLeft)} giây\nTim ${f.ember.count}/${HEARTS}   ${f.ember.state === 'heart' ? `TIM HỞ ${f.ember.open.toFixed(1)}` : `Lớp thịt ${f.ember.layers}/${LAYERS}`}   Dao nóng ${Math.round(f.ember.heat * 100)}%${f.ember.hot ? '' : ' (nguội)'}` : f?.shoes ? `Cắt giày: còn ${Math.ceil(f.shoes.timeLeft)} giây\n${f.shoes.state === 'lock' ? `Đá khóa nứt ${f.shoes.hits}/${LOCK_HITS}` : f.shoes.shoes.map((q, n) => `Chiếc ${n ? 'phải' : 'trái'} ${q.cuts}/${CUTS_EACH}${q.cuts >= CUTS_EACH ? ' xong' : n === f.shoes!.singing ? ' ĐANG HÁT' : ''}`).join('   ')}` : f?.well ? `Kéo lọ phong hồn: còn ${Math.ceil(f.well.timeLeft)} giây\nĐã lên ${Math.round(f.well.depth * 100)}%${f.well.at >= 0 ? `   ${this.house!.well!.names[f.well.at]}: dây bị cắt sau ${Math.max(0, f.well.left).toFixed(1)}` : ''}` : f?.bow ? `Lạy ngược: còn ${Math.ceil(f.bow.timeLeft)} giây\nĐã qua ${f.bow.count}/${BOWS} lạy${f.bow.state === 'beat' ? `   Mõ gõ sau ${f.bow.left.toFixed(1)}   ${f.bow.clasped ? 'Đã chắp tay' : 'Chưa chắp tay'}` : ''}` : f?.vigil ? `Giữ cửa: còn ${Math.ceil(f.vigil.timeLeft)} giây nữa thì trời sáng\nNgười giữ cửa ${f.vigil.guards}/${GUARDS}   ${f.vigil.jam > 0 ? `Ô sập, chờ ${f.vigil.jam.toFixed(1)}` : `Ô nóng ${Math.round(f.vigil.heat * 100)}%`}` : f?.nails ? `Khóa hồn đinh: còn ${Math.ceil(f.nails.timeLeft)} giây\nĐã khóa ${f.nails.sealed}/3${f.nails.pull > 0 ? `   Đang nhổ ${Math.round(f.nails.pull * 100)}%` : f.nails.pour !== null ? `   Rót nước: ${f.nails.pour.toFixed(1)}` : ''}` : f?.tide ? `Trấn nước máu: còn ${Math.ceil(f.tide.timeLeft)} giây   Mực nước ${Math.round(f.tide.level * 100)}%\nĐá trấn ${f.tide.standing}/4   Trúng nguồn ${f.tide.hits}/${FACE_HITS}${f.tide.propping !== null ? `   Đang dựng ${Math.round(f.tide.prop * 100)}%` : ''}` : f?.salt ? `Muối rắc lươn: còn ${Math.ceil(f.salt.timeLeft)} giây\nMuối ${f.salt.salts}/${SALT_NEED}   Lồng bị húc ${f.salt.broken}/${CAGES_LOST}` : f?.calls ? `Đừng mở cửa: còn ${Math.ceil(f.calls.timeLeft)} giây\nTrúng máy ${f.calls.hits}/${STRIKES}${f.calls.state === 'door' ? `   Đã nghe ${f.calls.heard}/3 tiếng gõ` : f.calls.state === 'listen' ? `   Nó gọi sau ${Math.ceil(f.calls.ring)} giây` : ''}` : f?.skin ? `Kéo da: còn ${Math.ceil(f.skin.timeLeft)} giây   Mã lão Tam bị quấn ${f.skin.hurt}/${VICTIM_HITS}\nĐã rút ${f.skin.torn}/${PULLS}${f.skin.state === 'tug' ? `   Kéo ${Math.round(f.skin.pull * 100)}%   Căng ${Math.round(f.skin.strain * 100)}%` : ''}` : f?.pack ? `Phá trại chó: còn ${Math.ceil(f.pack.timeLeft)} giây\n${f.pack.left ? `Lồng đã mở ${4 - f.pack.left}/4${f.pack.opening !== null ? `   Đang mở ${Math.round(f.pack.open * 100)}%` : ''}` : `Trúng mũi ${f.pack.hits}/${NOSE_HITS}   Còi ${f.pack.state === 'calm' ? 'nổi' : 'tắt'} sau ${Math.ceil(f.pack.phase)} giây`}` : f?.hair ? `Tìm sợi tóc sống: còn ${Math.ceil(f.hair.timeLeft)} giây\nĐã cắt ${f.hair.cuts}/${CUTS}${f.hair.giving !== null ? `   Đeo nhẫn ${Math.round(f.hair.giving * 100)}%` : f.hair.state === 'ring' ? `   Kén khép sau ${Math.ceil(f.hair.openLeft)} giây` : f.hair.film > 0 ? '   Đèn đang sạc' : '   Máy ảnh sẵn sàng'}` : f?.dice ? `Ván ${f.dice.round}: còn ${Math.ceil(f.dice.timeLeft)} giây\nThắng ${f.dice.chips}/${CHIPS}${f.dice.state === 'bet' ? `   Đặt trong ${Math.ceil(f.dice.left)} giây` : ''}` : f?.fish ? `Kéo ngư yêu: còn ${Math.ceil(f.fish.timeLeft)} giây   Trúng ${f.fish.hits}/${FISH_HITS}\n${f.fish.state === 'beached' ? `Nó nằm trên bờ ${Math.ceil(f.fish.ground)} giây nữa` : `Dây còn ${Math.max(0, f.fish.far).toFixed(1)} m   Căng ${Math.round(f.fish.tension * 100)}%`}` : f?.blade ? `Bốn gương hắt nắng: còn ${Math.ceil(f.blade.timeLeft)} giây\nGương trúng đao ${f.blade.lit}/4   Sát khí tan ${Math.round(f.blade.progress * 100)}%` : f?.souls ? `Đưa hồn về xác: còn ${Math.ceil(f.souls.timeLeft)} giây\nĐã về ${f.souls.home}/${f.souls.candles.length}` : f?.head ? `Chặn cái đầu: còn ${Math.ceil(f.head.timeLeft)} giây\nKhói đen tan ${Math.round(f.head.smoke * 100)}%` : f?.hunt ? `Săn rắn con: còn ${Math.ceil(f.hunt.timeLeft)} giây\nĐã đâm ${f.hunt.stabs}/${STABS}` : f?.herd ? `Khâu hồn vào hũ: còn ${Math.ceil(f.herd.timeLeft)} giây\nĐã vào hũ ${f.herd.caught}/${SOULS}` : f?.mirror ? `Ba kim bạc: còn ${Math.ceil(f.mirror.timeLeft)} giây\nĐã cắm ${f.mirror.needles}/${NEEDLES}` : f?.rooster ? `Nghi thức thả gà: còn ${Math.ceil(f.rooster.timeLeft)} giây\nTượng nứt ${Math.round(f.rooster.crack * 100)}%${f.rooster.cat ? '   Mèo đen đã tới' : ''}` : f?.sun ? `Nghi thức phơi nắng: còn ${Math.ceil(f.sun.timeLeft)} giây\nĐất mộ khô ${Math.round((f.sun.progress / SUN_NEED) * 100)}%` : f?.ritual ? lampText(f.ritual.lamps, f.ritual.timeLeft) : null,
       backlash: c?.backlash ?? 0,
     };
   }
