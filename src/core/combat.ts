@@ -17,6 +17,8 @@ export interface CombatConfig {
   place?: (p: Vec2) => Vec2;
   /** Các cột đá nấp được khi nó gào. */
   cover?: Vec2[];
+  /** Các vại nước ngải rửa được chỗ ngứa. */
+  wash?: Vec2[];
 }
 /** facing: góc yaw, hướng nhìn = (sin, cos) trên mặt phẳng x, z. */
 export interface CombatInput {
@@ -45,6 +47,8 @@ export type CombatEvent =
   | { type: 'coverHeld'; at: Vec2 } | { type: 'coverBroken'; at: Vec2; index: number } | { type: 'quake'; at: Vec2 }
   | { type: 'snipped'; seconds: number } | { type: 'lockTug'; left: number } | { type: 'lockBack' } | { type: 'shaved' }
   | { type: 'goldOut'; count: number } | { type: 'goldTaken'; debt: number; at: Vec2 } | { type: 'goldBroken'; at: Vec2 } | { type: 'debtPaid'; debt: number } | { type: 'noDebt' }
+  | { type: 'heard'; at: Vec2 } | { type: 'treadOn'; at: Vec2 } | { type: 'treadStep'; at: Vec2; yaw: number } | { type: 'treadGone' } | { type: 'backfired'; at: Vec2 }
+  | { type: 'knelt' } | { type: 'averted' } | { type: 'itching'; seconds: number } | { type: 'scratched' } | { type: 'washed'; at: Vec2 } | { type: 'itchGone' }
   | { type: 'mending' } | { type: 'pinched'; seconds: number }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'phase'; index: number } | { type: 'kept' } | { type: 'scentLost'; seconds: number } | { type: 'scentFound' }
@@ -108,6 +112,17 @@ export const GOLD_LIFE = 9;
 export const DEBT_MAX = 5;
 const GOLD = { touch: 0.55, ring: 1.7, heal: 5, pay: 0.5 };
 const HUNGRY = 3.2;
+/** Nhanh hơn từng này mét mỗi giây là nó nghe thấy; lao hụt thì tai nó ù. */
+const LOUD = 4;
+const DEAF_DAZE = 2.7;
+/** Dấu chân máu đi sau người chơi từng này giây; giẫm trúng chủ thì chủ hở sườn. */
+export const TREAD_LAG = 1.3;
+const TREAD = { gap: 0.5, heel: 0.45, master: 1.5, daze: 3.5 };
+const GRIN_DAZE = 2.8;
+/** Quay lệch khỏi mặt nó tới mức này (cos góc) thì coi như không nhìn. */
+const AVERT = 0.2;
+/** Mỗi lần gãi mất từng này dương khí, ngứa lâu thêm chừng này giây, roi còn từng này phần. */
+const ITCH = { hurt: 5, more: 1.2, max: 12, whip: 0.6, reach: 1.15, rest: 9 };
 /** Lệch hướng nó nhìn tới mức nào thì tính là trước mặt, sau lưng (cos góc). */
 const SIDE = 0.25;
 const EPS = 1e-9;
@@ -180,6 +195,16 @@ export class CombatSim {
   coins: { at: Vec2; left: number; id: number }[] = [];
   debt = 0;
 
+  /** Chỗ nó nghe thấy tiếng động lần cuối, lúc đang rình nghe. */
+  heard: Vec2 | null = null;
+  /** Dấu chân máu đang đi lại đường người chơi vừa đi. */
+  tread: { at: Vec2; left: number; age: number; path: { t: number; at: Vec2 }[]; step: Vec2 | null; def: AttackDef } | null = null;
+  /** Số giây còn ngứa, và các vại nước ngải còn phải chờ bao lâu. */
+  itch = 0;
+  basins: { at: Vec2; rest: number }[];
+  private prior: Vec2 | null = null;
+  private gaze = 0;
+
   private nextSplit: number;
   private bred = 0;
   private bare = 0;
@@ -215,6 +240,7 @@ export class CombatSim {
     this.enemyFacing = Number.NaN;
     this.plates = cfg.enemy.shell?.plates ?? 0;
     this.covers = (cfg.cover ?? []).map((at) => ({ at: { ...at }, left: COVER_HITS }));
+    this.basins = (cfg.wash ?? []).map((at) => ({ at: { ...at }, rest: 0 }));
   }
 
   /** Bộ đòn và tốc độ của giai đoạn hiện tại. */
@@ -254,8 +280,13 @@ export class CombatSim {
     this.crawl(dt, input.playerPos);
     this.spread(dt, input.playerPos);
     this.glitter(dt, input.playerPos);
+    this.rinse(dt, input.playerPos);
+    this.gaze = input.facing;
+    if (this.telegraph?.def.hark && this.noisy(dt, input.playerPos)) this.heard = { ...input.playerPos };
+    this.prior = { ...input.playerPos };
+    this.stalk(dt, input.playerPos);
     if (!this.lurk(dt, input) && !this.masks(dt, input.playerPos)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
-    if (!this.telegraph) this.mark = this.spit = this.lane = null;
+    if (!this.telegraph) this.mark = this.spit = this.lane = this.heard = null;
     if (this.stats.duongKhi <= 0) {
       this.stats.duongKhi = 0;
       this.down = true;
@@ -267,7 +298,47 @@ export class CombatSim {
   /** Chân đang dính tơ. */
   webbed(p: Vec2): boolean { return this.webs.some((w) => dist(w.at, p) <= w.radius); }
   /** Dọn mọi thứ đang nằm trên nền khi sang nghi thức. */
-  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; }
+  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; this.heard = this.tread = null; this.itch = 0; }
+
+  /** Chạy, vung roi, dùng bùa hay đồ đều thành tiếng động. */
+  private noisy(dt: number, p: Vec2): boolean {
+    return (!!this.prior && dist(this.prior, p) > LOUD * dt) || this.out.some((e) => e.type === 'swing' || e.type === 'talismanUsed' || e.type === 'relicUsed' || e.type === 'castStart');
+  }
+
+  /** Dấu chân máu đi lại từng bước người chơi đã đi. */
+  private stalk(dt: number, p: Vec2): void {
+    const w = this.tread;
+    if (!w) return;
+    w.age += dt;
+    w.path.push({ t: w.age, at: { ...p } });
+    while (w.path.length > 1 && w.path[1]!.t <= w.age - TREAD_LAG) w.path.shift();
+    if ((w.left -= dt) <= 0 || this.stun > EPS) { this.tread = null; this.out.push({ type: 'treadGone' }); return; }
+    if (w.age < TREAD_LAG) return;
+    w.at = { ...w.path[0]!.at };
+    if (!w.step || dist(w.step, w.at) >= TREAD.gap) {
+      this.out.push({ type: 'treadStep', at: { ...w.at }, yaw: w.step ? Math.atan2(w.at.x - w.step.x, w.at.z - w.step.z) : 0 });
+      w.step = { ...w.at };
+    }
+    if (dist(w.at, p) <= TREAD.heel) {
+      if (this.dodging) return;
+      this.tread = null;
+      this.land(w.def);
+    } else if (dist(w.at, this.enemyPos) <= TREAD.master) {
+      this.tread = null;
+      this.recover = ENEMY_RECOVER;
+      this.exposed = Math.max(this.exposed, TREAD.daze);
+      this.out.push({ type: 'backfired', at: { ...this.enemyPos } }, { type: 'opened', seconds: TREAD.daze });
+    }
+  }
+
+  /** Cơn ngứa lui dần; tới vại nước ngải thì rửa sạch ngay. */
+  private rinse(dt: number, p: Vec2): void {
+    for (const b of this.basins) b.rest = Math.max(0, b.rest - dt);
+    if (this.itch <= 0) return;
+    const b = this.basins.find((q) => q.rest <= 0 && dist(q.at, p) <= ITCH.reach);
+    if (b) { this.itch = 0; b.rest = ITCH.rest; this.out.push({ type: 'washed', at: { ...b.at } }); return; }
+    if ((this.itch = Math.max(0, this.itch - dt)) <= EPS) { this.itch = 0; this.out.push({ type: 'itchGone' }); }
+  }
 
   /** Đứng khuất sau cột nào, hoặc -1. */
   sheltered(p: Vec2): number {
@@ -568,6 +639,12 @@ export class CombatSim {
     if (input.attack && !this.casting && this.attackCd <= EPS) {
       this.attackCd = ROI_LIEU.interval * (1 + BURDEN.whip * this.burden);
       this.out.push({ type: 'swing' });
+      const itchy = this.itch > 0;
+      if (itchy) {
+        this.stats.duongKhi -= ITCH.hurt * DAMAGE_TAKEN[this.cfg.difficulty];
+        this.itch = Math.min(ITCH.max, this.itch + ITCH.more);
+        this.out.push({ type: 'scratched' });
+      }
       this.broods = this.broods.filter((b) => {
         const d = dist(b.at, input.playerPos);
         const crushed = d <= BROOD_REACH && (d < 0.5 || ((b.at.x - input.playerPos.x) * Math.sin(input.facing) + (b.at.z - input.playerPos.z) * Math.cos(input.facing)) / d >= Math.cos(ROI_LIEU.halfAngle));
@@ -594,7 +671,7 @@ export class CombatSim {
         const owing = this.debt > 0;
         if (owing) this.debt--;
         if (this.lock) this.regain();
-        this.damage(ROI_LIEU.damage * (owing ? GOLD.pay : 1) * (this.small > 0 ? SMALL_WHIP : 1) * (this.exposed > EPS ? EXPOSE.whip : 1), ROI_LIEU.dong, ROI_LIEU.id, this.flank(input.playerPos));
+        this.damage(ROI_LIEU.damage * (owing ? GOLD.pay : 1) * (itchy ? ITCH.whip : 1) * (this.small > 0 ? SMALL_WHIP : 1) * (this.exposed > EPS ? EXPOSE.whip : 1), ROI_LIEU.dong, ROI_LIEU.id, this.flank(input.playerPos));
       }
     }
   }
@@ -730,6 +807,7 @@ export class CombatSim {
   private enemy(dt: number, player: Vec2): void {
     if (this.stun > EPS || this.lost > 0) { this.spike = this.rush = null; return; }
     if (this.rush) return this.dash(dt, player);
+    if (this.tread) return;
     if (this.spike) return this.sprout(dt, player);
     if (this.lock) return this.flee(dt, player);
     if (this.latched > 0) {
@@ -763,12 +841,13 @@ export class CombatSim {
         const seconds = pick.telegraph * TELEGRAPH[this.cfg.difficulty];
         this.telegraph = { def: pick, left: seconds, total: seconds };
         this.spoke = false;
+        this.heard = pick.hark ? { ...player } : null;
         this.mark = pick.pounce ? { ...(this.cfg.place?.(player) ?? player) } : null;
         this.spit = pick.web ? { ...player } : null;
         this.lane = pick.lane ? { from: { ...this.enemyPos }, yaw: Math.atan2(player.x - this.enemyPos.x, player.z - this.enemyPos.z), length: pick.range, half: pick.lane } : null;
         // Thời gian chờ lệch ±15% để nhịp đòn không đều như máy.
         this.enemyCd.set(pick.id, seconds + pick.cooldown * (0.85 + 0.3 * this.cfg.rng()));
-        this.out.push({ type: 'telegraph', attack: pick.id, seconds, range: pick.pounce ?? pick.web ?? pick.range });
+        this.out.push({ type: 'telegraph', attack: pick.id, seconds, range: pick.pounce ?? pick.web ?? pick.hark ?? pick.range });
         return;
       }
     }
@@ -841,6 +920,23 @@ export class CombatSim {
       return;
     }
     if (def.wave) return this.howl(def, player);
+    if (def.hark && this.heard) return this.pursue(def, player);
+    if (def.trace) {
+      this.tread = { at: { ...player }, left: def.trace, age: 0, path: [], step: null, def };
+      this.out.push({ type: 'treadOn', at: { ...player } });
+      return;
+    }
+    if (def.stare) {
+      if (this.guard) this.out.push({ type: 'guarded' });
+      else {
+        const dx = this.enemyPos.x - player.x; const dz = this.enemyPos.z - player.z;
+        if ((dx * Math.sin(this.gaze) + dz * Math.cos(this.gaze)) / (Math.hypot(dx, dz) || 1) > AVERT) { if (this.land(def)) this.out.push({ type: 'knelt' }); return; }
+        this.out.push({ type: 'averted' });
+      }
+      this.exposed = Math.max(this.exposed, GRIN_DAZE);
+      this.out.push({ type: 'opened', seconds: GRIN_DAZE });
+      return;
+    }
     if (def.ripple) {
       this.ripple = { at: { ...this.enemyPos }, r: 0.3, def };
       this.exposed = Math.max(this.exposed, QUAKE_DAZE);
@@ -890,6 +986,23 @@ export class CombatSim {
     }
   }
 
+  /** Lao tới chỗ có tiếng động cuối cùng; chỗ ấy trống thì tai nó ù đi. */
+  private pursue(def: AttackDef, player: Vec2): void {
+    const to = this.heard!;
+    const d = dist(this.enemyPos, to);
+    if (d > 1.2) {
+      const q = { x: to.x + ((this.enemyPos.x - to.x) / d) * 1.2, z: to.z + ((this.enemyPos.z - to.z) / d) * 1.2 };
+      Object.assign(this.enemyPos, this.cfg.place?.(q) ?? q);
+    }
+    this.out.push({ type: 'heard', at: { ...to } });
+    if (dist(player, to) <= def.hark!) {
+      if (!this.guard && !this.dodging) { this.land(def); return; }
+      this.out.push({ type: this.guard ? 'guarded' : 'dodged' });
+    } else this.out.push({ type: 'missed' });
+    this.exposed = Math.max(this.exposed, DEAF_DAZE);
+    this.out.push({ type: 'opened', seconds: DEAF_DAZE });
+  }
+
   /** Gào khắp phòng. */
   private howl(def: AttackDef, player: Vec2): void {
     const n = this.sheltered(player);
@@ -927,6 +1040,7 @@ export class CombatSim {
     if (def.charm) { this.charm = def.charm; this.out.push({ type: 'charmed', seconds: def.charm }); }
     if (def.latch) { this.latched = def.latch; this.tugs = TUGS; this.out.push({ type: 'latched', seconds: def.latch }); }
     if (def.shrink) { this.small = def.shrink; this.out.push({ type: 'shrunk', seconds: def.shrink }); }
+    if (def.itch) { this.itch = Math.min(ITCH.max, Math.max(this.itch, def.itch)); this.out.push({ type: 'itching', seconds: this.itch }); }
     if (def.pinch) { this.pinched = def.pinch; this.out.push({ type: 'pinched', seconds: def.pinch }); }
     if (def.burden && this.burden < BURDEN.max) this.out.push({ type: 'burdened', level: ++this.burden });
     if (def.feed) {

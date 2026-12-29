@@ -178,4 +178,20 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'cui-kho', name: 'Bó củi thông khô', price: 530, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Củi thông chẻ nhỏ, đượm nhựa. Muốn nung lại đồ gốm thì phải đúng lò cũ và đúng thứ củi cũ.',
   },
+  'tui-bi': {
+    id: 'tui-bi', name: 'Túi bi ve', price: 540, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Túi vải đựng bi thủy tinh của lũ trẻ. Ném xuống sàn gạch thì nghe rõ từng tiếng lăn.',
+  },
+  'tinh-tam-lien': {
+    id: 'tinh-tam-lien', name: 'Tịnh Tâm Liên', price: 550, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Đóa sen gỗ bạc màu. Gần chỗ dữ thì cánh sen thâm lại. Cầm trong tay thì chân bước đều, lòng không cuống.',
+  },
+  'xau-khoa': {
+    id: 'xau-khoa', name: 'Xâu khóa đồng', price: 560, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Sáu ổ khóa đồng xâu chung một sợi dây đỏ, vốn để khóa rương hí phục. Có bảy rương mà chỉ có sáu ổ.',
+  },
+  'nuoc-ngai': {
+    id: 'nuoc-ngai', name: 'Bầu nước ngải cứu', price: 570, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Ngải cứu sắc đặc, đắng ngắt. Rửa vào chỗ ngứa thì dịu, tưới xuống gốc dưa âm thì đất tơi ra.',
+  },
 };

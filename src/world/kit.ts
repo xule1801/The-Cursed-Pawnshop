@@ -34,6 +34,10 @@ import type { GlassRitual } from '../core/glassRitual';
 import type { WeighRitual } from '../core/weighRitual';
 import type { FogRitual } from '../core/fogRitual';
 import type { KilnRitual } from '../core/kilnRitual';
+import type { MarbleRitual } from '../core/marbleRitual';
+import type { TrailRitual } from '../core/trailRitual';
+import type { TrunkRitual } from '../core/trunkRitual';
+import type { RootRitual } from '../core/rootRitual';
 import type { TideRitual } from '../core/tideRitual';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
@@ -131,6 +135,21 @@ export interface CaseWorld extends World {
   fog?: { chairs: Vec2[] };
   /** Chỗ đứng trước ba cửa lò, chỗ lấy củi. */
   kiln?: { kilns: Vec2[]; wood: Vec2 };
+  /** Ba xô thép treo, chỗ viện trưởng đứng, vùng bi lăn được. */
+  marbles?: { buckets: Vec2[]; from: Vec2; box: Box };
+  /** Năm trận nhãn trên sàn. */
+  trail?: { eyes: Vec2[] };
+  /** Bảy rương hí phục và giữa sảnh. */
+  trunks?: { chests: Vec2[]; center: Vec2 };
+  /** Ba gốc dưa, ổ chó; các vại nước ngải rửa được lúc đánh nhau. */
+  roots?: { plants: Vec2[]; dog: Vec2 }; wash?: Vec2[];
+  setMarbles?(r: MarbleRitual | null, at: Vec2): void;
+  setTrail?(r: TrailRitual | null): void;
+  setTrunks?(r: TrunkRitual | null): void;
+  /** at: người chơi, để kéo dây. */
+  setRoots?(r: RootRitual | null, at: Vec2): void;
+  /** Vại nào đang phải chờ. */
+  setWash?(list: readonly { at: Vec2; rest: number }[]): void;
   /** at, yaw: người chơi, để cầm gương. */
   setGlass?(r: GlassRitual | null, at: Vec2, yaw: number): void;
   /** Cột nào nứt, cột nào đã vỡ. */

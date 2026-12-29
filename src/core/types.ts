@@ -12,7 +12,8 @@ export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | '
   | 'bat-me' | 'muc-chu-sa' | 'gao-dua'
   | 'kiem-go-dao' | 'day-thong-long' | 'ngoc-boi' | 'tui-thom'
   | 'lo-thuy-tinh' | 'huong-dan' | 'khoa-am' | 'vo-dau-me'
-  | 'guong-dong' | 'gio-tao' | 'den-dau' | 'cui-kho';
+  | 'guong-dong' | 'gio-tao' | 'den-dau' | 'cui-kho'
+  | 'tui-bi' | 'tinh-tam-lien' | 'xau-khoa' | 'nuoc-ngai';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
   | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau'
@@ -24,7 +25,8 @@ export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ra
   | 'sung-giao' | 'da-ngu-quy' | 'chuong-meo'
   | 'binh-hoa-nut' | 'to-vang' | 'tien-kim-thiem' | 'thuoc-lo-ban'
   | 'goi-tang' | 'chia-khoa-xe' | 'dong-tam-toa' | 'den-cong-duc'
-  | 'luan-hoi-kinh' | 'qua-can' | 'dao-cao' | 'tu-am-bon';
+  | 'luan-hoi-kinh' | 'qua-can' | 'dao-cao' | 'tu-am-bon'
+  | 'thuoc-phat' | 'diem-vuong-thiep' | 'hi-phuc' | 'liem-xuong';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
@@ -36,7 +38,8 @@ export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-b
   | 'hac-giao' | 'ngu-quy' | 'mieu-sat'
   | 'binh-nu' | 'bach-phat-quy' | 'kim-thiem' | 'mong-tay-quy'
   | 'tang-sat' | 'xe-ma' | 'phung-ba' | 'lao-chuot'
-  | 'doi-yeu' | 'can-quy' | 'thien-dien' | 'chau-am';
+  | 'doi-yeu' | 'can-quy' | 'thien-dien' | 'chau-am'
+  | 'vien-truong' | 'huyen-am' | 'hi-than' | 'lao-gu';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }
@@ -109,6 +112,14 @@ export interface AttackDef {
   gild?: number;
   /** Đòi nợ: mỗi thỏi vàng đã nhận mất từng này dương khí, né không được. */
   collect?: number;
+  /** Nghe tiếng động mà lao tới: đánh vào chỗ người chơi gây ồn lần cuối, trúng ai trong từng này mét. Chạy, vung roi, dùng đồ là ồn; đi bộ thì không. */
+  hark?: number;
+  /** Thả dấu chân máu đi lại đúng đường người chơi vừa đi trong từng này giây; đứng lại là bị đạp trúng gót, dắt nó giẫm lên chủ thì chủ hở sườn. */
+  trace?: number;
+  /** Mặt cười: đang quay mặt về phía nó thì khuỵu gối, quay lưng thì thoát. Né không được. */
+  stare?: boolean;
+  /** Trúng đòn này thì ngứa từng này giây: vung roi là gãi, mất dương khí và ngứa lâu thêm. */
+  itch?: number;
 }
 export interface EnemyDef {
   id: EnemyId; name: string; he: He; satKhi: number; speed: number; attacks: AttackDef[];

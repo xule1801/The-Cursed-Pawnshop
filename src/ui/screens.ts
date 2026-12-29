@@ -1313,7 +1313,72 @@ export const INTRO_TRANG_DO = [
   { who: 'Lục Phi', say: 'Để tôi chuẩn bị. Lần này đừng ai đi trước một mình.' },
 ];
 
+export const INTRO_HUYET_TRI = [
+  { who: 'Lâm Thi Thi', say: 'Nhà tôi nhận được một phong thư đen. Không ai nhớ nó tới bằng cách nào.' },
+  { who: 'Hổ Tử', say: 'Chị mở ra xem chưa?' },
+  { who: 'Lâm Thi Thi', say: 'Chưa. Bác hàng xóm ngày nào cũng sang hỏi, giục tôi mở đi cho biết. Bác ấy giục nhiều quá nên tôi thành ra sợ.' },
+  { who: 'Lục Phi', say: 'Chị sợ đúng rồi. Diêm Vương thiếp, không mở thì chưa tính. Người muốn chị mở mới đáng lo.' },
+  { who: 'Lâm Thi Thi', say: 'Tiểu Hắc xé được một mảnh tay áo của bác ấy. Trong túi có chìa khóa sân thượng tòa nhà bỏ dở đầu phố.' },
+  { who: 'Lục Phi', say: 'Vậy đem trả thư tận nơi.' },
+];
+
+export const INTRO_HI_THAN = [
+  { who: 'Liễu Sùng Minh', say: 'Áo hí của gánh hát tự múa trong tủ kính. Vương Tiểu Cường mặc thử, giờ cởi không ra. Áo ấy vốn ở nhà tôi.' },
+  { who: 'Lục Phi', say: 'Nhà anh còn giữ những gì của gánh hát?' },
+  { who: 'Liễu Sùng Minh', say: 'Bảy cái rương, và một cái đầu búp bê trùm vải đỏ ở tầng năm. Bà nội gọi nó là đại sư ca.' },
+  { who: 'Hổ Tử', say: 'Búp bê mà cũng làm đại sư ca à?' },
+  { who: 'Liễu Sùng Minh', say: 'Tháng nào nhà tôi cũng làm tiệc sinh nhật. Tiệc xong ai cũng rã rời, riêng cái mặt ấy hồng hào thêm.' },
+  { who: 'Lục Phi', say: 'Anh lấy cho tôi chùm khóa của bảy cái rương. Đêm nay tôi lên.' },
+];
+
+export const INTRO_DUA_AM = [
+  { who: 'Giả bán tiên', say: 'Cứu, cứu bần đạo với! Đang bổ dưa mời khách thì nó nổ cái bụp, giờ cả phố đứng gãi như khỉ.' },
+  { who: 'Hổ Tử', say: 'Ông mua dưa ở đâu?' },
+  { who: 'Giả bán tiên', say: 'Của Quách Nhị Thuận, rẻ bằng nửa chợ. Quả nào cũng to, vỏ thì lạnh như để trong hầm.' },
+  { who: 'Lục Phi', say: 'Dưa trồng trên đất cực âm. Nước ngải cầm được hai ngày, muốn khỏi phải lấy nhựa rễ.' },
+  { who: 'Giả bán tiên', say: 'Lấy rễ thì chắc dễ thôi, nhỉ?' },
+  { who: 'Lục Phi', say: 'Ruộng nào cũng có người trông. Ông đi cùng, vừa gãi vừa chỉ đường.' },
+];
+
+export const INTRO_VE_XE = [
+  { who: 'Lâm Thi Thi', say: 'Cậu Lục, sáng nay tôi thấy tờ này kẹp dưới cửa tiệm cậu. Ướt sũng, mà đêm qua có mưa đâu.' },
+  { who: 'Hổ Tử', say: 'Vé xe buýt, tuyến 44. Ngày đi là rằm tháng bảy... hai hôm nữa.' },
+  { who: 'Lục Phi', say: 'Tuyến 44 bỏ mười mấy năm rồi. Chuyến cuối có mười lăm người khách, không ai xuống bến.' },
+  { who: 'Lâm Thi Thi', say: 'Mặt sau có chữ. Một ghế trống, mời ông chủ tiệm.' },
+  { who: 'Lục Phi', say: 'Để đó. Hai hôm nữa tính.' },
+];
+
 Object.assign(TO_GIA, {
+  'quach-ngoc': [
+    { who: 'Quách Ngọc', say: 'Tôi đi giao hàng, để cháu ngồi chơi ở cổng có mười phút. Đồng Đồng ba tuổi, áo sọc.' },
+    { who: 'Lục Phi', say: 'Ai chỉ chị tới đây?' },
+    { who: 'Quách Ngọc', say: 'Có hai đứa nhỏ áo đỏ đứng sau hàng rào, vẫy tôi. Tôi chạy vào thì không thấy ai, chỉ thấy bi lăn đầy sàn.' },
+    { who: 'Lục Phi', say: 'Chị thử tìm trong bếp xem. Chỗ nào ông ta không dám lại gần thì chỗ ấy an toàn.' },
+  ],
+  'di-luong': [
+    { who: 'Dì Lương', say: 'Tôi trông trẻ ở đây tới ngày đóng cửa. Hồi đó tôi cứ tưởng cặp sinh đôi nghịch ngợm rải bi cho người ta ngã.' },
+    { who: 'Lục Phi', say: 'Chúng chỉ rải trước cửa phòng viện trưởng.' },
+    { who: 'Dì Lương', say: '... Tôi mắng chúng nó mãi. Ông Khang thì ngày nào cũng cười, ai cũng bảo ông hiền.' },
+    { who: 'Dì Lương', say: 'Ông ấy mù từ sau một đêm xô thép rơi trúng đầu. Từ đó cứ nghe tiếng gì là vung thước tới chỗ đó. Cậu nhớ đi nhẹ.' },
+  ],
+  'lam-thi-thi': [
+    { who: 'Lâm Thi Thi', say: 'Phong thư đây. Từ lúc lên tới sân thượng nó cứ ấm dần, như có ai cầm hộ.' },
+    { who: 'Lục Phi', say: 'Chị đứng sau vạch đá kia, nghe gì cũng đừng đáp, thấy dấu chân thì đừng giẫm vào.' },
+    { who: 'Lâm Thi Thi', say: 'Còn cậu?' },
+    { who: 'Lục Phi', say: 'Tôi thì phải để nó đi theo.' },
+  ],
+  'lieu-sung-minh': [
+    { who: 'Liễu Sùng Minh', say: 'Cha tôi không cho ai lên đây. Ông cầm gậy đứng chặn ở tầng hai, tôi phải nói dối là đi xem mái dột.' },
+    { who: 'Lục Phi', say: 'Anh từng thấy nó cười chưa?' },
+    { who: 'Liễu Sùng Minh', say: 'Hồi bé, một lần. Tỉnh ra thì tôi đang quỳ, hai đầu gối bầm tím. Nắp rương hé là quay mặt đi ngay, đừng tò mò.' },
+    { who: 'Liễu Sùng Minh', say: 'Nó chỉ có một mặt thôi. Đằng sau là gỗ mộc, trống trơn.' },
+  ],
+  'lieu-nai-nai': [
+    { who: 'Liễu nãi nãi', say: 'Cháu thấy ta bao nhiêu tuổi? Nói thật, ta không giận.' },
+    { who: 'Lục Phi', say: 'Bà mượn của người ta chín mươi năm, đêm nay hết hạn.' },
+    { who: 'Liễu nãi nãi', say: 'Năm ấy sư tỷ mất giọng, gánh hát chỉ trông vào ta. Ta hỏi xin một giọng hát, nó cho, nó còn cho sống lâu để hát. Có điều sư tỷ không nghe được nữa.' },
+    { who: 'Liễu nãi nãi', say: 'Trả đi thôi. Khóa rương lại cho nó khỏi nhảy, rồi úp mặt nó xuống. Đừng lo cho ta.' },
+  ],
   'la-hung-phat': [
     { who: 'La Hưng Phát', say: 'Lúc đào móng nhà thờ họ có đụng vào một cái hầm. Anh Hữu Lương xung phong xuống xem, rồi bảo lấp đi, không có gì.' },
     { who: 'Lục Phi', say: 'Anh ấy xuống bao lâu?' },
@@ -1388,6 +1453,47 @@ export const TALK_BY_CASE: Record<number, Record<string, { who: string; say: str
     'ho-tu': [
     { who: 'Hổ Tử', say: 'Ngăn kéo cuối đề tên anh mà chưa có tóc. Hay em cạo đầu anh trước cho chắc?' },
     { who: 'Lục Phi', say: 'Đứng canh cửa.' },
+  ],
+  },
+  39: {
+    'kinh-kiem': [
+    { who: 'Kinh Kiếm', say: 'Tôi đứng ngoài cổng thấy trăng trắng, thò tay vào thì tay đỏ. Rút ra lại trắng.' },
+    { who: 'Lục Phi', say: 'Trong này đêm nào cũng là đêm đó. Bao giờ ông ta thôi điểm danh thì trăng mới lặn.' },
+    { who: 'Kinh Kiếm', say: 'Nó mà gọi tên thì đừng thưa nhé. Tôi suýt thưa rồi.' },
+  ],
+    'ho-tu': [
+    { who: 'Hổ Tử', say: 'Hồi mẫu giáo em cũng trốn ngủ trưa suốt. Cô bắt đứng góc lớp có mười phút.' },
+    { who: 'Lục Phi', say: 'Ở đây có cả một cột ghi số thước.' },
+    { who: 'Hổ Tử', say: '... Lát nữa anh ném bi thì cho em ném với.' },
+  ],
+  },
+  40: {
+    'tu-bac': [
+    { who: 'Từ Bắc', say: 'Tôi giẫm thử rồi. Sàn này rỗng bên dưới, có rãnh dẫn từ năm chậu về ao giữa. Đập nắp thế nào cũng không sứt.' },
+    { who: 'Lục Phi', say: 'Phải để dấu chân của chính nó giẫm.' },
+    { who: 'Từ Bắc', say: 'Thế thì cậu cứ đi cho nó theo. Đi vòng vòng thôi, đừng cắt ngang vết cũ, máu ấy dính như keo.' },
+  ],
+    'ho-tu': [
+    { who: 'Hổ Tử', say: 'Em quay lại ba lần, lần nào cũng thấy có thêm một dấu chân.' },
+    { who: 'Lục Phi', say: 'Chân em đấy, đế giày dính xi măng.' },
+    { who: 'Hổ Tử', say: '... Ờ nhỉ. Còn cái không đi giày kia?' },
+  ],
+  },
+  41: { 'ho-tu': [
+    { who: 'Hổ Tử', say: 'Sinh nhật ai mà bánh to thế anh?' },
+    { who: 'Lục Phi', say: 'Đừng ăn. Người ta ăn bánh, nó ăn hơi thở.' },
+    { who: 'Hổ Tử', say: 'Em có đụng đâu. Em đếm nến, có chín cây, thổi tắt cả rồi mà khói vẫn bay về phía cửa kia.' },
+  ] },
+  42: {
+    'gia-ban-tien': [
+    { who: 'Giả bán tiên', say: 'Bần đạo xem quẻ rồi, hướng bắc đại cát. À không, hướng bắc đại hung. Cái tay gãi nên cầm quẻ bị ngược.' },
+    { who: 'Lục Phi', say: 'Ông ngâm tay vào vại nước ngải đi. Tôi để hai vại ở hai mép ruộng.' },
+    { who: 'Giả bán tiên', say: 'Nhớ là kéo từ từ thôi nhé! Dưa mà khóc thì con chó kia không hỏi ai mua ai bán đâu.' },
+  ],
+    'ho-tu': [
+    { who: 'Hổ Tử', say: 'Trên gò kia có nhà. Đèn sáng, hoa trồng đẹp lắm, mà không thấy đường đi lên.' },
+    { who: 'Lục Phi', say: 'Không thấy đường tức là người ta không mời.' },
+    { who: 'Hổ Tử', say: 'Vậy mình... chào một cái rồi thôi hả anh?' },
   ],
   },
   38: { 'ho-tu': [
@@ -1492,3 +1598,12 @@ export const TALK_BY_CASE: Record<number, Record<string, { who: string; say: str
     ],
   },
 };
+
+/** Quách Nhị Thuận kể chuyện hái trộm dưa. */
+export const NHI_THUAN = [
+    { who: 'Quách Nhị Thuận', say: 'Đừng lại gần, tay tôi lở hết rồi. Tôi đem mấy quả lên trả mà không dám xuống ruộng.' },
+    { who: 'Lục Phi', say: 'Anh hái dưa lúc nào?' },
+    { who: 'Quách Nhị Thuận', say: 'Sáng sớm, sương dày. Tôi tưởng ruộng hoang. Lúc cắt cuống có tiếng khóc, tôi cứ nghĩ là cáo.' },
+    { who: 'Lục Phi', say: 'Có ai đuổi theo không?' },
+    { who: 'Quách Nhị Thuận', say: 'Một ông lão gù, chân thấp chân cao, đi tới bìa ruộng thì đứng lại. Ông ấy không nói gì, chỉ chỉ tay vào mấy quả dưa. Giờ nghĩ lại, chắc là bảo tôi đừng ăn.' },
+  ];

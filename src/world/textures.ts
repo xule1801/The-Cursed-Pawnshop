@@ -831,6 +831,15 @@ export const webPatch = (): THREE.CanvasTexture | null =>
     const c = g.createRadialGradient(128, 128, 0, 128, 128, 120); c.addColorStop(0, 'rgba(240,236,220,.55)'); c.addColorStop(1, 'rgba(240,236,220,0)'); g.fillStyle = c; g.fillRect(0, 0, w, h);
   }, false);
 
+/** Vũng nước bắn tung, mép loang và giọt văng; màu do vật liệu quyết định. */
+export const splash = (): THREE.CanvasTexture | null =>
+  canvasTexture(256, 256, (g, w, h, rnd) => {
+    g.clearRect(0, 0, w, h); const c = g.createRadialGradient(128, 128, 10, 128, 128, 108); c.addColorStop(0, 'rgba(150,150,150,.95)'); c.addColorStop(0.8, 'rgba(230,230,230,.9)'); c.addColorStop(1, 'rgba(255,255,255,.8)'); g.fillStyle = c;
+    g.beginPath(); for (let i = 0; i <= 90; i++) { const a = (i / 90) * 6.283; const r = 84 + 9 * Math.sin(a * 5) + 7 * Math.sin(a * 11 + 1) + 5 * Math.sin(a * 17); g.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); } g.fill();
+    for (let i = 0; i < 26; i++) { const a = rnd() * 6.283; const r = 92 + rnd() * 30; g.beginPath(); g.arc(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 1.5 + rnd() * 5, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.ellipse(100, 96, 22, 7, -0.6, 0, 7); g.fill();
+  }, false);
+
 /** Gương bát quái: tám quẻ quanh mặt gương. */
 export const bagua = (): THREE.CanvasTexture | null =>
   canvasTexture(256, 256, (g, w, h) => {

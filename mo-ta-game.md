@@ -93,7 +93,7 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Đứng yên cho cương thi mất dấu rồi quất. Lạy ngược sáu lượt: nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới. Cần 1 dùi gỗ táo |
 | 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Hồng Ngọc đại hạ, sảnh tiệc cháy dở | Sát | 20 | Trùm ba giai đoạn: áo cưới, áo tang, hai mặt hợp một; nó hỏi thì im lặng. Giữ cửa 48 giây: lửa đỏ mở ô, lửa trắng rải tiền. Cần 1 bó tiền giấy và bốn người giữ cửa |
 
-**Giai đoạn 2** (đã chơi được màn 21–38):
+**Giai đoạn 2** (đã chơi được màn 21–42):
 
 | # | Vụ (chương) | Dấu vết trong truyện | Bối cảnh | Hệ | Cấp | Cách thu phục và món mấu chốt |
 |---|---|---|---|---|---|---|
@@ -115,10 +115,14 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 36 | Quả Cân Đè Quỷ | Đòn khiêng gãy, vết tròn trên nắp, quạt xếp, nhẫn tẩm bùa, chim bỏ cây | Đồi Bách Điểu | Khí linh | 36 | Vòng chấn động tới chân mới né. Cho Hoa Tỷ ăn táo, nắp nào nó giậm chân thì lau, ba lần. Cần 1 giỏ táo giòn |
 | 37 | Yêu Nữ Ngàn Mặt | Danh thiếp, gương phủ hơi, tủ tóc, ban thờ ba học trò, giá mặt nạ | Tiệm cắt tóc cũ ngoại ô | Thi | 37 | Bị cắt tóc thì đuổi theo quất hai roi. Lau gương, khách nào không có mặt thì quất, ba lần. Cần 1 đèn dầu thợ cạo |
 | 38 | Chậu Tụ Bảo | Hai thỏi vàng giống hệt, sổ của Viên tiên sư, ba lò nung, hố đất trắng, tiếng gọi trong chậu | Làng gốm bên hố vạn người | Oán hồn | 38 | Đừng giẫm vàng, nợ rồi thì quất trúng nó để trả. Bưng chậu dò đúng lò, thêm củi giữ lửa trong vạch xanh. Cần 1 bó củi thông khô |
+| 39 | Nhà Trẻ Trăng Đỏ | Đôi búp bê nắm tay, sổ điểm danh, vết giày kéo thước, tủ thép trong bếp, tiếng đếm phòng ngủ trưa | Nhà trẻ bỏ hoang ngoại thành | Oán hồn | 39 | Ông ta mù mà thính: đi nhẹ, ông điểm danh thì dừng tay. Ném bi dụ ông vào dưới xô thép rồi thả xô, đủ ba lần. Cần 1 túi bi ve |
+| 40 | Huyết Trì Trên Mái | Phong thư đen, khăn tay hàng xóm, xi măng đỏ, năm chậu đồng, áo đen trên cột | Sân thượng tòa nhà bỏ dở | Sát | 40 | Dấu chân máu theo gót thì đi vòng quanh lão cho nó giẫm lên lão. Dắt dấu chân băng qua năm trận nhãn lúc nắp mở. Cần 1 Tịnh Tâm Liên |
+| 41 | Đại Sư Huynh Hỉ Thần | Áo tuồng trắng, giấy nợ chín mươi năm, tiệc sinh nhật, bảy cái rương, đầu cười dưới vải đỏ | Tầng năm nhà họ Liễu | Tà thần | 41 | Nó sắp cười thì quay lưng. Khóa sáu rương nó không nằm, rồi vòng ra sau gáy úp mặt nó xuống. Cần 1 xâu khóa đồng |
+| 42 | Ruộng Dưa Cực Âm | Quả dưa nổ, lời Quách Nhị Thuận, dưa có mặt người, dấu chân chó, bóng ông lão | Thung lũng sương sau rừng thông | Yêu | 42 | Dính nước dưa thì ngừng roi, chạy tới vại nước ngải. Nắm gốc dưa lùi từng bước cho rễ lên êm, đủ ba rễ, né chó vồ. Cần 1 bầu nước ngải cứu |
 
-Màn 35–38 lấy từ chương 471–496. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
+Màn 35–38 lấy từ chương 471–496, màn 39–42 từ chương 497–547. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
 
-**Các đợt sau:** từ chương 497 trở đi (nhà trẻ dưới trăng đỏ), chưa đọc kỹ để chia màn.
+**Các đợt sau:** từ chương 548 trở đi (chuyến xe buýt tuyến 44 đêm rằm tháng bảy), chưa đọc kỹ để chia màn.
 
 Nội dung và lời thoại viết lại bằng lời của game, không chép nguyên văn truyện.
 

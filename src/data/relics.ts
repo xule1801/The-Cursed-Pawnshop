@@ -232,4 +232,28 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Úp chậu: mất 100 sát khí, hồi 35 dương khí, đỡ một đòn trong 6 giây.',
     price: 99000, refine: 100, mana: 50, root: 0, cooldown: 30, backlash: 50, bite: 100, heal: 35, shield: 6,
   },
+  'thuoc-phat': {
+    id: 'thuoc-phat', name: 'Thước trừng phạt',
+    desc: 'Cây thước sắt gỉ dài hơn sải tay, kéo lê đã nhiều năm nên mòn một đầu. Nay nó chỉ nghe lời ai chưa từng đánh trẻ con.',
+    skill: 'Gõ xuống sàn: mất 120 sát khí, trói chân địch 3 giây.',
+    price: 94000, refine: 100, mana: 50, root: 3, cooldown: 28, backlash: 55, bite: 120, heal: 0,
+  },
+  'diem-vuong-thiep': {
+    id: 'diem-vuong-thiep', name: 'Diêm Vương thiếp',
+    desc: 'Phong thư đen, chữ đỏ, chưa ai mở mà còn kể lại được. Soi vào gương thì hiện tên người nhận.',
+    skill: 'Đưa thiếp: mất 100 sát khí, hở sườn 5 giây.',
+    price: 98000, refine: 100, mana: 50, root: 0, cooldown: 29, backlash: 60, bite: 100, heal: 0, expose: 5,
+  },
+  'hi-phuc': {
+    id: 'hi-phuc', name: 'Hí phục trắng',
+    desc: 'Áo tuồng cũ, tay áo dài chấm đất, đường kim còn mới. Có người chờ mặc nó cho trọn một đêm diễn, nay đã được diễn xong.',
+    skill: 'Phất tay áo: mất 60 sát khí, hồi 30 tâm trí, đỡ một đòn trong 8 giây.',
+    price: 92000, refine: 100, mana: 50, root: 0, cooldown: 27, backlash: 45, bite: 60, heal: 0, mind: 30, shield: 8,
+  },
+  'liem-xuong': {
+    id: 'liem-xuong', name: 'Liềm xương trắng',
+    desc: 'Lưỡi liềm mài từ một khúc xương, nhẹ như không. Cắt dây dưa thì dưa khóc, cắt oán khí thì im.',
+    skill: 'Gặt một đường: mất 140 sát khí, hồi 15 dương khí.',
+    price: 97000, refine: 100, mana: 50, root: 0, cooldown: 28, backlash: 60, bite: 140, heal: 15,
+  },
 };

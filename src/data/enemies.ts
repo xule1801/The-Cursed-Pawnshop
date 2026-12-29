@@ -412,6 +412,48 @@ export const CHAU_AM: EnemyDef = {
   ],
 };
 
+/** Viện trưởng nhà trẻ, mù mắt, tai to như quạt, kéo thước sắt đi tìm tiếng động. */
+export const VIEN_TRUONG: EnemyDef = {
+  id: 'vien-truong', name: 'Viện Trưởng Trăng Đỏ', he: 'oan-hon', satKhi: 1250, speed: 2.3,
+  attacks: [
+    { id: 'thuoc-quat', name: 'Thước sắt', telegraph: 0.9, range: 3.3, duongKhi: 18, tamTri: 0, cooldown: 3.2 },
+    { id: 'nghe-tieng', name: 'Nghe tiếng chân', telegraph: 1.4, range: 12, duongKhi: 24, tamTri: 4, cooldown: 9, hark: 1.7 },
+    { id: 'diem-danh', name: 'Điểm danh', telegraph: 2, range: 14, duongKhi: 18, tamTri: 12, cooldown: 17, hush: true },
+  ],
+};
+
+/** Trưởng lão áo đen luyện Huyết Trì trên sân thượng tòa nhà bỏ dở. */
+export const HUYEN_AM: EnemyDef = {
+  id: 'huyen-am', name: 'Huyền Âm Tử', he: 'sat', satKhi: 1120, speed: 2.4,
+  attacks: [
+    { id: 'huyet-chuong', name: 'Huyết chưởng', telegraph: 0.85, range: 3.1, duongKhi: 18, tamTri: 0, cooldown: 3 },
+    { id: 'chi-do', name: 'Chỉ đỏ cắt ngang', telegraph: 1.15, range: 9, duongKhi: 21, tamTri: 0, cooldown: 8, lane: 0.7 },
+    { id: 'dau-chan', name: 'Dấu chân máu', telegraph: 1.2, range: 12, duongKhi: 20, tamTri: 8, cooldown: 15, trace: 6, pinch: 1.6 },
+    { id: 'ao-mau', name: 'Vũng máu', telegraph: 1.15, range: 8, duongKhi: 12, tamTri: 4, cooldown: 11, web: 1.5 },
+  ],
+};
+
+/** Đại sư huynh hỉ thần: cái đầu búp bê khổng lồ biết cười, cả gánh hát thờ mà không ai dám nhìn. */
+export const HI_THAN: EnemyDef = {
+  id: 'hi-than', name: 'Đại Sư Huynh Hỉ Thần', he: 'ta-than', satKhi: 940, speed: 2.4, girth: 0.25,
+  attacks: [
+    { id: 'huc-dau', name: 'Húc đầu', telegraph: 0.95, range: 3.2, duongKhi: 19, tamTri: 0, cooldown: 3.2 },
+    { id: 'mat-hi', name: 'Mặt cười', telegraph: 1.7, range: 14, duongKhi: 12, tamTri: 16, cooldown: 14, stare: true, pinch: 2.4 },
+    { id: 'nhun-nhay', name: 'Nhún nhảy', telegraph: 1.3, range: 9, duongKhi: 23, tamTri: 0, cooldown: 9, pounce: 1.8 },
+    { id: 'cuoi-lay', name: 'Cười lây', telegraph: 1.1, range: 10, duongKhi: 0, tamTri: 0, cooldown: 16, brood: 3 },
+  ],
+};
+
+/** Lão gù câm giữ ruộng dưa âm, đi cà nhắc mà chớp mắt đã tới nơi. */
+export const LAO_GU: EnemyDef = {
+  id: 'lao-gu', name: 'Lão Gù Ruộng Dưa', he: 'yeu', satKhi: 1210, speed: 2.7, vanish: { every: 15, gone: 1.3 },
+  attacks: [
+    { id: 'liem-gat', name: 'Liềm xương', telegraph: 0.85, range: 3, duongKhi: 18, tamTri: 0, cooldown: 3.2 },
+    { id: 'nem-dua', name: 'Ném dưa âm', telegraph: 1.2, range: 9, duongKhi: 8, tamTri: 6, cooldown: 11, web: 1.6, itch: 8 },
+    { id: 'gat-ngang', name: 'Gặt ngang ruộng', telegraph: 1.35, range: 5, duongKhi: 24, tamTri: 0, cooldown: 9 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -423,5 +465,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'binh-nu': BINH_NU, 'bach-phat-quy': BACH_PHAT_QUY, 'kim-thiem': KIM_THIEM, 'mong-tay-quy': MONG_TAY_QUY,
   'tang-sat': TANG_SAT, 'xe-ma': XE_MA, 'phung-ba': PHUNG_BA, 'lao-chuot': LAO_CHUOT,
   'doi-yeu': DOI_YEU, 'can-quy': CAN_QUY, 'thien-dien': THIEN_DIEN, 'chau-am': CHAU_AM,
+  'vien-truong': VIEN_TRUONG, 'huyen-am': HUYEN_AM, 'hi-than': HI_THAN, 'lao-gu': LAO_GU,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

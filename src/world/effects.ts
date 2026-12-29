@@ -24,6 +24,12 @@ function nailBurst(): THREE.BufferGeometry {
 /** Thỏi vàng hình thuyền. */
 function ingotGeometry(): THREE.BufferGeometry { const g = loft([[-0.12, 0.05, 0.05], [-0.07, 0.075, 0.034], [0, 0.08, 0.04], [0.07, 0.075, 0.034], [0.12, 0.05, 0.05]], { rows: 16, seg: 22, square: 3 }); g.rotateZ(Math.PI / 2); return g; }
 
+/** Vết bàn chân trần: gót, lòng và năm ngón, mũi hướng +z. */
+function footGeometry(): THREE.BufferGeometry {
+  const spot = (x: number, z: number, rx: number, rz: number) => { const g = new THREE.CircleGeometry(1, 18); g.rotateX(-Math.PI / 2); g.scale(rx, 1, rz); g.translate(x, 0, z); return g; };
+  return merged([spot(0, -0.1, 0.05, 0.065), spot(0.018, -0.01, 0.036, 0.09), spot(0, 0.075, 0.066, 0.06), ...[0, 1, 2, 3, 4].map((i) => spot(-0.052 + i * 0.027, 0.158 - i * i * 0.0035, 0.018 - i * 0.0018, 0.022 - i * 0.002))]);
+}
+
 export class Effects {
   readonly group = new THREE.Group();
   private readonly n: number;
@@ -46,6 +52,10 @@ export class Effects {
   private goldPool: THREE.Mesh[] = [];
   private goldGeo = ingotGeometry();
   private goldMat = new THREE.MeshStandardMaterial({ color: 0xf0bc48, metalness: 0.75, roughness: 0.24, emissive: 0x5a3a06 });
+  private printPool: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[] = [];
+  private printGeo = footGeometry();
+  private feet = new WeakMap<object, number>();
+  private stepped = 0;
   private haloGeo = new THREE.RingGeometry(0.42, 0.55, 32);
   private haloMat = new THREE.MeshBasicMaterial({ color: 0xffc040, transparent: true, opacity: 0.5, depthWrite: false });
   private webGeo = new THREE.PlaneGeometry(2, 2);
@@ -111,6 +121,16 @@ export class Effects {
   }
 
   /** Các đám tơ dính còn trên nền, sắp tan thì thu nhỏ lại. */
+  /** Vết chân máu còn ướt trên nền, khô dần thì nhạt đi. */
+  prints(list: readonly { at: Vec2; yaw: number; left: number }[]): void {
+    while (this.printPool.length < list.length) { const m = new THREE.Mesh(this.printGeo, new THREE.MeshBasicMaterial({ color: 0x9a0d10, transparent: true, depthWrite: false })); m.renderOrder = 3; this.printPool.push(m); this.group.add(m); }
+    this.printPool.forEach((m, i) => {
+      const q = list[i]; m.visible = !!q; if (!q) return;
+      let s = this.feet.get(q); if (!s) { s = this.stepped++ % 2 ? 1 : -1; this.feet.set(q, s); }
+      m.position.set(q.at.x + Math.cos(q.yaw) * s * 0.11, 0.05, q.at.z - Math.sin(q.yaw) * s * 0.11); m.rotation.y = q.yaw; m.scale.set(1.2 * s, 1, 1.2); m.material.side = THREE.DoubleSide; m.material.opacity = Math.min(0.95, q.left);
+    });
+  }
+
   /** Vòng chấn động lan trên đất. */
   ripple(w: { at: Vec2; r: number } | null, far = 1): void {
     this.quake.visible = !!w;
@@ -122,6 +142,12 @@ export class Effects {
   gold(list: readonly { at: Vec2; left: number; id: number }[], t: number): void {
     while (this.goldPool.length < list.length) { const m = new THREE.Mesh(this.goldGeo, this.goldMat); m.castShadow = true; const h = new THREE.Mesh(this.haloGeo, this.haloMat); h.rotation.x = -Math.PI / 2; h.position.y = -0.05; h.renderOrder = 2; m.add(h); this.goldPool.push(m); this.group.add(m); }
     this.goldPool.forEach((m, i) => { const c = list[i]; m.visible = !!c && (c.left > 1.5 || Math.sin(t * 22) > -0.2); if (c) { m.position.set(c.at.x, 0.09 + Math.max(0, Math.sin(t * 2.4 + c.id)) * 0.03, c.at.z); m.rotation.y = c.id * 1.7 + t * 0.5; } });
+  }
+
+  /** Đổi đám dính từ tơ sang vũng nước màu này; null là tơ như cũ. */
+  stain(color: number | null): void {
+    if (color === null) return;
+    this.webMat.map?.dispose(); this.webMat.map = tex.splash(); this.webMat.color.setHex(color); this.webMat.needsUpdate = true;
   }
 
   webs(list: readonly { at: Vec2; radius: number; left: number }[]): void {
@@ -245,6 +271,7 @@ export class Effects {
     this.bladeGeo.dispose();
     this.bladeMat.dispose();
     this.goldGeo.dispose(); this.goldMat.dispose(); this.haloGeo.dispose(); this.haloMat.dispose();
+    this.printGeo.dispose(); for (const m of this.printPool) m.material.dispose();
     this.webGeo.dispose();
     this.webMat.map?.dispose();
     this.webMat.dispose();

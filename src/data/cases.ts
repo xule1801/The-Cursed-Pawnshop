@@ -530,6 +530,62 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Lửa thông cháy hết khúc cuối, men sứ kêu tách một tiếng rất khẽ. Từ miệng lò bay lên từng đốm sáng, đi thành hàng ra phía hố đất trắng. Lần này có người khấn cho họ, có hương, có tên làng trên bia mới.\nLão thợ gốm quỳ trước cái lò mà ông nội lão để lại, cả đời lão giữ kín cửa vì sợ, tới tối nay mới dám khóc. Đại Trụ trả đủ tiền thuốc cho cha bằng tiền công làm mộ, không nhận thêm đồng nào. Hổ Tử lén bỏ một tờ tiền vào chậu, sáng ra vẫn đúng một tờ. Trên điện thoại có tin nhắn của Kinh Kiếm: ở một nhà trẻ ngoại thành, mặt trăng tối qua màu đỏ.',
   },
+  {
+    id: 39, name: 'Nhà Trẻ Trăng Đỏ', place: 'Nhà trẻ bỏ hoang ngoại thành', he: 'oan-hon', level: 39, need: '1 túi bi ve', playable: true,
+    key: { item: 'tui-bi', qty: 1, spot: 'ke-do-choi', where: 'Trên kệ đồ chơi thấp cạnh cửa sổ phòng sinh hoạt' }, enemy: 'vien-truong',
+    summon: { spot: 'chuong-lop', note: 'Giật ba tiếng chuông vào lớp' }, client: 'Kinh Kiếm, gọi giùm một người mẹ đang tìm con',
+    reward: { tuVi: 100, money: 4000, replayMoney: 4600, relic: 'thuoc-phat' },
+    clues: [
+      { id: 'bup-be-vai', title: 'Đôi búp bê nắm tay', text: 'Hai con búp bê vải áo đỏ, một trai một gái, mắt đính khuy. Quay đi một chút là chúng đã ở góc khác. Chúng rải bi và đinh dọc hành lang, nhưng chỉ rải trước cửa phòng viện trưởng. Không phải để hại khách, mà để chặn ai đó đi ra.' },
+      { id: 'so-diem-danh', title: 'Sổ điểm danh', text: 'Nét chữ viện trưởng Hồng Phúc Khang đẹp như in. Cuối mỗi trang có một cột ghi số thước. Tên cặp sinh đôi có nhiều gạch nhất, ghi chú bên cạnh: cha mẹ là cảnh sát, đã hy sinh, không còn ai tới đón.' },
+      { id: 'giay-da', title: 'Đôi giày da và vệt kéo dài', text: 'Giày da đen kiểu cũ đi trên sàn đầy bụi mà bước nào cũng thẳng, không vấp, không tránh, cứ đâm vào bàn rồi mới vòng. Cạnh dấu giày có một vệt sắt kéo lê. Người này không nhìn thấy đường.' },
+      { id: 'tu-bep', title: 'Tủ thép trong bếp', text: 'Trong tủ có chăn, có nửa cái bánh còn mềm, và bé Đồng Đồng áo sọc đang ngủ say, không trầy xước. Búp bê giấu bé ở đây. Bé kể ông to tai không bao giờ mở tủ này, vì cái xô thép trên đầu rơi xuống kêu to lắm, ông sợ.' },
+      { id: 'tieng-dem', title: 'Tiếng đếm trong phòng ngủ trưa', text: 'Dưới Âm Nhãn, sau mỗi chiếc giường nhỏ có một bóng trẻ con đang nín thở. Ngoài hành lang có tiếng người già đếm tới mười, giọng rất hiền. Ông ta chết rồi mà còn bắt cả lớp chơi trốn tìm mỗi đêm. Hồn chết mang theo hận: oán hồn.' },
+    ],
+    after: 'Cái xô cuối cùng úp xuống, tiếng ngân chưa dứt thì cây thước sắt đã rơi khỏi tay ông ta. Trăng ngoài cửa sổ trắng lại như mọi nơi.\nĐồng Đồng dụi mắt trong vòng tay Quách Ngọc, hỏi mẹ đã giao hết hàng chưa. Dì Lương đứng trước đôi búp bê rất lâu, rồi cúi đầu xin lỗi hai đứa trẻ mà dì từng gọi là hư. Sáng ra, dì gom từng tấm chăn nhỏ đem giặt. Lũ trẻ sau giường theo Khổ Đăng về chùa, đứa đi đầu đếm lại xem đủ bạn chưa.\nLục Phi vừa về tới tiệm thì có người nhét một phong thư đen qua khe cửa. Người nhận là Lâm Thi Thi.',
+  },
+  {
+    id: 40, name: 'Huyết Trì Trên Mái', place: 'Sân thượng tòa nhà bỏ dở', he: 'sat', level: 40, need: '1 Tịnh Tâm Liên', playable: true,
+    key: { item: 'tinh-tam-lien', qty: 1, spot: 'thung-go', where: 'Trong thùng gỗ cạnh giàn giáo, bọc bằng vải vàng' }, enemy: 'huyen-am',
+    summon: { spot: 'ao-huyet', note: 'Thả phong thư đen xuống ao máu giữa sân thượng' }, client: 'Lâm Thi Thi, người nhận phong thư đen',
+    reward: { tuVi: 100, money: 4100, replayMoney: 4700, relic: 'diem-vuong-thiep' },
+    clues: [
+      { id: 'thu-den', title: 'Phong thư đen', text: 'Không tem, không người gửi. Soi vào gương thì trên bì hiện tên Lâm Thi Thi. Giấy ấm như da người. Thứ này gọi là Diêm Vương thiếp, chỉ cần không mở thì nó chưa có hiệu lực.' },
+      { id: 'hang-xom', title: 'Khăn tay của người hàng xóm', text: 'Bác hàng xóm tốt bụng ngày nào cũng hỏi thăm nhà họ Lâm đã mở thư chưa. Lục Phi giả vờ ngã xuống, bác ta chạy sang nhanh hơn cả xe cứu thương. Tiểu Hắc cắn một phát, tay áo rách, bên trong thêu một ao sen đỏ.' },
+      { id: 'xi-mang', title: 'Mẻ xi măng đỏ', text: 'Sân thượng đổ nửa chừng thì nghỉ. Sàn trộn thứ gì không rõ, giẫm lên thấy mềm và hơi ấm. Thợ bỏ việc cùng một ngày, ai cũng nói có người đi sát phía sau mà quay lại chỉ thấy dấu chân.' },
+      { id: 'nam-chau', title: 'Năm trận nhãn', text: 'Năm cái chậu đồng chôn ngập miệng, nắp tự mở tự đóng theo nhịp thở. Máu trong chậu nối ngầm về ao giữa. Đập từ ngoài thì trơ trơ. Chỉ thứ gì sinh ra từ chính cái ao này mới giẫm vỡ được chúng.' },
+      { id: 'ao-den', title: 'Áo đen treo trên cột', text: 'Dưới Âm Nhãn, tấm áo không treo trên cột mà đang đứng. Huyền Âm Tử, trưởng lão một môn phái nuôi ao máu, ngồi ăn mùi tanh đã mấy chục năm. Quanh người không có hồn ai bám theo, chỉ có khí dữ tích lại: sát.' },
+    ],
+    after: 'Trận nhãn thứ năm vỡ, ao máu rút cạn như có người tháo nút. Giữa sàn xi măng khô chỉ còn tấm áo đen rỗng, gió lật qua lật lại.\nTừ Bắc đi một vòng, lấy chân thử nền, rồi gọi điện khuyên chủ tòa nhà đập phần mái làm lại. Lâm Thi Thi đem Diêm Vương thiếp tới tiệm, đặt lên quầy đúng quy củ: cầm đứt, hai vạn. Cô hỏi có cần ký tên không, Lục Phi bảo ký chỗ nào cũng được, trừ trên phong thư.\nHôm sau, một cậu trai gánh hát ôm cái rương long não tới, nói cái áo bên trong tự múa. Áo ấy mượn của một bà cụ một trăm linh chín tuổi, họ Liễu.',
+  },
+  {
+    id: 41, name: 'Đại Sư Huynh Hỉ Thần', place: 'Tầng năm nhà họ Liễu', he: 'ta-than', level: 41, need: '1 xâu khóa đồng', playable: true,
+    key: { item: 'xau-khoa', qty: 1, spot: 'ban-tho', where: 'Trên bàn thờ, dưới đĩa trái cây cúng' }, enemy: 'hi-than',
+    summon: { spot: 'dau-hi', note: 'Gỡ tấm vải đỏ trùm cái đầu búp bê' }, client: 'Liễu Sùng Minh, cháu nội Liễu nãi nãi',
+    reward: { tuVi: 100, money: 4200, replayMoney: 4800, relic: 'hi-phuc' },
+    clues: [
+      { id: 'ao-tuong', title: 'Áo tuồng trắng', text: 'Vương Tiểu Cường ở gánh hát lấy trộm cái áo này ra mặc thử, thế là không cởi ra được. Chủ cũ của áo là đào hát Bạch Tố Tố, mất giọng ngay trước đêm diễn lớn nhất. Áo không muốn hại ai, nó chỉ muốn hát cho xong.' },
+      { id: 'giay-no', title: 'Giấy nợ chín mươi năm', text: 'Liễu Nhi, cô học trò nhỏ, đứng tên vay một giọng hát, hạn chín mươi năm. Người cho vay không ký, chỉ vẽ một mặt cười. Liễu Nhi năm nay một trăm linh chín tuổi, cả nhà gọi là Liễu nãi nãi.' },
+      { id: 'tiec-sinh-nhat', title: 'Bàn tiệc sinh nhật', text: 'Mỗi tháng nhà họ Liễu làm sinh nhật một lần, không ai biết của ai. Khách về đều mệt như ốm dậy. Bánh trên bàn còn nguyên, nến thì tắt hết, tắt từ phía không có người ngồi.' },
+      { id: 'bay-ruong', title: 'Bảy cái rương hí phục', text: 'Bảy rương long não xếp vòng quanh sảnh, bụi dày. Riêng mép nắp thì sạch bóng, cả bảy cái. Có thứ gì đêm nào cũng chui ra chui vào. Sùng Minh dặn: lên đây thì đừng nói chuyện, và đừng nhìn mặt đại sư ca.' },
+      { id: 'dau-bup-be', title: 'Cái đầu cười dưới vải đỏ', text: 'Đầu búp bê to bằng cái chum, má hồng, mắt cong, miệng rộng. Dưới Âm Nhãn, nó cười rộng hơn. Cả gánh hát lạy nó trăm năm để xin tổ đãi, nó ăn khói nhang rồi đòi ăn hơi người. Được thờ mà không phải thần: tà thần.' },
+    ],
+    after: 'Cái mặt cười úp xuống sàn, không nghe tiếng gì nữa. Rồi cả tòa nhà năm tầng thở ra một hơi, tường bắt đầu nứt.\nLiễu Sùng Minh cõng cha chạy xuống, ông cụ hằm hè cả đêm giờ bám chặt vai con. Liễu nãi nãi ngồi lại ghế, vẫy tay bảo mọi người đi trước, bà nhẹ người lắm rồi. Khi trời sáng, chỗ ấy chỉ còn cái cổng đỏ.\nBa hôm sau, gánh hát Xuân gia dựng rạp cho một buổi diễn không bán vé. Hàng ghế khán giả toàn người giấy. Cái áo trắng bước ra, diễn trọn vở, cúi chào rồi rơi xuống nhẹ như thở. Trong tiệm, Giả bán tiên ôm bụng cười khen dưa hấu nhà ai ngọt, thì quả dưa trên bàn nổ tung.',
+  },
+  {
+    id: 42, name: 'Ruộng Dưa Cực Âm', place: 'Thung lũng sương sau rừng thông', he: 'yeu', level: 42, need: '1 bầu nước ngải cứu', playable: true,
+    key: { item: 'nuoc-ngai', qty: 1, spot: 'bep-lua', where: 'Trên bếp lửa nhỏ cạnh lều canh, đang sắc dở' }, enemy: 'lao-gu',
+    summon: { spot: 'day-dua', note: 'Kéo thử sợi dây dưa chạy về phía lều' }, client: 'Giả bán tiên và nửa con phố đang gãi',
+    reward: { tuVi: 100, money: 4300, replayMoney: 4900, relic: 'liem-xuong' },
+    clues: [
+      { id: 'dua-no', title: 'Quả dưa nổ', text: 'Ruột dưa đỏ như thường, nước thì hôi. Bắn vào đâu da nổi đốm đỏ tới đó. Gãi một cái là không dừng được nữa. Nước ngải chỉ làm dịu, muốn khỏi phải có nhựa rễ của chính giống dưa ấy, trong hai ngày.' },
+      { id: 'quach-nhi-thuan', title: 'Lời Quách Nhị Thuận', text: 'Anh ta ngồi co ro trong lều canh, hai tay quấn băng, muốn trả dưa mà không dám xuống ruộng. Thấy ruộng dưa không ai trông nên hái một xe đem bán. Anh ta thề lúc cắt cuống có nghe tiếng khóc.' },
+      { id: 'dua-mat-nguoi', title: 'Quả dưa có mặt người', text: 'Vân dưa xếp thành mắt, mũi, miệng. Đi ngang thì nó xoay theo. Cắt dây là khóc, khóc là có thứ chạy tới. Phải nhổ cả rễ, thật êm, vừa căng dây vừa lùi.' },
+      { id: 'dau-cho', title: 'Dấu chân chó và khúc xương sạch', text: 'Dấu chân to bằng miệng bát, không kèm một tiếng sủa. Khúc xương gặm nhẵn như mài. Đây là ăn cốt khuyển, chó giữ đất âm. Nó báo trước khi vồ: hạ mình, nhìn đúng chỗ mình đang đứng, rồi mới nhảy.' },
+      { id: 'lao-lam-vuon', title: 'Bóng người sau giàn dưa', text: 'Dưới Âm Nhãn, ông lão gù đang tưới vườn không có bóng người, chỉ có bóng một gốc cây già. Ông câm, chân thấp chân cao, không ra khỏi thung lũng được. Sống lâu ở đất âm mà hóa ra thứ khác: yêu.' },
+    ],
+    after: 'Lão gù ngồi xuống bên luống dưa, đặt cái liềm xương lên đất rồi đẩy về phía Lục Phi. Con chó trắng nằm gác đầu lên chân lão. Không ai đuổi theo nữa.\nTrên gò có căn nhà gỗ nhỏ sạch bong giữa đám hoa trà. Cửa đóng, trong nhà có đèn. Lục Phi cúi chào một cái rồi đi, không gõ cửa. Nhựa rễ chia cho cả phố, tới trưa thì không còn ai gãi. Quách Nhị Thuận đem tiền bán dưa trả lại từng nhà, nhà cuối cùng mời anh ta ở lại ăn cơm.\nCòn hai ngày nữa là rằm tháng bảy. Trên quầy tiệm có một tấm vé xe buýt tuyến 44, ướt sũng, không ai nhớ đã nhận từ tay người nào.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {
