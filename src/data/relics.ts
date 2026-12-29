@@ -256,4 +256,28 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Gặt một đường: mất 140 sát khí, hồi 15 dương khí.',
     price: 97000, refine: 100, mana: 50, root: 0, cooldown: 28, backlash: 60, bite: 140, heal: 15,
   },
+  'den-ba-chi': {
+    id: 'den-ba-chi', name: 'Nến ba sợi chỉ đỏ',
+    desc: 'Mẩu nến còn sót sau chuyến đi tới Quỷ Môn Quan, ba sợi chỉ vẫn buộc nguyên. Thắp lên thì ngọn lửa ngả về phía nhà.',
+    skill: 'Thắp nến dẫn hồn: mất 70 sát khí, hồi 35 tâm trí, đỡ một đòn trong 9 giây.',
+    price: 99000, refine: 100, mana: 50, root: 0, cooldown: 28, backlash: 45, bite: 70, heal: 0, mind: 35, shield: 9,
+  },
+  've-xe-44': {
+    id: 've-xe-44', name: 'Vé xe tuyến 44',
+    desc: 'Tấm vé đã khô, góc bấm một lỗ. Mười lăm người đều đã xuống xe, chỉ còn tấm vé là chưa chịu hết hạn.',
+    skill: 'Gọi chuyến xe chạy ngang: giữ chân 3 giây, mất 90 sát khí.',
+    price: 101000, refine: 100, mana: 50, root: 3, cooldown: 30, backlash: 60, bite: 90, heal: 0,
+  },
+  'cuon-phim': {
+    id: 'cuon-phim', name: 'Cuộn phim phòng cuối',
+    desc: 'Đoạn phim không ai dám dựng. Soi lên đèn thì ô nào cũng có một người đứng sau lưng diễn viên, riêng ô cuối chỉ còn cái bồn tắm trống.',
+    skill: 'Chiếu lại cảnh cuối: mất 110 sát khí, lộ hết yếu điểm của tà vật.',
+    price: 104000, refine: 100, mana: 50, root: 0, cooldown: 30, backlash: 55, bite: 110, heal: 0, expose: 4,
+  },
+  'dau-co-vai': {
+    id: 'dau-co-vai', name: 'Đấu cổ vại',
+    desc: 'Cái vại muối dưa sứt miệng, bên trong lúc nào cũng ấm. Áp tai vào nghe tiếng sột soạt, đậy nắp lại thì im.',
+    skill: 'Thả cổ ra ăn: mất 150 sát khí, hồi 15 dương khí.',
+    price: 108000, refine: 100, mana: 50, root: 0, cooldown: 29, backlash: 65, bite: 150, heal: 15,
+  },
 };

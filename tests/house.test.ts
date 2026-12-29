@@ -44,6 +44,13 @@ import { createNhaTre } from '../src/world/nhaTre';
 import { createHuyetTri } from '../src/world/huyetTri';
 import { createNhaHoLieu } from '../src/world/nhaHoLieu';
 import { createRuongDua } from '../src/world/ruongDua';
+import { createDuongHoangTuyen } from '../src/world/duongHoangTuyen';
+import { createDayHoLo } from '../src/world/dayHoLo';
+import { createKhachSan } from '../src/world/khachSan';
+import { createNhaMieu } from '../src/world/nhaMieu';
+import { BASE_REACH, STONE_REACH } from '../src/core/towerRitual';
+import { ASH_MAX, URN_REACH } from '../src/core/ashRitual';
+import { GOAL_REACH, JAR_R } from '../src/core/rollRitual';
 import { ROPE_REACH } from '../src/core/marbleRitual';
 import { TRUNK_REACH } from '../src/core/trunkRitual';
 import { ROOT_LEN, ROOT_REACH } from '../src/core/rootRitual';
@@ -95,7 +102,7 @@ function reachable(w: World): Vec2[] {
   return out;
 }
 
-for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21], ['biệt thự họ Tô', createToGia, 10], ['lầu trên nhà họ Tô', createToGiaLau, 10], ['chung cư', createChungCu, 10], ['tiệm nửa đêm', createTiemDem, 12.5], ['Đa Bảo Hiên', createDaBaoHien, 12.5], ['nhà đấu giá', createThienLong, 10], ['căn số bốn', createCanSoBon, 10], ['hố móng', () => createCongTruong(false), 12.5], ['hố ngập máu', () => createCongTruong(true), 12.5], ['Vọng Nguyệt Sơn Trang', createSonTrang, 12.5], ['căn hộ Phan Lâm Khải', createCanHoKhai, 12.5], ['đường vắng ven sông', createDuongVang, 12.5], ['trại chó', createTraiCho, 12.5], ['ký túc xá cũ', createKyTucXa, 12.5], ['bãi tha ma', createBaiThaMa, 12.5], ['Hồ Phủ Tiên', createHoPhuTien, 12.5], ['khu tập thể', createNhaDaiXoa, 10], ['xưởng may', createXuongMay, 10], ['hang vàng', createHangVang, 10], ['nhà họ Lâm', createNhaHoLam, 10], ['nhà lão Quan', createNhaLaoQuan, 10], ['bãi xe', createBaiXe, 13], ['lò gạch', createLoGach, 10], ['phủ chuột', createPhuChuot, 10], ['hang dơi', createHangDoi, 12.5], ['đồi Bách Điểu', createDoiBachDieu, 12.5], ['tiệm cắt tóc cũ', createTiemCatToc, 12.5], ['làng gốm', createLangGom, 12.5], ['nhà trẻ', createNhaTre, 12.5], ['sân thượng', createHuyetTri, 12.5], ['nhà họ Liễu', createNhaHoLieu, 12.5], ['ruộng dưa', createRuongDua, 12.5]] as const) {
+for (const [name, make, far] of [['tiệm', createShop, 10], ['nhà Tạ Dao', createTaDaoHouse, 10], ['thôn Hoàng Giác', createHoangGiac, 21], ['biệt thự họ Tô', createToGia, 10], ['lầu trên nhà họ Tô', createToGiaLau, 10], ['chung cư', createChungCu, 10], ['tiệm nửa đêm', createTiemDem, 12.5], ['Đa Bảo Hiên', createDaBaoHien, 12.5], ['nhà đấu giá', createThienLong, 10], ['căn số bốn', createCanSoBon, 10], ['hố móng', () => createCongTruong(false), 12.5], ['hố ngập máu', () => createCongTruong(true), 12.5], ['Vọng Nguyệt Sơn Trang', createSonTrang, 12.5], ['căn hộ Phan Lâm Khải', createCanHoKhai, 12.5], ['đường vắng ven sông', createDuongVang, 12.5], ['trại chó', createTraiCho, 12.5], ['ký túc xá cũ', createKyTucXa, 12.5], ['bãi tha ma', createBaiThaMa, 12.5], ['Hồ Phủ Tiên', createHoPhuTien, 12.5], ['khu tập thể', createNhaDaiXoa, 10], ['xưởng may', createXuongMay, 10], ['hang vàng', createHangVang, 10], ['nhà họ Lâm', createNhaHoLam, 10], ['nhà lão Quan', createNhaLaoQuan, 10], ['bãi xe', createBaiXe, 13], ['lò gạch', createLoGach, 10], ['phủ chuột', createPhuChuot, 10], ['hang dơi', createHangDoi, 12.5], ['đồi Bách Điểu', createDoiBachDieu, 12.5], ['tiệm cắt tóc cũ', createTiemCatToc, 12.5], ['làng gốm', createLangGom, 12.5], ['nhà trẻ', createNhaTre, 12.5], ['sân thượng', createHuyetTri, 12.5], ['nhà họ Liễu', createNhaHoLieu, 12.5], ['ruộng dưa', createRuongDua, 12.5], ['đường Hoàng Tuyền', createDuongHoangTuyen, 12.5], ['đáy Hồ Lô', createDayHoLo, 12.5], ['khách sạn', createKhachSan, 12.5], ['nhà họ Miêu', createNhaMieu, 12.5]] as const) {
   test(`${name}: đi được từ cửa tới mọi điểm tương tác, không lọt ra ngoài`, () => {
     const w = make();
     expect(blocked(w.spawn, w.walls)).toBe(false);
@@ -181,7 +188,7 @@ describe('biệt thự họ Tô', () => {
   });
 });
 
-for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTiemDem], [7, createDaBaoHien], [8, createThienLong], [9, createCanSoBon], [10, () => createCongTruong(false)], [11, () => createCongTruong(true)], [12, createSonTrang], [13, createCanHoKhai], [14, createDuongVang], [15, createTraiCho], [16, createKyTucXa], [17, createBaiThaMa], [18, createHoPhuTien], [19, createBaiAmMieu], [20, createHongNgoc], [21, createLinhVanQuan], [22, createHoangMieu], [23, createTaySon], [24, createLacLong], [25, createTiemXam], [26, createNhaLaoCan], [27, createNhaDaiXoa], [28, createXuongMay], [29, createHangVang], [30, createNhaHoLam], [31, createNhaLaoQuan], [32, createBaiXe], [33, createLoGach], [34, createPhuChuot], [35, createHangDoi], [36, createDoiBachDieu], [37, createTiemCatToc], [38, createLangGom], [39, createNhaTre], [40, createHuyetTri], [41, createNhaHoLieu], [42, createRuongDua]] as const) describe(`cảnh vụ ${id}`, () => {
+for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTiemDem], [7, createDaBaoHien], [8, createThienLong], [9, createCanSoBon], [10, () => createCongTruong(false)], [11, () => createCongTruong(true)], [12, createSonTrang], [13, createCanHoKhai], [14, createDuongVang], [15, createTraiCho], [16, createKyTucXa], [17, createBaiThaMa], [18, createHoPhuTien], [19, createBaiAmMieu], [20, createHongNgoc], [21, createLinhVanQuan], [22, createHoangMieu], [23, createTaySon], [24, createLacLong], [25, createTiemXam], [26, createNhaLaoCan], [27, createNhaDaiXoa], [28, createXuongMay], [29, createHangVang], [30, createNhaHoLam], [31, createNhaLaoQuan], [32, createBaiXe], [33, createLoGach], [34, createPhuChuot], [35, createHangDoi], [36, createDoiBachDieu], [37, createTiemCatToc], [38, createLangGom], [39, createNhaTre], [40, createHuyetTri], [41, createNhaHoLieu], [42, createRuongDua], [43, createDuongHoangTuyen], [44, createDayHoLo], [45, createKhachSan], [46, createNhaMieu]] as const) describe(`cảnh vụ ${id}`, () => {
   const w = make();
   const inside = reachable({ ...w, spawn: w.fightStart, walls: [...w.walls, w.door] });
   const near = (p: Vec2, r: number) => inside.some((c) => dist(c, p) <= r);
@@ -446,6 +453,42 @@ for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTie
       }
       expect(w.wash!.length).toBe(2); for (const p of w.wash!) expect(near(p, 0.8), JSON.stringify(p)).toBe(true);
     }
+    if (w.wind) {
+      const { road } = w.wind;
+      expect(road.length).toBeGreaterThanOrEqual(4);
+      // Gió nổi từ phía nào cũng phải có chỗ đứng che, nên hai bên đường trống ít nhất một mét
+      road.slice(1).forEach((b, i) => { const a = road[i]!; const n = Math.ceil(dist(a, b) / 0.5); for (let k = 0; k <= n; k++) { const q = { x: a.x + ((b.x - a.x) * k) / n, z: a.z + ((b.z - a.z) * k) / n }; for (let r = 0; r < 6.28; r += 0.785) expect(near({ x: q.x + Math.sin(r), z: q.z + Math.cos(r) }, 0.35), JSON.stringify([q, r])).toBe(true); } });
+      const long = road.slice(1).reduce((n, p, i) => n + dist(p, road[i]!), 0); expect(long).toBeGreaterThan(18); expect(long).toBeLessThan(30);
+    }
+    if (w.tower) {
+      const { stones, base, from } = w.tower;
+      expect(stones).toHaveLength(5); expect(near(base, 0.3)).toBe(true); expect(near(from, 0.4)).toBe(true);
+      for (const p of stones) { expect(near(p, STONE_REACH - 0.5), JSON.stringify(p)).toBe(true); expect(dist(p, base)).toBeGreaterThan(BASE_REACH + STONE_REACH); line(p, base, 0.1); }
+      stones.forEach((p, i) => stones.slice(i + 1).forEach((q) => expect(dist(p, q)).toBeGreaterThan(STONE_REACH * 2)));
+    }
+    if (w.ash) {
+      const { from, box, urn } = w.ash;
+      expect(near(from, 0.6)).toBe(true); expect(near(urn, URN_REACH - 0.4)).toBe(true);
+      // Vòng rải quanh nó phải đi được ở bất cứ chỗ nào nó bò tới
+      for (let x = box.minX; x <= box.maxX; x += 0.8) for (let z = box.minZ; z <= box.maxZ; z += 0.8) for (let r = 0; r < 6.28; r += 0.785) expect(near({ x: x + Math.sin(r) * 1.2, z: z + Math.cos(r) * 1.2 }, 0.5), `${x},${z}`).toBe(true);
+      expect(ASH_MAX).toBeGreaterThan(Math.PI * 2 * 1.5);
+    }
+    if (w.drains) {
+      expect(w.drains.length).toBeGreaterThanOrEqual(3);
+      for (const p of w.drains) expect(near(p, 0.4), JSON.stringify(p)).toBe(true);
+      w.drains.forEach((p, i) => w.drains!.slice(i + 1).forEach((q) => expect(dist(p, q)).toBeGreaterThan(2.2)));
+    }
+    if (w.roll) {
+      const { jar, gu, goal, box } = w.roll;
+      expect(gu).toHaveLength(7); expect(near(jar, 0.3)).toBe(true);
+      const within = (p: Vec2) => p.x > box.minX && p.x < box.maxX && p.z > box.minZ && p.z < box.maxZ;
+      for (const p of gu) { expect(within(p), JSON.stringify(p)).toBe(true); expect(near(p, 0.4), JSON.stringify(p)).toBe(true); }
+      gu.forEach((p, i) => gu.slice(i + 1).forEach((q) => expect(dist(p, q)).toBeGreaterThan(1.2)));
+      const at = { x: Math.min(box.maxX, Math.max(box.minX, goal.x)), z: Math.min(box.maxZ, Math.max(box.minZ, goal.z)) }; expect(dist(at, goal)).toBeLessThan(GOAL_REACH - 0.2);
+      // Vại áp sát mép nào cũng còn chỗ đứng sau lưng nó mà đẩy ra
+      for (const x of [box.minX, box.maxX]) for (let z = box.minZ; z <= box.maxZ; z += 0.8) expect(near({ x: x + Math.sign(x) * (JAR_R + 0.35), z }, 0.35), `${x},${z}`).toBe(true);
+      for (let x = box.minX; x <= box.maxX; x += 0.8) for (let z = box.minZ; z <= box.maxZ; z += 0.8) expect(near({ x, z }, 0.35), `${x},${z}`).toBe(true);
+    }
     if (w.weigh) {
       const { pig, lids } = w.weigh;
       expect(lids).toHaveLength(5); expect(near(pig, PIG_REACH - 0.8)).toBe(true);
@@ -489,8 +532,8 @@ for (const [id, make] of [[4, createToGiaLau], [5, createChungCu], [6, createTie
     }
     expect(stuck).toEqual([]);
   });
-  test('vụ 7–42 có đúng chỗ làm nghi thức của mình', () => {
-    expect([!!w.blade, !!w.souls && !!w.papers, !!w.head, !!w.nails, !!w.tide, !!w.salt, !!w.calls, !!w.skin, !!w.pack, !!w.hair, !!w.dice, !!w.fish, !!w.bow, !!w.vigil, !!w.ember, !!w.shoes, !!w.well, !!w.wyrm, !!w.ink, !!w.ladle, !!w.feed, !!w.bind, !!w.trade, !!w.ruler, !!w.jar, !!w.smoke, !!w.knots, !!w.holes, !!w.glass && !!w.cover, !!w.weigh, !!w.fog, !!w.kiln, !!w.marbles, !!w.trail, !!w.trunks, !!w.roots && !!w.wash]).toEqual([7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42].map((n) => n === (id as number)));
+  test('vụ 7–46 có đúng chỗ làm nghi thức của mình', () => {
+    expect([!!w.blade, !!w.souls && !!w.papers, !!w.head, !!w.nails, !!w.tide, !!w.salt, !!w.calls, !!w.skin, !!w.pack, !!w.hair, !!w.dice, !!w.fish, !!w.bow, !!w.vigil, !!w.ember, !!w.shoes, !!w.well, !!w.wyrm, !!w.ink, !!w.ladle, !!w.feed, !!w.bind, !!w.trade, !!w.ruler, !!w.jar, !!w.smoke, !!w.knots, !!w.holes, !!w.glass && !!w.cover, !!w.weigh, !!w.fog, !!w.kiln, !!w.marbles, !!w.trail, !!w.trunks, !!w.roots && !!w.wash, !!w.wind, !!w.tower, !!w.ash && !!w.drains, !!w.roll]).toEqual([7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46].map((n) => n === (id as number)));
   });
   test('không quá năm đèn điểm', () => {
     let n = 0;

@@ -1348,7 +1348,60 @@ export const INTRO_VE_XE = [
   { who: 'Lục Phi', say: 'Để đó. Hai hôm nữa tính.' },
 ];
 
+export const INTRO_HOANG_TUYEN = [
+  { who: 'Giả bán tiên', say: 'Đêm nay rằm tháng bảy. Con vẹt nhà tôi... cậu cũng biết rồi đấy, trong nó có thằng cháu tôi.' },
+  { who: 'Lục Phi', say: 'Ông nghĩ kỹ chưa? Đi rồi thì con vẹt chỉ còn là con vẹt.' },
+  { who: 'Giả bán tiên', say: 'Nó hỏi tôi bao giờ thì được lớn. Tôi trả lời không nổi.' },
+  { who: 'Hổ Tử', say: 'Em ở nhà đốt vàng mã. Ô, tiền, kiếm, em gói đủ cả, đốt bên này thì bên kia hiện ra, đúng không anh?' },
+  { who: 'Lục Phi', say: 'Đúng. Phải tới cửa quan trước khi gà gáy. Ông bế con gà trống đi, đừng để nó gáy sớm.' },
+];
+
+export const INTRO_TUYEN_44 = [
+  { who: 'Hình Xuân Yến', say: 'Cha tôi vớt xác trên sông Hồ Lô, người ta gọi ông là Hình Tứ gia. Mấy đêm mưa vừa rồi ông thấy xe buýt chạy dưới đáy sông.' },
+  { who: 'Hổ Tử', say: 'Dưới đáy? Xe chạy dưới nước?' },
+  { who: 'Hình Xuân Yến', say: 'Đèn sáng, có người ngồi. Có anh khách mất vợ con trên chuyến ấy cứ xuống bờ gọi mãi. Cha tôi can không được, giờ ông cũng đổ bệnh.' },
+  { who: 'Lục Phi', say: 'Vé để trên quầy tôi mấy hôm nay, càng để càng ướt. Họ mời thì mình đi.' },
+  { who: 'Kinh Kiếm', say: 'Hai người lặn à? Tôi có vảy rồng của Lạc Long đàm, ngậm một cái là thở được. Tôi đi với.' },
+];
+
+export const INTRO_KHACH_SAN = [
+  { who: 'Y Mi', say: 'Tôi là quản lý của Sở Mộng Ly. Chuyện này mong cậu giữ kín giúp, cô ấy đang quay dở phim.' },
+  { who: 'Lục Phi', say: 'Phim gì?' },
+  { who: 'Y Mi', say: 'Phim ma. Vai Lâm Nhược Nhược, chết trong bồn tắm. Quay xong cảnh ấy thì trên má cô ấy có một vết đen, phấn che không nổi. Đêm nào cũng nghe người bò ngoài hành lang.' },
+  { who: 'Hổ Tử', say: 'Hay là đoàn phim dựng chuyện cho nổi tiếng?' },
+  { who: 'Y Mi', say: 'Ban đầu đúng là thế. Đạo diễn bảo tôi tung tin. Rồi tới hôm thứ ba thì không ai dám tung nữa.' },
+];
+
+export const INTRO_CO_SU = [
+  { who: 'Đạo diễn Trương', say: 'Cậu Lục, ông chủ Cao của tôi không chịu ra khỏi xe nữa. Rèm kéo kín, hé một chút nắng là ông ấy hét.' },
+  { who: 'Lục Phi', say: 'Mắt ông ấy có tia đỏ không?' },
+  { who: 'Đạo diễn Trương', say: 'Đỏ như lưới. Thầy thuốc họ Ôn châm cứu cho ông ấy hai hôm, bảo không phải bệnh, bảo đi tìm cậu.' },
+  { who: 'Hổ Tử', say: 'Dạo này ông ấy có làm mất lòng ai không?' },
+  { who: 'Đạo diễn Trương', say: 'Ông chủ Cao thì... ngày nào chẳng thế. À, tuần trước có vứt đống thùng giấy của bà lao công.' },
+  { who: 'Lục Phi', say: 'Mua cho tôi một rổ trứng gà. Rồi chỉ đường tới nhà bà ấy.' },
+];
+
+export const INTRO_TAY_NAM = [
+  { who: 'Kim Hoa bà bà', say: 'Cháu ta kể có người trẻ tuổi dắt gà qua cửa quan, lịch sự lắm. Ta ghé xem mặt.' },
+  { who: 'Lục Phi', say: 'Cháu bà gác cửa một mình, hai người lính đâu rồi ạ?' },
+  { who: 'Kim Hoa bà bà', say: 'Đi tìm một thứ bị sổng. Bệnh quỷ. Nó đi về phía tây nam, tới đâu người ta ốm tới đó.' },
+  { who: 'Hổ Tử', say: 'Hình Tứ gia mới mất hôm kia. Xuân Yến bảo ông chỉ ho có hai ngày.' },
+  { who: 'Kim Hoa bà bà', say: 'Thế thì nó tới gần rồi. Giữ cái cửa tiệm này cho ấm, cậu Lục. Có người sắp phải chạy tới đây trú.' },
+];
+
 Object.assign(TO_GIA, {
+  'nguoi-chong': [
+    { who: 'Người chồng', say: 'Tôi xuống đây mấy lần rồi. Lần nào cũng thấy cửa sổ sáng đèn, bơi mãi không tới.' },
+    { who: 'Lục Phi', say: 'Vợ con anh ngồi hàng ghế nào?' },
+    { who: 'Người chồng', say: 'Cạnh cửa sổ. Con bé thích hà hơi lên kính rồi vẽ mặt cười. Hôm đó tôi bận, bảo hai mẹ con đi trước.' },
+    { who: 'Lục Phi', say: 'Anh đứng ở cửa xe đợi. Tháp trấn xuống thì họ sẽ ra lối này.' },
+  ],
+  'dao-dien-truong': [
+    { who: 'Đạo diễn Trương', say: 'Cậu xem đoạn phim này đi. Chúng tôi chỉ có một diễn viên trong bồn, mà trên hình có hai cánh tay thừa.' },
+    { who: 'Lục Phi', say: 'Ông vẫn cho quay tiếp?' },
+    { who: 'Đạo diễn Trương', say: 'Tôi... tôi tưởng tổ hóa trang làm thêm, còn khen họ. Bàn cúng tổ kia, tro nhang tôi đã nhờ phơi nắng trộn nước như cậu dặn.' },
+    { who: 'Lục Phi', say: 'Trong phòng cũng có một lư tro, tôi hết thì lấy ở đó. Ông tắt máy quay đi.' },
+  ],
   'quach-ngoc': [
     { who: 'Quách Ngọc', say: 'Tôi đi giao hàng, để cháu ngồi chơi ở cổng có mười phút. Đồng Đồng ba tuổi, áo sọc.' },
     { who: 'Lục Phi', say: 'Ai chỉ chị tới đây?' },
@@ -1496,6 +1549,16 @@ export const TALK_BY_CASE: Record<number, Record<string, { who: string; say: str
     { who: 'Hổ Tử', say: 'Vậy mình... chào một cái rồi thôi hả anh?' },
   ],
   },
+  43: { 'gia-ban-tien': [
+    { who: 'Giả bán tiên', say: 'Bần đạo đi xem quẻ cả đời, tới đây mới thấy mình toàn nói bừa. Dưới này đường thẳng tuột, chẳng cần quẻ.' },
+    { who: 'Lục Phi', say: 'Ông đi sau con gà. Gió nổi thì ngồi thụp xuống, để tôi che.' },
+    { who: 'Giả bán tiên', say: 'Nó hỏi tôi dưới ấy có ai dạy chữ không. Tôi bảo có. Cậu đừng nói gì nhé.' },
+  ] },
+  44: { 'kinh-kiem': [
+    { who: 'Kinh Kiếm', say: 'Cái vảy này có vị như đồng xu. Nói được cơ à? Hay thật.' },
+    { who: 'Lục Phi', say: 'Hòm của Mặc đại sư có một ngọn tháp đá năm tầng, tháo rời ra được. Tôi mà bê thì anh soi đèn.' },
+    { who: 'Kinh Kiếm', say: 'Trong vách có con gì bơi. Nó mà thò lên thì quất trước, bê sau.' },
+  ] },
   38: { 'ho-tu': [
     { who: 'Hổ Tử', say: 'Anh, em bỏ thử một đồng thôi được không? Một đồng!' },
     { who: 'Lục Phi', say: 'Rồi nó đòi lại hai đồng, lấy ở chỗ mẹ em.' },
@@ -1598,6 +1661,34 @@ export const TALK_BY_CASE: Record<number, Record<string, { who: string; say: str
     ],
   },
 };
+
+/** Sở Mộng Ly, quản lý khách sạn, Cao Tứ Hải, Ôn Như Ngọc: nghe xong thì ra manh mối. */
+export const MONG_LY = [
+    { who: 'Sở Mộng Ly', say: 'Cậu nhìn đi, không cần tránh. Phấn dày cỡ nào cũng loang ra được.' },
+    { who: 'Lục Phi', say: 'Từ lúc nào?' },
+    { who: 'Sở Mộng Ly', say: 'Cảnh bồn tắm. Nước đang trong thì đen lại, có một bàn tay sờ lên má tôi. Tôi vẫn diễn tới hết, đạo diễn khen thật quá.' },
+    { who: 'Lục Phi', say: 'Để tôi đắp thử ít tro nhang. Xót đấy.' },
+    { who: 'Sở Mộng Ly', say: '... Nó đang kêu. Không phải tôi kêu, là vết đen kêu.' },
+  ];
+export const QUAN_LY = [
+    { who: 'Quản lý khách sạn', say: 'Cậu làm ơn nói lại với báo chí giúp tôi! Khách sạn này ba mươi năm, chưa ai chết ở đây hết, một người cũng không!' },
+    { who: 'Lục Phi', say: 'Vậy tin đồn từ đâu?' },
+    { who: 'Quản lý khách sạn', say: 'Đoàn phim. Họ thuê cả tầng, họ tự đồn. Giờ thì tối nào ống nước cũng kêu, thợ mở ra toàn thấy tóc.' },
+    { who: 'Lục Phi', say: 'Không phải ma nhà ông. Có người mang tới.' },
+  ];
+export const TU_HAI = [
+    { who: 'Cao Tứ Hải', say: 'Đứng chắn nắng cho tôi! ... Cậu là thầy Lục? Bao nhiêu tiền cũng được.' },
+    { who: 'Lục Phi', say: 'Ông nhắm mắt lại, tôi lăn quả trứng này.' },
+    { who: 'Cao Tứ Hải', say: 'Ấm... đỡ ngứa. Sao cậu im thế?' },
+    { who: 'Lục Phi', say: 'Trong lòng trắng có sợi đen, đang ngọ nguậy. Ông vứt của ai thứ gì, mà người ta dành dụm lâu lắm?' },
+    { who: 'Cao Tứ Hải', say: 'Tôi vứt nhiều thứ lắm, ai mà nhớ.' },
+  ];
+export const NHU_NGOC = [
+    { who: 'Ôn Như Ngọc', say: 'Tôi châm hai mươi bốn kim, giữ cho trùng khỏi bò lên não. Được tới tối nay thôi.' },
+    { who: 'Lục Phi', say: 'Thầy từng gặp cổ sư họ Miêu chưa?' },
+    { who: 'Ôn Như Ngọc', say: 'Một lần. Bọ đá của họ cắn vào thì da cứng như đá cuội, lộn người liền hai vòng là văng ra. Đừng đứng nhìn.' },
+    { who: 'Ôn Như Ngọc', say: 'Con rết đỏ thì nối mạng với chủ nó. Cậu đánh cho nó mệt là đủ. Bà ấy còn một đứa con gái phải nuôi.' },
+  ];
 
 /** Quách Nhị Thuận kể chuyện hái trộm dưa. */
 export const NHI_THUAN = [

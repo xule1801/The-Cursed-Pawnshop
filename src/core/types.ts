@@ -13,7 +13,8 @@ export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | '
   | 'kiem-go-dao' | 'day-thong-long' | 'ngoc-boi' | 'tui-thom'
   | 'lo-thuy-tinh' | 'huong-dan' | 'khoa-am' | 'vo-dau-me'
   | 'guong-dong' | 'gio-tao' | 'den-dau' | 'cui-kho'
-  | 'tui-bi' | 'tinh-tam-lien' | 'xau-khoa' | 'nuoc-ngai';
+  | 'tui-bi' | 'tinh-tam-lien' | 'xau-khoa' | 'nuoc-ngai'
+  | 'o-giay' | 'thap-da' | 'tro-kim' | 'trung-luoc';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
   | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau'
@@ -26,7 +27,8 @@ export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ra
   | 'binh-hoa-nut' | 'to-vang' | 'tien-kim-thiem' | 'thuoc-lo-ban'
   | 'goi-tang' | 'chia-khoa-xe' | 'dong-tam-toa' | 'den-cong-duc'
   | 'luan-hoi-kinh' | 'qua-can' | 'dao-cao' | 'tu-am-bon'
-  | 'thuoc-phat' | 'diem-vuong-thiep' | 'hi-phuc' | 'liem-xuong';
+  | 'thuoc-phat' | 'diem-vuong-thiep' | 'hi-phuc' | 'liem-xuong'
+  | 'den-ba-chi' | 've-xe-44' | 'cuon-phim' | 'dau-co-vai';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
@@ -39,7 +41,8 @@ export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-b
   | 'binh-nu' | 'bach-phat-quy' | 'kim-thiem' | 'mong-tay-quy'
   | 'tang-sat' | 'xe-ma' | 'phung-ba' | 'lao-chuot'
   | 'doi-yeu' | 'can-quy' | 'thien-dien' | 'chau-am'
-  | 'vien-truong' | 'huyen-am' | 'hi-than' | 'lao-gu';
+  | 'vien-truong' | 'huyen-am' | 'hi-than' | 'lao-gu'
+  | 'ac-quy' | 'bun-linh' | 'quy-bon' | 'hong-long';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }
@@ -120,6 +123,14 @@ export interface AttackDef {
   stare?: boolean;
   /** Trúng đòn này thì ngứa từng này giây: vung roi là gãi, mất dương khí và ngứa lâu thêm. */
   itch?: number;
+  /** Gọi gió phệ hồn thổi trong từng này giây: phải quay mặt vào gió, quay lưng là hồn bị cuốn. Chịu được hết cơn thì nó hở sườn. */
+  gale?: number;
+  /** Dựng vách bùn vây quanh người: không quất vỡ vách trong từng này giây thì bị ép. */
+  cage?: number;
+  /** Trúng đòn này thì da hóa đá thêm từng này phần, cứ để là lan dần; né người thì giũ bớt. */
+  stone?: number;
+  /** Chạy một vòng quanh người chơi trong từng này giây, để lại lửa; vòng khép mà còn ở trong thì cháy. */
+  coil?: number;
 }
 export interface EnemyDef {
   id: EnemyId; name: string; he: He; satKhi: number; speed: number; attacks: AttackDef[];
@@ -145,6 +156,8 @@ export interface EnemyDef {
   decoy?: { every: number; count: number; radius: number; hold: number; open: number; burn: number };
   /** Sát khí xuống dưới từng mốc thì đổi bộ đòn và tốc độ. */
   phases?: { below: number; speed: number; attacks: AttackDef[] }[];
+  /** Cứ every giây lại chui xuống cống gone giây rồi trồi lên ở miệng cống đang sủi. Giẫm lên miệng ấy thì nó kẹt, hở sườn daze giây. */
+  pipes?: { every: number; gone: number; daze: number };
 }
 export interface ClueDef { id: string; title: string; text: string }
 export interface CaseDef {

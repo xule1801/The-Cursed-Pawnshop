@@ -586,6 +586,62 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Lão gù ngồi xuống bên luống dưa, đặt cái liềm xương lên đất rồi đẩy về phía Lục Phi. Con chó trắng nằm gác đầu lên chân lão. Không ai đuổi theo nữa.\nTrên gò có căn nhà gỗ nhỏ sạch bong giữa đám hoa trà. Cửa đóng, trong nhà có đèn. Lục Phi cúi chào một cái rồi đi, không gõ cửa. Nhựa rễ chia cho cả phố, tới trưa thì không còn ai gãi. Quách Nhị Thuận đem tiền bán dưa trả lại từng nhà, nhà cuối cùng mời anh ta ở lại ăn cơm.\nCòn hai ngày nữa là rằm tháng bảy. Trên quầy tiệm có một tấm vé xe buýt tuyến 44, ướt sũng, không ai nhớ đã nhận từ tay người nào.',
   },
+  {
+    id: 43, name: 'Đường Hoàng Tuyền', place: 'Con đường đất đêm rằm tháng bảy', he: 'sat', level: 43, need: '1 ô giấy đen', playable: true,
+    key: { item: 'o-giay', qty: 1, spot: 'dong-vang-ma', where: 'Trong đống vàng mã Hổ Tử đốt từ nhà, vừa hiện ra bên đường' }, enemy: 'ac-quy',
+    summon: { spot: 'bia-duong', note: 'Bước qua cái bia đá, gọi kẻ đang nấp sau nó' }, client: 'Giả bán tiên, ông nội của con vẹt',
+    reward: { tuVi: 100, money: 4400, replayMoney: 5000, relic: 'den-ba-chi' },
+    clues: [
+      { id: 'den-cay', title: 'Cây nến ba sợi chỉ', text: 'Hồn đứa bé rời con vẹt, nép vào ngọn nến. Ba sợi chỉ đỏ buộc quanh thân nến là ba lần được sẩy tay. Đứt hết thì nó không tới được cửa quan, mà gà gáy thì cửa đóng.' },
+      { id: 'ga-dan', title: 'Con gà trống đi trước', text: 'Gà trống nuôi ba năm, mào đỏ như son. Đường này không có biển chỉ, chỉ gà biết lối. Nó đi thì đi theo, nó đứng thì đứng lại. Nó xù lông về phía nào là gió sắp nổi từ phía ấy.' },
+      { id: 'o-rach', title: 'Cái ô rách của người đi trước', text: 'Một vong hồn ngồi bên đường ôm cái ô chỉ còn nan, nửa vai mờ như khói. Người ấy quay lưng bỏ chạy lúc gió nổi. Gió phệ hồn chỉ ăn được sau lưng, ai quay mặt vào nó mà đứng vững thì nó thổi qua.' },
+      { id: 'vong-hon', title: 'Đoàn vong hồn', text: 'Họ đi thành hàng, không ai nói với ai. Có người xin một tờ tiền giấy để trả lộ phí. Cho thì họ nhường đường, còn đứng chắn gió giúp mình. Không cho thì họ cứ đứng đó, không phải ác, chỉ là không đi nổi.' },
+      { id: 'dau-xich', title: 'Vệt xích trên đất', text: 'Dưới Âm Nhãn, vệt xích lê quanh cái bia đá rồi quay về. Có thứ chết đã lâu không chịu qua cửa, ngồi đây trấn lột người mới tới. Không oan không hận, chỉ toàn khí dữ đọng lại: sát.' },
+    ],
+    after: 'Cửa quan mở hé, sương trong ấy ấm. Hai người lính canh không thấy đâu, chỉ có một cậu bé mập, thắt lưng đeo thẻ gỗ, bảo mình trông hộ. Cậu tên Ngô Hắc, cháu của Kim Hoa bà bà.\nĐứa bé đi vài bước rồi quay lại, vẫy tay với ông nội. Giả bán tiên vẫy theo, vẫy mãi, tới lúc cửa đóng vẫn còn vẫy.\nVề tới tiệm thì trời sáng. Con vẹt trong lồng kêu một tiếng, chỉ là tiếng vẹt. Giả bán tiên thay nước cho nó, nói nhỏ: thôi, cũng tốt. Trên quầy, tấm vé xe tuyến 44 lại ướt thêm một vệt.',
+  },
+  {
+    id: 44, name: 'Chuyến Xe Tuyến 44', place: 'Đáy sông Hồ Lô', he: 'khi-linh', level: 44, need: '1 tháp đá Thái Sơn', playable: true,
+    key: { item: 'thap-da', qty: 1, spot: 'hom-mac', where: 'Trong hòm gỗ Mặc đại sư gửi theo, đặt cạnh cửa xe' }, enemy: 'bun-linh',
+    summon: { spot: 'lo-bun', note: 'Gõ vào cái lò bùn ở giữa nhà, nơi có tiếng thở' }, client: 'Người chồng trong tấm vé ướt, đi tìm vợ con',
+    reward: { tuVi: 100, money: 4500, replayMoney: 5100, relic: 've-xe-44' },
+    clues: [
+      { id: 'xe-chim', title: 'Chiếc xe dưới đáy sông', text: 'Xe tuyến 44 nằm nghiêng, rong phủ kín, đèn trần vẫn sáng. Mười lăm người đi chuyến cuối, chỉ một người được vớt lên. Đêm mưa nó lại chạy, vòng quanh bến cũ tới khi có khách mới thôi.' },
+      { id: 'hai-bim-toc', title: 'Hai cái nơ buộc tóc', text: 'Hai cái nơ đỏ đặt ngay ngắn trên bàn bùn. Người chồng kể con bé bảy tuổi, tóc tết hai bím, thích ngồi cạnh cửa sổ. Hai mẹ con vẫn ở đây, nắm tay nhau, bùn phủ tới vai.' },
+      { id: 'tuong-bun', title: 'Những người nặn bằng bùn', text: 'Người này cúi xúc cơm, người kia giơ tay gõ cửa, làm đi làm lại một việc. Nó không biết người sống là thế nào nên nặn theo rồi chơi. Mười bốn hồn bị nhốt trong đó, còn ấm.' },
+      { id: 'loi-hinh-tu', title: 'Lời Hình Tứ gia', text: 'Cả đời vớt xác ở khúc sông này, ông chỉ sợ một thứ: Hà lão gia. Ai đi tìm người dưới sông cũng gặp nạn ở vũng nước gần nhất. Ông dặn, vách nhà mà ép lại thì đừng tìm cửa, cứ đánh cho nứt.' },
+      { id: 'con-chach', title: 'Vệt trơn trong vách', text: 'Dưới Âm Nhãn, cả căn nhà là một khối, vách với bàn với người đều chung một mạch. Trong mạch có con vật nhỏ như con chạch bơi qua bơi lại. Bùn sống lâu năm mà sinh ý thức: khí linh. Phải dùng đá Thái Sơn đè, tầng to xuống trước.' },
+    ],
+    after: 'Tầng đá cuối cùng đặt xuống thì cả căn nhà thở ra rồi rã thành nước đục. Mười bốn người nổi lên, bùn trôi hết, mặt ai cũng như vừa ngủ dậy.\nCô bé hai bím tóc nắm tay mẹ, tìm quanh một lúc rồi chạy tới chỗ người đàn ông ướt sũng đứng bên cửa xe. Ba người lên xe, ngồi hàng ghế cạnh cửa sổ. Lần này xe chạy thẳng, không vòng lại bến cũ nữa.\nSáng ra mưa tạnh. Hình Tứ gia ngồi ở hiên nhìn sông, bảo con gái pha ấm trà, nói đêm qua ông ngủ được. Tấm vé trên quầy đã khô.',
+  },
+  {
+    id: 45, name: 'Phòng Cuối Hành Lang', place: 'Khách sạn đoàn phim thuê, tầng hai', he: 'oan-hon', level: 45, need: '1 gói tro nhang trộn kim dương thủy', playable: true,
+    key: { item: 'tro-kim', qty: 1, spot: 'ban-to', where: 'Trên bàn cúng tổ nghề của đoàn phim, cạnh máy quay' }, enemy: 'quy-bon',
+    summon: { spot: 'bon-tam', note: 'Mở vòi nước cái bồn tắm trong phòng cuối' }, client: 'Sở Mộng Ly, diễn viên chính',
+    reward: { tuVi: 100, money: 4600, replayMoney: 5200, relic: 'cuon-phim' },
+    clues: [
+      { id: 'vet-den', title: 'Vết đen trên má', text: 'Từ sau cảnh quay cái bồn tắm, má trái Sở Mộng Ly nổi một vết đen như vệt nước, rửa không trôi, mỗi ngày loang thêm một chút. Đắp tro nhang trộn nước phơi nắng thì nó co lại, kêu xèo xèo.' },
+      { id: 'kich-ban', title: 'Kịch bản cảnh 27', text: 'Lâm Nhược Nhược chỉ là tên nhân vật, biên kịch bịa ra tháng trước. Vậy mà đêm nào cũng có người mặc đúng bộ váy ấy bò ra khỏi bồn. Nó mượn vai diễn để có hình hài.' },
+      { id: 'quan-ly', title: 'Lời người quản lý khách sạn', text: 'Ông ta thề trong khách sạn chưa từng có ai chết. Chuyện ma là đoàn phim tung ra cho phim nổi. Có ma thật thì là ma người ta mang tới. Mấy hôm nay phòng nào cũng nghe ống nước kêu ùng ục.' },
+      { id: 'ong-nuoc', title: 'Sơ đồ đường ống', text: 'Ống thoát của cả tầng nối chung một đường. Nó chui xuống miệng này thì trồi lên ở miệng khác, chỗ nào sủi bọt là chỗ ấy. Bịt kín đúng miệng cống đang sủi thì nó kẹt lại giữa chừng.' },
+      { id: 'day-chuyen', title: 'Ánh lấp lánh dưới lỗ thoát', text: 'Dưới Âm Nhãn, trong ống có sợi dây chuyền treo cái lọ nhỏ bằng ngón tay, bên trong sóng sánh. Có người nuôi nó để hại Sở Mộng Ly. Một người chết không được yên, bị đem ra sai khiến: oán hồn.' },
+    ],
+    after: 'Vòng tro thứ ba khép lại, nữ quỷ thôi giãy. Trong bồn tắm nứt đôi có sợi dây chuyền treo cái lọ nhỏ. Lục Phi đem ra ban công, đợi mặt trời lên rồi đốt cùng một lá bùa. Khói bay rất nhẹ, như có người thở phào.\nVết đen trên má Sở Mộng Ly nhạt dần. Y Mi, người quản lý, nhìn sợi dây chuyền là biết của ai tặng, cô bấm điện thoại gọi luật sư, giọng rất nhỏ nhẹ. Chị em cùng công ty mà.\nĐạo diễn Trương xin mua lại cuộn phim đêm đó, Lục Phi lắc đầu. Lúc đưa danh thiếp, tay ông ta run: ông chủ bỏ tiền làm phim, Cao Tứ Hải, đang mắc một thứ bệnh sợ ánh sáng.',
+  },
+  {
+    id: 46, name: 'Cổ Sư Miêu Quế Hoa', place: 'Khu nhà cũ sau bãi giấy vụn', he: 'trung-co', level: 46, need: '1 rổ trứng gà luộc', playable: true,
+    key: { item: 'trung-luoc', qty: 1, spot: 'bep-than', where: 'Trong nồi trên bếp than Hổ Tử nhóm ở đầu sân' }, enemy: 'hong-long',
+    summon: { spot: 'vai-dua', note: 'Mở nắp cái vại muối dưa ở góc sân' }, client: 'Cao Tứ Hải, ông chủ bỏ tiền làm phim',
+    reward: { tuVi: 100, money: 4700, replayMoney: 5300, relic: 'dau-co-vai' },
+    clues: [
+      { id: 'cao-tu-hai', title: 'Đôi mắt sợ ánh sáng', text: 'Ông chủ Cao ngồi trong xe kéo kín rèm, tròng mắt đầy tia đỏ. Bệnh viện nào cũng lắc đầu. Lăn trứng luộc quanh mắt một lúc thì trong lòng trắng nổi những sợi đen li ti, biết ngọ nguậy. Bị hạ cổ rồi.' },
+      { id: 'thung-giay', title: 'Đống thùng giấy', text: 'Thùng giấy xếp vuông vức, buộc dây từng chồng. Bà lao công Miêu Quế Hoa nhặt dành dụm cả tháng, ông chủ Cao sai người vứt hết chỉ vì chướng mắt. Người ta quên rất nhanh, bà thì không.' },
+      { id: 'kim-chau', title: 'Lời Ôn Như Ngọc', text: 'Thầy thuốc châm cứu dặn: bọ đá cắn thì da cứng dần từ chỗ cắn. Đừng đứng yên cho nó lan, lộn người mấy vòng là giũ được. Còn con rết đỏ là cổ bản mệnh, đánh chết nó thì chủ của nó cũng chết theo. Chỉ nên đánh cho mệt.' },
+      { id: 'vet-chay', title: 'Vòng cỏ cháy', text: 'Cỏ cháy thành những vòng tròn đều tăm tắp, bên trong còn dấu giày. Con rết chạy quanh người ta một vòng, lửa mọc theo đuôi. Nó chạy hết vòng mới khép, chỗ nó chưa đi qua thì còn trống.' },
+      { id: 'dau-vai', title: 'Tiếng sột soạt trong vại', text: 'Dưới Âm Nhãn, trong vại muối dưa có hàng trăm con vật nhỏ cắn nhau, con còn lại sẽ là con mạnh nhất. Đây là đấu cổ vại. Thứ nuôi trong đó là trùng cổ. Bên vách có người ngồi nghe, thở rất khẽ.' },
+    ],
+    after: 'Cái vại lăn tới chạm mũi giày vải thì dừng. Miêu Tố Tố cúi xuống đậy nắp. Mắt cô không nhìn thấy, vậy mà đậy một cái là vừa. Con rết đỏ bò về cổ tay Miêu Quế Hoa, nằm im như chiếc vòng.\nBà ngồi bệt xuống sân, nói mình chỉ muốn ông ta biết thế nào là mất thứ mình dành dụm. Lục Phi đặt viên Dạ Minh Sa lên chồng giấy: đổi lấy thuốc giải, và cho mắt của Tố Tố. Cao Tứ Hải được đỡ xuống xe, đứng ngoài nắng, xin lỗi một câu lí nhí. Chồng thùng giấy được trả lại đủ, buộc dây từng cái.\nLúc về, Tố Tố tiễn ra cổng, nhắc nhỏ: gió tây nam mấy hôm nay có mùi lạ, thứ gì đó đã đi ra từ dưới ấy.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {

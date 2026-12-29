@@ -454,6 +454,47 @@ export const LAO_GU: EnemyDef = {
   ],
 };
 
+/** Ác quỷ chặn đường Hoàng Tuyền trấn lột vong hồn, mượn được gió phệ hồn. */
+export const AC_QUY: EnemyDef = {
+  id: 'ac-quy', name: 'Ác Quỷ Chặn Đường', he: 'sat', satKhi: 1160, speed: 2.5, girth: 0.15,
+  attacks: [
+    { id: 'chuy-xich', name: 'Vung xích', telegraph: 0.9, range: 3.2, duongKhi: 19, tamTri: 0, cooldown: 3.1 },
+    { id: 'gio-phe-hon', name: 'Gió phệ hồn', telegraph: 1.5, range: 14, duongKhi: 6, tamTri: 7, cooldown: 13, gale: 2.2 },
+    { id: 'goi-ma-doi', name: 'Gọi ma đói', telegraph: 1.1, range: 10, duongKhi: 0, tamTri: 0, cooldown: 15, brood: 3 },
+    { id: 'giam-dat', name: 'Nhảy giẫm', telegraph: 1.35, range: 9, duongKhi: 23, tamTri: 0, cooldown: 10, pounce: 1.8 },
+  ],
+};
+
+/** Bùn Phược Linh dưới đáy sông Hồ Lô: căn nhà, đồ đạc, người trong nhà đều là nó. */
+export const BUN_LINH: EnemyDef = {
+  id: 'bun-linh', name: 'Bùn Phược Linh', he: 'khi-linh', satKhi: 760, speed: 2.1, girth: 0.35,
+  attacks: [
+    { id: 'dam-bun', name: 'Nắm đấm bùn', telegraph: 0.95, range: 3.3, duongKhi: 19, tamTri: 0, cooldown: 3.2 },
+    { id: 'nha-khep', name: 'Vách nhà khép lại', telegraph: 1.2, range: 10, duongKhi: 26, tamTri: 5, cooldown: 13, cage: 3.8, pinch: 1.5 },
+    { id: 'nem-bun', name: 'Ném bùn', telegraph: 1.15, range: 9, duongKhi: 11, tamTri: 3, cooldown: 10, web: 1.6 },
+  ],
+};
+
+/** Nữ quỷ bồn tắm, đi lại giữa các phòng bằng đường ống nước. */
+export const QUY_BON: EnemyDef = {
+  id: 'quy-bon', name: 'Nữ Quỷ Bồn Tắm', he: 'oan-hon', satKhi: 1240, speed: 2.7, pipes: { every: 13, gone: 3, daze: 3.4 },
+  attacks: [
+    { id: 'mong-uot', name: 'Vuốt ướt', telegraph: 0.85, range: 3.1, duongKhi: 18, tamTri: 3, cooldown: 3 },
+    { id: 'toc-phong', name: 'Phóng tóc', telegraph: 1.15, range: 9, duongKhi: 21, tamTri: 4, cooldown: 8, lane: 0.75 },
+    { id: 'nuoc-den', name: 'Nước đen trào', telegraph: 1.2, range: 8, duongKhi: 11, tamTri: 5, cooldown: 12, web: 1.5 },
+  ],
+};
+
+/** Hồng Long, con rết lửa bản mệnh của Miêu Quế Hoa, đi cùng đàn bọ đá. */
+export const HONG_LONG: EnemyDef = {
+  id: 'hong-long', name: 'Hồng Long, cổ của Miêu Quế Hoa', he: 'trung-co', satKhi: 780, speed: 2.8, girth: 0.3,
+  attacks: [
+    { id: 'cang-ret', name: 'Càng rết', telegraph: 0.9, range: 3.2, duongKhi: 18, tamTri: 0, cooldown: 3.1 },
+    { id: 'bo-da', name: 'Bọ đá', telegraph: 1.1, range: 7, duongKhi: 6, tamTri: 0, cooldown: 10, stone: 0.45 },
+    { id: 'vong-lua', name: 'Vòng lửa', telegraph: 1.1, range: 9, duongKhi: 26, tamTri: 0, cooldown: 14, coil: 2.8 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -466,5 +507,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'tang-sat': TANG_SAT, 'xe-ma': XE_MA, 'phung-ba': PHUNG_BA, 'lao-chuot': LAO_CHUOT,
   'doi-yeu': DOI_YEU, 'can-quy': CAN_QUY, 'thien-dien': THIEN_DIEN, 'chau-am': CHAU_AM,
   'vien-truong': VIEN_TRUONG, 'huyen-am': HUYEN_AM, 'hi-than': HI_THAN, 'lao-gu': LAO_GU,
+  'ac-quy': AC_QUY, 'bun-linh': BUN_LINH, 'quy-bon': QUY_BON, 'hong-long': HONG_LONG,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

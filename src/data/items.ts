@@ -194,4 +194,20 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'nuoc-ngai', name: 'Bầu nước ngải cứu', price: 570, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Ngải cứu sắc đặc, đắng ngắt. Rửa vào chỗ ngứa thì dịu, tưới xuống gốc dưa âm thì đất tơi ra.',
   },
+  'o-giay': {
+    id: 'o-giay', name: 'Ô giấy đen', price: 580, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Ô vàng mã, nan tre phết giấy đen. Người sống cầm thì nhẹ như không, gió âm thổi vào thì nặng trĩu. Rách chỗ nào vá tiền giấy chỗ ấy.',
+  },
+  'thap-da': {
+    id: 'thap-da', name: 'Tháp đá Thái Sơn', price: 590, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Năm tầng đá xám rời nhau, to nhỏ khác cỡ. Xếp đúng thứ tự thì đè được thứ không có hình dạng nhất định.',
+  },
+  'tro-kim': {
+    id: 'tro-kim', name: 'Tro nhang trộn kim dương thủy', price: 600, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Tro nhang trên bàn thờ tổ nghề hòa với nước phơi nắng bảy ngày. Đắp lên vết đen thì lành, rải thành vệt thì ma nước không bò qua được.',
+  },
+  'trung-luoc': {
+    id: 'trung-luoc', name: 'Rổ trứng gà luộc', price: 610, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Bảy quả trứng gà ta còn nóng, bóc sẵn vỏ. Cổ trùng thèm hơi ấm, để gần là chúng tự bò ra.',
+  },
 };

@@ -38,6 +38,10 @@ import type { MarbleRitual } from '../core/marbleRitual';
 import type { TrailRitual } from '../core/trailRitual';
 import type { TrunkRitual } from '../core/trunkRitual';
 import type { RootRitual } from '../core/rootRitual';
+import type { AshArea, AshRitual } from '../core/ashRitual';
+import type { RollArea, RollRitual } from '../core/rollRitual';
+import type { TowerRitual } from '../core/towerRitual';
+import type { WindRitual } from '../core/windRitual';
 import type { TideRitual } from '../core/tideRitual';
 import type { HerdRitual } from '../core/herdRitual';
 import type { HuntRitual } from '../core/huntRitual';
@@ -68,7 +72,7 @@ export interface CaseWorld extends World {
     /** Tư thế lúc điều tra, độ cao chỗ nằm; fight: vẫn ở trong phòng lúc đấu, với tư thế này. */
     pose?: ActorState; y?: number; fight?: ActorState;
     /** Chỉ có mặt, không nói chuyện được. */
-    extra?: boolean }[];
+    extra?: boolean; /** Người phụ còn tỉnh táo, mắt không trắng dã. */ awake?: boolean }[];
   /** Tượng của nghi thức thả gà: chỗ đứng trước bệ, tâm và mặt bệ. */
   statue?: { front: Vec2; spread: Vec2; at: Vec2; top: number };
   /** Phòng đấu tỏa hương mê khi chưa đấu. */
@@ -143,6 +147,22 @@ export interface CaseWorld extends World {
   trunks?: { chests: Vec2[]; center: Vec2 };
   /** Ba gốc dưa, ổ chó; các vại nước ngải rửa được lúc đánh nhau. */
   roots?: { plants: Vec2[]; dog: Vec2 }; wash?: Vec2[];
+  /** Đường gà trống dắt hồn. */
+  wind?: { road: Vec2[] };
+  /** Năm tầng tháp (to trước), nền tháp, chỗ con chạch chui ra. */
+  tower?: { stones: Vec2[]; base: Vec2; from: Vec2 };
+  /** Chỗ nữ quỷ bò ra, khoảng sàn nó bò, lư hương; các miệng cống nó chui lên lúc đánh nhau. */
+  ash?: { from: Vec2; box: AshArea; urn: Vec2 }; drains?: Vec2[];
+  /** Cái vại, bảy con cổ, chỗ Tố Tố, khoảng sân vại lăn được. */
+  roll?: { jar: Vec2; gu: Vec2[]; goal: Vec2; box: RollArea };
+  /** at, yaw: người chơi, để cầm ô. */
+  setWind?(r: WindRitual | null, at: Vec2, yaw: number): void;
+  /** at, yaw: người chơi, để bê đá. */
+  setTower?(r: TowerRitual | null, at: Vec2, yaw: number): void;
+  setAsh?(r: AshRitual | null): void;
+  setRoll?(r: RollRitual | null): void;
+  /** Miệng cống đang sủi; k từ 0 tới 1 là sắp trồi lên. */
+  setPipe?(p: { index: number; k: number } | null): void;
   setMarbles?(r: MarbleRitual | null, at: Vec2): void;
   setTrail?(r: TrailRitual | null): void;
   setTrunks?(r: TrunkRitual | null): void;

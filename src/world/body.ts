@@ -13,6 +13,13 @@ type Bump = (a: number, y: number) => number;
 
 /** Ống tiết diện bầu dục đi qua các mốc [y, rx, rz, lệch z]. fold(góc, y) đẩy mặt vải ra vào. */
 export function loft(keys: readonly (readonly number[])[], o: { rows?: number; seg?: number; square?: number; fold?: Bump; from?: number; to?: number } = {}): THREE.BufferGeometry {
+  const wide = keys[0]!.length > 3;
+  if (wide && keys.some((k) => k.length < 4)) keys = keys.map((k) => [...k.slice(0, 3), k[3] ?? 0]);
+  // Thành chậu, thành bát: mốc đi lên rồi gập xuống lòng, phải đi dọc theo đường mốc chứ không theo độ cao
+  const turns = keys.some((k, i) => i > 0 && k[0]! <= keys[i - 1]![0]!);
+  const reach = keys.map(() => 0);
+  if (turns) for (let i = 1; i < keys.length; i++) reach[i] = reach[i - 1]! + Math.hypot(keys[i]![0]! - keys[i - 1]![0]!, keys[i]![1]! - keys[i - 1]![1]!);
+  const along = (k: number, col: number): number => { const s = k * reach.at(-1)!; let i = 0; while (i < keys.length - 2 && s > reach[i + 1]!) i++; const q = (s - reach[i]!) / Math.max(1e-9, reach[i + 1]! - reach[i]!); return (keys[i]![col] ?? 0) * (1 - q) + (keys[i + 1]![col] ?? 0) * q; };
   const rows = o.rows ?? 28;
   const seg = o.seg ?? 36;
   const a0 = o.from ?? 0;
@@ -24,10 +31,11 @@ export function loft(keys: readonly (readonly number[])[], o: { rows?: number; s
   const uv: number[] = [];
   const idx: number[] = [];
   for (let j = 0; j <= rows; j++) {
-    const y = y0 + ((y1 - y0) * j) / rows;
-    const rx = curve(keys, y, 1);
-    const rz = curve(keys, y, 2);
-    const cz = keys[0]!.length > 3 ? curve(keys, y, 3) : 0;
+    const y = turns ? along(j / rows, 0) : y0 + ((y1 - y0) * j) / rows;
+    const at = (col: number) => (turns ? along(j / rows, col) : curve(keys, y, col));
+    const rx = at(1);
+    const rz = at(2);
+    const cz = wide ? at(3) : 0;
     for (let i = 0; i <= seg; i++) {
       const a = a0 + ((a1 - a0) * i) / seg;
       const s = Math.sin(a);

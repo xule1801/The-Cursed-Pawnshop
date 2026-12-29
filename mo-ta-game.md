@@ -93,7 +93,7 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Đứng yên cho cương thi mất dấu rồi quất. Lạy ngược sáu lượt: nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới. Cần 1 dùi gỗ táo |
 | 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Hồng Ngọc đại hạ, sảnh tiệc cháy dở | Sát | 20 | Trùm ba giai đoạn: áo cưới, áo tang, hai mặt hợp một; nó hỏi thì im lặng. Giữ cửa 48 giây: lửa đỏ mở ô, lửa trắng rải tiền. Cần 1 bó tiền giấy và bốn người giữ cửa |
 
-**Giai đoạn 2** (đã chơi được màn 21–42):
+**Giai đoạn 2** (đã chơi được màn 21–46):
 
 | # | Vụ (chương) | Dấu vết trong truyện | Bối cảnh | Hệ | Cấp | Cách thu phục và món mấu chốt |
 |---|---|---|---|---|---|---|
@@ -119,10 +119,14 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 40 | Huyết Trì Trên Mái | Phong thư đen, khăn tay hàng xóm, xi măng đỏ, năm chậu đồng, áo đen trên cột | Sân thượng tòa nhà bỏ dở | Sát | 40 | Dấu chân máu theo gót thì đi vòng quanh lão cho nó giẫm lên lão. Dắt dấu chân băng qua năm trận nhãn lúc nắp mở. Cần 1 Tịnh Tâm Liên |
 | 41 | Đại Sư Huynh Hỉ Thần | Áo tuồng trắng, giấy nợ chín mươi năm, tiệc sinh nhật, bảy cái rương, đầu cười dưới vải đỏ | Tầng năm nhà họ Liễu | Tà thần | 41 | Nó sắp cười thì quay lưng. Khóa sáu rương nó không nằm, rồi vòng ra sau gáy úp mặt nó xuống. Cần 1 xâu khóa đồng |
 | 42 | Ruộng Dưa Cực Âm | Quả dưa nổ, lời Quách Nhị Thuận, dưa có mặt người, dấu chân chó, bóng ông lão | Thung lũng sương sau rừng thông | Yêu | 42 | Dính nước dưa thì ngừng roi, chạy tới vại nước ngải. Nắm gốc dưa lùi từng bước cho rễ lên êm, đủ ba rễ, né chó vồ. Cần 1 bầu nước ngải cứu |
+| 43 | Đường Hoàng Tuyền | Cây nến ba sợi chỉ, gà trống dẫn đường, ô rách, đoàn vong hồn, vệt xích quanh bia | Con đường đất đêm rằm tháng bảy | Sát | 43 | Gió phệ hồn nổi thì quay mặt vào gió mà bước ngược. Theo gà trống dắt hồn đứa bé tới cửa quan, gió nổi thì ra đầu gió mở ô che nến, gặp ma đói thì rải tiền. Cần 1 ô giấy đen |
+| 44 | Chuyến Xe Tuyến 44 | Xe dưới đáy sông, hai cái nơ, người nặn bằng bùn, lời Hình Tứ gia, vệt trơn trong vách | Đáy sông Hồ Lô | Khí linh | 44 | Vách bùn khép thì quất bốn roi cho vỡ. Quất con chạch choáng rồi bê năm tầng tháp về giữa nhà, tầng to xuống trước. Cần 1 tháp đá Thái Sơn |
+| 45 | Phòng Cuối Hành Lang | Vết đen trên má, kịch bản cảnh 27, lời quản lý, sơ đồ đường ống, dây chuyền dưới lỗ thoát | Khách sạn đoàn phim thuê | Oán hồn | 45 | Nó chui cống thì giẫm lên miệng cống đang sủi. Đi vòng quanh nó rải tro cho khép kín, đủ ba vòng. Cần 1 gói tro nhang trộn kim dương thủy |
+| 46 | Cổ Sư Miêu Quế Hoa | Mắt sợ sáng, đống thùng giấy, lời Ôn Như Ngọc, vòng cỏ cháy, tiếng trong vại | Khu nhà cũ sau bãi giấy vụn | Trùng cổ | 46 | Bọ đá bám thì lộn người giũ, vòng lửa thì thoát ra phía còn hở. Đẩy vại lăn nuốt bảy con cổ rồi đưa về chân Tố Tố. Cần 1 rổ trứng gà luộc |
 
-Màn 35–38 lấy từ chương 471–496, màn 39–42 từ chương 497–547. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
+Màn 35–38 lấy từ chương 471–496, màn 39–42 từ chương 497–547, màn 43–46 từ chương 548–589. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
 
-**Các đợt sau:** từ chương 548 trở đi (chuyến xe buýt tuyến 44 đêm rằm tháng bảy), chưa đọc kỹ để chia màn.
+**Các đợt sau:** từ chương 590 trở đi (đạo diễn Trương quay lại cầu cứu, bệnh quỷ ở phía tây nam), chưa đọc kỹ để chia màn.
 
 Nội dung và lời thoại viết lại bằng lời của game, không chép nguyên văn truyện.
 
