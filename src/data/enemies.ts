@@ -382,7 +382,7 @@ export const DOI_YEU: EnemyDef = {
 
 /** Quả cân sắt nung bằng oán khí, đè lên nắp quan tài thì tám người khiêng không nổi. */
 export const CAN_QUY: EnemyDef = {
-  id: 'can-quy', name: 'Quả Cân Đè Quỷ', he: 'khi-linh', satKhi: 1080, speed: 1.9, armor: 0.75, girth: 0.3,
+  id: 'can-quy', name: 'Quả Cân Đè Quỷ', he: 'khi-linh', satKhi: 740, speed: 1.9, armor: 0.75, girth: 0.3,
   attacks: [
     { id: 'vung-can', name: 'Vung quả cân', telegraph: 0.95, range: 3.3, duongKhi: 19, tamTri: 0, cooldown: 3.4 },
     { id: 'nen-dat', name: 'Nện đất', telegraph: 1.3, range: 9, duongKhi: 23, tamTri: 0, cooldown: 9, ripple: 6 },
