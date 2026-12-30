@@ -642,6 +642,62 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Cái vại lăn tới chạm mũi giày vải thì dừng. Miêu Tố Tố cúi xuống đậy nắp. Mắt cô không nhìn thấy, vậy mà đậy một cái là vừa. Con rết đỏ bò về cổ tay Miêu Quế Hoa, nằm im như chiếc vòng.\nBà ngồi bệt xuống sân, nói mình chỉ muốn ông ta biết thế nào là mất thứ mình dành dụm. Lục Phi đặt viên Dạ Minh Sa lên chồng giấy: đổi lấy thuốc giải, và cho mắt của Tố Tố. Cao Tứ Hải được đỡ xuống xe, đứng ngoài nắng, xin lỗi một câu lí nhí. Chồng thùng giấy được trả lại đủ, buộc dây từng cái.\nLúc về, Tố Tố tiễn ra cổng, nhắc nhỏ: gió tây nam mấy hôm nay có mùi lạ, thứ gì đó đã đi ra từ dưới ấy.',
   },
+  {
+    id: 47, name: 'Thôn Thanh Giang', place: 'Làng hoang trên núi Lâm Dương', he: 'khi-linh', level: 47, need: '1 gánh thóc', playable: true,
+    key: { item: 'ganh-thoc', qty: 1, spot: 'xe-thoc', where: 'Trên chiếc xe kéo đạo diễn Trương chở tới, đỗ ở đầu làng' }, enemy: 'bia-gai',
+    summon: { spot: 'ho-bia', note: 'Cúi xuống cái hố trước mộ, chạm vào tấm bia nằm dưới đáy' }, client: 'Đạo diễn Trương, cháu nội người giữ ấn làng',
+    reward: { tuVi: 100, money: 4800, replayMoney: 5400, relic: 'hac-van-thach' },
+    clues: [
+      { id: 'an-lang', title: 'Con ấn trong va li', text: 'Hai tấm thẻ gỗ và con ấn đồng khắc tên thôn Thanh Giang. Ông nội đạo diễn Trương giấu cả đời, dặn con cháu đừng bao giờ về quê. Đàn ông nhà này cứ qua bốn mươi là lụn bại.' },
+      { id: 'bai-vi', title: 'Bài vị cùng một năm', text: 'Trong từ đường, bài vị xếp kín ba bậc. Họ khác nhau, tuổi khác nhau, chỉ có năm mất là giống: đúng năm đại hạn, chín mươi năm trước. Bát nhang nguội ngắt, chưa có ai về thắp.' },
+      { id: 'cay-tao', title: 'Vỏ cây bị gặm', text: 'Cây táo trụi vỏ tới ngang tầm tay người. Đất quanh gốc cũng bị bới lên. Người ta đã ăn vỏ cây, rồi ăn đất. Bụng ma ở đây căng tròn mà vẫn đói, có đưa cơm cũng không nuốt nổi. Phải thắp hương cho bụng xẹp đã.' },
+      { id: 'loi-thai-nai', title: 'Lời Bạch Tam Thái Nãi', text: 'Bà cụ tóc trắng kể: năm ấy cả làng dồn tiền, giao ấn cho ông nhà này dẫn hai thanh niên đi mua thóc cứu đói. Ông ta bán thóc, giết hai người kia, không về nữa. Bà dặn, gai trên bia mà xoay thì cứ chạy theo chiều nó, đừng đứng chờ.' },
+      { id: 'da-den', title: 'Tấm bia mọc gai', text: 'Dưới Âm Nhãn, trong lòng tấm bia có cục đá đen to bằng nắm tay, mỗi tiếng rủa của dân làng là một chiếc gai chui ra. Đá không có hồn, chỉ là nghe người ta oán chín mươi năm rồi sống dậy: khí linh.' },
+    ],
+    after: 'Con ma cuối cùng đặt bát xuống. Cả làng ngồi bên đường, bụng ai cũng phẳng lại, gió đưa mùi cơm mới.\nĐạo diễn Trương mặc áo của ông nội, quỳ giữa sân từ đường, dập đầu nói một câu xin lỗi muộn chín mươi năm. Không ai mắng. Một cụ già tới đỡ ông ta dậy, phủi đất trên vai áo rồi đi cùng những người khác.\nỞ đầu dốc, hai bóng thanh niên nhận lại thẻ gỗ của mình, quẩy đôi quang gánh lên vai, cúi chào. Sáng ra, chỗ họ đứng nở đầy hoa dại trắng. Bạch Tam Thái Nãi cười, bảo: hôm nào rảnh, lên Mạo Nhi Sơn với bà một chuyến.',
+  },
+  {
+    id: 48, name: 'Cây Âm Dương', place: 'Rừng Mạo Nhi Sơn', he: 'yeu', level: 48, need: '1 bình phun thuốc', playable: true,
+    key: { item: 'binh-phun', qty: 1, spot: 'thung-thuoc', where: 'Trong thùng đồ Võ đại ca gùi lên, để cạnh tảng đá' }, enemy: 'thu-tinh',
+    summon: { spot: 'hoc-chay', note: 'Gõ vào hốc cháy đen dưới gốc cây đôi' }, client: 'Tiểu Văn, người giữ rừng',
+    reward: { tuVi: 100, money: 4900, replayMoney: 5500, relic: 'trung-sau-do' },
+    clues: [
+      { id: 'cay-doi', title: 'Hai thân quấn nhau', text: 'Cây nghìn năm, hai thân xoắn vào nhau, một bên dáng đàn ông, một bên dáng đàn bà. Dân quanh núi gọi là cây âm dương, cưới xin đều lên buộc vải. Lá bây giờ vàng một nửa, trông như người ốm.' },
+      { id: 'mui-ten', title: 'Mũi tên bằng chim sẻ', text: 'Sẻ đậu thành hình mũi tên trên cỏ, sóc với thỏ đứng nép hai bên, không con nào sợ người. Chúng chỉ về phía gốc cây. Cả khu rừng đang nhờ mình.' },
+      { id: 'trung-sau', title: 'Quả trứng thơm', text: 'Trên cành treo những bọc trong mờ như quả chín, vỡ ra thì chảy dịch thơm ngọt, ngửi là díp mắt. Dịch dính chân bước không nổi. Bột hôi của Tam Thái Nãi trị được, đốt nến trắng cho khô cũng xong.' },
+      { id: 'loi-tieu-van', title: 'Lời Tiểu Văn', text: 'Trong rừng không ai được đốt lửa. Vậy mà hôm qua cái cây tự quẹt cành vào đá cho tóe lửa, may trời mưa. Nó đau quá, muốn chết cho xong. Nếu nó lại làm thế thì phải đánh cho tắt, đừng đứng nhìn.' },
+      { id: 'hoc-sau', title: 'Tiếng nhai trong gốc', text: 'Dưới Âm Nhãn, thân cây rỗng ruột, sâu to bằng bắp tay chui từ hốc này qua hốc kia. Cây có linh nghìn năm, không hại ai, giờ bị đục cho phát điên: yêu. Trên vỏ còn dấu móng của con vật khác, có kẻ đem sâu thả vào.' },
+    ],
+    after: 'Con sâu cuối cùng rơi khỏi hốc, co lại thành cái vỏ khô. Hai cái đầu gỗ từ từ cúi xuống. Người đàn ông và người đàn bà nhìn nhau, rồi nhìn mình, có tiếng gì như lời cảm ơn, rất khẽ.\nCây không đổ. Tiểu Văn trét bùn kín từng hốc, vừa trét vừa khóc. Chim sẻ bay lên, lần này không xếp hình gì cả.\nTam Thái Nãi nhổ hai sợi tóc trắng đặt vào tay Lục Phi, sợi tóc lặn vào da như cây kim bạc. Bà nhìn dấu móng trên vỏ cây, thôi cười: con cáo ấy muốn mượn linh khí để qua lôi kiếp. Hỏng việc rồi, thể nào nó cũng đi tìm các cháu.',
+  },
+  {
+    id: 49, name: 'Giường Số 144', place: 'Tầng hầm bệnh viện Giang Thành', he: 'sat', level: 49, need: '1 chuông cản thi', playable: true,
+    key: { item: 'chuong-thi', qty: 1, spot: 'hop-kinh', where: 'Trong hộp Giả bán tiên gửi tới, để trên bàn trực' }, enemy: 'benh-quy',
+    summon: { spot: 'giuong-144', note: 'Kéo tấm khăn trên chiếc giường số 144' }, client: 'Ngô Hắc, âm sai tập sự, còn hai ngày để bắt nó về',
+    reward: { tuVi: 100, money: 5000, replayMoney: 5600, relic: 'giay-di-am' },
+    clues: [
+      { id: 'lenh-bai', title: 'Tấm lệnh của Ngô Hắc', text: 'Cậu mập xòe tấm lệnh gỗ: một con bệnh quỷ xổng khỏi ngục, hai ngày nữa không bắt về thì cậu mất chức. Lệnh ghi nó già, còng lưng, tay chân còn đeo xích, đi tới đâu bệnh theo tới đó.' },
+      { id: 'so-truc', title: 'Sổ trực đêm', text: 'Ai nằm giường 144 cũng trở nặng, dù bệnh nhẹ tới đâu. Ba đêm nay các phòng tầng trên đều ho, ho cùng một nhịp. Cô y tá trực viết thêm bằng bút chì: hơi thở của nó màu xanh thẫm, chỉ thở về phía trước mặt.' },
+      { id: 'the-chan', title: 'Thẻ buộc ngón chân', text: 'Sáu cái thẻ ghi tên, ghi giờ. Đêm đêm sáu người này tự rời ngăn lạnh, đi lên, đi xuống, mang theo hơi bệnh cho nó. Miệng họ bị dán băng keo: có người đã biết và cố ngăn.' },
+      { id: 'chuong-cu', title: 'Cách rung chuông cản thi', text: 'Mẩu giấy trong hộp dặn: rung thong thả, một tiếng một bước, nghe dứt mới rung tiếp. Rung dồn thì xác loạn bước đứng ì. Đi trước mà rung, xác theo sau. Bỏ quên cái nào lâu quá thì nó ho.' },
+      { id: 'khoi-den', title: 'Vệt xích trên sàn gạch', text: 'Dưới Âm Nhãn, khói xanh thẫm bám dọc chân tường, tụ dày nhất ở giường 144. Không thấy oán, không thấy hận, chỉ toàn khí bệnh đọng của bao nhiêu trận dịch: sát. Có dấu chân trẻ con nhỏ xíu đi cạnh nó, như người ta dắt chó.' },
+    ],
+    after: 'Ngăn tủ thứ sáu khép lại, cả tầng hầm im phắc. Con bệnh quỷ còng lưng xuống, xích tự quấn lấy tay chân nó. Ngô Hắc dán lá bùa đen duy nhất của mình lên trán nó, tay run bần bật mà dán rất ngay.\nHai người, một áo trắng một áo đen, bước ra từ bức tường. Người áo trắng gật đầu với cậu mập. Cậu đứng thẳng, bụng hóp vào, mắt đỏ hoe.\nTầng trên, tiếng ho ngớt dần từng phòng. Y tá trực mở cửa sổ. Bên kia đường, trên bậc thềm, một đứa trẻ xinh như búp bê đeo vòng xương nhìn sang, cười, rồi không thấy đâu nữa. Hồn Lục Phi đau như bị xé. Hổ Tử bảo: ba ngày tới ông chủ nằm yên.',
+  },
+  {
+    id: 50, name: 'Hoa Mỹ Nhân', place: 'Bụi chuối sau khu nhà giáo viên', he: 'oan-hon', level: 50, need: '1 hình nhân rơm', playable: true,
+    key: { item: 'rom-the-than', qty: 1, spot: 'gio-do-cung', where: 'Trong cái giỏ Hổ Tử để ở lối vào vườn chuối' }, enemy: 'hoa-my-nhan',
+    summon: { spot: 'hoa-chuoi', note: 'Chạm vào bông hoa chuối đỏ sẫm có sợi chỉ thòng xuống' }, client: 'Thầy cô Uông, hai vợ chồng giáo viên',
+    reward: { tuVi: 100, money: 5100, replayMoney: 5700, relic: 'hoa-chuoi-kho' },
+    clues: [
+      { id: 'cua-so-chuong', title: 'Chuông gió bên cửa sổ', text: 'Uông Tử Thông vừa thi xong, đêm nào cũng ngồi bên cửa sổ có treo chuông gió, nói chuyện với người ở ngoài. Phòng cậu ở tầng hai. Bên ngoài chỉ có vườn chuối.' },
+      { id: 'chi-chan', title: 'Sợi chỉ ở ngón chân', text: 'Ngón chân cái cậu buộc một sợi chỉ đỏ, luồn qua khe cửa, thòng xuống vườn. Dây tơ duyên với người âm. Cắt ngang thì hồn cậu đứt theo, phải để chính cô ta buông ra.' },
+      { id: 'than-chuoi', title: 'Chỉ quấn thân chuối', text: 'Năm thân chuối đều quấn chỉ, mỗi thân quấn một chiều khác nhau. Gỡ thì phải đi vòng quanh theo đúng chiều chỉ tuột. Đi nhầm chiều là quấn chặt thêm.' },
+      { id: 'thu-tinh-tap', title: 'Tập thư chưa gửi', text: 'Mười mấy lá thư, chỉ đề một chữ Vi. Thầy cô bảo trước đây con mình nhút nhát, không dám nhìn thẳng ai. Giờ cậu tin chắc cô gái nào cũng thích mình. Trong tròng mắt cậu có một vạch đen mảnh như sợi tóc.' },
+      { id: 'mat-guong', title: 'Khuôn mặt trong gương', text: 'Dưới Âm Nhãn, bông hoa chuối là một cô gái áo tím ngồi quay lưng. Trong gương thì hai má cô hóp lại, mắt chỉ còn hai hốc tối. Cô chết đã lâu, chưa từng có ai thương, nghe cậu nói lời yêu thì tin là nói với mình: oán hồn.' },
+    ],
+    after: 'Vòng chỉ cuối cùng tuột khỏi thân chuối. Cô gái nhìn sợi chỉ trong tay, rồi nhìn lên ô cửa sổ sáng đèn. Cô tự tháo cái nút, đặt sợi chỉ xuống cỏ. Ngô Hắc đứng chờ ngoài bờ rào, lần này không cần dùng tới bùa.\nHình nhân rơm cháy hết, Uông Tử Thông ho sặc, nhổ ra một mẩu giấy nhàu: lá thư đầu tiên cậu viết cho Đường Vũ Vi. Vạch đen trong mắt tan đi. Cậu ngồi ngẩn ra, mặt đỏ bừng, hỏi mình đã nói những gì với các bạn trong lớp.\nLưu Phú Quý mừng được có một phút: trong lớp ấy còn mấy đứa nữa cũng y như vậy, có người đem chú phương Nam bán cho học trò. Lúc xe về, trong gương chiếu hậu có một chiếc xe trắng, qua ba ngã tư vẫn còn ở đó.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {

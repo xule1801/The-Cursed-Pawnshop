@@ -495,6 +495,47 @@ export const HONG_LONG: EnemyDef = {
   ],
 };
 
+/** Tấm bia trong hố trước mộ Trương Thuận Đức: nghe chín mươi năm oán thán mà mọc gai. */
+export const BIA_GAI: EnemyDef = {
+  id: 'bia-gai', name: 'Bia Gai Đen', he: 'khi-linh', satKhi: 820, speed: 2, girth: 0.35,
+  attacks: [
+    { id: 'dap-bia', name: 'Đập bia', telegraph: 0.95, range: 3.3, duongKhi: 19, tamTri: 0, cooldown: 3.2 },
+    { id: 'gai-xoay', name: 'Gai đen xoay', telegraph: 1.4, range: 7, duongKhi: 13, tamTri: 2, cooldown: 14, wheel: 5 },
+    { id: 'goi-ma-lang', name: 'Gọi ma đói', telegraph: 1.1, range: 11, duongKhi: 0, tamTri: 0, cooldown: 16, brood: 3 },
+  ],
+};
+
+/** Cây âm dương bị sâu đục cho phát điên: một thân, hai cái đầu, một nam một nữ. */
+export const THU_TINH: EnemyDef = {
+  id: 'thu-tinh', name: 'Cây Âm Dương', he: 'yeu', satKhi: 1200, speed: 1.9, girth: 0.6,
+  attacks: [
+    { id: 'quat-canh', name: 'Quật cành', telegraph: 1, range: 3.8, duongKhi: 20, tamTri: 0, cooldown: 3.3 },
+    { id: 'tu-dot', name: 'Tự châm lửa', telegraph: 1.1, range: 9, duongKhi: 28, tamTri: 0, cooldown: 14, kindle: 5.2 },
+    { id: 'tay-go', name: 'Bàn tay gỗ', telegraph: 1.4, range: 9, duongKhi: 22, tamTri: 0, cooldown: 10, pounce: 1.8, slam: true },
+    { id: 'trung-vo', name: 'Trứng vỡ', telegraph: 1.15, range: 8, duongKhi: 9, tamTri: 6, cooldown: 12, web: 1.5 },
+  ],
+};
+
+/** Bệnh quỷ xổng ngục, già còng, còn đeo nguyên xích. */
+export const BENH_QUY: EnemyDef = {
+  id: 'benh-quy', name: 'Bệnh Quỷ', he: 'sat', satKhi: 1180, speed: 2.1, girth: 0.1,
+  attacks: [
+    { id: 'quat-xich', name: 'Quật xích', telegraph: 0.95, range: 3.2, duongKhi: 19, tamTri: 0, cooldown: 3.1 },
+    { id: 'benh-khi', name: 'Bệnh khí', telegraph: 1.4, range: 7, duongKhi: 8, tamTri: 3, cooldown: 12, plague: 3.2 },
+    { id: 'keo-xich', name: 'Phóng xích', telegraph: 1.2, range: 9, duongKhi: 21, tamTri: 0, cooldown: 9, lane: 0.7 },
+  ],
+};
+
+/** Cô gái trong bông hoa chuối, buộc chỉ đỏ vào chân người ta mà tưởng là duyên. */
+export const HOA_MY_NHAN: EnemyDef = {
+  id: 'hoa-my-nhan', name: 'Hoa Mỹ Nhân', he: 'oan-hon', satKhi: 1280, speed: 2.6,
+  attacks: [
+    { id: 'canh-hoa', name: 'Quật cánh hoa', telegraph: 0.9, range: 3.1, duongKhi: 18, tamTri: 3, cooldown: 3 },
+    { id: 'chi-do', name: 'Buộc chỉ đỏ', telegraph: 1.15, range: 8, duongKhi: 24, tamTri: 8, cooldown: 12, thread: 4.5 },
+    { id: 'loi-ngot', name: 'Lời ngọt', telegraph: 1.4, range: 6, duongKhi: 0, tamTri: 9, cooldown: 13, charm: 4.5 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -508,5 +549,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'doi-yeu': DOI_YEU, 'can-quy': CAN_QUY, 'thien-dien': THIEN_DIEN, 'chau-am': CHAU_AM,
   'vien-truong': VIEN_TRUONG, 'huyen-am': HUYEN_AM, 'hi-than': HI_THAN, 'lao-gu': LAO_GU,
   'ac-quy': AC_QUY, 'bun-linh': BUN_LINH, 'quy-bon': QUY_BON, 'hong-long': HONG_LONG,
+  'bia-gai': BIA_GAI, 'thu-tinh': THU_TINH, 'benh-quy': BENH_QUY, 'hoa-my-nhan': HOA_MY_NHAN,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

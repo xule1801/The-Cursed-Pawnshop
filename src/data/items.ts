@@ -210,4 +210,20 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'trung-luoc', name: 'Rổ trứng gà luộc', price: 610, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Bảy quả trứng gà ta còn nóng, bóc sẵn vỏ. Cổ trùng thèm hơi ấm, để gần là chúng tự bò ra.',
   },
+  'ganh-thoc': {
+    id: 'ganh-thoc', name: 'Gánh thóc', price: 620, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Đôi quang gánh đầy thóc mới. Món nợ của một làng, muộn chín mươi năm. Đi đều chân thì nhẹ, chạy là đổ.',
+  },
+  'binh-phun': {
+    id: 'binh-phun', name: 'Bình phun thuốc', price: 630, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Bình phun đeo vai của người trồng cây, có cần bơm tay. Thuốc pha loãng, sâu chết mà cây không sao.',
+  },
+  'chuong-thi': {
+    id: 'chuong-thi', name: 'Chuông cản thi', price: 640, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Chuông đồng cũ của người đuổi xác Đại Âm Sơn. Rung một tiếng, người chết bước một bước.',
+  },
+  'rom-the-than': {
+    id: 'rom-the-than', name: 'Hình nhân rơm', price: 650, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Bó rơm tết hình người, ghim ngày sinh và một giọt máu ngón tay. Chú bám vào người thì chuyển sang nó.',
+  },
 };

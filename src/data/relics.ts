@@ -280,4 +280,28 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Thả cổ ra ăn: mất 150 sát khí, hồi 15 dương khí.',
     price: 108000, refine: 100, mana: 50, root: 0, cooldown: 29, backlash: 65, bite: 150, heal: 15,
   },
+  'hac-van-thach': {
+    id: 'hac-van-thach', name: 'Hắc vận thạch',
+    desc: 'Cục đá đen trong lòng tấm bia, cầm vào là thấy xui. Bọc ba lớp vải đỏ mới dám để trên quầy.',
+    skill: 'Ném vận đen vào tà vật: mất 120 sát khí, giữ chân 2 giây.',
+    price: 111000, refine: 100, mana: 50, root: 2, cooldown: 30, backlash: 65, bite: 120, heal: 0,
+  },
+  'trung-sau-do': {
+    id: 'trung-sau-do', name: 'Trứng sâu ánh đỏ',
+    desc: 'Ba quả trứng trong mờ, giữa có đốm đỏ biết thở. Tam Thái Nãi dặn để chỗ tối, đừng cho nghe chuyện buồn.',
+    skill: 'Trứng nở hút sát khí: mất 95 sát khí, hồi 28 dương khí.',
+    price: 114000, refine: 100, mana: 50, root: 0, cooldown: 30, backlash: 55, bite: 95, heal: 28,
+  },
+  'giay-di-am': {
+    id: 'giay-di-am', name: 'Giày đi âm',
+    desc: 'Đôi giày vải đen Giả bán tiên cho mượn rồi cho luôn. Xỏ vào thì chân không chạm đất, đi không ra tiếng.',
+    skill: 'Lách nửa người sang cõi âm: đỡ một đòn trong 9 giây, hồi 20 tâm trí, mất 80 sát khí.',
+    price: 117000, refine: 100, mana: 50, root: 0, cooldown: 28, backlash: 50, bite: 80, heal: 0, mind: 20, shield: 9,
+  },
+  'hoa-chuoi-kho': {
+    id: 'hoa-chuoi-kho', name: 'Hoa chuối khô',
+    desc: 'Bông hoa chuối tím đã héo, cuống còn buộc một mẩu chỉ đỏ. Đêm trăng thì hơi hé ra.',
+    skill: 'Chỉ đỏ buộc ngược: giữ chân 2,5 giây, lộ sơ hở 3 giây, mất 85 sát khí.',
+    price: 120000, refine: 100, mana: 50, root: 2.5, cooldown: 30, backlash: 60, bite: 85, heal: 0, expose: 3,
+  },
 };

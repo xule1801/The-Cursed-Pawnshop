@@ -55,6 +55,8 @@ export type CombatEvent =
   | { type: 'pipeIn'; index: number; at: Vec2 } | { type: 'pipeOut'; at: Vec2 } | { type: 'pipeBlocked'; at: Vec2 }
   | { type: 'stoned' } | { type: 'stoneShed'; left: number } | { type: 'petrified'; seconds: number }
   | { type: 'coilOn' } | { type: 'coilShut' } | { type: 'coilMissed' } | { type: 'scorched' }
+  | { type: 'wheelOn'; dir: number } | { type: 'wheelHeld' } | { type: 'kindled'; seconds: number } | { type: 'kindleHit'; left: number } | { type: 'kindleOut' } | { type: 'blaze' }
+  | { type: 'plagueOn' } | { type: 'plagueHeld' } | { type: 'threadTied'; seconds: number } | { type: 'threadPull' } | { type: 'threadLoose' } | { type: 'threadShut' }
   | { type: 'mending' } | { type: 'pinched'; seconds: number }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'phase'; index: number } | { type: 'kept' } | { type: 'scentLost'; seconds: number } | { type: 'scentFound' }
@@ -143,6 +145,18 @@ const STONE = { spread: 0.1, shed: 0.42, hurt: 14, hold: 2 };
 /** Vòng lửa: bán kính, bề dày, mỗi lần chạm mất từng này. */
 export const COIL_RADIUS = 2.7;
 const COIL = { band: 0.32, burn: 7, again: 0.6, daze: 3.3 };
+/** Ba nan gai, mỗi giây quay chừng này radian; người đi bộ vòng quanh ở cự ly quất roi là theo kịp. */
+export const WHEEL_SPOKES = 3;
+export const WHEEL_REACH = 7;
+const WHEEL = { turn: 1.25, half: 0.3, inner: 0.5, again: 0.75, daze: 3.2 };
+export const KINDLE_HITS = 4;
+const KINDLE_DAZE = 3.4;
+/** Luồng bệnh khí: nửa góc, tầm xa, tốc độ quay, nhịp trúng. */
+export const PLAGUE_HALF = 0.5;
+export const PLAGUE_REACH = 7;
+const PLAGUE = { turn: 0.85, beat: 0.45, daze: 3.2 };
+/** Chỉ đỏ: nó lùi ra cách người từng này mét; chỉ dãn được slack thì thắt. */
+const THREAD = { out: 4.6, slack: 0.45, again: 0.8, hurt: 6, daze: 3.4 };
 /** Lệch hướng nó nhìn tới mức nào thì tính là trước mặt, sau lưng (cos góc). */
 const SIDE = 0.25;
 const EPS = 1e-9;
@@ -233,6 +247,14 @@ export class CombatSim {
   petrified = 0;
   /** Hồng Long đang chạy vòng: from là góc bắt đầu, swept là đã đi được bao nhiêu radian theo chiều dir. */
   coil: { at: Vec2; from: number; dir: 1 | -1; swept: number; total: number; def: AttackDef } | null = null;
+  /** Nan gai đang xoay: yaw là góc của nan đầu tiên. */
+  wheel: { yaw: number; dir: 1 | -1; left: number; spinning: boolean; cd: number; hits: number; def: AttackDef } | null = null;
+  /** Nó đang tự đốt mình, còn phải quất mấy roi. */
+  kindle: { left: number; total: number; hits: number; def: AttackDef } | null = null;
+  /** Luồng bệnh khí, yaw là hướng thở. */
+  plague: { yaw: number; left: number; blowing: boolean; bare: number; hits: number; def: AttackDef } | null = null;
+  /** Chỉ đỏ đang buộc chân; len là độ dài sợi chỉ còn lại. */
+  thread: { left: number; total: number; len: number; cd: number; def: AttackDef } | null = null;
   private burnCd = 0;
   private nextPipe: number;
   private prior: Vec2 | null = null;
@@ -322,11 +344,15 @@ export class CombatSim {
     this.blow(dt);
     this.squeeze(dt);
     this.circle(dt, input.playerPos);
+    this.spin(dt, input.playerPos);
+    this.burnUp(dt);
+    this.cough(dt, input.playerPos);
+    this.tug(dt, input.playerPos);
     if (this.telegraph?.def.hark && this.noisy(dt, input.playerPos)) this.heard = { ...input.playerPos };
     this.prior = { ...input.playerPos };
     this.stalk(dt, input.playerPos);
     if (!this.lurk(dt, input) && !this.plumb(dt, input.playerPos) && !this.masks(dt, input.playerPos)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
-    if (!this.telegraph) { this.mark = this.spit = this.lane = this.heard = null; if (this.gale && !this.gale.blowing) this.gale = null; }
+    if (!this.telegraph) { this.mark = this.spit = this.lane = this.heard = null; if (this.gale && !this.gale.blowing) this.gale = null; if (this.wheel && !this.wheel.spinning) this.wheel = null; if (this.plague && !this.plague.blowing) this.plague = null; }
     if (this.stats.duongKhi <= 0) {
       this.stats.duongKhi = 0;
       this.down = true;
@@ -338,7 +364,7 @@ export class CombatSim {
   /** Chân đang dính tơ. */
   webbed(p: Vec2): boolean { return this.webs.some((w) => dist(w.at, p) <= w.radius); }
   /** Dọn mọi thứ đang nằm trên nền khi sang nghi thức. */
-  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; this.heard = this.tread = null; this.itch = 0; this.gale = this.cage = this.pipe = this.coil = null; this.stone = this.petrified = 0; }
+  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; this.heard = this.tread = null; this.itch = 0; this.gale = this.cage = this.pipe = this.coil = this.wheel = this.kindle = this.plague = this.thread = null; this.stone = this.petrified = 0; }
 
   /** Chạy, vung roi, dùng bùa hay đồ đều thành tiếng động. */
   private noisy(dt: number, p: Vec2): boolean {
@@ -437,6 +463,73 @@ export class CombatSim {
     if (d < COIL_RADIUS) { this.out.push({ type: 'coilShut' }); if (this.dodging) this.out.push({ type: 'dodged' }); else this.land(c.def); return; }
     this.exposed = Math.max(this.exposed, COIL.daze);
     this.out.push({ type: 'coilMissed' }, { type: 'opened', seconds: COIL.daze });
+  }
+
+  private open(seconds: number, type: 'wheelHeld' | 'kindleOut' | 'plagueHeld' | 'threadLoose'): void {
+    this.recover = ENEMY_RECOVER;
+    this.exposed = Math.max(this.exposed, seconds);
+    this.out.push({ type }, { type: 'opened', seconds });
+  }
+
+  /** Nan gai xoay: ai để gai đuổi kịp thì bị quét. */
+  private spin(dt: number, p: Vec2): void {
+    const w = this.wheel;
+    if (!w?.spinning) return;
+    if (this.stun > EPS) { this.wheel = null; return; }
+    w.yaw += w.dir * WHEEL.turn * dt;
+    w.cd = Math.max(0, w.cd - dt);
+    const dx = p.x - this.enemyPos.x; const dz = p.z - this.enemyPos.z; const d = Math.hypot(dx, dz);
+    const step = (Math.PI * 2) / WHEEL_SPOKES;
+    const off = Math.atan2(dx, dz) - w.yaw; const near = off - Math.round(off / step) * step;
+    if (w.cd <= 0 && d > WHEEL.inner && d <= WHEEL_REACH && Math.abs(near) * d <= WHEEL.half && !this.dodging) { w.cd = WHEEL.again; w.hits++; this.land(w.def); }
+    if ((w.left -= dt) > EPS) return;
+    this.wheel = null;
+    this.recover = ENEMY_RECOVER;
+    if (!w.hits) this.open(WHEEL.daze, 'wheelHeld');
+  }
+
+  /** Lửa trên tay nó lớn dần. */
+  private burnUp(dt: number): void {
+    const k = this.kindle;
+    if (!k) return;
+    if (this.stun > EPS) { this.kindle = null; return; }
+    if ((k.left -= dt) > EPS) return;
+    this.kindle = null;
+    this.recover = ENEMY_RECOVER;
+    this.out.push({ type: 'blaze' });
+    if (this.guard) this.out.push({ type: 'guarded' }); else if (this.dodging) this.out.push({ type: 'dodged' }); else this.land(k.def);
+  }
+
+  /** Luồng bệnh khí quay theo người, nhưng quay chậm. */
+  private cough(dt: number, p: Vec2): void {
+    const g = this.plague;
+    if (!g?.blowing) return;
+    if (this.stun > EPS) { this.plague = null; return; }
+    const dx = p.x - this.enemyPos.x; const dz = p.z - this.enemyPos.z; const to = Math.atan2(dx, dz) - g.yaw;
+    const off = Math.atan2(Math.sin(to), Math.cos(to));
+    g.yaw += Math.sign(off) * Math.min(Math.abs(off), PLAGUE.turn * dt);
+    this.enemyFacing = g.yaw;
+    if (Math.abs(off) <= PLAGUE_HALF && Math.hypot(dx, dz) <= PLAGUE_REACH && !this.dodging && (g.bare += dt) >= PLAGUE.beat) { g.bare = 0; g.hits++; this.land(g.def); }
+    if ((g.left -= dt) > EPS) return;
+    this.plague = null;
+    this.recover = ENEMY_RECOVER;
+    if (!g.hits) this.open(PLAGUE.daze, 'plagueHeld');
+  }
+
+  /** Sợi chỉ buộc chân chỉ có ngắn lại, không dài ra. */
+  private tug(dt: number, p: Vec2): void {
+    const t = this.thread;
+    if (!t) return;
+    if (this.stun > EPS) { this.thread = null; return; }
+    t.cd = Math.max(0, t.cd - dt);
+    const d = dist(p, this.enemyPos);
+    t.len = Math.min(t.len, d);
+    if (d > t.len + THREAD.slack && t.cd <= 0 && this.hurt(THREAD.hurt)) { t.cd = THREAD.again; t.len = d; this.out.push({ type: 'threadPull' }); }
+    if ((t.left -= dt) > EPS) return;
+    this.thread = null;
+    this.recover = ENEMY_RECOVER;
+    this.out.push({ type: 'threadShut' });
+    this.land(t.def);
   }
 
   /** Chui cống. Trả về true khi đang ở dưới ống. */
@@ -813,6 +906,8 @@ export class CombatSim {
         const owing = this.debt > 0;
         if (owing) this.debt--;
         if (this.lock) this.regain();
+        if (this.kindle) { if (--this.kindle.hits > 0) this.out.push({ type: 'kindleHit', left: this.kindle.hits }); else { this.kindle = null; this.open(KINDLE_DAZE, 'kindleOut'); } }
+        if (this.thread) { this.thread = null; this.open(THREAD.daze, 'threadLoose'); }
         this.damage(ROI_LIEU.damage * (owing ? GOLD.pay : 1) * (itchy ? ITCH.whip : 1) * (this.small > 0 ? SMALL_WHIP : 1) * (this.exposed > EPS ? EXPOSE.whip : 1), ROI_LIEU.dong, ROI_LIEU.id, this.flank(input.playerPos));
       }
     }
@@ -829,7 +924,7 @@ export class CombatSim {
   }
 
   private inCone({ playerPos, facing }: CombatInput): boolean {
-    if (this.hidden > 0 || this.mark) return false;
+    if (this.hidden > 0 || (this.mark && !this.telegraph?.def.slam)) return false;
     const dx = this.enemyPos.x - playerPos.x;
     const dz = this.enemyPos.z - playerPos.z;
     const d = Math.hypot(dx, dz);
@@ -949,7 +1044,7 @@ export class CombatSim {
   private enemy(dt: number, player: Vec2): void {
     if (this.stun > EPS || this.lost > 0) { this.spike = this.rush = null; return; }
     if (this.rush) return this.dash(dt, player);
-    if (this.tread || this.gale?.blowing || this.cage || this.coil) return;
+    if (this.tread || this.gale?.blowing || this.cage || this.coil || this.wheel?.spinning || this.kindle || this.plague?.blowing || this.thread) return;
     if (this.spike) return this.sprout(dt, player);
     if (this.lock) return this.flee(dt, player);
     if (this.latched > 0) {
@@ -985,6 +1080,9 @@ export class CombatSim {
         this.spoke = false;
         this.heard = pick.hark ? { ...player } : null;
         this.gale = pick.gale ? { yaw: this.cfg.rng() * Math.PI * 2, left: pick.gale, blowing: false, bare: 0, hits: 0, def: pick } : null;
+        const toward = Math.atan2(player.x - this.enemyPos.x, player.z - this.enemyPos.z);
+        this.wheel = pick.wheel ? { yaw: toward + Math.PI / WHEEL_SPOKES, dir: this.cfg.rng() < 0.5 ? -1 : 1, left: pick.wheel, spinning: false, cd: 0, hits: 0, def: pick } : null;
+        this.plague = pick.plague ? { yaw: toward, left: pick.plague, blowing: false, bare: 0, hits: 0, def: pick } : null;
         this.mark = pick.pounce ? { ...(this.cfg.place?.(player) ?? player) } : null;
         this.spit = pick.web ? { ...player } : null;
         this.lane = pick.lane ? { from: { ...this.enemyPos }, yaw: Math.atan2(player.x - this.enemyPos.x, player.z - this.enemyPos.z), length: pick.range, half: pick.lane } : null;
@@ -1064,6 +1162,19 @@ export class CombatSim {
     }
     if (def.wave) return this.howl(def, player);
     if (def.gale && this.gale) { this.gale.blowing = true; this.out.push({ type: 'galeOn', yaw: this.gale.yaw }); return; }
+    if (def.wheel && this.wheel) { this.wheel.spinning = true; this.out.push({ type: 'wheelOn', dir: this.wheel.dir }); return; }
+    if (def.plague && this.plague) { this.plague.blowing = true; this.out.push({ type: 'plagueOn' }); return; }
+    if (def.kindle) { this.kindle = { left: def.kindle, total: def.kindle, hits: KINDLE_HITS, def }; this.out.push({ type: 'kindled', seconds: def.kindle }); return; }
+    if (def.thread) {
+      if (this.guard) { this.out.push({ type: 'guarded' }); return; }
+      if (this.dodging) { this.out.push({ type: 'dodged' }); return; }
+      const d = dist(player, this.enemyPos) || 1; const far = Math.max(d, THREAD.out);
+      const to = { x: player.x + ((this.enemyPos.x - player.x) / d) * far, z: player.z + ((this.enemyPos.z - player.z) / d) * far };
+      Object.assign(this.enemyPos, this.cfg.place?.(to) ?? to);
+      this.thread = { left: def.thread, total: def.thread, len: dist(player, this.enemyPos), cd: 0, def };
+      this.out.push({ type: 'threadTied', seconds: def.thread });
+      return;
+    }
     if (def.cage) {
       if (this.guard) this.out.push({ type: 'guarded' });
       else if (this.dodging) this.out.push({ type: 'dodged' });
@@ -1118,7 +1229,8 @@ export class CombatSim {
       this.out.push({ type: 'broodOut', count: def.brood });
       return;
     }
-    if (this.mark) Object.assign(this.enemyPos, this.mark);
+    const palm = def.slam && this.mark ? { ...this.mark } : null;
+    if (this.mark && !palm) Object.assign(this.enemyPos, this.mark);
     this.mark = null;
     const open = (type: 'missed' | 'guarded' | 'dodged') => {
       this.out.push({ type });
@@ -1130,7 +1242,7 @@ export class CombatSim {
     if (def.hush && !this.spoke) { this.out.push({ type: 'kept' }); return; }
     if (def.web && this.spit) { this.webs.push({ at: { ...this.spit }, radius: def.web, left: WEB_LIFE }); this.out.push({ type: 'webLaid', at: { ...this.spit } }); }
     if (!def.hush) {
-      if (def.lane ? !this.inLane(player) : def.web ? dist(player, this.spit!) > def.web : dist(player, this.enemyPos) > (def.pounce ?? def.range)) return open('missed');
+      if (def.lane ? !this.inLane(player) : def.web ? dist(player, this.spit!) > def.web : dist(player, palm ?? this.enemyPos) > (def.pounce ?? def.range)) return open('missed');
       if (this.guard) return open('guarded');
       if (this.dodging) return open('dodged');
     }

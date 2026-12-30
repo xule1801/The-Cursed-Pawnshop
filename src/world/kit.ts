@@ -39,6 +39,10 @@ import type { TrailRitual } from '../core/trailRitual';
 import type { TrunkRitual } from '../core/trunkRitual';
 import type { RootRitual } from '../core/rootRitual';
 import type { AshArea, AshRitual } from '../core/ashRitual';
+import type { BellRitual } from '../core/bellRitual';
+import type { GrainRitual } from '../core/grainRitual';
+import type { SprayRitual } from '../core/sprayRitual';
+import type { UnwindRitual } from '../core/unwindRitual';
 import type { RollArea, RollRitual } from '../core/rollRitual';
 import type { TowerRitual } from '../core/towerRitual';
 import type { WindRitual } from '../core/windRitual';
@@ -161,6 +165,16 @@ export interface CaseWorld extends World {
   setTower?(r: TowerRitual | null, at: Vec2, yaw: number): void;
   setAsh?(r: AshRitual | null): void;
   setRoll?(r: RollRitual | null): void;
+  /** Sáu ma đói và chỗ thúng thóc; tám hốc quanh gốc cây; sáu xác và sáu ngăn tủ; năm thân chuối quấn chỉ. */
+  grain?: { ghosts: Vec2[]; cart: Vec2 };
+  spray?: { holes: Vec2[]; trunk: Vec2 };
+  bell?: { bodies: Vec2[]; drawers: Vec2[] };
+  unwind?: { trunks: Vec2[] };
+  /** at, yaw: người chơi, để gánh thóc, cầm vòi, cầm chuông. */
+  setGrain?(r: GrainRitual | null, at: Vec2, yaw: number): void;
+  setSpray?(r: SprayRitual | null, at: Vec2, yaw: number): void;
+  setBell?(r: BellRitual | null, at: Vec2, yaw: number): void;
+  setUnwind?(r: UnwindRitual | null, at: Vec2, yaw: number): void;
   /** Miệng cống đang sủi; k từ 0 tới 1 là sắp trồi lên. */
   setPipe?(p: { index: number; k: number } | null): void;
   setMarbles?(r: MarbleRitual | null, at: Vec2): void;

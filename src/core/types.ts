@@ -14,7 +14,8 @@ export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | '
   | 'lo-thuy-tinh' | 'huong-dan' | 'khoa-am' | 'vo-dau-me'
   | 'guong-dong' | 'gio-tao' | 'den-dau' | 'cui-kho'
   | 'tui-bi' | 'tinh-tam-lien' | 'xau-khoa' | 'nuoc-ngai'
-  | 'o-giay' | 'thap-da' | 'tro-kim' | 'trung-luoc';
+  | 'o-giay' | 'thap-da' | 'tro-kim' | 'trung-luoc'
+  | 'ganh-thoc' | 'binh-phun' | 'chuong-thi' | 'rom-the-than';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
   | 'quy-dau-dao' | 'tram-phuong' | 'thi-dau'
@@ -28,7 +29,8 @@ export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ra
   | 'goi-tang' | 'chia-khoa-xe' | 'dong-tam-toa' | 'den-cong-duc'
   | 'luan-hoi-kinh' | 'qua-can' | 'dao-cao' | 'tu-am-bon'
   | 'thuoc-phat' | 'diem-vuong-thiep' | 'hi-phuc' | 'liem-xuong'
-  | 'den-ba-chi' | 've-xe-44' | 'cuon-phim' | 'dau-co-vai';
+  | 'den-ba-chi' | 've-xe-44' | 'cuon-phim' | 'dau-co-vai'
+  | 'hac-van-thach' | 'trung-sau-do' | 'giay-di-am' | 'hoa-chuoi-kho';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
@@ -42,7 +44,8 @@ export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-b
   | 'tang-sat' | 'xe-ma' | 'phung-ba' | 'lao-chuot'
   | 'doi-yeu' | 'can-quy' | 'thien-dien' | 'chau-am'
   | 'vien-truong' | 'huyen-am' | 'hi-than' | 'lao-gu'
-  | 'ac-quy' | 'bun-linh' | 'quy-bon' | 'hong-long';
+  | 'ac-quy' | 'bun-linh' | 'quy-bon' | 'hong-long'
+  | 'bia-gai' | 'thu-tinh' | 'benh-quy' | 'hoa-my-nhan';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }
@@ -93,6 +96,8 @@ export interface AttackDef {
   burden?: boolean;
   /** Nhảy lên cao rồi rơi xuống đúng chỗ người chơi đứng lúc báo, trúng ai trong từng này mét. Rơi hụt thì hở sườn. */
   pounce?: number;
+  /** Đi cùng pounce: chỉ cánh tay vươn tới vả xuống, thân vẫn đứng nguyên chỗ và vẫn quất trúng được. */
+  slam?: boolean;
   /** Nhổ tơ vào chỗ người chơi đứng lúc báo, trúng ai trong từng này mét; tơ dính lại đó làm chậm chân. */
   web?: number;
   /** Phóng thẳng một đường khóa hướng từ lúc báo, rộng từng này mét về mỗi bên; trúng thì bị kéo về phía nó. */
@@ -131,6 +136,14 @@ export interface AttackDef {
   stone?: number;
   /** Chạy một vòng quanh người chơi trong từng này giây, để lại lửa; vòng khép mà còn ở trong thì cháy. */
   coil?: number;
+  /** Ba nan gai đen xoay quanh nó trong từng này giây: chạy cùng chiều để gai khỏi quét trúng. */
+  wheel?: number;
+  /** Tự châm lửa vào mình: không quất đủ roi cho tắt trong từng này giây thì lửa bùng. */
+  kindle?: number;
+  /** Thở bệnh khí thành luồng trong từng này giây, quay theo người: phải vòng ra sau lưng. */
+  plague?: number;
+  /** Buộc chỉ đỏ vào chân trong từng này giây: chạy ra thì chỉ thắt, đi thẳng tới quất thì nó thả. */
+  thread?: number;
 }
 export interface EnemyDef {
   id: EnemyId; name: string; he: He; satKhi: number; speed: number; attacks: AttackDef[];

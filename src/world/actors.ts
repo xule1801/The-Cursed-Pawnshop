@@ -27,7 +27,8 @@ export type Outfit = 'luc-phi' | 'ta-dao' | 'ho-tu' | 'dan-lang' | 'lao-trieu'
   | 'lao-quan' | 'tieu-quan' | 'lao-dich' | 'tieu-dich' | 'vuong-phong' | 'ton-mach' | 'nhi-dan' | 'ho-tu-cuoi'
   | 'la-hung-phat' | 'huong-dai-su' | 'cat-tue-van' | 'kim-hoa-tham' | 'ma-vinh-minh' | 'tho-cao' | 'dai-tru' | 'lao-gom'
   | 'quach-ngoc' | 'di-luong' | 'lam-thi-thi' | 'lieu-sung-minh' | 'lieu-nai-nai' | 'quach-nhi-thuan'
-  | 'nguoi-chong' | 'xuan-yen' | 'so-mong-ly' | 'y-mi' | 'dao-dien-truong' | 'quan-ly' | 'cao-tu-hai' | 'on-nhu-ngoc' | 'mieu-que-hoa' | 'mieu-to-to' | 'kim-hoa-ba-ba';
+  | 'nguoi-chong' | 'xuan-yen' | 'so-mong-ly' | 'y-mi' | 'dao-dien-truong' | 'quan-ly' | 'cao-tu-hai' | 'on-nhu-ngoc' | 'mieu-que-hoa' | 'mieu-to-to' | 'kim-hoa-ba-ba'
+  | 'bach-tam-thai-nai' | 'tieu-van' | 'vo-dai-ca' | 'ngo-hac' | 'uong-tu-thong' | 'thay-uong' | 'toc-vang';
 
 function put(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
   const mesh = new THREE.Mesh(g, m);
@@ -76,6 +77,7 @@ const COATS = {
   'lao-quan': [0x5a5a4a, 0x2c2a22, 0x2e2a26], 'tieu-quan': [0x3e566a, 0x1e2a36, 0x23262e], 'lao-dich': [0x4a2630, 0xb08a3e, 0x1e1a1c], 'vuong-phong': [0x30343c, 0x8a2a20, 0x1a1c22],
   'la-hung-phat': [0x3a4450, 0x8a7a50, 0x22242a], 'huong-dai-su': [0x6a5a3a, 0x2a2014, 0x2e281e], 'ma-vinh-minh': [0x7a7468, 0xa83a2a, 0x2a2622], 'tho-cao': [0xa8a498, 0x3a3a3a, 0x24262a], 'dai-tru': [0x5a4a34, 0x2a2a24, 0x343830], 'lao-gom': [0x4e463c, 0x26201a, 0x2c2822],
   'nguoi-chong': [0x2e4048, 0x141c20, 0x1c2428], 'dao-dien-truong': [0x5a5436, 0x1a1a1c, 0x2c2c30], 'quan-ly': [0x3a1c22, 0xa8a094, 0x18161a], 'cao-tu-hai': [0x22262e, 0x9a948a, 0x1a1c22], 'on-nhu-ngoc': [0x8a9a94, 0x3e544c, 0x3a4440],
+  'tieu-van': [0x4a5a34, 0x8a7a48, 0x2e3426], 'vo-dai-ca': [0x5c4630, 0x2a2018, 0x33302a], 'ngo-hac': [0x24262e, 0x8a2a24, 0x1a1b22], 'uong-tu-thong': [0x9aa6b4, 0xe0dcd0, 0x2c3440], 'thay-uong': [0x6a6456, 0xc8c0ae, 0x2e2c2a],
   'lieu-sung-minh': [0x2c3038, 0x8a7a5a, 0x1c1e24], 'quach-nhi-thuan': [0x5c6a4a, 0x2a2e22, 0x34332c],
   'nhi-dan': [0x6a5a2c, 0x2e2616, 0x2a2e30], 'ho-tu-cuoi': [0xa81810, 0xd8a838, 0x7a100c],
   'lai-tien-sinh': [0x8a6a3c, 0x4a2c14, 0x3c3024], 'lam-than': [0x2a3444, 0x10151c, 0x1a1e26], 'luu-kiet': [0x3c2a3c, 0x140e14, 0x1c181e], 'lam-han': [0x5a7284, 0x2a3844, 0x2a2e36],
@@ -219,6 +221,13 @@ const GUESTS: Partial<Record<Outfit, { body: [number, number, number]; head: [nu
   'mieu-que-hoa': { body: [0.9, 0.89, 0.94], head: [0.92, 0.97, 0.95], tint: [0.74, 0.6, 0.52], grey: 0.55 },
   'mieu-to-to': { body: [0.88, 0.96, 0.87], head: [0.9, 0.97, 0.94], tint: [0.98, 0.9, 0.86], grey: 0 },
   'kim-hoa-ba-ba': { body: [0.86, 0.86, 0.9], head: [0.9, 0.98, 0.95], tint: [0.82, 0.74, 0.7], grey: 1 },
+  'bach-tam-thai-nai': { body: [1.0, 0.84, 1.08], head: [0.98, 0.95, 0.98], tint: [0.96, 0.84, 0.78], grey: 1 },
+  'tieu-van': { body: [0.95, 0.98, 0.95], head: [0.92, 0.99, 0.95], tint: [0.84, 0.72, 0.62], grey: 0 },
+  'vo-dai-ca': { body: [1.08, 1.02, 1.08], head: [0.97, 0.98, 0.97], tint: [0.76, 0.64, 0.55], grey: 0.12 },
+  'ngo-hac': { body: [1.16, 0.93, 1.18], head: [1.04, 0.94, 1.0], tint: [0.96, 0.88, 0.84], grey: 0 },
+  'uong-tu-thong': { body: [0.9, 0.99, 0.88], head: [0.9, 0.99, 0.94], tint: [0.98, 0.92, 0.9], grey: 0 },
+  'thay-uong': { body: [0.98, 0.98, 0.98], head: [0.93, 0.99, 0.95], tint: [0.86, 0.76, 0.7], grey: 0.35 },
+  'toc-vang': { body: [0.92, 1.02, 0.91], head: [0.91, 0.98, 0.94], tint: [1.06, 0.98, 0.94], grey: 0 },
   'quach-nhi-thuan': { body: [0.94, 0.98, 0.94], head: [0.92, 1.0, 0.95], tint: [0.8, 0.7, 0.62], grey: 0 },
   'me-ho-tu': { body: [1.0, 0.93, 1.02], head: [0.95, 0.96, 0.96], tint: [0.86, 0.72, 0.62], grey: 0.35 },
   'quet-rac': { body: [0.92, 0.92, 0.95], head: [0.9, 1.02, 0.94], tint: [0.52, 0.58, 0.54], grey: 0.7 },
@@ -244,6 +253,8 @@ const GIRLS: Partial<Record<Outfit, { cloth: readonly [number, number, number]; 
   'mieu-que-hoa': { cloth: [0x2a3a5a, 0x1c2030, 0x9a3a2a], covered: true },
   'mieu-to-to': { cloth: [0x3a4a7a, 0x222a44, 0xa84a3a], covered: true },
   'kim-hoa-ba-ba': { cloth: [0x2c2430, 0x18141a, 0xb0883a], covered: true },
+  'bach-tam-thai-nai': { cloth: [0xb8b0a0, 0x5a5248, 0x8a6a4a], covered: true },
+  'toc-vang': { cloth: [0xd8d4cc, 0x1c1c22, 0x8a1c24], covered: true },
   'ton-mach': { cloth: [0x9a3a24, 0x2a2a30, 0x2a4a3a], covered: true },
   'ba-lai': { cloth: [0x5a6a4a, 0x2a2a22, 0x7a5a30], covered: true },
   'ba-lam': { cloth: [0x1e1c22, 0x141318, 0xc8c2b4], covered: true },
@@ -276,6 +287,15 @@ function headless(torso: THREE.Object3D): void {
 
 /** Pha tóc bạc: ảnh tóc gốc đen quá, nhân màu lên vẫn đen, nên trộn thẳng trong shader. */
 /** Tóc nhuộm vàng cháy. */
+/** Mái tóc dài rủ xuống tận mày. */
+function fringe(head: THREE.Object3D): void {
+  const hair = new THREE.MeshStandardMaterial({ color: 0x15110e, roughness: 0.6, side: THREE.DoubleSide });
+  for (let i = 0; i < 9; i++) {
+    const a = (i - 4) * 0.2; const g = new THREE.ConeGeometry(0.019, 0.1 + (i % 3) * 0.012, 7); g.scale(1, 1, 0.45); g.rotateX(Math.PI - 0.14); g.rotateZ(a * 0.25); g.rotateY(a);
+    put(head, g, hair, Math.sin(a) * 0.09, 0.166, Math.cos(a) * 0.108 - 0.004);
+  }
+}
+
 function blond(m: THREE.MeshStandardMaterial): void {
   m.onBeforeCompile = (s) => {
     s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n float hb = dot(diffuseColor.rgb, vec3(0.33)); diffuseColor.rgb = vec3(0.46, 0.27, 0.07) + hb * vec3(1.7, 1.35, 0.7);');
@@ -287,13 +307,13 @@ function apron(torso: THREE.Object3D): void {
   put(torso, loft([[-0.62, 0.232, 0.205, 0.012], [-0.4, 0.222, 0.19, 0.012], [-0.17, 0.214, 0.16, 0.008], [0.0, 0.182, 0.134, 0.006], [0.12, 0.17, 0.126, 0.006], [0.3, 0.12, 0.138, 0.004]], { rows: 40, seg: 60, from: -1.15, to: 1.15, fold: drape(6, 0.008, 0, -0.6) }), fabric(0x3c241a, { side: THREE.DoubleSide, roughness: 0.55 }));
 }
 
-function greyHair(m: THREE.MeshStandardMaterial, k: number): void {
+function greyHair(m: THREE.MeshStandardMaterial, k: number, base = 0.2): void {
   if (!k) return;
-  const amount = { value: k };
+  const amount = { value: k }; const root = { value: base };
   m.onBeforeCompile = (s) => {
-    s.uniforms.uGrey = amount;
-    s.fragmentShader = `uniform float uGrey;\n${s.fragmentShader}`.replace('#include <map_fragment>',
-      '#include <map_fragment>\n float hl = dot(diffuseColor.rgb, vec3(0.33)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.20, 0.195, 0.185) + hl * 1.6, uGrey);');
+    s.uniforms.uGrey = amount; s.uniforms.uRoot = root;
+    s.fragmentShader = `uniform float uGrey, uRoot;\n${s.fragmentShader}`.replace('#include <map_fragment>',
+      '#include <map_fragment>\n float hl = dot(diffuseColor.rgb, vec3(0.33)); diffuseColor.rgb = mix(diffuseColor.rgb, uRoot * vec3(1.0, 0.975, 0.925) + hl * 1.6, uGrey);');
   };
 }
 
@@ -517,7 +537,7 @@ export function createHuman(who: Outfit): Actor {
   if (guest) {
     head.scale.set(...guest.head);
     face.materials[0]!.color.setRGB(...guest.tint);
-    greyHair(face.materials[1]!, guest.grey);
+    greyHair(face.materials[1]!, guest.grey, who === 'bach-tam-thai-nai' ? 0.52 : 0.2);
     skin.color.multiply(new THREE.Color(...guest.tint));
   }
   if (who === 'duong-dai-su') taoist(torso, head);
@@ -542,7 +562,12 @@ export function createHuman(who: Outfit): Actor {
   if (who === 'em-gai-cam') neckLine(torso);
   if (who === 'to-lap-quoc' || who === 'van-xuan-huy' || who === 'tu-bac') glasses(face.group, face.eyes);
   if (who === 'quan-chu') taoist(torso, head, 0x7f9a98, 0x26363a);
-  if (who === 'hoang-mao') blond(face.materials[1]!);
+  if (who === 'thay-uong') glasses(face.group, face.eyes);
+  if (who === 'vo-dai-ca') { moustache(face.group, 0x1c1814, 1.0); beanie(head, 0x3a3226, 1.03); }
+  if (who === 'tieu-van') beanie(head, 0x4a5630, 1.03);
+  if (who === 'ngo-hac') put(torso, loft([[-0.075, 0.034, 0.006], [0.05, 0.036, 0.007], [0.075, 0.02, 0.006]], { rows: 10, seg: 20, square: 4 }), new THREE.MeshStandardMaterial({ color: 0x6a4020, roughness: 0.6 }), 0.06, 0.2, 0.2);
+  if (who === 'uong-tu-thong') fringe(head);
+  if (who === 'hoang-mao' || who === 'toc-vang') blond(face.materials[1]!);
   if (who === 'ha-van-tung') { glasses(face.group, face.eyes); moustache(face.group, 0x9a958a, 0.9); }
   if (who === 'chu-tan') coneHat(head);
   if (who === 'ong-vu') moustache(face.group, 0x8a867a, 1.6);

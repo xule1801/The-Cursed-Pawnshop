@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { CAGE_HITS, CAGE_RADIUS, COIL_RADIUS } from '../core/combat';
+import { CAGE_HITS, CAGE_RADIUS, COIL_RADIUS, PLAGUE_HALF, PLAGUE_REACH, WHEEL_REACH, WHEEL_SPOKES } from '../core/combat';
 import type { Vec2 } from '../core/types';
 import { loft } from './body';
 import { disposeTree } from './kit';
-import { merged } from './props';
+import { merged, taperTube, v3 } from './props';
 import * as tex from './textures';
 
-/** Hình của các đòn chiếm chỗ quanh người chơi: gió phệ hồn, vách bùn, vòng lửa. */
+/** Hình của các đòn chiếm chỗ quanh người chơi: gió phệ hồn, vách bùn, vòng lửa, nan gai xoay, hơi bệnh, sợi chỉ, lửa tự đốt. */
 export class Hazards {
   readonly object = new THREE.Group();
   private streaks: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[];
@@ -16,6 +16,13 @@ export class Hazards {
   private flames: THREE.InstancedMesh;
   private gap: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   private wind = new THREE.Group();
+  private spokes = new THREE.Group();
+  private turns: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[];
+  private breath = new THREE.Group();
+  private fan: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private puffs: THREE.Sprite[];
+  private rope: THREE.Mesh;
+  private pyre: THREE.InstancedMesh;
   private t = 0;
   private shake = 0;
 
@@ -39,6 +46,21 @@ export class Hazards {
     this.flames = new THREE.InstancedMesh(cone, new THREE.MeshBasicMaterial({ color: 0xffffff, vertexColors: true, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false }), 128); this.flames.frustumCulled = false; this.flames.visible = false; this.object.add(this.flames);
     for (let i = 0; i < 128; i++) this.flames.setColorAt(i, new THREE.Color(i % 3 ? 0xffb088 : 0xffffff));
     this.gap = new THREE.Mesh(new THREE.BufferGeometry(), flat(0x80ffb0, 0.4)); this.gap.rotation.x = -Math.PI / 2; this.gap.renderOrder = 3; this.object.add(this.gap);
+    // Ba nan gai bò sát đất, giữa hai nan có mũi tên chỉ chiều chạy
+    const thorn = new THREE.MeshStandardMaterial({ color: 0x1a1518, roughness: 0.5, emissive: 0x3a0c10 });
+    for (let s = 0; s < WHEEL_SPOKES; s++) {
+      const parts = [0, 1].map((k) => taperTube(Array.from({ length: 12 }, (_, i) => v3(0.16 * Math.sin(i * 1.5 + k * 3), 0.2 + 0.13 * Math.cos(i * 1.5 + k * 3), 0.7 + (i / 11) * (WHEEL_REACH - 0.7))), (q) => 0.1 * (1 - q * 0.6), 60, 7));
+      for (let i = 0; i < 44; i++) { const g = new THREE.ConeGeometry(0.028, 0.34 + (i % 3) * 0.1, 5); g.translate(0, 0.17, 0); g.rotateZ(((i % 5) - 2) * 0.55); g.rotateX(((i % 3) - 1) * 0.4); g.translate(0, 0.2, 0.8 + (i / 44) * (WHEEL_REACH - 0.9)); parts.push(g); }
+      const m = new THREE.Mesh(merged(parts), thorn); m.castShadow = true; m.rotation.y = (s / WHEEL_SPOKES) * Math.PI * 2; this.spokes.add(m);
+    }
+    this.turns = Array.from({ length: WHEEL_SPOKES * 2 }, () => { const m = new THREE.Mesh(arrow, flat(0xffe080, 0.8)); m.renderOrder = 4; m.scale.setScalar(1.3); this.spokes.add(m); return m; });
+    // Quạt hơi bệnh
+    { const g = new THREE.RingGeometry(0.5, PLAGUE_REACH, 40, 1, -Math.PI / 2 - PLAGUE_HALF, PLAGUE_HALF * 2); g.rotateX(-Math.PI / 2); this.fan = new THREE.Mesh(g, flat(0x3ad070, 0.2)); this.fan.position.y = 0.05; this.fan.renderOrder = 3; this.breath.add(this.fan); }
+    const fume = new THREE.SpriteMaterial({ color: 0x2c8a50, transparent: true, opacity: soft ? 0.5 : 0.08, depthWrite: false, ...(soft ? { map: soft } : {}) });
+    this.puffs = Array.from({ length: 22 }, () => { const p = new THREE.Sprite(fume); this.breath.add(p); return p; });
+    this.rope = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: 0xd8202a, roughness: 0.5, emissive: 0x8a0c10 })); this.rope.frustumCulled = false;
+    this.pyre = new THREE.InstancedMesh(cone, this.flames.material as THREE.Material, 34); this.pyre.frustumCulled = false; for (let i = 0; i < 34; i++) this.pyre.setColorAt(i, new THREE.Color(i % 3 ? 0xffb088 : 0xffffff));
+    this.spokes.visible = this.breath.visible = this.rope.visible = this.pyre.visible = false; this.object.add(this.spokes, this.breath, this.rope, this.pyre);
     this.wind.visible = this.walls.visible = this.gap.visible = false;
     this.object.add(this.wind, this.walls); scene.add(this.object);
   }
@@ -74,6 +96,38 @@ export class Hazards {
     const free = Math.max(0.05, Math.PI * 2 - c.swept); this.gap.geometry.dispose();
     const mid = c.from + c.dir * (c.swept + free / 2); this.gap.geometry = new THREE.RingGeometry(COIL_RADIUS - 0.14, COIL_RADIUS + 0.14, 48, 1, -Math.PI / 2 + mid - free / 2, free);
     this.gap.position.set(c.at.x, 0.06, c.at.z);
+  }
+
+  /** at: chỗ tấm bia; yaw: góc nan thứ nhất; dir: chiều xoay. */
+  wheel(at: Vec2, w: { yaw: number; dir: 1 | -1; spinning: boolean } | null): void {
+    this.spokes.visible = !!w;
+    if (!w) return;
+    this.spokes.position.set(at.x, w.spinning ? 0 : -0.24, at.z); this.spokes.rotation.y = w.yaw;
+    this.turns.forEach((m, i) => { const a = ((Math.floor(i / 2) + 0.5) / WHEEL_SPOKES) * Math.PI * 2 + w.dir * (((this.t * 0.9) % 0.5) - 0.25); const r = i % 2 ? 4.2 : 2.3; m.position.set(Math.sin(a) * r, 0.06 - this.spokes.position.y, Math.cos(a) * r); m.rotation.y = a + w.dir * (Math.PI / 2); m.material.opacity = 0.6 + 0.35 * Math.sin(this.t * 9); });
+  }
+
+  plague(at: Vec2, g: { yaw: number; blowing: boolean } | null): void {
+    this.breath.visible = !!g;
+    if (!g) return;
+    this.breath.position.set(at.x, 0, at.z); this.breath.rotation.y = g.yaw; this.fan.material.opacity = g.blowing ? 0.26 : 0.12 + 0.1 * Math.sin(this.t * 12);
+    this.puffs.forEach((p, i) => { p.visible = g.blowing; const k = (this.t * 0.95 + i / 22) % 1; const a = Math.sin(i * 2.4) * PLAGUE_HALF * 0.9; const r = 0.5 + k * (PLAGUE_REACH - 0.7); p.position.set(Math.sin(a) * r, 1.35 - 0.55 * k + 0.2 * Math.sin(i * 1.7 + this.t * 3), Math.cos(a) * r); p.scale.setScalar(0.4 + k * 2); });
+  }
+
+  /** taut: chỉ căng tới đâu, 0 còn chùng, 1 sắp bị kéo. */
+  thread(l: { from: Vec2; to: Vec2; taut: number } | null): void {
+    this.rope.visible = !!l;
+    if (!l) return;
+    const a = v3(l.from.x, 1.15, l.from.z); const b = v3(l.to.x, 0.12, l.to.z); const mid = a.clone().lerp(b, 0.55); mid.y = Math.max(0.06, mid.y - 0.45 * (1 - l.taut)); mid.x += 0.03 * l.taut * Math.sin(this.t * 60);
+    this.rope.geometry.dispose(); this.rope.geometry = taperTube([a, mid, b], () => 0.013, 22, 6);
+  }
+
+  /** k: lửa đã lan tới đâu, 0 tới 1. */
+  kindle(at: Vec2, k: number | null): void {
+    this.pyre.visible = k !== null;
+    if (k === null) return;
+    const m = new THREE.Matrix4(); const s = new THREE.Vector3();
+    for (let i = 0; i < 34; i++) { const a = i * 2.4; const r = 0.62 + (i % 4) * 0.13; const h = (0.35 + 1.5 * k) * (0.75 + 0.35 * Math.sin(i * 4.1 + this.t * 11)); m.makeRotationY(i * 1.9 + this.t).scale(s.set(0.8 + k * 0.7, h, 0.8 + k * 0.7)); m.setPosition(at.x + Math.sin(a) * r, i % 3 ? 0 : 0.5 * k, at.z + Math.cos(a) * r); this.pyre.setMatrixAt(i, m); }
+    this.pyre.instanceMatrix.needsUpdate = true;
   }
 
   update(dt: number): void { this.t += dt; this.shake = Math.max(0, this.shake - dt * 3); }

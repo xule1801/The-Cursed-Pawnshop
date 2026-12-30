@@ -7,25 +7,25 @@ import { disposeTree } from './kit';
 import { merged } from './props';
 import * as tex from './textures';
 
-type Mood = Parameters<Ghost['setMood']>[0];
-const CALM: Mood = { rooted: false, stunned: false, angry: false, windup: 0 };
-const approach = (cur: number, to: number, k: number) => cur + (to - cur) * Math.min(1, k);
-const std = (color: number, roughness: number, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...o });
-const FLASH = new THREE.Color(0xffffff);
-function put(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0, shadow = true): THREE.Mesh {
+export type Mood = Parameters<Ghost['setMood']>[0];
+export const CALM: Mood = { rooted: false, stunned: false, angry: false, windup: 0 };
+export const approach = (cur: number, to: number, k: number) => cur + (to - cur) * Math.min(1, k);
+export const std = (color: number, roughness: number, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...o });
+export const FLASH = new THREE.Color(0xffffff);
+export function put(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0, shadow = true): THREE.Mesh {
   const mesh = new THREE.Mesh(g, m);
   mesh.position.set(x, y, z);
   mesh.castShadow = mesh.receiveShadow = shadow;
   parent.add(mesh);
   return mesh;
 }
-function fade(mats: THREE.Material[], presence: number): void {
+export function fade(mats: THREE.Material[], presence: number): void {
   const solid = presence > 0.995;
   for (const m of mats) { m.opacity = presence; if (m.transparent === solid) { m.transparent = !solid; m.needsUpdate = true; } }
 }
-const drape = (n: number, d: number, top: number, bottom: number) => (q: number, y: number) => d * Math.min(1, Math.max(0, (top - y) / (top - bottom))) * (Math.sin(q * n + Math.sin(y * 7) * 0.5) + 0.45 * Math.sin(q * (n * 2 - 3) + 1.7));
-const stride = (legs: Limb[], t: number, speed: number, dt: number, crouch = 0) => legs.forEach((l, i) => { const s = Math.sin(t * 7 + i * Math.PI) * Math.min(0.55, speed * 0.24); l.a.rotation.x = approach(l.a.rotation.x, s - crouch, dt * 12); l.b.rotation.x = approach(l.b.rotation.x, Math.max(0, -s) * 1.2 + crouch * 1.9, dt * 12); });
-const blotches = (base: string, spots: string[], n: number, size: number) => tex.canvasTexture(512, 512, (g, w, h, rnd) => { g.fillStyle = base; g.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { const x = rnd() * w; const y = rnd() * h; const r = 3 + rnd() ** 2 * size; const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, spots[Math.floor(rnd() * spots.length)]!); c.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = c; g.fillRect(x - r, y - r, r * 2, r * 2); } });
+export const drape = (n: number, d: number, top: number, bottom: number) => (q: number, y: number) => d * Math.min(1, Math.max(0, (top - y) / (top - bottom))) * (Math.sin(q * n + Math.sin(y * 7) * 0.5) + 0.45 * Math.sin(q * (n * 2 - 3) + 1.7));
+export const stride = (legs: Limb[], t: number, speed: number, dt: number, crouch = 0) => legs.forEach((l, i) => { const s = Math.sin(t * 7 + i * Math.PI) * Math.min(0.55, speed * 0.24); l.a.rotation.x = approach(l.a.rotation.x, s - crouch, dt * 12); l.b.rotation.x = approach(l.b.rotation.x, Math.max(0, -s) * 1.2 + crouch * 1.9, dt * 12); });
+export const blotches = (base: string, spots: string[], n: number, size: number) => tex.canvasTexture(512, 512, (g, w, h, rnd) => { g.fillStyle = base; g.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { const x = rnd() * w; const y = rnd() * h; const r = 3 + rnd() ** 2 * size; const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, spots[Math.floor(rnd() * spots.length)]!); c.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = c; g.fillRect(x - r, y - r, r * 2, r * 2); } });
 
 /** Ác quỷ chặn đường: to như hộ pháp, da xám xanh, hai sừng cụt, răng nanh lật ngược, áo liệm rách quấn đai, hai cổ tay còn đeo xiềng kéo lê sợi xích dài. Mặt hướng +z. */
 export function createRoadBully(): Ghost {

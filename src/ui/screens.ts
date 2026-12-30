@@ -1381,6 +1381,50 @@ export const INTRO_CO_SU = [
   { who: 'Lục Phi', say: 'Mua cho tôi một rổ trứng gà. Rồi chỉ đường tới nhà bà ấy.' },
 ];
 
+export const INTRO_QUE_CU = [
+  { who: 'Đạo diễn Trương', say: 'Cậu Lục, lần này là chuyện nhà tôi. Ông nội tôi mất năm bốn mươi hai, cha tôi bốn mươi mốt. Tháng sau tôi tròn bốn mươi.' },
+  { who: 'Lục Phi', say: 'Ông cụ có để lại gì không?' },
+  { who: 'Đạo diễn Trương', say: 'Một con ấn đồng với hai tấm thẻ gỗ, kèm một câu: đừng về quê. Mấy đêm nay có hai người không đầu đứng cuối giường, chìa tay đòi.' },
+  { who: 'Lục Phi', say: 'Họ đòi thẻ. Thẻ có tên hai người.' },
+  { who: 'Hổ Tử', say: 'Quê ông ở đâu, sao trên bản đồ em tìm không ra?' },
+  { who: 'Đạo diễn Trương', say: 'Thôn Thanh Giang. Chín mươi năm rồi không ai ở. Tôi chở theo một xe thóc, trong mơ người ta cứ đòi ăn.' },
+];
+
+export const INTRO_TIEU_VAN = [
+  { who: 'Tiểu Văn', say: 'Tam Thái Nãi bảo tôi xuống đây tìm anh. Rừng trên Mạo Nhi Sơn đang chết, mà không phải do người chặt.' },
+  { who: 'Lục Phi', say: 'Bà cụ khỏe không?' },
+  { who: 'Tiểu Văn', say: 'Bà mệt. Bà canh cái cây đôi ba đêm liền. Cây nghìn năm rồi, giờ nó tự quẹt cành vào đá cho tóe lửa.' },
+  { who: 'Hổ Tử', say: 'Cây mà cũng tự thiêu à?' },
+  { who: 'Tiểu Văn', say: 'Nó đau. Trong ruột nó có tiếng nhai. Võ đại ca gùi sẵn bình phun với thuốc của Tam Thái Nãi, chỉ thiếu người dám lại gần.' },
+];
+
+export const INTRO_NGO_HAC = [
+  { who: 'Ngô Hắc', say: 'Anh là Lục chưởng quầy phải không? Em... em đi công chuyện. Em có lệnh bài đàng hoàng, anh đừng quất em.' },
+  { who: 'Hổ Tử', say: 'Âm sai mà mập thế này à?' },
+  { who: 'Ngô Hắc', say: 'Em mới tập sự. Em lỡ để sổng một con bệnh quỷ. Hai ngày nữa không bắt về thì em mất chức, còn người ở bệnh viện thì ốm hết.' },
+  { who: 'Lục Phi', say: 'Nó đang ở đâu?' },
+  { who: 'Ngô Hắc', say: 'Dưới tầng hầm. Mà lạ lắm, nó già lẩm cẩm rồi, tự nó không biết đường đi. Có ai dắt nó.' },
+  { who: 'Lục Phi', say: 'Giả bán tiên vừa gửi sang đó một cái hộp. Đi, tới xem ông ấy cho mình mượn gì.' },
+];
+
+export const INTRO_HOA_MY_NHAN = [
+  { who: 'Lưu Phú Quý', say: 'Ôi, sao cậu lại ngồi xe lăn? Thôi để hôm khác tôi quay lại...' },
+  { who: 'Lục Phi', say: 'Tổn chút hồn, ngủ ba ngày là đứng được. Anh cứ nói.' },
+  { who: 'Lưu Phú Quý', say: 'Con trai thầy Uông, bạn học cũ của tôi. Thằng bé nhát như thỏ, tự dưng nửa đêm ngồi bên cửa sổ nói chuyện yêu đương. Mà ngoài đó chỉ có bụi chuối.' },
+  { who: 'Hổ Tử', say: 'Yêu cây chuối?' },
+  { who: 'Lưu Phú Quý', say: 'Ngón chân nó buộc sợi chỉ đỏ. Thầy Uông định cắt, nó ngất luôn, phải buộc lại mới tỉnh.' },
+  { who: 'Lục Phi', say: 'Đừng ai đụng kéo vào sợi chỉ. Hổ Tử, bện cho anh một hình nhân rơm.' },
+];
+
+export const INTRO_TOC_VANG = [
+  { who: 'Hổ Tử', say: 'Anh Phi, cái xe trắng kia đậu trước ngõ từ sáng. Lúc mình ở khu nhà giáo viên về nó cũng ở sau lưng.' },
+  { who: 'Người tóc vàng', say: 'Tiệm này nhận cầm đồ phải không? Tôi chỉ ghé xem, chưa mang gì theo.' },
+  { who: 'Lục Phi', say: 'Cô xem gì cứ xem. Chỉ xin đừng chạm vào kệ sau lưng tôi.' },
+  { who: 'Người tóc vàng', say: 'Năm mươi món. Nhiều hơn tôi nghe kể.' },
+  { who: 'Hổ Tử', say: 'Cô ấy vừa ra khỏi cửa là gọi điện liền. Em nghe được đúng hai tiếng: sư phụ.' },
+  { who: 'Lục Phi', say: 'Khóa cửa sớm đi. Tối nay kiểm lại sổ từng món một.' },
+];
+
 export const INTRO_TAY_NAM = [
   { who: 'Kim Hoa bà bà', say: 'Cháu ta kể có người trẻ tuổi dắt gà qua cửa quan, lịch sự lắm. Ta ghé xem mặt.' },
   { who: 'Lục Phi', say: 'Cháu bà gác cửa một mình, hai người lính đâu rồi ạ?' },
@@ -1661,6 +1705,46 @@ export const TALK_BY_CASE: Record<number, Record<string, { who: string; say: str
     ],
   },
 };
+
+/** Đạo diễn Trương, Bạch Tam Thái Nãi, Tiểu Văn, Ngô Hắc, Uông Tử Thông: nghe xong thì ra manh mối. */
+export const NGUOI_GIU_AN = [
+  { who: 'Đạo diễn Trương', say: 'Đây, ấn với thẻ đều ở trong va li. Từ lúc qua tấm biển đường cụt, hai tấm thẻ cứ ấm dần lên.' },
+  { who: 'Lục Phi', say: 'Tên trên thẻ là hai người đi theo ông nội ông năm đó.' },
+  { who: 'Đạo diễn Trương', say: 'Cha tôi chỉ kể ông nội làm ăn khá, lên phố mở hiệu. Không ai trong nhà hỏi vốn ở đâu ra.' },
+  { who: 'Lục Phi', say: 'Người ở đây thì vẫn còn đợi câu trả lời.' },
+];
+
+export const THAI_NAI = [
+  { who: 'Bạch Tam Thái Nãi', say: 'Chàng trai, cháu cầm roi liễu mà bước nhẹ, thế là người biết phép. Ta ở núi này lâu rồi, lo thuốc men cho bà con.' },
+  { who: 'Lục Phi', say: 'Bà biết chuyện năm đại hạn ạ?' },
+  { who: 'Bạch Tam Thái Nãi', say: 'Họ đói mà vẫn gom đủ tiền, giao cho người giữ ấn. Rồi ngồi đầu làng ngóng. Người cuối cùng chết lúc vẫn quay mặt ra đường.' },
+  { who: 'Lục Phi', say: 'Vậy lời nguyền không ở trong ấn, mà ở tấm bia.' },
+  { who: 'Bạch Tam Thái Nãi', say: 'Phải. Gai của nó xoay thì chạy theo, cùng chiều. Còn bà con thì đừng đánh, cho họ ăn một bữa đi cháu.' },
+];
+
+export const TIEU_VAN = [
+  { who: 'Tiểu Văn', say: 'Con thỏ dẫn anh tới đúng không? Nó cũng dẫn tôi. Ba hôm nay thú trong rừng cứ đứng quanh cái cây.' },
+  { who: 'Lục Phi', say: 'Hôm qua cháy chỗ nào?' },
+  { who: 'Tiểu Văn', say: 'Cái hốc đen dưới gốc. Nó tự quẹt cành lấy lửa, tôi dập phồng cả tay. Nó mà quẹt nữa anh cứ đánh cho tắt, đừng nương.' },
+  { who: 'Lục Phi', say: 'Còn mấy quả thơm kia?' },
+  { who: 'Tiểu Văn', say: 'Không phải quả đâu. Đừng ngửi gần. Võ đại ca ngửi một cái, ngủ từ trưa tới tối.' },
+];
+
+export const NGO_HAC = [
+  { who: 'Ngô Hắc', say: 'Đây, lệnh bài thật, anh sờ đi. Trong lệnh ghi nó già lắm, lưng còng, tay chân đeo xích.' },
+  { who: 'Lục Phi', say: 'Em có mang theo gì để bắt nó không?' },
+  { who: 'Ngô Hắc', say: 'Một lá bùa đen. Đúng một lá. Em sợ dán lệch lắm.' },
+  { who: 'Lục Phi', say: 'Anh đánh cho nó đứng yên, em dán. Sáu cái xác nó sai đi thì để anh dùng chuông dắt về ngăn.' },
+  { who: 'Ngô Hắc', say: 'Anh nhớ đừng đứng trước mặt nó lúc nó hít vào. Hít xong là nó thở ra đó.' },
+];
+
+export const TU_THONG = [
+  { who: 'Uông Tử Thông', say: 'Suỵt, nói nhỏ thôi. Cô ấy hay thẹn. Anh thấy cô ấy cười chưa?' },
+  { who: 'Lục Phi', say: 'Tôi thấy sợi chỉ ở chân cậu. Ai buộc?' },
+  { who: 'Uông Tử Thông', say: 'Tôi tự buộc. Cô ấy đưa cho đầu chỉ, bảo buộc rồi thì không ai bỏ ai nữa. Trước giờ có ai nói với tôi câu đó đâu.' },
+  { who: 'Lục Phi', say: 'Cậu gọi cô ấy tên gì?' },
+  { who: 'Uông Tử Thông', say: 'Thì... Vi. À không. Lạ nhỉ, tôi chưa hỏi tên cô ấy bao giờ.' },
+];
 
 /** Sở Mộng Ly, quản lý khách sạn, Cao Tứ Hải, Ôn Như Ngọc: nghe xong thì ra manh mối. */
 export const MONG_LY = [

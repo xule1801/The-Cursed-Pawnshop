@@ -27,6 +27,8 @@ export interface HintView { ratio: number; exposed: boolean; charmed?: boolean; 
   hark?: boolean; trace?: boolean; stare?: boolean; itch?: boolean;
   /** Gió phệ hồn đang tới; bị vách bùn vây; nó đang bò trong ống; da đang hóa đá; vòng lửa đang khép. */
   gale?: boolean; caged?: boolean; piped?: boolean; stone?: boolean; coil?: boolean;
+  /** Gai đang xoay; nó đang tự đốt mình; nó đang thở bệnh khí; chân đang buộc chỉ đỏ. */
+  wheel?: boolean; kindle?: boolean; plague?: boolean; thread?: boolean;
   ritual: 'light' | 'throw' | 'sun' | 'inSun' | 'place' | 'pick' | 'take' | 'guard'
     | 'aim' | 'mirrors' | 'steady' | 'chop' | 'soul' | 'lead' | 'relight' | 'snatch' | 'watch' | 'block' | 'lash' | 'seal'
     | 'pull' | 'pour' | 'brick' | 'doll' | 'prop' | 'arm' | 'album' | 'sidestep' | 'source' | 'trail' | 'salt' | 'dry'
@@ -42,6 +44,7 @@ export interface HintView { ratio: number; exposed: boolean; charmed?: boolean; 
     | 'rootGrab' | 'rootPull' | 'rootEase' | 'rootDog'
     | 'windWalk' | 'windLee' | 'windShade' | 'windPay' | 'towerLift' | 'towerCarry' | 'towerSet' | 'towerWhip'
     | 'ashPour' | 'ashFar' | 'ashUrn' | 'ashDodge' | 'rollPush' | 'rollHome' | 'rollRush'
+    | 'grainIncense' | 'grainLoad' | 'grainCarry' | 'grainSway' | 'grainHands' | 'sprayPump' | 'spray' | 'spraySeek' | 'sprayPalm' | 'bell' | 'bellWait' | 'bellFar' | 'bellCough' | 'unwind' | 'unwindWrong' | 'unwindFar' | 'unwindWhip'
     | 'kilnProbe' | 'kilnWood' | 'kilnFeed' | 'kilnHold' | 'kilnHot' | 'kilnArm'
     | 'holeWatch' | 'holeRun' | 'holeHit' | 'shade'
     | 'offer' | 'leave' | 'haggle' | 'dealBack' | 'puppet' | 'waitRed' | 'strikeRed' | 'master'
@@ -97,6 +100,10 @@ const RITUAL: Record<number, string> = {
   44: 'Năm tầng tháp đá nằm rải khắp nhà. Bê từng tầng bằng phím tương tác về chỗ giữa nhà, tầng to nhất xuống trước rồi nhỏ dần. Bê đá thì đi chậm và không quất được roi. Con chạch bùn bơi dưới sàn đuổi theo: quất cho nó choáng rồi hãy bê. Bị nó cắn bốn lần là hỏng.',
   45: 'Nó bò trên sàn, không qua được vệt tro. Đi vòng quanh nó, giữ phím tương tác mà rải cho hai đầu vệt tro chạm nhau: nó nằm trong vòng là được một vòng. Hết tro thì về bàn cúng lấy thêm. Vòng đỏ hiện dưới chân là nó sắp chồm tới, tránh ra. Đủ ba vòng là xong.',
   46: 'Trứng luộc nằm sẵn trong vại làm mồi. Đi vào phía sau cái vại mà đẩy cho nó lăn tới từng con cổ, đủ bảy con thì đẩy về chân Tố Tố. Đừng chạy mà đẩy sát tường, vại sầm vào là nứt. Vệt đỏ dài là đường Hồng Long sắp phóng qua: đẩy vại ra khỏi vệt. Nứt ba lần là hỏng.',
+  47: 'Sáu ma đói ngồi quanh sân, bụng căng toàn đất. Tới từng con, giữ phím tương tác thắp hương cho bụng xẹp xuống. Rồi ra xe thóc giữ phím tương tác lấy một gánh, mỗi gánh đủ cho hai con. Gánh nặng thì đi bộ cho đều chân: chạy, dừng đột ngột hay quay ngoắt là gánh nghiêng, đầy thanh thì đổ. Thấy tay thò lên quanh chân thì bước ra. Đổ bốn lần là hỏng.',
+  48: 'Quanh gốc có tám cái hốc, lúc nào cũng có hai hốc sâu ló ra. Nhấn phím đánh để bơm cho căng hơi, chạy tới hốc đang phát sáng rồi giữ phím tương tác mà phun cho tới khi sâu rụng. Vòng đỏ dưới chân là bàn tay gỗ sắp vả xuống, tránh ra. Diệt đủ bảy con, bị vả ba lần là hỏng.',
+  49: 'Đi trước mà rung chuông bằng phím tương tác, xác ở gần sẽ nhảy theo một bước. Đợi vòng nhịp đầy lại mới rung tiếp, rung dồn là loạn nhịp. Dẫn từng cái tới ngăn tủ còn mở, tới sát thì nó tự vào. Cái nào lâu không nghe chuông sẽ ho, thấy vòng xanh thì tránh. Đủ sáu cái là xong, hít phải bốn lần là hỏng.',
+  50: 'Năm thân chuối, mỗi thân quấn chỉ một chiều. Lại sát thân, đi vòng quanh theo mũi tên dưới đất cho chỉ tuột ra, đi ngược thì quấn thêm. Bóng cô gái lướt tới thì quay lại quất cho tan. Bị ôm bốn lần là hỏng. Gỡ hết chỉ rồi hình nhân rơm sẽ thế chỗ cho cậu học trò.',
   6: 'Nó bò quanh tường rồi vồ tới. Vòng đỏ gần đầy thì giơ gương bát quái bằng phím đánh. Nó đập vào gương, nằm đờ ra, chạy tới cắm kim bạc vào trán. Đủ ba kim là tan.',
 };
 /** Lời dặn riêng cho đòn của từng tà vật từ màn 39. */
@@ -168,6 +175,37 @@ const OWN: Record<number, GuideStep[]> = {
   }, {
     title: 'Khi Hồng Long chạy vòng quanh',
     text: 'Nó chạy một vòng quanh mình, lửa mọc theo đuôi. Thoát ra bằng phía nó chưa chạy tới, đừng băng qua lửa. Ra ngoài kịp trước khi vòng khép thì nó cắn hụt, hở sườn hơn ba giây.',
+  }],
+  47: [{
+    title: 'Khi gai đen xoay quanh bia',
+    text: 'Ba nan gai dài mọc ra quanh bia, vệt trên đất chỉ chiều quay. Vào sát cỡ hai bước rồi chạy cùng chiều với nó, gai không đuổi kịp mà mình vẫn quất được. Đứng yên hay chạy ngược là bị quét. Hết một lượt mà không dính thì bia hở sườn ba giây. Lùi hẳn ra khỏi tầm nan cũng an toàn.',
+  }, {
+    title: 'Khi nó gọi ma đói',
+    text: 'Mấy bóng ma bụng to lần theo hơi người, chậm hơn mình đi bộ. Quay lại quất một roi là chúng tản.',
+  }],
+  48: [{
+    title: 'Khi nó tự châm lửa',
+    text: 'Hai bàn tay cây bùng cháy, nó muốn chết cho xong. Đừng lùi: xông vào quất để dập lửa, bốn roi trúng là tắt, nó hở sườn hơn ba giây. Để quá năm giây thì cả cây bùng lên, bỏng rất nặng.',
+  }, {
+    title: 'Khi bàn tay gỗ giơ lên',
+    text: 'Vòng đỏ hiện đúng chỗ mình đang đứng. Bước hẳn ra khỏi vòng, nó vả hụt thì hở sườn hơn hai giây.',
+  }, {
+    title: 'Khi bọc trứng rơi xuống',
+    text: 'Dịch thơm dính chân, bước không nổi. Thấy vòng đỏ thì tránh trước, lỡ giẫm vào thì đốt nến trắng cho khô.',
+  }],
+  49: [{
+    title: 'Khi nó thở bệnh khí',
+    text: 'Nó hít một hơi dài rồi thở ra luồng khói xanh, quay theo mình nhưng quay chậm. Áp sát rồi chạy vòng ra sau lưng nó, đứng xa thì nó quay kịp. Cả lượt không hít phải hơi nào thì nó ho sặc, hở sườn ba giây.',
+  }, {
+    title: 'Khi nó phóng xích',
+    text: 'Vệt đỏ dài là đường xích sắp phóng. Bước ngang ra khỏi vệt, lùi thẳng thì không thoát.',
+  }],
+  50: [{
+    title: 'Khi chỉ đỏ buộc vào chân',
+    text: 'Nó lùi ra xa, sợi chỉ căng từ tay nó tới cổ chân mình. Đừng chạy, càng chạy chỉ càng thắt. Đi thẳng tới trước mặt nó mà quất một roi, nó giật mình thả chỉ, hở sườn hơn ba giây. Quá bốn giây rưỡi thì nó siết. Né đúng lúc chỉ bay tới thì không bị buộc.',
+  }, {
+    title: 'Khi nó nói lời ngọt',
+    text: 'Vòng đỏ đầy là hồn lơ lửng, chân tự bước về phía nó. Lùi ra khỏi vòng trước khi nó nói dứt câu, hoặc lộn người né.',
   }],
 };
 const stock = (n: number, where: string) => (n > 0 ? { have: `Đang có ${n}` } : { have: `Hết. ${where}`, short: true });
@@ -493,6 +531,24 @@ export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Ac
   if (v.ritual === 'rollPush') return 'Đi vào phía sau cái vại, đẩy nó lăn tới con cổ gần nhất';
   if (v.ritual === 'rollHome') return 'Đủ bảy con rồi! Đẩy vại về chân Tố Tố';
   if (v.ritual === 'rollRush') return 'Hồng Long sắp phóng qua! Đẩy vại ra khỏi vệt đỏ';
+  if (v.ritual === 'grainIncense') return `Bụng nó còn căng đất. Tới gần, giữ ${key('interact')} thắp hương`;
+  if (v.ritual === 'grainLoad') return `Bụng đã xẹp! Ra xe thóc, giữ ${key('interact')} lấy một gánh`;
+  if (v.ritual === 'grainCarry') return `Gánh thóc tới con ma đã xẹp bụng, giữ ${key('interact')} mà đong. Đi bộ, đừng chạy`;
+  if (v.ritual === 'grainSway') return 'Gánh thóc nghiêng quá rồi! Đi chậm lại, thẳng một đường';
+  if (v.ritual === 'grainHands') return 'Có tay thò lên dưới chân! Bước ra khỏi vòng đỏ';
+  if (v.ritual === 'sprayPump') return `Bình hết hơi! Nhấn ${key('attack')} vài cái mà bơm`;
+  if (v.ritual === 'spray') return `Đúng hốc rồi! Giữ ${key('interact')} mà phun, đừng dừng`;
+  if (v.ritual === 'spraySeek') return 'Vòng quanh gốc, tìm hốc đang phát sáng có sâu ló ra';
+  if (v.ritual === 'sprayPalm') return 'Bàn tay gỗ sắp vả xuống! Chạy ra khỏi vòng đỏ';
+  if (v.ritual === 'bell') return `Tới nhịp rồi! Nhấn ${key('interact')} rung một tiếng, rồi bước về phía ngăn tủ mở`;
+  if (v.ritual === 'bellWait') return 'Đợi tiếng chuông dứt hẳn, rung dồn là loạn nhịp';
+  if (v.ritual === 'bellFar') return 'Xa quá, xác không nghe thấy chuông. Lại gần chúng hơn';
+  if (v.ritual === 'bellCough') return 'Nó sắp ho! Tránh ra khỏi vòng xanh';
+  if (v.ritual === 'unwind') return 'Đúng chiều rồi, cứ đi vòng quanh thân chuối theo mũi tên';
+  if (v.ritual === 'unwindWrong') return 'Ngược chiều! Chỉ đang quấn thêm, quay lại đi theo mũi tên';
+  if (v.ritual === 'unwindFar') return 'Tới sát thân chuối còn quấn chỉ, đi vòng quanh theo chiều mũi tên';
+  if (v.ritual === 'unwindWhip') return `Bóng cô gái tới sát rồi! Quay lại quất: ${key('attack')}`;
+  if (v.pounce && caseId === 48) return 'Bàn tay gỗ sắp vả xuống! Bước hẳn ra khỏi vòng đỏ';
   if (v.pounce) return 'Nó ở trên đầu! Bước ra khỏi vòng đỏ, nó rơi hụt thì quất';
   if (v.pull) return caseId === 24 ? 'Nước đang xoáy! Quay lưng giữ phím chạy, ra khỏi vòng đỏ' : 'Giếng đang hút! Quay lưng giữ phím chạy, ra khỏi vòng đỏ';
   if (v.ritual === 'bowWait') return 'Nhìn màu nến. Vàng thì lùi, xanh thì bước tới';
@@ -515,6 +571,10 @@ export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Ac
   if (v.ritual === 'inSun') return 'Giữ yên trong nắng. Vòng đỏ hiện dưới chân thì bước ra ngay';
   if (!progressOf(s, caseId).identified) return 'Chưa nhận diện: đánh được nhưng không thu phục được';
   if (v.lost) return `Nó mất dấu rồi! Quất một roi (${key('attack')}) là nó hở sườn`;
+  if (v.wheel) return 'Gai đang xoay! Chạy cùng chiều với gai quanh tấm bia, đừng đứng yên';
+  if (v.kindle) return `Nó tự đốt mình! Xông vào quất cho tắt lửa: giữ ${key('attack')}`;
+  if (v.plague) return 'Nó đang thở bệnh khí! Áp sát rồi chạy vòng ra sau lưng nó';
+  if (v.thread) return `Chỉ đỏ buộc chân! Đừng chạy, đi thẳng tới nó mà quất: ${key('attack')}`;
   if (v.piped) return 'Nó chui xuống ống nước! Chạy tới giẫm lên miệng cống đang sủi bọt';
   if (v.hidden) return 'Nó lẩn mất rồi. Coi chừng sau lưng';
   if (v.ratio < CAPTURE_RATIO) return `Nó đã yếu. Nhấn ${key('capture')} để thu phục`;
@@ -540,11 +600,11 @@ export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Ac
   if (v.lane && caseId === 40) return 'Sợi chỉ đỏ sắp cắt qua! Bước ngang ra khỏi vệt đỏ';
   if (v.lane && caseId === 45) return 'Nó sắp phóng tóc! Bước ngang ra khỏi vệt đỏ';
   if (v.lane) return 'Nó sắp phóng lưỡi! Bước ngang ra khỏi vệt đỏ';
-  if (v.webbed && caseId >= 39) return caseId === 40 ? 'Chân lún trong vũng máu! Bước ra, hoặc đốt nến trắng cho khô' : caseId === 44 ? 'Chân dính bùn! Bước ra, hoặc đốt nến trắng cho khô' : caseId === 45 ? 'Chân ngập nước đen! Bước ra, hoặc đốt nến trắng cho khô' : 'Nước dưa dính chân! Bước ra chỗ đất khô';
+  if (v.webbed && caseId >= 39) return caseId === 40 ? 'Chân lún trong vũng máu! Bước ra, hoặc đốt nến trắng cho khô' : caseId === 44 ? 'Chân dính bùn! Bước ra, hoặc đốt nến trắng cho khô' : caseId === 45 ? 'Chân ngập nước đen! Bước ra, hoặc đốt nến trắng cho khô' : caseId === 48 ? 'Dịch trứng dính chân! Bước ra, hoặc đốt nến trắng cho khô' : 'Nước dưa dính chân! Bước ra chỗ đất khô';
   if (v.webbed) return `Chân dính tơ rồi! Bước ra, hoặc đốt nến trắng cho cháy sạch`;
   if (v.plates && !v.exposed) return `Còn ${v.plates} khúc xương che người nàng. Quất liền tay cho rụng hết: giữ ${key('attack')}`;
   if (v.mending && !v.exposed) return `Vết thương nó đang khép! Áp sát quất một roi: ${key('attack')}`;
-  if (v.broods && !v.exposed) return `${caseId === 34 ? 'Đàn chuột con đang bò' : caseId === 41 ? 'Mấy khuôn mặt cười đang trôi' : caseId === 43 ? 'Mấy bóng ma đói đang lần' : 'Đàn gián đang bò'} tới chân! Quay lại quất tan: ${key('attack')}`;
+  if (v.broods && !v.exposed) return `${caseId === 34 ? 'Đàn chuột con đang bò' : caseId === 41 ? 'Mấy khuôn mặt cười đang trôi' : caseId === 43 || caseId === 47 ? 'Mấy bóng ma đói đang lần' : 'Đàn gián đang bò'} tới chân! Quay lại quất tan: ${key('attack')}`;
   if (v.front && !v.exposed && caseId === 32) return 'Đầu xe cứng lắm! Vòng ra đuôi xe mà quất';
   if (v.front && !v.exposed) return 'Vảy trước mặt cứng lắm! Vòng ra sau lưng nó mà quất';
   if ((v.burden ?? 0) >= 2 && !v.exposed) return 'Vai nặng trĩu! Né cho nó đánh hụt, nó hở sườn thì quất để trút bớt';

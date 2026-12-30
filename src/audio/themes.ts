@@ -1,4 +1,4 @@
-export type ThemeName = 'tiem' | 'nha-ta-dao' | 'lang-hoang' | 'biet-thu' | 'lau-dem' | 'chung-cu' | 'tiem-dem' | 'da-bao-hien' | 'thien-long' | 'tieu-my' | 'cong-truong' | 'ho-mau' | 'son-trang' | 'can-ho-khai' | 'duong-vang' | 'trai-cho' | 'ky-tuc-xa' | 'bai-tha-ma' | 'ho-phu-tien' | 'bai-am-mieu' | 'hong-ngoc' | 'linh-van-quan' | 'hoang-mieu' | 'tay-son' | 'lac-long' | 'tiem-xam' | 'thon-han' | 'khu-tap-the' | 'xuong-may' | 'hang-vang' | 'nha-ho-lam' | 'can-ho-quan' | 'bai-xe' | 'lo-gach' | 'phu-chuot' | 'hang-doi' | 'doi-mo' | 'tiem-cat-toc' | 'lang-gom' | 'nha-tre' | 'san-thuong' | 'nha-ho-lieu' | 'ruong-dua' | 'hoang-tuyen' | 'day-song' | 'khach-san' | 'nha-mieu' | 'dau-phap' | 'im-lang';
+export type ThemeName = 'tiem' | 'nha-ta-dao' | 'lang-hoang' | 'biet-thu' | 'lau-dem' | 'chung-cu' | 'tiem-dem' | 'da-bao-hien' | 'thien-long' | 'tieu-my' | 'cong-truong' | 'ho-mau' | 'son-trang' | 'can-ho-khai' | 'duong-vang' | 'trai-cho' | 'ky-tuc-xa' | 'bai-tha-ma' | 'ho-phu-tien' | 'bai-am-mieu' | 'hong-ngoc' | 'linh-van-quan' | 'hoang-mieu' | 'tay-son' | 'lac-long' | 'tiem-xam' | 'thon-han' | 'khu-tap-the' | 'xuong-may' | 'hang-vang' | 'nha-ho-lam' | 'can-ho-quan' | 'bai-xe' | 'lo-gach' | 'phu-chuot' | 'hang-doi' | 'doi-mo' | 'tiem-cat-toc' | 'lang-gom' | 'nha-tre' | 'san-thuong' | 'nha-ho-lieu' | 'ruong-dua' | 'hoang-tuyen' | 'day-song' | 'khach-san' | 'nha-mieu' | 'thanh-giang' | 'mao-nhi-son' | 'nha-xac' | 'rung-chuoi' | 'dau-phap' | 'im-lang';
 
 export const SFX_NAMES = [
   'buoc-chan', 'danh', 'bua', 'nep', 'nen', 'trung-don', 'bao-vuot', 'bao-keo', 'bao-khoc', 'goi-sau-lung',
@@ -17,6 +17,7 @@ export const SFX_NAMES = [
   'doi-gao', 'guong-nut', 'doi-tan', 'canh-doi', 'can-nen', 'chan-dong', 'heo-ut', 'lau-nap', 'keo-cat', 'cao-am', 'lau-guong', 'vang-roi', 'vang-vo', 'doi-no', 'lo-chay', 'chau-run', 'cui-do',
   'chuong-lop', 'bi-lan', 'xo-roi', 'xo-up', 'xo-keo', 'thuoc-keo', 'goi-ten', 'chan-mau', 'chi-cang', 'nhan-vo', 'nap-dong', 'mat-cuoi', 'khuyu-goi', 'nap-ruong', 'khoa-ruong', 'nhay-ruong', 'up-mat', 'nem-dua', 'gai-ngua-dua', 'rua-ngai', 're-len', 'dua-khoc', 'cho-vo', 'liem-gat',
   'gio-hon', 'ga-xu', 'o-bung', 'tien-giay', 'xich-le', 'chi-dut', 'vach-bun', 'bun-vo', 'da-nhac', 'da-dat', 'chach-can', 'ong-sui', 'cong-ket', 'tro-rai', 'vong-tro', 'toc-phong', 'bo-da', 'hoa-da', 'vong-lua', 'vai-lan', 'vai-nut', 'co-vao', 'ret-phong',
+  'gai-bia', 'bung-doi', 'thoc-xuc', 'thoc-do', 'an-com', 'tay-dat', 'quet-lua', 'xit', 'bom-hoi', 'sau-rit', 'sau-chet', 'tay-go', 'chuong-thi', 'chuong-loan', 'ngan-tu', 'ho-xac', 'khoi-benh', 'chi-keo', 'chi-tuot', 'chuoi-la', 'cuoi-nhe',
 ] as const;
 export type SfxName = (typeof SFX_NAMES)[number];
 
@@ -26,7 +27,7 @@ export const SCARY = new Set<SfxName>(['bao-khoc', 'goi-sau-lung', 'hien-hinh', 
 export const tensionFor = (distance: number): number => Math.min(1, Math.max(0, (12 - distance) / 10));
 
 export interface Theme { notes: number[]; type: OscillatorType; cutoff: number; drone: number; wind: number; events: [ThemeEvent, number][] }
-export type ThemeEvent = 'chuong-gio' | 'go-keu' | 'lach-tach' | 'khoc-xa' | 'thi-tham' | 'trong' | 'cho-tru' | 'de-keu' | 'dong-ho' | 'mo-ca' | 'nho-giot' | 'tu-lanh' | 'qua-xa' | 'cuoi-khe' | 'trong-xa' | 'tieng-nuoc' | 'coc-go' | 'ung-uc' | 'cuu-xa' | 'bip-xa' | 're-song' | 'cho-sua-xa' | 'rong-ngay' | 'kim-xam' | 'mong-meo' | 'hat-xa' | 'may-khau' | 'coc-xa' | 'gai-xa' | 'gian-bo-xa' | 'may-xe' | 'dai-xe' | 'lua-reo' | 'ken-xa' | 'chuot-xa' | 'doi-xa' | 'keo-xa' | 'tre-cuoi' | 'thuoc-xa' | 'mau-sui' | 'ngan-nga' | 'dua-ren' | 'gio-ma' | 'bot-nuoc' | 'ong-nuoc-xa' | 'co-gam';
+export type ThemeEvent = 'chuong-gio' | 'go-keu' | 'lach-tach' | 'khoc-xa' | 'thi-tham' | 'trong' | 'cho-tru' | 'de-keu' | 'dong-ho' | 'mo-ca' | 'nho-giot' | 'tu-lanh' | 'qua-xa' | 'cuoi-khe' | 'trong-xa' | 'tieng-nuoc' | 'coc-go' | 'ung-uc' | 'cuu-xa' | 'bip-xa' | 're-song' | 'cho-sua-xa' | 'rong-ngay' | 'kim-xam' | 'mong-meo' | 'hat-xa' | 'may-khau' | 'coc-xa' | 'gai-xa' | 'gian-bo-xa' | 'may-xe' | 'dai-xe' | 'lua-reo' | 'ken-xa' | 'chuot-xa' | 'doi-xa' | 'keo-xa' | 'tre-cuoi' | 'thuoc-xa' | 'mau-sui' | 'ngan-nga' | 'dua-ren' | 'gio-ma' | 'bot-nuoc' | 'ong-nuoc-xa' | 'co-gam' | 'nhai-xa' | 'chim-se' | 'sau-duc' | 'ho-xa' | 'den-nhap' | 'la-chuoi';
 
 /** events: [loại, số giây trung bình giữa hai lần]. */
 export const THEMES: Record<ThemeName, Theme> = {
@@ -76,6 +77,10 @@ export const THEMES: Record<ThemeName, Theme> = {
   'hoang-tuyen': { notes: [36.7, 41.2, 55], type: 'triangle', cutoff: 220, drone: 0.07, wind: 0.16, events: [['gio-ma', 6], ['chuong-gio', 9], ['thi-tham', 7], ['trong-xa', 15]] },
   'day-song': { notes: [32.7, 38.9, 65.4], type: 'sine', cutoff: 170, drone: 0.1, wind: 0.02, events: [['bot-nuoc', 2.2], ['go-keu', 9], ['thi-tham', 11], ['tieng-nuoc', 6]] },
   'khach-san': { notes: [41.2, 43.7, 82.4], type: 'triangle', cutoff: 260, drone: 0.06, wind: 0.03, events: [['ong-nuoc-xa', 5], ['nho-giot', 2.6], ['tu-lanh', 9], ['khoc-xa', 17]] },
+  'thanh-giang': { notes: [34.6, 41.2, 51.9], type: 'triangle', cutoff: 230, drone: 0.07, wind: 0.13, events: [['nhai-xa', 6], ['gio-ma', 9], ['go-keu', 10], ['qua-xa', 16]] },
+  'mao-nhi-son': { notes: [49, 58.3, 73.4], type: 'triangle', cutoff: 340, drone: 0.045, wind: 0.08, events: [['chim-se', 5], ['sau-duc', 3.6], ['go-keu', 8], ['tieng-nuoc', 7]] },
+  'nha-xac': { notes: [38.9, 41.2, 77.8], type: 'sine', cutoff: 210, drone: 0.075, wind: 0.02, events: [['den-nhap', 4], ['ho-xa', 7], ['tu-lanh', 9], ['nho-giot', 3.4]] },
+  'rung-chuoi': { notes: [43.7, 51.9, 65.4], type: 'triangle', cutoff: 280, drone: 0.05, wind: 0.09, events: [['chuong-gio', 4.5], ['la-chuoi', 3.8], ['de-keu', 5], ['ngan-nga', 17]] },
   'nha-mieu': { notes: [43.7, 49, 87.3], type: 'triangle', cutoff: 310, drone: 0.05, wind: 0.07, events: [['co-gam', 3.4], ['lua-reo', 5], ['go-keu', 9], ['chuong-gio', 14]] },
   'dau-phap': { notes: [41.2, 43.7, 61.7], type: 'sawtooth', cutoff: 260, drone: 0.1, wind: 0.05, events: [['trong', 0.75], ['thi-tham', 5]] },
   'im-lang': { notes: [], type: 'sine', cutoff: 100, drone: 0, wind: 0, events: [] },
