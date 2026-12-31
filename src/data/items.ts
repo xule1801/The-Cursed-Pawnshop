@@ -242,4 +242,20 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'den-cong-duc', name: 'Đèn công đức', price: 690, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Đèn dầu trong miếu, dầu do trăm nhà góp mỗi nhà một muỗng. Gió lùa không tắt.',
   },
+  'ao-blouse': {
+    id: 'ao-blouse', name: 'Áo blouse của Cố Chi Viễn', price: 700, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Áo dính máu khô, túi còn cài thẻ bác sĩ. Người bệnh trong Thanh Sơn chỉ nhận áo chứ không nhận mặt.',
+  },
+  'bua-tran-cua': {
+    id: 'bua-tran-cua', name: 'Xấp bùa trấn cửa', price: 710, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Gỡ sau tấm ván bịt cửa. Người dán bùa sợ thứ bên trong chui ra, chứ không sợ kẻ bên ngoài chui vào.',
+  },
+  'dinh-go-dao': {
+    id: 'dinh-go-dao', name: 'Bao đinh gỗ đào', price: 720, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Hai mươi bốn cây đinh Khổ Đăng vót cả buổi chiều. Nắp có kín thì đinh mới ăn.',
+  },
+  'ao-liem': {
+    id: 'ao-liem', name: 'Bộ áo liệm', price: 730, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Vải lạnh ngắt, mặc vào thì mặt trắng bệch, hơi người tắt hẳn. Rách một đường là mất linh.',
+  },
 };

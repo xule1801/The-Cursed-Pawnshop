@@ -93,7 +93,7 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Đứng yên cho cương thi mất dấu rồi quất. Lạy ngược sáu lượt: nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới. Cần 1 dùi gỗ táo |
 | 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Hồng Ngọc đại hạ, sảnh tiệc cháy dở | Sát | 20 | Trùm ba giai đoạn: áo cưới, áo tang, hai mặt hợp một; nó hỏi thì im lặng. Giữ cửa 48 giây: lửa đỏ mở ô, lửa trắng rải tiền. Cần 1 bó tiền giấy và bốn người giữ cửa |
 
-**Giai đoạn 2** (đã chơi được màn 21–54):
+**Giai đoạn 2** (đã chơi được màn 21–58):
 
 | # | Vụ (chương) | Dấu vết trong truyện | Bối cảnh | Hệ | Cấp | Cách thu phục và món mấu chốt |
 |---|---|---|---|---|---|---|
@@ -131,10 +131,14 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 52 | Phi Đầu | Lời chị em họ Miêu, dấu móng Tiểu Hắc, sổ Nam Dương của ông nội, cọc gai, cái xác ngồi | Hẻm phố đồ cổ | Tà thần | 52 | Nó đuổi thì chạy vòng ra sau cọc gai. Canh cái xác, chạy sang phía nó lao vào mà quất, đủ tám lần. Cần 1 bó gai bồ kết |
 | 53 | Heo Nái Nhìn Trộm | Lời Chu Tú Quân, sổ chấm công, lời Đồ sư phụ, bàn mổ, con mắt trong chuồng | Trại heo của Chu Tú Quân | Yêu | 53 | Tìm chỗ không có vệt đỏ nào đi qua mà đứng. Quay lưng lại, xoay camera ra sau tìm ba con ngẩng nhìn rồi dán bùa. Cần 1 xấp bùa định thân |
 | 54 | Thôn Đầu Heo | Khăn trùm của Đồ đại tẩu, máng cám, tờ giấy dán cửa, chuồng nhà Hoàng Vĩ, bộ xương dưới gốc cây | Thôn của Đồ sư phụ | Oán hồn | 54 | Mọc mũi heo thì chạy vào quầng đèn còn sáng. Đếm tiếng gõ: ba thì mở, bốn thì chèn, đủ tám lượt. Cần 1 đèn công đức |
+| 55 | Quỷ Đồng Sinh | Hồ sơ của Lương ca, Lá bùa sau tấm ván, Bệnh nhân số bốn, Bảng phân ca, Hai trái tim | Phòng khám bệnh viện Thanh Sơn | Oán hồn | 55 | Chạy ra sau lưng y tá cho con chó cắn nhầm. Đợi hai trái tim cùng vàng rực mới đánh, đủ sáu lần. Cần 1 áo blouse |
+| 56 | Bệnh Nhân Số Chín | Bác sĩ Lâm, Chín tấm thẻ phòng, Biên bản hội chẩn, Người bị trói, Đóa sen dưới nền | Khu đặc biệt, bệnh viện Thanh Sơn | Sát | 56 | Nhựa dâng thì chạy vào đảo khô và trôi theo nó. Ba câu chỉ một câu thật, suy ra ai là Số Chín rồi đâm, đủ bốn lượt. Cần 1 bùa trấn cửa |
+| 57 | Tám Cỗ Quan Tài | Lời Hà Gia Vĩ, Tám tấm di ảnh, Dây mực quanh nắp, Khổ Đăng đại sư, Bụi đỏ trong móng tay | Nhà tang lễ thôn Thái Hà | Thi | 57 | Chạy trọn một vòng quanh nó cho dây mực siết. Nắp nào hé cao thì ấn xuống, kín rồi đóng ba cây đinh. Cần 1 bao đinh gỗ đào |
+| 58 | Làng Cương Thi | Ba cỗ quan tài áo, Cỏ rễ đỏ, Tiểu hòa thượng Tịnh Không, Dấu giày của người lạ, Nụ hoa viền đỏ | Làng hoang sau núi Thái Hà | Yêu | 58 | Nhớ thứ tự bốn góc hoa nở mà tránh. Dân làng cúi lạy thì cắt rễ, ngẩng lên thì đứng im, đủ bốn rễ. Cần 1 áo liệm |
 
-Màn 35–38 lấy từ chương 471–496, màn 39–42 từ chương 497–547, màn 43–46 từ chương 548–589, màn 47–50 từ chương 590–630, màn 51–54 từ chương 631–670. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
+Màn 35–38 lấy từ chương 471–496, màn 39–42 từ chương 497–547, màn 43–46 từ chương 548–589, màn 47–50 từ chương 590–630, màn 51–54 từ chương 631–670, màn 55–58 từ chương 671–710. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
 
-**Các đợt sau:** từ chương 671 trở đi (bác sĩ không bóng ở bệnh viện Thanh Sơn), chưa đọc kỹ để chia màn.
+**Các đợt sau:** từ chương 711 trở đi (Đường Minh Đức và cô nhi viện), chưa đọc kỹ để chia màn.
 
 Nội dung và lời thoại viết lại bằng lời của game, không chép nguyên văn truyện.
 

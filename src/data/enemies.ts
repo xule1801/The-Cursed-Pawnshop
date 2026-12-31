@@ -576,6 +576,46 @@ export const HEO_DAU_NGUOI: EnemyDef = {
   ],
 };
 
+/** Y tá phòng khám Thanh Sơn, sau lưng mọc ra một người bệnh tưởng mình là chó. Giết một thì một sống lại. */
+export const Y_TA_DAM_MAU: EnemyDef = {
+  id: 'y-ta-dam-mau', name: 'Y Tá Đẫm Máu', he: 'oan-hon', satKhi: 1280, speed: 2.5,
+  attacks: [
+    { id: 'kim-tiem', name: 'Đâm kim tiêm', telegraph: 0.9, range: 3.1, duongKhi: 20, tamTri: 3, cooldown: 3 },
+    { id: 'cho-dien', name: 'Thả chó điên', telegraph: 1.2, range: 10, duongKhi: 21, tamTri: 2, cooldown: 14, twin: 3 },
+    { id: 'xe-day', name: 'Phóng xe đẩy', telegraph: 1.15, range: 9, duongKhi: 19, tamTri: 0, cooldown: 9, lane: 0.8 },
+  ],
+};
+
+/** Bệnh nhân số chín, tự xưng thiên tài. Sát khí của hắn phủ kín cả bệnh viện. */
+export const SO_CHIN: EnemyDef = {
+  id: 'so-chin', name: 'Bệnh Nhân Số Chín', he: 'sat', satKhi: 1100, speed: 2.5,
+  attacks: [
+    { id: 'dao-mo', name: 'Rạch dao mổ', telegraph: 0.85, range: 3.1, duongKhi: 21, tamTri: 3, cooldown: 2.9 },
+    { id: 'nhua-den', name: 'Nhựa đen ngập sàn', telegraph: 1.4, range: 12, duongKhi: 12, tamTri: 4, cooldown: 17, tar: 7 },
+    { id: 'tieng-cuoi', name: 'Mặt cười trên tường', telegraph: 1.3, range: 5.5, duongKhi: 0, tamTri: 13, cooldown: 12 },
+  ],
+};
+
+/** Cương thi trắng xanh trong linh đường Thái Hà, móng dài, nghe tiếng tụng kinh là cựa. */
+export const CUONG_THI_XANH: EnemyDef = {
+  id: 'cuong-thi-xanh', name: 'Cương Thi Trắng Xanh', he: 'thi', satKhi: 1300, speed: 2.4,
+  attacks: [
+    { id: 'quet-mong', name: 'Quét móng', telegraph: 1, range: 3.2, duongKhi: 22, tamTri: 0, cooldown: 3.1 },
+    { id: 'nhay-vo', name: 'Nhảy vồ', telegraph: 1.2, range: 10, duongKhi: 20, tamTri: 0, cooldown: 14, wrap: 7 },
+    { id: 'thi-khi', name: 'Phun thi khí', telegraph: 1.1, range: 8, duongKhi: 10, tamTri: 3, cooldown: 11, web: 1.5 },
+  ],
+};
+
+/** Cây hoa giữa làng hoang uống trăng, dùng rễ đỏ dắt cái xác xanh đi thay mình. */
+export const HOA_BAI_NGUYET: EnemyDef = {
+  id: 'hoa-bai-nguyet', name: 'Hoa Bái Nguyệt', he: 'yeu', satKhi: 1180, speed: 2.5,
+  attacks: [
+    { id: 'quat-re', name: 'Quất rễ đỏ', telegraph: 0.95, range: 3.4, duongKhi: 22, tamTri: 0, cooldown: 3 },
+    { id: 'hoa-no', name: 'Hoa nở theo trăng', telegraph: 1.1, range: 12, duongKhi: 22, tamTri: 4, cooldown: 17, bloom: 4 },
+    { id: 're-dam', name: 'Phóng rễ', telegraph: 1.15, range: 9, duongKhi: 20, tamTri: 0, cooldown: 9, lane: 0.75 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -591,5 +631,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'ac-quy': AC_QUY, 'bun-linh': BUN_LINH, 'quy-bon': QUY_BON, 'hong-long': HONG_LONG,
   'bia-gai': BIA_GAI, 'thu-tinh': THU_TINH, 'benh-quy': BENH_QUY, 'hoa-my-nhan': HOA_MY_NHAN,
   'giang-dau': GIANG_DAU, 'phi-dau': PHI_DAU, 'heo-nai': HEO_NAI, 'heo-dau-nguoi': HEO_DAU_NGUOI,
+  'y-ta-dam-mau': Y_TA_DAM_MAU, 'so-chin': SO_CHIN, 'cuong-thi-xanh': CUONG_THI_XANH, 'hoa-bai-nguyet': HOA_BAI_NGUYET,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

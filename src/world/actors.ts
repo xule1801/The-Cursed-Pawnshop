@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { arm, fabric, footwear, hand, leg, lantern, loft, pivot, whip, type Whip } from './body';
-import { createCrow, taperTube } from './animals';
+import { createCrow, taperTube, v3 } from './animals';
 import { createHead, curve } from './head';
 import { disposeTree } from './kit';
 import { canvasTexture, glow, silhouette } from './textures';
@@ -29,6 +29,7 @@ export type Outfit = 'luc-phi' | 'ta-dao' | 'ho-tu' | 'dan-lang' | 'lao-trieu'
   | 'quach-ngoc' | 'di-luong' | 'lam-thi-thi' | 'lieu-sung-minh' | 'lieu-nai-nai' | 'quach-nhi-thuan'
   | 'nguoi-chong' | 'xuan-yen' | 'so-mong-ly' | 'y-mi' | 'dao-dien-truong' | 'quan-ly' | 'cao-tu-hai' | 'on-nhu-ngoc' | 'mieu-que-hoa' | 'mieu-to-to' | 'kim-hoa-ba-ba'
   | 'bach-tam-thai-nai' | 'tieu-van' | 'vo-dai-ca' | 'ngo-hac' | 'uong-tu-thong' | 'thay-uong' | 'toc-vang'
+  | 'so-bon' | 'lam-bac-si' | 'co-chi-vien-that' | 'ha-gia-vi' | 'tinh-khong'
   | 'thiet-kieu-son' | 'chu-tu-quan' | 'do-su-phu' | 'do-dai-tau' | 'mat-ro' | 'co-chi-vien';
 
 function put(parent: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
@@ -79,6 +80,7 @@ const COATS = {
   'la-hung-phat': [0x3a4450, 0x8a7a50, 0x22242a], 'huong-dai-su': [0x6a5a3a, 0x2a2014, 0x2e281e], 'ma-vinh-minh': [0x7a7468, 0xa83a2a, 0x2a2622], 'tho-cao': [0xa8a498, 0x3a3a3a, 0x24262a], 'dai-tru': [0x5a4a34, 0x2a2a24, 0x343830], 'lao-gom': [0x4e463c, 0x26201a, 0x2c2822],
   'nguoi-chong': [0x2e4048, 0x141c20, 0x1c2428], 'dao-dien-truong': [0x5a5436, 0x1a1a1c, 0x2c2c30], 'quan-ly': [0x3a1c22, 0xa8a094, 0x18161a], 'cao-tu-hai': [0x22262e, 0x9a948a, 0x1a1c22], 'on-nhu-ngoc': [0x8a9a94, 0x3e544c, 0x3a4440],
   'tieu-van': [0x4a5a34, 0x8a7a48, 0x2e3426], 'vo-dai-ca': [0x5c4630, 0x2a2018, 0x33302a], 'ngo-hac': [0x24262e, 0x8a2a24, 0x1a1b22], 'uong-tu-thong': [0x9aa6b4, 0xe0dcd0, 0x2c3440], 'thay-uong': [0x6a6456, 0xc8c0ae, 0x2e2c2a],
+  'so-bon': [0x8a9cb0, 0xc4ccd0, 0x6a7c94], 'lam-bac-si': [0xdcdfda, 0x6a7a84, 0x7c8c9c], 'co-chi-vien-that': [0xd0ccbc, 0x9a9484, 0x8aa4b4], 'ha-gia-vi': [0x2c3038, 0xd4d0c4, 0x22242a], 'tinh-khong': [0xa87834, 0x5a3412, 0x7a5220],
   'thiet-kieu-son': [0x3a2620, 0x8a2a1c, 0x1c1a1c], 'chu-tu-quan': [0x3c4a34, 0xb0a890, 0x2a2824], 'do-su-phu': [0x5a5a5c, 0x3a3634, 0x26262a], 'mat-ro': [0x6a6a44, 0x3a2c1c, 0x34343a], 'co-chi-vien': [0xd4d8d6, 0x7a9ab0, 0x8aa4b4],
   'lieu-sung-minh': [0x2c3038, 0x8a7a5a, 0x1c1e24], 'quach-nhi-thuan': [0x5c6a4a, 0x2a2e22, 0x34332c],
   'nhi-dan': [0x6a5a2c, 0x2e2616, 0x2a2e30], 'ho-tu-cuoi': [0xa81810, 0xd8a838, 0x7a100c],
@@ -89,8 +91,10 @@ function dressCoat(who: keyof typeof COATS, body: THREE.Object3D, torso: THREE.O
   const [a, b, c] = COATS[who];
   const cut: readonly (readonly number[])[] = who === 'luu-phu-quy' || who === 'tran-kim-phat' || who === 'hoa-tong' || who === 'tuong-hao' ? FAT : JACKET;
   const coat = fabric(a);
+  if (who === 'so-bon') { coat.map = pajamaStripes(); coat.color.setHex(0xffffff); }
   const trim = fabric(b);
   const trousers = fabric(c);
+  if (coat.map && who === 'so-bon') { trousers.map = coat.map; trousers.color.setHex(0xe8eef4); }
   // Áo khoác cổ tàu, vạt dài qua hông
   put(torso, loft(cut, {
     rows: 60, seg: 64, square: 2.35,
@@ -229,6 +233,11 @@ const GUESTS: Partial<Record<Outfit, { body: [number, number, number]; head: [nu
   'ngo-hac': { body: [1.16, 0.93, 1.18], head: [1.04, 0.94, 1.0], tint: [0.96, 0.88, 0.84], grey: 0 },
   'uong-tu-thong': { body: [0.9, 0.99, 0.88], head: [0.9, 0.99, 0.94], tint: [0.98, 0.92, 0.9], grey: 0 },
   'thay-uong': { body: [0.98, 0.98, 0.98], head: [0.93, 0.99, 0.95], tint: [0.86, 0.76, 0.7], grey: 0.35 },
+  'so-bon': { body: [0.86, 1.2, 0.84], head: [0.86, 1.06, 0.9], tint: [0.84, 0.82, 0.78], grey: 0 },
+  'lam-bac-si': { body: [0.96, 1.02, 0.94], head: [0.92, 1.02, 0.94], tint: [0.9, 0.86, 0.84], grey: 0 },
+  'co-chi-vien-that': { body: [0.93, 1.0, 0.9], head: [0.92, 1.01, 0.94], tint: [0.8, 0.8, 0.82], grey: 0.12 },
+  'ha-gia-vi': { body: [1.06, 0.98, 1.08], head: [0.98, 0.98, 0.98], tint: [0.68, 0.62, 0.58], grey: 0.22 },
+  'tinh-khong': { body: [1.2, 0.8, 1.26], head: [1.02, 0.94, 1.02], tint: [1.0, 0.86, 0.74], grey: 0 },
   'thiet-kieu-son': { body: [1.16, 1.05, 1.16], head: [0.99, 1.0, 0.98], tint: [0.82, 0.68, 0.58], grey: 0.4 },
   'chu-tu-quan': { body: [1.08, 0.97, 1.12], head: [0.98, 0.96, 0.98], tint: [0.92, 0.78, 0.7], grey: 0.08 },
   'do-su-phu': { body: [1.14, 0.98, 1.16], head: [1.0, 0.97, 1.0], tint: [0.8, 0.66, 0.57], grey: 0.35 },
@@ -314,6 +323,34 @@ function blond(m: THREE.MeshStandardMaterial): void {
 /** Tạp dề da của thợ xăm, lấm mực. */
 function apron(torso: THREE.Object3D): void {
   put(torso, loft([[-0.62, 0.232, 0.205, 0.012], [-0.4, 0.222, 0.19, 0.012], [-0.17, 0.214, 0.16, 0.008], [0.0, 0.182, 0.134, 0.006], [0.12, 0.17, 0.126, 0.006], [0.3, 0.12, 0.138, 0.004]], { rows: 40, seg: 60, from: -1.15, to: 1.15, fold: drape(6, 0.008, 0, -0.6) }), fabric(0x3c241a, { side: THREE.DoubleSide, roughness: 0.55 }));
+}
+
+/** Vải kẻ sọc đồ bệnh viện. */
+const pajamaStripes = () => canvasTexture(256, 256, (g, w, h) => { g.fillStyle = '#b8c4cc'; g.fillRect(0, 0, w, h); g.fillStyle = '#4a6a98'; for (let x = 0; x < w; x += 32) g.fillRect(x, 0, 13, h); });
+
+/** Áo blouse mở cúc khoác ngoài: tà dài, ve áo, thẻ tên. */
+function labCoat(torso: THREE.Object3D): void {
+  const m = new THREE.MeshStandardMaterial({ color: 0xc8ccc8, roughness: 0.85, side: THREE.DoubleSide }); const o = { from: 0.24, to: Math.PI * 2 - 0.24 };
+  put(torso, loft([[-0.62, 0.262, 0.212], [-0.35, 0.24, 0.185], [-0.05, 0.212, 0.158], [0.1, 0.208, 0.156], [0.28, 0.224, 0.168], [0.4, 0.222, 0.146], [0.47, 0.176, 0.112], [0.5, 0.104, 0.09]], { rows: 60, seg: 76, ...o, fold: drape(8, 0.012, 0, -0.62) }), m);
+  for (const s of [-1, 1]) put(torso, new THREE.BoxGeometry(0.055, 0.2, 0.008), m, s * 0.062, 0.37, 0.152).rotation.set(-0.14, s * 0.25, s * 0.24);
+  put(torso, new THREE.BoxGeometry(0.06, 0.038, 0.004), new THREE.MeshStandardMaterial({ color: 0x5a7a88, roughness: 0.4 }), 0.115, 0.28, 0.162);
+}
+
+/** Ba vết mổ thẳng hàng dưới chân tóc. */
+function surgeryScars(head: THREE.Object3D): void {
+  const m = new THREE.MeshStandardMaterial({ color: 0x9a4c44, roughness: 0.5 });
+  for (const a of [-0.55, 0, 0.55]) put(head, taperTube([v3(Math.sin(a - 0.15) * 0.098, 0.192, Math.cos(a - 0.15) * 0.115 - 0.014), v3(Math.sin(a) * 0.1, 0.198, Math.cos(a) * 0.117 - 0.014), v3(Math.sin(a + 0.15) * 0.098, 0.192, Math.cos(a + 0.15) * 0.115 - 0.014)], () => 0.0028, 12, 6), m);
+}
+
+/** Dây da của áo trói: ba đai ngang ngực, khóa thép. */
+function straitjacket(torso: THREE.Object3D): void {
+  const m = new THREE.MeshStandardMaterial({ color: 0x5a4026, roughness: 0.8 }); const s = new THREE.MeshStandardMaterial({ color: 0x9aa0a4, metalness: 0.7, roughness: 0.35 });
+  for (const y of [0.08, 0.2, 0.32]) { put(torso, loft([[y - 0.018, 0.222, 0.168], [y, 0.226, 0.172], [y + 0.018, 0.222, 0.168]], { rows: 6, seg: 60 }), m); put(torso, new THREE.BoxGeometry(0.045, 0.045, 0.01), s, 0.05, y, 0.176); }
+}
+
+/** Ấn đường đen kịt: một mảng tối mờ giữa trán. */
+function darkBrow(head: THREE.Object3D): void {
+  const g = new THREE.SphereGeometry(0.02, 20, 14); g.scale(1.15, 1.3, 0.25); put(head, g, new THREE.MeshStandardMaterial({ color: 0x181016, roughness: 0.9, transparent: true, opacity: 0.75 }), 0, 0.158, 0.1);
 }
 
 /** Song đao bắt chéo sau lưng, cán quấn vải đỏ. */
@@ -589,6 +626,10 @@ export function createHuman(who: Outfit): Actor {
   if (who === 'tieu-van') beanie(head, 0x4a5630, 1.03);
   if (who === 'ngo-hac') put(torso, loft([[-0.075, 0.034, 0.006], [0.05, 0.036, 0.007], [0.075, 0.02, 0.006]], { rows: 10, seg: 20, square: 4 }), new THREE.MeshStandardMaterial({ color: 0x6a4020, roughness: 0.6 }), 0.06, 0.2, 0.2);
   if (who === 'uong-tu-thong') fringe(head);
+  if (who === 'lam-bac-si') { surgeryScars(head); labCoat(torso); }
+  if (who === 'co-chi-vien-that') { glasses(face.group, face.eyes); straitjacket(torso); }
+  if (who === 'ha-gia-vi') { darkBrow(head); moustache(face.group, 0x2a241e, 0.8); }
+  if (who === 'tinh-khong') { monk(torso); beanie(head, 0x8a6a4a, 1.05); face.hair.visible = false; }
   if (who === 'thiet-kieu-son') { moustache(face.group, 0x5a544c, 1.4); twinBlades(torso); }
   if (who === 'chu-tu-quan') beanie(head, 0x2c3a28, 1.04);
   if (who === 'do-su-phu') { apron(torso); moustache(face.group, 0x4a443c, 1.0); }

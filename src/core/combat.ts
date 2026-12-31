@@ -64,6 +64,8 @@ export type CombatEvent =
   | { type: 'plagueOn' } | { type: 'plagueHeld' } | { type: 'threadTied'; seconds: number } | { type: 'threadPull' } | { type: 'threadLoose' } | { type: 'threadShut' }
   | { type: 'drumOn' } | { type: 'drumBeat'; hit: boolean } | { type: 'drumBurst'; at: Vec2; hit: boolean } | { type: 'drumHeld' } | { type: 'snagOn' } | { type: 'snagged'; at: Vec2 } | { type: 'snagLost' }
   | { type: 'bounceOn' } | { type: 'bounceWall'; at: Vec2 } | { type: 'bounceDazed' } | { type: 'hexed'; seconds: number } | { type: 'hexCured'; index: number } | { type: 'hexShut' }
+  | { type: 'twinOn' } | { type: 'twinDash'; at: Vec2 } | { type: 'twinBit'; at: Vec2 } | { type: 'twinBack' } | { type: 'tarOn' } | { type: 'tarHeld' }
+  | { type: 'wrapOn' } | { type: 'wrapHop'; at: Vec2 } | { type: 'wrapBound' } | { type: 'wrapLost' } | { type: 'bloomShow'; quad: number } | { type: 'bloomBurst'; quad: number; hit: boolean } | { type: 'bloomHeld' }
   | { type: 'mending' } | { type: 'pinched'; seconds: number }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'phase'; index: number } | { type: 'kept' } | { type: 'scentLost'; seconds: number } | { type: 'scentFound' }
@@ -167,6 +169,22 @@ const BOUNCE = { speed: 11, wall: 0.7, last: 6, again: 0.8, daze: 3.4 };
 /** Quầng đèn xua được cái nhìn; đèn dùng xong tối từng này giây. */
 export const HEX_LIGHT = 1.4;
 const HEX = { dark: 14, daze: 3.2 };
+/** Chó điên đồng sinh: nửa bề ngang vệt vồ, tầm vồ; khóa hướng trước khi phóng chừng này giây. */
+export const TWIN_HALF = 0.75;
+export const TWIN_LENGTH = 9;
+const TWIN = { aim: 1.45, lock: 0.45, speed: 11, side: 1.9, clear: 1, nurse: 0.85, daze: 3.6 };
+/** Đảo khô giữa nhựa đen: rộng lúc đầu, rộng lúc cuối, trôi nhanh chậm. */
+export const TAR_ISLE = { big: 2.3, small: 1.35 };
+const TAR = { drift: 1.15, reach: 3, edge: 1.1, sting: 0.9, daze: 3.6 };
+/** Dây mực: xa quá thì chùng, vòng đủ thì siết; mỗi cú nhảy của cương thi. */
+export const WRAP_FAR = 4.6;
+export const WRAP_TURN = Math.PI * 1.9;
+const WRAP = { rest: 0.8, air: 0.34, hop: 2, land: 0.9, slack: 0.5, daze: 4, /** Chừa chừng này tới tường để người còn lối chạy vòng. */ room: 2.2 };
+/** Bốn góc sân: 0 trái trong, 1 phải trong, 2 trái ngoài, 3 phải ngoài. */
+export const BLOOM_BEDS = 4;
+const BLOOM = { show: 0.7, hush: 0.9, burst: 1.25, daze: 3.6 };
+const BOX: Arena = { minX: -7, maxX: 7, minZ: -7, maxZ: 7 };
+export const quadOf = (a: Arena, p: Vec2): number => (p.x > (a.minX + a.maxX) / 2 ? 1 : 0) + (p.z > (a.minZ + a.maxZ) / 2 ? 2 : 0);
 export const WHEEL_REACH = 7;
 const WHEEL = { turn: 1.25, half: 0.3, inner: 0.5, again: 0.75, daze: 3.2 };
 export const KINDLE_HITS = 4;
@@ -277,6 +295,14 @@ export class CombatSim {
   bounce: { path: Vec2[]; leg: number; running: boolean; cd: number; hits: number; def: AttackDef } | null = null;
   /** Mặt đang mọc mũi heo, còn bao lâu để tới đèn. */
   hex: { left: number; total: number; def: AttackDef } | null = null;
+  /** Chó điên đang rời chủ: aim là còn bao lâu thì phóng, run là còn chạy bao xa. */
+  twin: { at: Vec2; yaw: number; aim: number; locked: boolean; run: number; hit: boolean; left: number; def: AttackDef } | null = null;
+  /** Đảo khô giữa nhựa đen; rising là nhựa đã ngập. */
+  tar: { at: Vec2; r: number; yaw: number; left: number; total: number; rising: boolean; cd: number; hits: number; def: AttackDef } | null = null;
+  /** Dây mực đang kéo quanh nó: turn là đã quấn được bao nhiêu, có dấu theo chiều. */
+  wrap: { left: number; total: number; turn: number; bearing: number; rest: number; air: number; from: Vec2; to: Vec2; def: AttackDef } | null = null;
+  /** Thứ tự hoa nở; show là đang nở cho xem, burst là đang nổ. */
+  bloom: { order: number[]; step: number; phase: 'wait' | 'show' | 'burst'; next: number; hits: number; def: AttackDef } | null = null;
   /** Mỗi ngọn đèn còn tối bao lâu. */
   dark: number[];
   /** Nan gai đang xoay: yaw là góc của nan đầu tiên. */
@@ -385,11 +411,15 @@ export class CombatSim {
     this.chase(dt, input.playerPos);
     this.carom(dt, input.playerPos);
     this.swine(dt, input.playerPos);
+    this.hound(dt, input.playerPos);
+    this.ooze(dt, input.playerPos);
+    this.lasso(dt, input.playerPos);
+    this.garden(dt, input.playerPos);
     if (this.telegraph?.def.hark && this.noisy(dt, input.playerPos)) this.heard = { ...input.playerPos };
     this.prior = { ...input.playerPos };
     this.stalk(dt, input.playerPos);
     if (!this.lurk(dt, input) && !this.plumb(dt, input.playerPos) && !this.masks(dt, input.playerPos)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
-    if (!this.telegraph) { this.mark = this.spit = this.lane = this.heard = null; if (this.gale && !this.gale.blowing) this.gale = null; if (this.wheel && !this.wheel.spinning) this.wheel = null; if (this.plague && !this.plague.blowing) this.plague = null; if (this.drum && !this.drum.beating) this.drum = null; if (this.bounce && !this.bounce.running) this.bounce = null; }
+    if (!this.telegraph) { this.mark = this.spit = this.lane = this.heard = null; if (this.gale && !this.gale.blowing) this.gale = null; if (this.wheel && !this.wheel.spinning) this.wheel = null; if (this.plague && !this.plague.blowing) this.plague = null; if (this.drum && !this.drum.beating) this.drum = null; if (this.bounce && !this.bounce.running) this.bounce = null; if (this.tar && !this.tar.rising) this.tar = null; if (this.bloom?.phase === 'wait') this.bloom = null; }
     if (this.stats.duongKhi <= 0) {
       this.stats.duongKhi = 0;
       this.down = true;
@@ -401,7 +431,7 @@ export class CombatSim {
   /** Chân đang dính tơ. */
   webbed(p: Vec2): boolean { return this.webs.some((w) => dist(w.at, p) <= w.radius); }
   /** Dọn mọi thứ đang nằm trên nền khi sang nghi thức. */
-  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; this.heard = this.tread = null; this.itch = 0; this.gale = this.cage = this.pipe = this.coil = this.wheel = this.kindle = this.plague = this.thread = this.drum = this.snag = this.bounce = this.hex = null; this.stone = this.petrified = 0; }
+  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; this.heard = this.tread = null; this.itch = 0; this.gale = this.cage = this.pipe = this.coil = this.wheel = this.kindle = this.plague = this.thread = this.drum = this.snag = this.bounce = this.hex = this.twin = this.tar = this.wrap = this.bloom = null; this.stone = this.petrified = 0; }
 
   /** Chạy, vung roi, dùng bùa hay đồ đều thành tiếng động. */
   private noisy(dt: number, p: Vec2): boolean {
@@ -502,7 +532,7 @@ export class CombatSim {
     this.out.push({ type: 'coilMissed' }, { type: 'opened', seconds: COIL.daze });
   }
 
-  private open(seconds: number, type: 'wheelHeld' | 'kindleOut' | 'plagueHeld' | 'threadLoose' | 'drumHeld' | 'bounceDazed'): void {
+  private open(seconds: number, type: 'wheelHeld' | 'kindleOut' | 'plagueHeld' | 'threadLoose' | 'drumHeld' | 'bounceDazed' | 'tarHeld' | 'wrapBound' | 'bloomHeld'): void {
     this.recover = ENEMY_RECOVER;
     this.exposed = Math.max(this.exposed, seconds);
     this.out.push({ type }, { type: 'opened', seconds });
@@ -563,6 +593,13 @@ export class CombatSim {
     this.out.push({ type: 'snagLost' });
   }
 
+  /** Bốc thứ tự góc nở, hai góc liền nhau không trùng. */
+  private beds(n: number): number[] {
+    const order = [Math.floor(this.cfg.rng() * 4) % 4];
+    while (order.length < n) order.push((order.at(-1)! + 1 + (Math.floor(this.cfg.rng() * 3) % 3)) % 4);
+    return order;
+  }
+
   /** Đường húc tính sẵn: thẳng tới người, gặp vách thì dội như hòn bi. */
   private plan(from: Vec2, to: Vec2, walls: number): Vec2[] {
     const a = this.cfg.arena ?? { minX: -7, maxX: 7, minZ: -7, maxZ: 7 }; const m = BOUNCE.wall;
@@ -602,6 +639,115 @@ export class CombatSim {
     this.bounce = null;
     this.recover = ENEMY_RECOVER;
     if (!b.hits) this.open(BOUNCE.daze, 'bounceDazed');
+  }
+
+  /** Chó điên nhắm, khóa hướng, rồi phóng thẳng. Chủ đứng chắn trên đường thì nó cắn nhầm chủ. */
+  private hound(dt: number, p: Vec2): void {
+    const w = this.twin;
+    if (!w) return;
+    if (this.stun > EPS) { this.twin = null; return; }
+    if (w.run <= 0) {
+      w.aim -= dt;
+      if (w.aim > TWIN.lock) w.yaw = Math.atan2(p.x - w.at.x, p.z - w.at.z); else w.locked = true;
+      if (w.aim <= EPS) { w.run = TWIN_LENGTH; w.hit = false; w.left--; this.out.push({ type: 'twinDash', at: { ...w.at } }); }
+      return;
+    }
+    const a = this.cfg.arena ?? BOX;
+    const go = Math.min(w.run, TWIN.speed * dt); const gone = TWIN_LENGTH - w.run;
+    w.run -= go; w.at.x += Math.sin(w.yaw) * go; w.at.z += Math.cos(w.yaw) * go;
+    if (gone > TWIN.clear && dist(w.at, this.enemyPos) <= TWIN.nurse) {
+      this.twin = null; this.recover = ENEMY_RECOVER; this.exposed = Math.max(this.exposed, TWIN.daze);
+      this.out.push({ type: 'twinBit', at: { ...this.enemyPos } }, { type: 'opened', seconds: TWIN.daze });
+      return;
+    }
+    if (!w.hit && dist(w.at, p) <= TWIN_HALF) {
+      w.hit = true;
+      if (this.guard) this.out.push({ type: 'guarded' }); else if (this.dodging) this.out.push({ type: 'dodged' }); else this.land(w.def);
+    }
+    const x = Math.min(a.maxX - 0.4, Math.max(a.minX + 0.4, w.at.x)); const z = Math.min(a.maxZ - 0.4, Math.max(a.minZ + 0.4, w.at.z));
+    if (x !== w.at.x || z !== w.at.z) { w.at = { x, z }; w.run = 0; }
+    if (w.run > EPS) return;
+    w.run = 0; w.locked = false; w.aim = TWIN.aim;
+    if (w.left > 0) return;
+    this.twin = null; this.recover = ENEMY_RECOVER;
+    this.out.push({ type: 'twinBack' });
+  }
+
+  /** Đảo khô chọn sẵn từ lúc báo: cách người chừng ba mét, về phía giữa sân. */
+  private isle(p: Vec2, def: AttackDef): NonNullable<CombatSim['tar']> {
+    const a = this.cfg.arena ?? BOX; const c = { x: (a.minX + a.maxX) / 2, z: (a.minZ + a.maxZ) / 2 };
+    const yaw = Math.atan2(c.x - p.x, c.z - p.z) + (this.cfg.rng() - 0.5) * 1.6; const m = TAR.edge;
+    const at = { x: Math.min(a.maxX - m, Math.max(a.minX + m, p.x + Math.sin(yaw) * TAR.reach)), z: Math.min(a.maxZ - m, Math.max(a.minZ + m, p.z + Math.cos(yaw) * TAR.reach)) };
+    return { at, r: TAR_ISLE.big, yaw: this.cfg.rng() * Math.PI * 2, left: def.tar!, total: def.tar!, rising: false, cd: 0, hits: 0, def };
+  }
+
+  private ooze(dt: number, p: Vec2): void {
+    const t = this.tar;
+    if (!t?.rising) return;
+    if (this.stun > EPS) { this.tar = null; return; }
+    const a = this.cfg.arena ?? BOX; const m = TAR.edge;
+    t.left -= dt; t.cd = Math.max(0, t.cd - dt);
+    t.r = TAR_ISLE.small + (TAR_ISLE.big - TAR_ISLE.small) * Math.max(0, t.left / t.total);
+    let vx = Math.sin(t.yaw); let vz = Math.cos(t.yaw);
+    t.at.x += vx * TAR.drift * dt; t.at.z += vz * TAR.drift * dt;
+    if (t.at.x < a.minX + m || t.at.x > a.maxX - m) { t.at.x = Math.min(a.maxX - m, Math.max(a.minX + m, t.at.x)); vx = -vx; }
+    if (t.at.z < a.minZ + m || t.at.z > a.maxZ - m) { t.at.z = Math.min(a.maxZ - m, Math.max(a.minZ + m, t.at.z)); vz = -vz; }
+    t.yaw = Math.atan2(vx, vz);
+    if (t.cd <= 0 && !this.dodging && dist(p, t.at) > t.r) { t.cd = TAR.sting; t.hits++; this.land(t.def); }
+    if (t.left > EPS) return;
+    this.tar = null; this.recover = ENEMY_RECOVER;
+    if (!t.hits) this.open(TAR.daze, 'tarHeld');
+  }
+
+  /** Cương thi nhảy từng bước tới người; người kéo dây mực vòng quanh nó cho đủ vòng. */
+  private lasso(dt: number, p: Vec2): void {
+    const w = this.wrap;
+    if (!w) return;
+    if (this.stun > EPS) { this.wrap = null; return; }
+    w.left -= dt;
+    if (w.air > 0) {
+      w.air = Math.max(0, w.air - dt); const k = 1 - w.air / WRAP.air;
+      this.enemyPos.x = w.from.x + (w.to.x - w.from.x) * k; this.enemyPos.z = w.from.z + (w.to.z - w.from.z) * k;
+      if (w.air <= 0) {
+        w.rest = WRAP.rest; this.out.push({ type: 'wrapHop', at: { ...this.enemyPos } });
+        if (dist(p, this.enemyPos) <= WRAP.land) { if (this.guard) this.out.push({ type: 'guarded' }); else if (this.dodging) this.out.push({ type: 'dodged' }); else { w.turn *= WRAP.slack; this.land(w.def); } }
+      }
+    } else if ((w.rest -= dt) <= 0) {
+      const d = dist(p, this.enemyPos); const go = Math.min(WRAP.hop, Math.max(0, d - 0.3)); const a = this.cfg.arena ?? BOX;
+      w.from = { ...this.enemyPos }; w.air = WRAP.air;
+      const x = this.enemyPos.x + (d > EPS ? ((p.x - this.enemyPos.x) / d) * go : 0); const z = this.enemyPos.z + (d > EPS ? ((p.z - this.enemyPos.z) / d) * go : 0);
+      const mx = Math.min(WRAP.room, (a.maxX - a.minX) / 2); const mz = Math.min(WRAP.room, (a.maxZ - a.minZ) / 2);
+      w.to = { x: Math.min(a.maxX - mx, Math.max(a.minX + mx, x)), z: Math.min(a.maxZ - mz, Math.max(a.minZ + mz, z)) };
+      this.enemyFacing = Math.atan2(p.x - this.enemyPos.x, p.z - this.enemyPos.z);
+    }
+    const now = Math.atan2(p.x - this.enemyPos.x, p.z - this.enemyPos.z); let turn = now - w.bearing;
+    if (turn > Math.PI) turn -= Math.PI * 2; if (turn < -Math.PI) turn += Math.PI * 2;
+    w.bearing = now;
+    if (dist(p, this.enemyPos) <= WRAP_FAR && dist(p, this.enemyPos) > 0.4) w.turn += turn;
+    if (Math.abs(w.turn) >= WRAP_TURN) { this.wrap = null; this.open(WRAP.daze, 'wrapBound'); return; }
+    if (w.left > EPS || w.air > 0) return;
+    this.wrap = null; this.recover = ENEMY_RECOVER;
+    this.out.push({ type: 'wrapLost' });
+  }
+
+  /** Hoa nở cho xem từng góc một, im một nhịp, rồi nổ lại đúng thứ tự. */
+  private garden(dt: number, p: Vec2): void {
+    const b = this.bloom;
+    if (!b || b.phase === 'wait') return;
+    if (this.stun > EPS) { this.bloom = null; return; }
+    if ((b.next -= dt) > 0) return;
+    if (b.phase === 'show') {
+      if (++b.step < b.order.length) { b.next = BLOOM.show; this.out.push({ type: 'bloomShow', quad: b.order[b.step]! }); return; }
+      b.phase = 'burst'; b.step = 0; b.next = BLOOM.hush;
+      return;
+    }
+    const quad = b.order[b.step]!; const hit = quadOf(this.cfg.arena ?? BOX, p) === quad && !this.dodging;
+    this.out.push({ type: 'bloomBurst', quad, hit });
+    if (hit) { b.hits++; if (this.guard) this.out.push({ type: 'guarded' }); else this.land(b.def); }
+    b.next = BLOOM.burst;
+    if (++b.step < b.order.length) return;
+    this.bloom = null; this.recover = ENEMY_RECOVER;
+    if (!b.hits) this.open(BLOOM.daze, 'bloomHeld');
   }
 
   /** Mũi heo đang mọc ra: vào được quầng đèn còn sáng thì tan. */
@@ -1194,7 +1340,7 @@ export class CombatSim {
   private enemy(dt: number, player: Vec2): void {
     if (this.stun > EPS || this.lost > 0) { this.spike = this.rush = null; return; }
     if (this.rush) return this.dash(dt, player);
-    if (this.tread || this.gale?.blowing || this.cage || this.coil || this.wheel?.spinning || this.kindle || this.plague?.blowing || this.thread || this.drum?.beating || this.snag || this.bounce?.running) return;
+    if (this.tread || this.gale?.blowing || this.cage || this.coil || this.wheel?.spinning || this.kindle || this.plague?.blowing || this.thread || this.drum?.beating || this.snag || this.bounce?.running || this.twin || this.tar?.rising || this.wrap || (this.bloom && this.bloom.phase !== 'wait')) return;
     if (this.spike) return this.sprout(dt, player);
     if (this.lock) return this.flee(dt, player);
     if (this.latched > 0) {
@@ -1234,6 +1380,8 @@ export class CombatSim {
         this.wheel = pick.wheel ? { yaw: toward + Math.PI / WHEEL_SPOKES, dir: this.cfg.rng() < 0.5 ? -1 : 1, left: pick.wheel, spinning: false, cd: 0, hits: 0, def: pick } : null;
         this.drum = pick.drum ? { left: pick.drum, next: DRUM.first, beating: false, hits: 0, echo: null, def: pick } : null;
         this.bounce = pick.bounce ? { path: this.plan(this.enemyPos, player, pick.bounce), leg: 0, running: false, cd: 0, hits: 0, def: pick } : null;
+        this.tar = pick.tar ? this.isle(player, pick) : null;
+        this.bloom = pick.bloom ? { order: this.beds(pick.bloom), step: -1, phase: 'wait', next: 0, hits: 0, def: pick } : null;
         this.plague = pick.plague ? { yaw: toward, left: pick.plague, blowing: false, bare: 0, hits: 0, def: pick } : null;
         this.mark = pick.pounce ? { ...(this.cfg.place?.(player) ?? player) } : null;
         this.spit = pick.web ? { ...player } : null;
@@ -1318,6 +1466,20 @@ export class CombatSim {
     if (def.drum && this.drum) { this.drum.beating = true; this.out.push({ type: 'drumOn' }); return; }
     if (def.bounce && this.bounce) { this.bounce.running = true; Object.assign(this.enemyPos, this.bounce.path[0]); this.out.push({ type: 'bounceOn' }); return; }
     if (def.snag) { this.snag = { left: def.snag, total: def.snag, def }; this.out.push({ type: 'snagOn' }); return; }
+    if (def.twin) {
+      const yaw = Math.atan2(player.x - this.enemyPos.x, player.z - this.enemyPos.z) + (this.cfg.rng() < 0.5 ? -1 : 1) * Math.PI / 2; const a = this.cfg.arena ?? BOX;
+      const at = { x: Math.min(a.maxX - 0.5, Math.max(a.minX + 0.5, this.enemyPos.x + Math.sin(yaw) * TWIN.side)), z: Math.min(a.maxZ - 0.5, Math.max(a.minZ + 0.5, this.enemyPos.z + Math.cos(yaw) * TWIN.side)) };
+      this.twin = { at, yaw, aim: TWIN.aim, locked: false, run: 0, hit: false, left: def.twin, def };
+      this.out.push({ type: 'twinOn' });
+      return;
+    }
+    if (def.tar && this.tar) { this.tar.rising = true; this.out.push({ type: 'tarOn' }); return; }
+    if (def.wrap) {
+      this.wrap = { left: def.wrap, total: def.wrap, turn: 0, bearing: Math.atan2(player.x - this.enemyPos.x, player.z - this.enemyPos.z), rest: WRAP.rest, air: 0, from: { ...this.enemyPos }, to: { ...this.enemyPos }, def };
+      this.out.push({ type: 'wrapOn' });
+      return;
+    }
+    if (def.bloom && this.bloom) { this.bloom.phase = 'show'; return; }
     if (def.hex) {
       if (this.guard) this.out.push({ type: 'guarded' }); else if (this.dodging) this.out.push({ type: 'dodged' });
       else if (dist(player, this.enemyPos) > def.range) this.out.push({ type: 'missed' });

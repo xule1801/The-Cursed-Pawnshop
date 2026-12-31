@@ -9,8 +9,8 @@ import { merged } from './props';
 import { CALM, FLASH, approach, blotches, drape, fade, put, std, stride, type Mood } from './soulFiends';
 import * as tex from './textures';
 
-interface Pose { mood: Mood; mode: string; hit: number; presence: number; t: number }
-function puppet(object: THREE.Group, move: (dt: number, speed: number, p: Pose) => void): Ghost {
+export interface Pose { mood: Mood; mode: string; hit: number; presence: number; t: number }
+export function puppet(object: THREE.Group, move: (dt: number, speed: number, p: Pose) => void): Ghost {
   const p: Pose = { mood: CALM, mode: '', hit: 0, presence: 0, t: 0 };
   return {
     object, setShadows() { /* không có bóng thừa */ }, flash() { p.hit = 1; }, setPresence(v) { p.presence = v; }, setMood(q) { p.mood = q; }, setMode(q) { p.mode = q; },
@@ -18,7 +18,7 @@ function puppet(object: THREE.Group, move: (dt: number, speed: number, p: Pose) 
     dispose: () => disposeTree(object),
   };
 }
-const ball = (r: number, x: number, y: number, z: number, a = 24, b = 18) => { const g = new THREE.SphereGeometry(r, a, b); g.scale(x, y, z); return g; };
+export const ball = (r: number, x: number, y: number, z: number, a = 24, b = 18) => { const g = new THREE.SphereGeometry(r, a, b); g.scale(x, y, z); return g; };
 
 /** Sa La: tóc vàng dài, áo cánh ngắn màu mận thêu vàng, váy quấn hoa văn phương Nam dài chấm gót, khăn vắt vai, trống chân voi đeo ngang hông. Mặt hướng +z. */
 export function createDrummer(): Ghost {

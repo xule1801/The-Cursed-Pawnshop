@@ -47,6 +47,10 @@ import type { DrumRitual } from '../core/drumRitual';
 import type { WardRitual } from '../core/wardRitual';
 import type { PeekRitual } from '../core/peekRitual';
 import type { KnockRitual } from '../core/knockRitual';
+import type { PairRitual } from '../core/pairRitual';
+import type { LiarRitual } from '../core/liarRitual';
+import type { LidRitual } from '../core/lidRitual';
+import type { MoonRitual } from '../core/moonRitual';
 import type { RollArea, RollRitual } from '../core/rollRitual';
 import type { TowerRitual } from '../core/towerRitual';
 import type { WindRitual } from '../core/windRitual';
@@ -179,6 +183,8 @@ export interface CaseWorld extends World {
   ward?: { body: Vec2 };
   peek?: { pigs: Vec2[] };
   knock?: { doors: Vec2[] };
+  /** Chỗ đôi quỷ bị kề đao; ba chỗ áo blouse đứng; tám cỗ quan tài; bốn gốc rễ quanh cây. */
+  pair?: { body: Vec2 }; liar?: { spots: Vec2[] }; lid?: { coffins: Vec2[] }; moon?: { roots: Vec2[] };
   /** Cọc gai làm vướng phi đầu, hoặc đèn công đức xua cái nhìn đầu heo. */
   posts?: Vec2[];
   /** at, yaw: người chơi, để gánh thóc, cầm vòi, cầm chuông. */
@@ -190,6 +196,10 @@ export interface CaseWorld extends World {
   setWard?(r: WardRitual | null, at: Vec2, yaw: number): void;
   setPeek?(r: PeekRitual | null, at: Vec2, yaw: number): void;
   setKnock?(r: KnockRitual | null, at: Vec2, yaw: number): void;
+  setPair?(r: PairRitual | null, at: Vec2, yaw: number): void;
+  setLiar?(r: LiarRitual | null, at: Vec2, yaw: number): void;
+  setLid?(r: LidRitual | null, at: Vec2, yaw: number): void;
+  setMoon?(r: MoonRitual | null, at: Vec2, yaw: number): void;
   /** dark: mỗi ngọn còn tối bao lâu; on: đang cần tới chúng. */
   setPosts?(dark: number[], on: boolean): void;
   /** Miệng cống đang sủi; k từ 0 tới 1 là sắp trồi lên. */
@@ -312,7 +322,7 @@ export function makeMaterials() {
   };
 }
 export type Mats = ReturnType<typeof makeMaterials>;
-type MatName = keyof Mats;
+export type MatName = keyof Mats;
 
 /** Ghép nhiều hình thành một; hình có và không có chỉ số trộn chung thì gỡ chỉ số hết cho khớp. */
 export function joined(list: THREE.BufferGeometry[]): THREE.BufferGeometry {

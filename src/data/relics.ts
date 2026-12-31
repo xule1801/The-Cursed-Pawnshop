@@ -328,4 +328,28 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Chém một nhát dứt khoát: mất 150 sát khí.',
     price: 132000, refine: 100, mana: 50, root: 0, cooldown: 30, backlash: 65, bite: 150, heal: 0,
   },
+  'dong-phuc-y-ta': {
+    id: 'dong-phuc-y-ta', name: 'Đồng phục y tá',
+    desc: 'Bộ váy trắng loang máu, chật cứng. Hổ Tử thề không bao giờ kể đã mặc nó một lần.',
+    skill: 'Khoác lên quát một tiếng: giữ chân 2,5 giây, mất 100 sát khí.',
+    price: 135000, refine: 100, mana: 50, root: 2.5, cooldown: 30, backlash: 60, bite: 100, heal: 0,
+  },
+  'hat-sen-do': {
+    id: 'hat-sen-do', name: 'Hạt sen đỏ',
+    desc: 'Rơi ra từ đám lửa đốt Số Chín. Khổ Đăng nói cả thiên hạ không có mấy hạt, trồng được hay không còn tùy người.',
+    skill: 'Nghiệp hỏa bùng lên: mất 130 sát khí, lộ sơ hở 2 giây.',
+    price: 138000, refine: 100, mana: 55, root: 0, cooldown: 34, backlash: 65, bite: 130, heal: 0, expose: 2,
+  },
+  'chay-go': {
+    id: 'chay-go', name: 'Chày gỗ của Khổ Đăng',
+    desc: 'Chày gõ mõ, đầu chày in một chữ Vạn mòn nhẵn. Gõ vào trán cương thi kêu như gõ vào thớt.',
+    skill: 'Gõ một chày giữa trán: giữ chân 3 giây, mất 90 sát khí.',
+    price: 141000, refine: 100, mana: 50, root: 3, cooldown: 32, backlash: 55, bite: 90, heal: 0,
+  },
+  'hoa-loa-ken': {
+    id: 'hoa-loa-ken', name: 'Đóa loa kèn viền đỏ',
+    desc: 'Cánh trắng, mép đỏ như nhúng máu, chỉ nở dưới trăng tròn. Ngửi gần thì nghe tiếng ai thở.',
+    skill: 'Ánh trăng rót xuống: hồi 45 dương khí, mất 80 sát khí.',
+    price: 144000, refine: 100, mana: 55, root: 0, cooldown: 34, backlash: 55, bite: 80, heal: 45,
+  },
 };

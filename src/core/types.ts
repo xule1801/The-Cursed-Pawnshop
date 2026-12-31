@@ -16,6 +16,7 @@ export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | '
   | 'tui-bi' | 'tinh-tam-lien' | 'xau-khoa' | 'nuoc-ngai'
   | 'o-giay' | 'thap-da' | 'tro-kim' | 'trung-luoc'
   | 'ganh-thoc' | 'binh-phun' | 'chuong-thi' | 'rom-the-than'
+  | 'ao-blouse' | 'bua-tran-cua' | 'dinh-go-dao' | 'ao-liem'
   | 'dui-trong' | 'gai-bo-ket' | 'bua-dinh-than' | 'den-cong-duc';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
@@ -32,7 +33,8 @@ export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ra
   | 'thuoc-phat' | 'diem-vuong-thiep' | 'hi-phuc' | 'liem-xuong'
   | 'den-ba-chi' | 've-xe-44' | 'cuon-phim' | 'dau-co-vai'
   | 'hac-van-thach' | 'trung-sau-do' | 'giay-di-am' | 'hoa-chuoi-kho'
-  | 'trong-chan-voi' | 'hong-ngoc-tim' | 'da-heo-tinh' | 'dao-mo-heo';
+  | 'trong-chan-voi' | 'hong-ngoc-tim' | 'da-heo-tinh' | 'dao-mo-heo'
+  | 'dong-phuc-y-ta' | 'hat-sen-do' | 'chay-go' | 'hoa-loa-ken';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
@@ -48,7 +50,8 @@ export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-b
   | 'vien-truong' | 'huyen-am' | 'hi-than' | 'lao-gu'
   | 'ac-quy' | 'bun-linh' | 'quy-bon' | 'hong-long'
   | 'bia-gai' | 'thu-tinh' | 'benh-quy' | 'hoa-my-nhan'
-  | 'giang-dau' | 'phi-dau' | 'heo-nai' | 'heo-dau-nguoi';
+  | 'giang-dau' | 'phi-dau' | 'heo-nai' | 'heo-dau-nguoi'
+  | 'y-ta-dam-mau' | 'so-chin' | 'cuong-thi-xanh' | 'hoa-bai-nguyet';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }
@@ -155,6 +158,14 @@ export interface AttackDef {
   bounce?: number;
   /** Nhìn cho người mọc mũi heo: từng này giây phải vào được quầng đèn. */
   hex?: number;
+  /** Thả con quỷ đồng sinh vồ từng này lần theo đường thẳng: dụ nó vồ trúng chính chủ. */
+  twin?: number;
+  /** Nhựa đen ngập sân trong từng này giây, chỉ còn một đảo khô trôi chậm và nhỏ dần. */
+  tar?: number;
+  /** Nhảy theo người trong từng này giây: kéo dây mực chạy đủ một vòng quanh nó thì trói được. */
+  wrap?: number;
+  /** Từng này luống hoa nở lần lượt ở bốn góc sân, rồi nổ lại đúng thứ tự ấy. */
+  bloom?: number;
 }
 export interface EnemyDef {
   id: EnemyId; name: string; he: He; satKhi: number; speed: number; attacks: AttackDef[];

@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import { BOUNCE_HALF, DRUM_BURST, CAGE_HITS, CAGE_RADIUS, COIL_RADIUS, PLAGUE_HALF, PLAGUE_REACH, WHEEL_REACH, WHEEL_SPOKES } from '../core/combat';
+import { TWIN_HALF, TWIN_LENGTH, WRAP_FAR, WRAP_TURN, BOUNCE_HALF, DRUM_BURST, CAGE_HITS, CAGE_RADIUS, COIL_RADIUS, PLAGUE_HALF, PLAGUE_REACH, WHEEL_REACH, WHEEL_SPOKES } from '../core/combat';
 import type { Vec2 } from '../core/types';
 import { loft } from './body';
 import { disposeTree } from './kit';
+import { createHound, trumpetParts, type Hound } from './wardFiends';
 import { merged, taperTube, v3 } from './props';
 import * as tex from './textures';
 
@@ -23,6 +24,10 @@ export class Hazards {
   private puffs: THREE.Sprite[];
   private rope: THREE.Mesh;
   private pyre: THREE.InstancedMesh;
+  private hound: Hound | null = null; private lane!: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private pool!: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; private shore!: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private inked!: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>; private turned!: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>; private leash!: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private beds: { floor: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>; plants: THREE.Group; k: number; burst: boolean }[] = []; private petals: THREE.Material[] = [];
   private toll: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   private burst: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   private legs: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[];
@@ -70,6 +75,9 @@ export class Hazards {
     // Vòng nhịp trống co về chân, vòng tiếng dội; vệt heo húc gập khúc; mũi heo và mũi tên chỉ đèn
     const lay = (g: THREE.BufferGeometry, c: number, y: number) => { g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, flat(c, 0.6)); m.position.y = y; m.renderOrder = 4; m.visible = false; this.object.add(m); return m; };
     this.toll = lay(new THREE.RingGeometry(0.92, 1, 64), 0xffe0a0, 0.07); this.burst = lay(new THREE.CircleGeometry(DRUM_BURST, 50), 0xff3820, 0.05); this.legs = Array.from({ length: 4 }, () => lay(new THREE.PlaneGeometry(BOUNCE_HALF * 2, 1), 0xff3020, 0.045));
+    // Chó điên và làn chạy; nhựa đen chừa đảo khô; dây mực; bốn luống hoa
+    this.lane = lay(new THREE.PlaneGeometry(TWIN_HALF * 2, TWIN_LENGTH), 0xff3020, 0.045); this.shore = lay(new THREE.RingGeometry(0.93, 1, 70), 0x90ffd0, 0.09); this.leash = lay(new THREE.RingGeometry(WRAP_FAR - 0.06, WRAP_FAR, 80), 0xffe0a0, 0.05); this.turned = lay(new THREE.RingGeometry(1.2, 1.45, 8), 0x60ff90, 0.06); this.inked = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x100808 })); this.inked.visible = false; this.object.add(this.inked);
+    { const g = new THREE.RingGeometry(1, 11, 90, 22); g.rotateX(-Math.PI / 2); const p = g.attributes.position!; for (let i = 0; i < p.count; i++) { const x = p.getX(i); const z = p.getZ(i); const r = Math.hypot(x, z); p.setY(i, 0.05 * Math.min(1, (r - 1) * 3) * (1 + 0.5 * Math.sin(x * 4 + z * 2.3) * Math.cos(z * 3.6 - x))); } g.computeVertexNormals(); this.pool = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x060708, roughness: 0.12, metalness: 0.4, transparent: true, side: THREE.DoubleSide })); this.pool.visible = false; this.object.add(this.pool); }
     const snout = new THREE.MeshStandardMaterial({ color: 0xc88078, roughness: 0.45, emissive: 0x3a1410 }); { const g = loft([[-0.012, 0.03, 0.026], [0.012, 0.034, 0.03], [0.02, 0.025, 0.021], [0.021, 0.001, 0.001]], { rows: 10, seg: 24 }); g.rotateX(Math.PI / 2); const q = new THREE.Mesh(g, snout); q.scale.setScalar(4); q.position.y = 2.35; this.curse.add(q); const d = new THREE.MeshBasicMaterial({ color: 0x1a0806 }); for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 9), d); o.scale.z = 0.4; o.position.set(s * 0.05, 2.35, 0.085); this.curse.add(o); } }
     this.curse.visible = false; this.object.add(this.curse); this.halo = lay(new THREE.RingGeometry(0.5, 0.62, 50), 0xff90a0, 0.06); this.guide = new THREE.Mesh(arrow, flat(0xffe080, 0.95)); this.guide.scale.setScalar(1.7); this.guide.renderOrder = 4; this.guide.visible = false; this.object.add(this.guide);
     this.wind.visible = this.walls.visible = this.gap.visible = false;
@@ -161,6 +169,37 @@ export class Hazards {
     this.pyre.instanceMatrix.needsUpdate = true;
   }
 
+  /** Con chó điên tách khỏi lưng y tá: run > 0 là đang phóng. */
+  twin(w: { at: Vec2; yaw: number; run: number; locked: boolean } | null, dt: number): void {
+    if (w && !this.hound) { this.hound = createHound(); this.object.add(this.hound.object); }
+    this.lane.visible = !!w && w.run <= 0; if (this.hound) this.hound.object.visible = !!w;
+    if (!w || !this.hound) return;
+    const o = this.hound.object; o.position.set(w.at.x, 0, w.at.z); o.rotation.y = w.yaw; this.hound.animate(dt, w.run > 0 ? 9 : 0, w.run > 0 ? 0 : w.locked ? 1 : 0.55);
+    this.lane.position.set(w.at.x + Math.sin(w.yaw) * TWIN_LENGTH / 2, 0.045, w.at.z + Math.cos(w.yaw) * TWIN_LENGTH / 2); this.lane.rotation.y = w.yaw; this.lane.material.color.setHex(w.locked ? 0xff2818 : 0xffa040); this.lane.material.opacity = w.locked ? 0.42 + 0.12 * Math.sin(this.t * 30) : 0.2;
+  }
+
+  /** k: nhựa đã dâng tới đâu, 0 tới 1. */
+  tar(q: { at: Vec2; r: number; k: number } | null): void {
+    this.pool.visible = this.shore.visible = !!q; if (!q) return;
+    this.pool.position.set(q.at.x, 0.015 + 0.05 * q.k, q.at.z); this.pool.scale.set(q.r, 0.4 + q.k * 1.4, q.r); this.pool.rotation.y = this.t * 0.12; this.pool.material.opacity = 0.25 + 0.7 * q.k; this.shore.position.set(q.at.x, 0.12, q.at.z); this.shore.scale.setScalar(q.r); this.shore.material.opacity = 0.75 + 0.25 * Math.sin(this.t * 9);
+  }
+
+  /** Sợi dây mực từ tay người tới cổ cương thi và vòng cung đã kéo được. */
+  wrap(w: { me: Vec2; at: Vec2; turn: number; bearing: number } | null): void {
+    this.inked.visible = this.leash.visible = this.turned.visible = !!w; if (!w) return;
+    const far = Math.hypot(w.me.x - w.at.x, w.me.z - w.at.z) > WRAP_FAR; this.inked.geometry.dispose(); const sag = far ? 0.75 : 0.12; this.inked.geometry = taperTube([v3(w.me.x, 1.1, w.me.z), v3((w.me.x + w.at.x) / 2, 1.2 - sag, (w.me.z + w.at.z) / 2), v3(w.at.x, 1.35, w.at.z)], () => 0.014, 20, 6); this.leash.position.set(w.at.x, 0.05, w.at.z); this.leash.material.color.setHex(far ? 0xff4030 : 0xffe0a0); this.leash.material.opacity = far ? 0.8 : 0.35;
+    const k = Math.min(1, Math.abs(w.turn) / WRAP_TURN); this.turned.geometry.dispose(); const g = new THREE.RingGeometry(1.15, 1.45, 60, 1, 0, Math.max(0.02, k * Math.PI * 2)); g.rotateX(-Math.PI / 2); this.turned.geometry = g; this.turned.position.set(w.at.x, 0.06, w.at.z); this.turned.rotation.y = w.turn > 0 ? w.bearing - w.turn - Math.PI / 2 : w.bearing - Math.PI / 2; this.turned.material.opacity = 0.85;
+  }
+
+  /** Góc vừa nở (xem trước) hoặc vừa nổ. */
+  bed(quad: number, burst: boolean): void { const b = this.beds[quad]; if (b) { b.k = 1; b.burst = burst; } }
+  /** a: sân đấu đang có luống hoa; null là cất đi. */
+  bloom(a: { minX: number; maxX: number; minZ: number; maxZ: number } | null, dt: number): void {
+    if (a && !this.beds.length) { const parts = trumpetParts(); const white = new THREE.MeshStandardMaterial({ color: 0xf4f0e4, roughness: 0.6, side: THREE.DoubleSide, emissive: 0x4a463c }); const rim = new THREE.MeshStandardMaterial({ color: 0xd82018, roughness: 0.5, side: THREE.DoubleSide, emissive: 0x7a0a08 }); this.petals = [white, rim]; const w = (a.maxX - a.minX) / 2; const d = (a.maxZ - a.minZ) / 2;
+      for (let q = 0; q < 4; q++) { const x = a.minX + w * (q % 2 ? 1.5 : 0.5); const z = a.minZ + d * (q > 1 ? 1.5 : 0.5); const g = new THREE.PlaneGeometry(w - 0.12, d - 0.12); g.rotateX(-Math.PI / 2); const floor = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xffe8c0, transparent: true, opacity: 0, depthWrite: false })); floor.position.set(x, 0.045, z); floor.renderOrder = 3; const plants = new THREE.Group(); plants.position.set(x, 0, z); for (let i = 0; i < 9; i++) { const o = new THREE.Group(); o.add(new THREE.Mesh(parts.white, white), new THREE.Mesh(parts.rim, rim)); o.position.set(((i % 3) - 1) * w * 0.3 + 0.2 * Math.sin(i * 2), 0, (Math.floor(i / 3) - 1) * d * 0.3 + 0.2 * Math.cos(i * 3)); o.rotation.set(0.25 * Math.sin(i), i * 1.3, 0.25 * Math.cos(i * 2)); plants.add(o); } this.object.add(floor, plants); this.beds.push({ floor, plants, k: 0, burst: false }); } }
+    for (const b of this.beds) { b.k = a ? Math.max(0, b.k - dt * (b.burst ? 1.7 : 1.35)) : 0; const s = b.k <= 0 ? 0.001 : b.burst ? 0.6 + 1.1 * (1 - b.k) : 0.75 * Math.sin(Math.min(1, b.k) * Math.PI * 0.5 + 0.4); b.floor.visible = b.plants.visible = b.k > 0; b.floor.material.color.setHex(b.burst ? 0xff3018 : 0xffe8b0); b.floor.material.opacity = b.k * (b.burst ? 0.75 : 0.5); b.plants.children.forEach((o) => o.scale.setScalar(Math.max(0.001, s))); }
+  }
+
   update(dt: number): void { this.t += dt; this.shake = Math.max(0, this.shake - dt * 3); }
-  dispose(): void { this.object.removeFromParent(); disposeTree(this.object); }
+  dispose(): void { this.hound?.dispose(); this.petals.forEach((m) => m.dispose()); this.object.removeFromParent(); disposeTree(this.object); }
 }

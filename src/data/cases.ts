@@ -754,6 +754,62 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Tiếng gõ cuối cùng tắt, trời sáng. Ngoài sân không có ai, chỉ có một bầy dấu móng nhỏ đi vòng quanh một dấu móng lớn.\nCả thôn đào một ngôi mộ dưới gốc cây, dựng bia gỗ. Hương cắm xuống không cháy, tiền giấy cũng không bén. Đồ sư phụ quỳ xuống, đặt con dao mổ ra trước mặt, nói từ nay ông không làm nghề nữa. Nén hương tự đỏ lên.\nMũi Đồ đại tẩu xẹp lại như cũ. Bên nhà Hoàng Vĩ, hai người gầy rộc bò ra khỏi chuồng, ôm nhau khóc. Con dao thì ông đưa cho Lục Phi: để ở tiệm, đừng để nó về nhà tôi.',
   },
+  {
+    id: 55, name: 'Quỷ Đồng Sinh', place: 'Phòng khám bệnh viện Thanh Sơn', he: 'oan-hon', level: 55, need: '1 áo blouse bác sĩ', playable: true,
+    key: { item: 'ao-blouse', qty: 1, spot: 'ba-lo-ghe', where: 'Trong ba lô Hổ Tử để trên ghế chờ' }, enemy: 'y-ta-dam-mau',
+    summon: { spot: 'xe-thuoc', note: 'Chạm vào chiếc xe đẩy thuốc giữa sảnh' }, client: 'Bác sĩ Cố Chi Viễn, người không có bóng',
+    reward: { tuVi: 100, money: 5600, replayMoney: 6200, relic: 'dong-phuc-y-ta' },
+    clues: [
+      { id: 'ho-so-thanh-son', title: 'Hồ sơ của Lương ca', text: 'Bệnh viện tư, đóng cửa mấy năm nay sau tin đồn hành hạ người bệnh. Một nhà báo giả điên vào điều tra rồi mất tích, ai tìm theo cũng mất tích. Riêng Cố Chi Viễn thì giấy tờ ghi đã ra nước ngoài. Có người muốn thiên hạ thôi hỏi về ông.' },
+      { id: 'cua-bit', title: 'Lá bùa sau tấm ván', text: 'Cửa sổ tầng trệt bịt kín bằng ván, đinh đóng từ ngoài vào. Sau ván dán một lá bùa trấn. Bịt thế này không phải để ngăn trộm, mà để ngăn thứ bên trong đi ra.' },
+      { id: 'so-bon', title: 'Bệnh nhân số bốn', text: 'Lúc cao chạm trần, lúc thấp hơn cái bàn, chỉ sợ mỗi y tá. Anh ta kể: cô y tá đi cà nhắc, đẩy xe thuốc, thấy ai chạy lung tung là khám. Trong lưng cô có con chó điên. Nó chạy thẳng một đường, gặp ai cắn nấy, cắn cả y tá.' },
+      { id: 'bang-phan-ca', title: 'Bảng phân ca', text: 'Tên Cố Chi Viễn bị cạo khỏi mọi bảng trực, chỉ còn vết dao. Bên lề có người viết bút chì: hai đứa ấy phải đi cùng một lúc, đi lẻ thì đứa còn lại gọi về.' },
+      { id: 'hai-trai-tim', title: 'Hai trái tim', text: 'Dưới Âm Nhãn, trong người y tá có hai chấm đỏ thay nhau sáng. Một của cô, một của người bệnh bị khâu vào lưng cô lúc hỗn loạn. Cả hai đều chết oan ở đây: oán hồn. Chỉ thỉnh thoảng hai chấm mới sáng cùng một nhịp.' },
+    ],
+    after: 'Roi liễu và quỷ đầu đao xuống cùng một nhịp. Dưới sàn chỉ còn bộ đồng phục y tá và một bộ áo kẻ sọc, nằm rời nhau.\nBệnh nhân số bốn thò đầu ra khỏi góc tường, cao dần lên rồi lại thấp xuống. Anh ta chỉ qua ô kính cửa: bác sĩ ở bên kia, tòa nhà bên kia, chỗ chỉ có bác sĩ mới được vào.\nTrên nền gạch có vệt ướt đen như nhựa đường, chảy ngược lên cầu thang.',
+  },
+  {
+    id: 56, name: 'Bệnh Nhân Số Chín', place: 'Khu đặc biệt, bệnh viện Thanh Sơn', he: 'sat', level: 56, need: '1 xấp bùa trấn cửa', playable: true,
+    key: { item: 'bua-tran-cua', qty: 1, spot: 'van-cua', where: 'Sau tấm ván bịt cửa chính của khu' }, enemy: 'so-chin',
+    summon: { spot: 'giuong-so-chin', note: 'Gọi tên Cố Chi Viễn trước giường phòng số chín' }, client: 'Cố Chi Viễn, còn kẹt trong phòng số chín',
+    reward: { tuVi: 100, money: 5700, replayMoney: 6300, relic: 'hat-sen-do' },
+    clues: [
+      { id: 'lam-bac-si', title: 'Bác sĩ Lâm', text: 'Người duy nhất nói năng tỉnh táo trong bệnh viện. Anh ta thuộc từng phòng, biết từng bệnh, dặn đủ điều. Chỉ có điều dưới chân tóc anh ta có mấy vết sẹo mổ thẳng hàng, bác sĩ thì mổ người khác chứ ai mổ mình.' },
+      { id: 'the-phong', title: 'Chín tấm thẻ phòng', text: 'Phòng đánh số từ một tới chín, số càng lớn càng nguy hiểm. Tám phòng đầu trống trơn. Phòng số chín khóa từ bên ngoài, mà bên trong có người mặc áo trói ngồi quay lưng.' },
+      { id: 'bien-ban-mo', title: 'Biên bản hội chẩn', text: 'Ba bác sĩ cùng ký, mỗi người khai một kiểu. Lề giấy có dòng chữ đẹp: trong ba kẻ mặc áo blouse chỉ một câu là thật, ai không suy ra được thì đáng nằm lên bàn. Người viết ký tên bằng con số 9.' },
+      { id: 'co-chi-vien-that', title: 'Người bị trói', text: 'Ông run lên khi nghe tên mình. Ông mới là bác sĩ, vào đây cùng người bạn làm báo để tìm bằng chứng. Số Chín lừa bạn ông mở cửa rồi khoác áo blouse đổi chỗ. Nhựa đen của hắn dâng lên là ngập hết, chỉ chừa vài chỗ khô trôi lững lờ.' },
+      { id: 'sen-do-nen', title: 'Đóa sen dưới nền', text: 'Dưới Âm Nhãn, nền nhà vẽ một đóa sen đỏ rất lớn, có người vẽ sẵn từ lúc xây. Mọi sợi đen trong bệnh viện đều chảy về phòng này rồi quấn lấy một người. Không phải oan hồn, là sát khí nuôi bằng người: sát.' },
+    ],
+    after: 'Nhát thứ tư trúng giữa lưng. Bác sĩ Lâm quay đầu lại, lần đầu tiên không nghĩ ra câu gì để nói.\nTrên nền nhà, đóa sen đỏ tự cháy. Lửa không nóng, không bén vào ai khác, chỉ ôm lấy hắn. Nhựa đen khô lại thành tro. Trong tro có một cục than nhỏ như xá lợi và một hạt sen đỏ.\nCố Chi Viễn đưa cho Lục Phi tấm thẻ nhớ ông giấu bao năm. Ông không còn sống, người bạn làm báo cũng vậy, nhưng chuyện của họ thì sáng mai cả thành phố sẽ biết. Hai cái bóng đứng cạnh nhau, cúi đầu chào, rồi mới đi.',
+  },
+  {
+    id: 57, name: 'Tám Cỗ Quan Tài', place: 'Nhà tang lễ thôn Thái Hà', he: 'thi', level: 57, need: '1 bao đinh gỗ đào', playable: true,
+    key: { item: 'dinh-go-dao', qty: 1, spot: 'bao-dinh', where: 'Trong tay nải Khổ Đăng để cạnh bồ đoàn' }, enemy: 'cuong-thi-xanh',
+    summon: { spot: 'quan-tai-nut', note: 'Đặt tay lên cỗ quan tài đã nứt' }, client: 'Khổ Đăng đại sư, được mời đi siêu độ',
+    reward: { tuVi: 100, money: 5800, replayMoney: 6400, relic: 'chay-go' },
+    clues: [
+      { id: 'ha-gia-vi', title: 'Lời Hà Gia Vĩ', text: 'Ông ta nói là mấy cụ già trong thôn qua đời, dặn làm lễ thì quay lưng vào quan tài, nghe gì cũng mặc. Ấn đường ông ta đen kịt, mắt không dám nhìn ai. Cỗ bàn dọn ra thì toàn món cúng người sắp đi.' },
+      { id: 'tam-di-anh', title: 'Tám tấm di ảnh', text: 'Tám khung ảnh úp mặt xuống bàn thờ. Lật lên thì khung nào cũng trống. Người ta không dám để ảnh vì không phải mấy cụ già nào cả: người nằm trong kia còn rất trẻ, đi chơi núi về thì đổ bệnh.' },
+      { id: 'chu-sa-day', title: 'Dây mực quanh nắp', text: 'Đáy quan rải chu sa, nắp phủ gạo nếp, dây mực quấn tám vòng. Thợ quan tài ở đây biết nghề. Dây mực quấn kín một vòng thì thứ bên trong không cựa được, đứt chỗ nào nó ra chỗ ấy.' },
+      { id: 'kho-dang-linh', title: 'Khổ Đăng đại sư', text: 'Ông gõ mõ tới canh hai thì sau lưng có tiếng cào. Cương thi nhảy thẳng, quay người chậm. Ông tính lấy dây mực chạy vòng quanh nó, chỉ hiềm bụng mình hơi to nên chạy không kịp một vòng.' },
+      { id: 'bui-do', title: 'Bụi đỏ trong móng tay', text: 'Dưới Âm Nhãn, trong cỗ quan không còn hồn, chỉ có cái xác tự ngồi dậy: thi. Kẽ móng dính một lớp bụi đỏ mịn như phấn, không phải máu, không phải chu sa. Người trong thôn hít phải cũng đang đen dần ấn đường.' },
+    ],
+    after: 'Cây đinh cuối cùng ngập tới mũ. Tám cỗ quan tài nằm im, trời hửng sáng.\nNgoài cửa, Hà Gia Vĩ đứng cùng cả đám người nhà, mặt ai cũng xám ngoét vì tưởng bốn người đã chết thay. Khổ Đăng niệm một câu A Di Đà Phật, rồi hỏi thẳng: các vị mời bần tăng tới tụng kinh, hay tới cho ăn?\nChưa ai kịp trả lời thì em trai Hà Gia Vĩ ngã vật ra sân, răng nanh nhú khỏi môi. Trên cổ áo ông ta cũng có thứ bụi đỏ ấy.',
+  },
+  {
+    id: 58, name: 'Làng Cương Thi', place: 'Làng hoang sau núi Thái Hà', he: 'yeu', level: 58, need: '1 bộ áo liệm', playable: true,
+    key: { item: 'ao-liem', qty: 1, spot: 'bao-tai-dao', where: 'Trong bao tải ai đó giấu dưới gốc cây đầu làng' }, enemy: 'hoa-bai-nguyet',
+    summon: { spot: 'cay-trang', note: 'Bước tới gốc cây trụi lá giữa làng khi trăng lên đỉnh' }, client: 'Người thôn Thái Hà, đang chờ thuốc giải',
+    reward: { tuVi: 100, money: 5900, replayMoney: 6500, relic: 'hoa-loa-ken' },
+    clues: [
+      { id: 'mo-gio', title: 'Ba cỗ quan tài áo', text: 'Trong căn nhà đổ có ba cỗ quan tài, hai lớn một nhỏ. Bên trong không có ai, chỉ có quần áo xếp ngay ngắn. Một nhà ba người chết mà không tìm thấy xác, cả làng dựng tạm mộ gió rồi cũng không ai chôn.' },
+      { id: 'co-do', title: 'Cỏ rễ đỏ', text: 'Nhổ cây cỏ đuôi chó lên, nửa dưới đỏ như ngâm máu. Cỏ nào trong làng cũng vậy, mà đất thì vẫn nâu. Càng gần giữa làng, rễ càng đỏ. Có thứ gì đang hút qua rễ.' },
+      { id: 'tinh-khong', title: 'Tiểu hòa thượng Tịnh Không', text: 'Chú nấp trên cây với Hổ Tử, thấy cả làng cương thi chui lên lúc trăng mọc. Chúng cúi lạy cái cây rồi lại ngẩng lên nhìn quanh. Lúc cúi thì chúng không thấy gì, lúc ngẩng thì ai nhúc nhích là biết ngay.' },
+      { id: 'bay-la', title: 'Dấu giày của người lạ', text: 'Có ba dấu giày, một lớn hai nhỏ, đi vòng quanh làng đặt bẫy. Trong bụi cỏ rơi một mảnh giấy ghi giờ trăng: hoa nở bốn góc, góc nào nở trước thì nổ trước, nhớ thứ tự mà tránh.' },
+      { id: 'hoa-ken', title: 'Nụ hoa viền đỏ', text: 'Dưới Âm Nhãn, cương thi không có ý nghĩ gì, mỗi đứa bị một sợi rễ đỏ dắt đi như rối. Rễ nào cũng về cái cây giữa làng. Nó uống trăng, uống máu, học cách ra hoa: yêu.' },
+    ],
+    after: 'Sợi rễ cuối cùng đứt. Đám cương thi đang cúi lạy thì không ngẩng lên nữa, từng người nằm xuống như ngủ.\nMột đóa loa kèn trắng viền đỏ rụng vào tay Lục Phi. Nghiền nhụy hoa pha nước gạo nếp, bụi đỏ trên người dân Thái Hà bong ra từng mảng. Tám nhà cùng thắp hương, lần này không ai nói dối nữa.\nTrên sườn núi có một ông lão đạo sĩ và hai đồng tử đứng nhìn xuống, trong tay là tấm lưới trắng chưa kịp quăng. Lúc Hổ Tử chạy lên tới nơi thì chỉ còn ba dấu giày.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {

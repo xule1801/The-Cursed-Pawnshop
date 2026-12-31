@@ -1858,3 +1858,93 @@ export const DO_DAI_TAU = [
   { who: 'Lục Phi', say: 'Người đứng ngoài cửa sổ có nói gì không?' },
   { who: 'Đồ đại tẩu', say: 'Không nói. Chỉ nhìn. Mà nhìn như... như mình nợ nó cái gì.' },
 ];
+
+/** Màn 55–58: khách ghé tiệm và người gặp trong vụ. */
+export const INTRO_SO_BON = [
+  { who: 'Bệnh nhân số bốn', say: 'Tôi... tôi trốn ra được. Cửa tiệm này thấp quá. Đợi chút, tôi thu nhỏ lại.' },
+  { who: 'Hổ Tử', say: 'Anh Phi ơi, anh ta vừa cao tới xà nhà mà!' },
+  { who: 'Lục Phi', say: 'Anh bình tĩnh. Ở đây không có y tá.' },
+  { who: 'Bệnh nhân số bốn', say: 'Khu đặc biệt chỉ cho bác sĩ vào. Bác sĩ Lâm ở trong đó, nói chuyện dễ nghe lắm. Dễ nghe lắm, nên tôi mới sợ.' },
+  { who: 'Lục Phi', say: 'Sợ một người nói dễ nghe?' },
+  { who: 'Bệnh nhân số bốn', say: 'Phòng số chín kìa. Người trong đó cứ khóc, bảo mình mới là bác sĩ.' },
+  { who: 'Lục Phi', say: 'Hổ Tử, giữ cái áo blouse hôm trước. Chuyến này mình đi làm bác sĩ.' },
+];
+
+export const INTRO_THAI_HA = [
+  { who: 'Khổ Đăng đại sư', say: 'Bần tăng đi ngang, xin chén nước. Sẵn tiện hỏi cậu Lục: một thôn mà một ngày làm tám đám tang thì có lạ không?' },
+  { who: 'Hổ Tử', say: 'Một ngày tám đám? Dịch bệnh hả đại sư?' },
+  { who: 'Khổ Đăng đại sư', say: 'Người ta nói là mấy cụ già. Mà tiền công trả gấp ba, lại dặn đi dặn lại là đừng quay đầu nhìn quan tài.' },
+  { who: 'Lục Phi', say: 'Trả gấp ba để đừng nhìn. Vậy thì phải nhìn.' },
+  { who: 'Khổ Đăng đại sư', say: 'Sư đệ Tịnh Không của bần tăng cũng theo. Đệ ấy còn nhỏ người, nhưng cái đầu thì cứng lắm.' },
+  { who: 'Lục Phi', say: 'Hổ Tử, lấy ống mực với bao gạo nếp. Đại sư ngồi uống hết chén trà đã.' },
+];
+
+export const INTRO_LANG_CUONG_THI = [
+  { who: 'Hà Gia Vĩ', say: 'Cậu Lục... tôi tới tạ tội. Hôm trước tôi định để các cậu chết thay người nhà mình.' },
+  { who: 'Hổ Tử', say: 'Ông còn dám vác mặt tới!' },
+  { who: 'Lục Phi', say: 'Để ông ấy nói. Trán ông đen tới chân mày rồi.' },
+  { who: 'Hà Gia Vĩ', say: 'Tám đứa nhỏ đi phượt sau núi, lạc vào một cái làng. Đứa nào về cũng bảo ở đó có cây hoa đẹp lắm, nở dưới trăng. Rồi đứa nào cũng...' },
+  { who: 'Lục Phi', say: 'Bụi đỏ là phấn hoa. Ai chạm vào người chúng cũng dính. Muốn giải thì phải lấy hoa từ chính cái cây đó.' },
+  { who: 'Hà Gia Vĩ', say: 'Đêm nay trăng tròn. Tôi không dám xin, nhưng cả thôn ai cũng đen trán rồi.' },
+  { who: 'Lục Phi', say: 'Đường đi thế nào, ông vẽ ra đây.' },
+];
+
+export const INTRO_DUONG_MINH_DUC = [
+  { who: 'Lương ca', say: 'Thẻ nhớ của Cố Chi Viễn đăng lên rồi, cả thành phố đang đọc. Tôi tra thêm người bỏ tiền xây Thanh Sơn.' },
+  { who: 'Lục Phi', say: 'Ai?' },
+  { who: 'Lương ca', say: 'Đường Minh Đức. Cô nhi viện Trăng Đỏ ngày trước cũng là tiền của ông ta. Trên giấy tờ thì sạch bong, nhà từ thiện có tiếng.' },
+  { who: 'Hổ Tử', say: 'Sen đỏ dưới nền bệnh viện, trăng đỏ ở cô nhi viện... Lại còn cái cây kia nữa.' },
+  { who: 'Lục Phi', say: 'Ba dấu giày trên núi cũng chưa biết là của ai. Có người đi trước mình một bước, mà lần nào cũng vậy.' },
+  { who: 'Lương ca', say: 'Cậu định làm gì?' },
+  { who: 'Lục Phi', say: 'Mở tiệm. Kiểu gì rồi họ cũng tới cầm một món.' },
+];
+
+export const SO_BON = [
+  { who: 'Bệnh nhân số bốn', say: 'Suỵt! Ngồi xuống! Cô ấy ghét người cao. Ngồi xuống thì cô ấy tưởng mình là cái ghế.' },
+  { who: 'Hổ Tử', say: 'Anh ta vừa mới đụng trần, giờ còn thấp hơn em.' },
+  { who: 'Lục Phi', say: 'Trong lưng cô y tá có gì vậy anh?' },
+  { who: 'Bệnh nhân số bốn', say: 'Có thằng Chó. Nó cứ tưởng nó là chó, chạy thẳng đuột, không biết quẹo. Cô ấy đứng trước mặt nó cũng cắn luôn!' },
+  { who: 'Lục Phi', say: 'Vậy là tôi biết phải đứng chỗ nào rồi.' },
+];
+
+export const LAM_BAC_SI = [
+  { who: 'Bác sĩ Lâm', say: 'Người ngoài à? May quá. Tôi họ Lâm, ở lại trông bệnh nhân. Các anh cứ đi sát tôi là an toàn.' },
+  { who: 'Lục Phi', say: 'Bác sĩ có biết Cố Chi Viễn không?' },
+  { who: 'Bác sĩ Lâm', say: 'Phòng số chín. Anh ta cứ tự nhận mình là bác sĩ. Triệu chứng điển hình. Anh ta nói gì cũng đừng tin.' },
+  { who: 'Hổ Tử', say: 'Trên trán bác sĩ có sẹo kìa. Ba cái thẳng hàng.' },
+  { who: 'Bác sĩ Lâm', say: 'Tai nạn nghề nghiệp thôi.' },
+  { who: 'Lục Phi', say: '(nói nhỏ) Chân ông ta đi dép bệnh nhân. Hổ Tử, lùi lại gần cửa.' },
+];
+
+export const CO_CHI_VIEN_THAT = [
+  { who: 'Cố Chi Viễn', say: 'Đừng... đừng gọi tôi là số chín. Hắn mới là số chín.' },
+  { who: 'Lục Phi', say: 'Ông tới tiệm tôi rồi, ông nhớ không? Ông gõ cửa ba cái.' },
+  { who: 'Cố Chi Viễn', say: 'Tôi với cậu bạn nhà báo vào đây tìm bằng chứng. Hắn thông minh, cái gì cũng đoán ra trước. Hắn đổi áo cho tôi.' },
+  { who: 'Lục Phi', say: 'Hắn dâng nhựa đen lên thì chạy đâu?' },
+  { who: 'Cố Chi Viễn', say: 'Có mấy chỗ khô, nó trôi. Đừng đứng yên. Còn khi hắn hóa ra ba người, nhớ là chỉ một câu thật. Hắn thích người ta phải suy luận.' },
+];
+
+export const HA_GIA_VI = [
+  { who: 'Hà Gia Vĩ', say: 'Các thầy tới rồi. Cơm nước xong thì vào làm lễ, nhớ quay lưng lại quan tài. Nghe gì cũng đừng ngoái.' },
+  { who: 'Hổ Tử', say: 'Sao trên bàn toàn cơm cắm đũa thế này?' },
+  { who: 'Hà Gia Vĩ', say: 'Tục... tục ở đây nó vậy.' },
+  { who: 'Lục Phi', say: 'Mấy cụ mất vì bệnh gì?' },
+  { who: 'Hà Gia Vĩ', say: 'Già. Già rồi thì mất thôi. Cả tám cụ.' },
+  { who: 'Lục Phi', say: 'Tám cụ già mà ngoài sân phơi toàn giày leo núi. Bác Hà, trán bác đen lắm rồi đấy.' },
+];
+
+export const KHO_DANG_LINH = [
+  { who: 'Khổ Đăng đại sư', say: 'Cậu Lục, sau lưng bần tăng có tiếng cào. Bần tăng gõ mõ to hơn thì nó cào to hơn.' },
+  { who: 'Lục Phi', say: 'Dây mực còn nguyên không đại sư?' },
+  { who: 'Khổ Đăng đại sư', say: 'Đứt một sợi ở cỗ bị nứt. Con này nhảy thẳng thì nhanh, quay người thì chậm. Cầm dây chạy quanh nó một vòng là nó cứng đơ.' },
+  { who: 'Tịnh Không', say: 'Sư huynh thử rồi. Chạy được nửa vòng thì sư huynh đòi ngồi nghỉ.' },
+  { who: 'Khổ Đăng đại sư', say: 'A di đà Phật, chuyện đó không cần kể.' },
+];
+
+export const TINH_KHONG = [
+  { who: 'Tịnh Không', say: 'Lục thí chủ, nói khẽ thôi. Đệ đếm rồi, cả làng có mười hai người đứng quanh cây.' },
+  { who: 'Lục Phi', say: 'Họ có thấy chú không?' },
+  { who: 'Tịnh Không', say: 'Lúc cúi lạy thì không. Lúc ngẩng lên, có con thỏ chạy ngang, cả làng cùng quay đầu một lượt. Con thỏ đứng im thì họ lại thôi.' },
+  { who: 'Hổ Tử', say: 'Vậy cứ chơi trò đứng tượng là được.' },
+  { who: 'Tịnh Không', say: 'Trước khi ngẩng lên người họ run run. Thí chủ thấy run là dừng tay ngay nhé.' },
+];
