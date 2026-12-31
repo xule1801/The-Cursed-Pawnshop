@@ -304,4 +304,28 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Chỉ đỏ buộc ngược: giữ chân 2,5 giây, lộ sơ hở 3 giây, mất 85 sát khí.',
     price: 120000, refine: 100, mana: 50, root: 2.5, cooldown: 30, backlash: 60, bite: 85, heal: 0, expose: 3,
   },
+  'trong-chan-voi': {
+    id: 'trong-chan-voi', name: 'Trống chân voi',
+    desc: 'Cái trống đỏ thon dài như chân voi, da trống căng bằng thứ không nên hỏi. Để trong tủ, thỉnh thoảng tự kêu một tiếng.',
+    skill: 'Vỗ một hồi ngược: giữ chân 2 giây, lộ sơ hở 2,5 giây, mất 95 sát khí.',
+    price: 123000, refine: 100, mana: 50, root: 2, cooldown: 30, backlash: 60, bite: 95, heal: 0, expose: 2.5,
+  },
+  'hong-ngoc-tim': {
+    id: 'hong-ngoc-tim', name: 'Hồng ngọc hình tim',
+    desc: 'Viên đá đỏ to bằng đốt ngón tay, nhìn lâu thấy nó co bóp. Giả bán tiên nhìn một cái rồi đòi mua ngay.',
+    skill: 'Tim đập thay người: mất 70 sát khí, hồi 40 dương khí.',
+    price: 126000, refine: 100, mana: 50, root: 0, cooldown: 32, backlash: 50, bite: 70, heal: 40,
+  },
+  'da-heo-tinh': {
+    id: 'da-heo-tinh', name: 'Da heo tinh',
+    desc: 'Tấm da dày như phản gỗ, lông cứng như đinh. Đắp lên vết thương thì liền rất nhanh.',
+    skill: 'Trùm da lên người: đỡ một đòn trong 10 giây, hồi 25 dương khí, mất 60 sát khí.',
+    price: 129000, refine: 100, mana: 50, root: 0, cooldown: 30, backlash: 50, bite: 60, heal: 25, shield: 10,
+  },
+  'dao-mo-heo': {
+    id: 'dao-mo-heo', name: 'Dao mổ heo',
+    desc: 'Con dao bầu sư phụ của Đồ sư phụ truyền lại, sống dao mòn vẹt. Sát khí nặng tới mức chó không dám sủa.',
+    skill: 'Chém một nhát dứt khoát: mất 150 sát khí.',
+    price: 132000, refine: 100, mana: 50, root: 0, cooldown: 30, backlash: 65, bite: 150, heal: 0,
+  },
 };

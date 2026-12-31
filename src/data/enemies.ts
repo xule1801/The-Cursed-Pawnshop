@@ -536,6 +536,46 @@ export const HOA_MY_NHAN: EnemyDef = {
   ],
 };
 
+/** Người đàn bà tóc vàng đeo trống chân voi: mỗi tiếng trống là một lần cổ trùng trong bụng người ta cựa. */
+export const GIANG_DAU: EnemyDef = {
+  id: 'giang-dau', name: 'Sa La', he: 'trung-co', satKhi: 720, speed: 2.7,
+  attacks: [
+    { id: 'quat-khan', name: 'Quật khăn độc', telegraph: 0.9, range: 3.1, duongKhi: 18, tamTri: 3, cooldown: 3 },
+    { id: 'trong-goi', name: 'Trống chân voi', telegraph: 1.2, range: 10, duongKhi: 10, tamTri: 3, cooldown: 17, drum: 4 },
+    { id: 'sau-rom', name: 'Rải sâu róm', telegraph: 1.1, range: 8, duongKhi: 9, tamTri: 4, cooldown: 11, web: 1.5 },
+  ],
+};
+
+/** Phi đầu của Tụng Mạt, bùa còn non nên phải quay về xác trước khi trời sáng. */
+export const PHI_DAU: EnemyDef = {
+  id: 'phi-dau', name: 'Phi Đầu Tụng Mạt', he: 'ta-than', satKhi: 960, speed: 3,
+  attacks: [
+    { id: 'can-xe', name: 'Cắn xé', telegraph: 0.85, range: 3, duongKhi: 19, tamTri: 2, cooldown: 2.9 },
+    { id: 'duoi-theo', name: 'Đuổi theo', telegraph: 1.1, range: 11, duongKhi: 24, tamTri: 4, cooldown: 12, snag: 5 },
+    { id: 'dan-doi', name: 'Gọi bầy dơi', telegraph: 1.2, range: 9, duongKhi: 20, tamTri: 0, cooldown: 10, lane: 0.8 },
+  ],
+};
+
+/** Heo nái khai trí, biết đứng hai chân, biết chờ người quay lưng. */
+export const HEO_NAI: EnemyDef = {
+  id: 'heo-nai', name: 'Heo Nái Nhìn Trộm', he: 'yeu', satKhi: 1060, speed: 2.5, girth: 0.45,
+  attacks: [
+    { id: 'hat-mom', name: 'Hất mõm', telegraph: 0.95, range: 3.3, duongKhi: 20, tamTri: 0, cooldown: 3.1 },
+    { id: 'huc-vach', name: 'Húc dội vách', telegraph: 1.5, range: 12, duongKhi: 20, tamTri: 0, cooldown: 12, bounce: 3 },
+    { id: 'eng-ec', name: 'Rống che mắt', telegraph: 1.3, range: 5.5, duongKhi: 0, tamTri: 11, cooldown: 13, charm: 3 },
+  ],
+};
+
+/** Oán của cả bầy heo rừng, mượn thân người đội đầu heo mà đứng ngoài cửa sổ. */
+export const HEO_DAU_NGUOI: EnemyDef = {
+  id: 'heo-dau-nguoi', name: 'Người Đầu Heo', he: 'oan-hon', satKhi: 1280, speed: 2.4,
+  attacks: [
+    { id: 'chem-dao', name: 'Chém dao bầu', telegraph: 1, range: 3.2, duongKhi: 21, tamTri: 0, cooldown: 3.1 },
+    { id: 'nhin-chong', name: 'Nhìn chòng chọc', telegraph: 1.3, range: 11, duongKhi: 28, tamTri: 8, cooldown: 14, hex: 6 },
+    { id: 'phong-dao', name: 'Phóng dao', telegraph: 1.15, range: 9, duongKhi: 20, tamTri: 0, cooldown: 9, lane: 0.7 },
+  ],
+};
+
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -550,5 +590,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'vien-truong': VIEN_TRUONG, 'huyen-am': HUYEN_AM, 'hi-than': HI_THAN, 'lao-gu': LAO_GU,
   'ac-quy': AC_QUY, 'bun-linh': BUN_LINH, 'quy-bon': QUY_BON, 'hong-long': HONG_LONG,
   'bia-gai': BIA_GAI, 'thu-tinh': THU_TINH, 'benh-quy': BENH_QUY, 'hoa-my-nhan': HOA_MY_NHAN,
+  'giang-dau': GIANG_DAU, 'phi-dau': PHI_DAU, 'heo-nai': HEO_NAI, 'heo-dau-nguoi': HEO_DAU_NGUOI,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

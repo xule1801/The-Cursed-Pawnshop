@@ -226,4 +226,20 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'rom-the-than', name: 'Hình nhân rơm', price: 650, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Bó rơm tết hình người, ghim ngày sinh và một giọt máu ngón tay. Chú bám vào người thì chuyển sang nó.',
   },
+  'dui-trong': {
+    id: 'dui-trong', name: 'Đôi dùi trống', price: 660, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Dùi gỗ mít bọc vải đỏ, Trương Mặc Lân mượn của gánh hát cũ. Đánh ngược câu trống thì gỡ được câu chú.',
+  },
+  'gai-bo-ket': {
+    id: 'gai-bo-ket', name: 'Bó gai bồ kết', price: 670, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Cành bồ kết phơi khô, gai dài bằng ngón tay, nhúng tro hương trộn máu chó đen. Thứ bay lê ruột rất sợ.',
+  },
+  'bua-dinh-than': {
+    id: 'bua-dinh-than', name: 'Xấp bùa định thân', price: 680, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Mười lá bùa vàng, dán trúng gáy thì đứng yên. Dán nhầm con lành thì nó hoảng.',
+  },
+  'den-cong-duc': {
+    id: 'den-cong-duc', name: 'Đèn công đức', price: 690, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Đèn dầu trong miếu, dầu do trăm nhà góp mỗi nhà một muỗng. Gió lùa không tắt.',
+  },
 };

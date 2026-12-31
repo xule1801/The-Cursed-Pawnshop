@@ -294,6 +294,17 @@ export class AudioEngine {
       case 'chi-keo': t(300, 900, 0.28, 0.2, 'triangle', 0, 14); n(0.2, 2200, 3400, 2, 0.25); break;
       case 'chi-tuot': n(0.22, 3000, 4600, 2, 0.24); t(880, 1040, 0.12, 0.08, 'sine'); break;
       case 'chuoi-la': n(0.55, 800, 2100, 0.8, 0.5); break;
+      case 'trong-voi': t(128, 58, 0.55, 0.85, 'sine', 0, 3); t(256, 130, 0.18, 0.3, 'triangle'); n(0.08, 900, 300, 1, 0.45, 'lowpass'); break;
+      case 'trong-cac': t(1150, 760, 0.06, 0.4, 'triangle'); n(0.05, 2800, 1600, 2, 0.5); break;
+      case 'trong-lac': t(150, 62, 0.4, 0.6, 'sawtooth', 0, 18); t(210, 96, 0.35, 0.35, 'triangle', 0.1, 14); n(0.3, 500, 160, 1, 0.4, 'lowpass'); break;
+      case 'dat-no': t(70, 30, 0.35, 0.7, 'triangle'); n(0.3, 460, 120, 0.8, 0.65, 'lowpass'); break;
+      case 'dau-bay': n(0.9, 420, 1500, 1.2, 0.4); t(620, 410, 0.8, 0.13, 'sine', 0, 11); n(0.25, 300, 180, 1, 0.35, 'lowpass', 0.4); break;
+      case 'vuong-gai': n(0.25, 2400, 900, 1.6, 0.55); t(900, 300, 0.5, 0.22, 'sawtooth', 0.04, 26); for (let i = 0; i < 4; i++) n(0.03, 3000, 1800, 2, 0.35, 'bandpass', 0.05 + i * 0.05); break;
+      case 'heo-rong': t(420, 980, 0.3, 0.3, 'sawtooth', 0, 34); t(980, 360, 0.55, 0.28, 'sawtooth', 0.28, 30); n(0.7, 900, 1800, 1, 0.4); break;
+      case 'heo-tho': for (let i = 0; i < 3; i++) { t(92, 66, 0.14, 0.32, 'sawtooth', i * 0.24, 20); n(0.13, 340, 220, 1.2, 0.45, 'lowpass', i * 0.24); }; break;
+      case 'mo-cua': n(0.6, 500, 1300, 2.4, 0.25); t(260, 330, 0.5, 0.1, 'sawtooth', 0, 16); t(120, 70, 0.14, 0.4, 'triangle', 0.5); break;
+      case 'chen-cua': n(0.25, 700, 260, 1.4, 0.45); t(140, 60, 0.2, 0.7, 'triangle', 0.16); n(0.08, 1500, 600, 1.4, 0.5, 'bandpass', 0.16); break;
+      case 'doi-rit': for (let i = 0; i < 6; i++) t(3400 + (i % 3) * 500, 2700, 0.07, 0.1, 'sine', i * 0.07); n(0.5, 1200, 2600, 1, 0.3); break;
       case 'cuoi-nhe': for (let i = 0; i < 4; i++) t(740 - i * 40, 620 - i * 36, 0.13, 0.1, 'sine', i * 0.17, 8); break;
       case 'gian-bo': for (let i = 0; i < 12; i++) n(0.022, 4200 + (i % 4) * 500, 3000, 4, 0.2, 'bandpass', i * 0.045); break;
       case 'gian-nat': n(0.07, 2600, 900, 1.5, 0.5); n(0.04, 4600, 2800, 3, 0.35, 'bandpass', 0.03); break;
@@ -401,6 +412,10 @@ export class AudioEngine {
       case 'sau-duc': for (let i = 0; i < 7; i++) this.noise(0.022, 1500, 800, 3, 0.05 + this.tension * 0.03, pan, 'bandpass', i * 0.08); break;
       case 'ho-xa': for (let i = 0; i < 3; i++) this.noise(0.12, 620, 300, 1.4, 0.07 + this.tension * 0.03, pan, 'bandpass', i * 0.3); break;
       case 'den-nhap': for (let i = 0; i < 4; i++) this.tone(118, 122, 0.05, 0.03, pan, 'square', i * 0.11 + Math.random() * 0.08); break;
+      case 'trong-voi-xa': for (const at of [0, 0.7, 1.05]) this.tone(118, 62, 0.4, 0.09 + this.tension * 0.05, pan, 'sine', at, 3); break;
+      case 'le-ngoi': this.noise(1.6, 380, 720, 1.4, 0.07 + this.tension * 0.05, pan, 'bandpass'); for (let i = 0; i < 3; i++) this.noise(0.04, 1500, 700, 2, 0.05, pan, 'bandpass', 0.3 + i * 0.45); break;
+      case 'heo-an': for (let i = 0; i < 6; i++) this.noise(0.09, 420 + (i % 2) * 160, 260, 1.4, 0.07, pan, 'lowpass', i * 0.27); this.tone(94, 70, 0.16, 0.05, pan, 'sawtooth', 0.5, 18); break;
+      case 'go-cua-xa': for (let i = 0; i < (Math.random() < 0.35 ? 4 : 3); i++) this.tone(180, 96, 0.09, 0.07 + this.tension * 0.05, pan, 'triangle', i * 0.45); break;
       case 'la-chuoi': this.noise(0.9, 700, 1500, 0.8, 0.05 + this.tension * 0.02, pan, 'bandpass'); break;
       case 'gian-bo-xa': for (let i = 0; i < 9; i++) this.noise(0.022, 4400 + (i % 4) * 400, 3200, 4, 0.045 + this.tension * 0.04, pan, 'bandpass', i * 0.05); break;
       case 'may-xe': this.tone(58, 66, 0.9, 0.05 + this.tension * 0.03, pan, 'sawtooth', 0, 21); break;

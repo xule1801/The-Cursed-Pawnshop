@@ -698,6 +698,62 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Vòng chỉ cuối cùng tuột khỏi thân chuối. Cô gái nhìn sợi chỉ trong tay, rồi nhìn lên ô cửa sổ sáng đèn. Cô tự tháo cái nút, đặt sợi chỉ xuống cỏ. Ngô Hắc đứng chờ ngoài bờ rào, lần này không cần dùng tới bùa.\nHình nhân rơm cháy hết, Uông Tử Thông ho sặc, nhổ ra một mẩu giấy nhàu: lá thư đầu tiên cậu viết cho Đường Vũ Vi. Vạch đen trong mắt tan đi. Cậu ngồi ngẩn ra, mặt đỏ bừng, hỏi mình đã nói những gì với các bạn trong lớp.\nLưu Phú Quý mừng được có một phút: trong lớp ấy còn mấy đứa nữa cũng y như vậy, có người đem chú phương Nam bán cho học trò. Lúc xe về, trong gương chiếu hậu có một chiếc xe trắng, qua ba ngã tư vẫn còn ở đó.',
   },
+  {
+    id: 51, name: 'Trống Chân Voi', place: 'Công viên Tây Sơn bỏ hoang', he: 'trung-co', level: 51, need: '1 đôi dùi trống', playable: true,
+    key: { item: 'dui-trong', qty: 1, spot: 'tui-dui', where: 'Trong cái túi vải Trương Mặc Lân treo ở cổng công viên' }, enemy: 'giang-dau',
+    summon: { spot: 'cai-trong', note: 'Chạm vào cái trống đỏ đặt giữa đình' }, client: 'Trương Mặc Lân, lo cho cha con họ Thiết',
+    reward: { tuVi: 100, money: 5200, replayMoney: 5800, relic: 'trong-chan-voi' },
+    clues: [
+      { id: 'thiet-kieu-son', title: 'Hai cha con họ Thiết', text: 'Ông Thiết Kiều Sơn đeo song đao, ngồi canh con gái. Thịnh Lan bị một người lạ va vai ngoài phố, tối về bụng đã đau quặn, dưới da có thứ gì bò. Hễ nghe tiếng trống ở xa là bụng căng lên.' },
+      { id: 'hop-phan', title: 'Hộp phấn vỡ', text: 'Hộp phấn nhập khẩu vỡ đôi dưới ghế đá, mùi trái cây chín ngọt gắt. Đã có người dùng thứ này mà hỏng mặt, may cứu kịp. Kẻ bán phấn với kẻ đánh trống là một.' },
+      { id: 'sau-gieng', title: 'Sâu róm quanh giếng', text: 'Miệng giếng bò đầy sâu róm sặc sỡ, xếp thành vòng tròn. Lúc đất im thì chúng nằm im, có tiếng động là cả vòng dựng lông. Sâu nghe bằng chân. Đứng im thì chúng không biết mình ở đâu.' },
+      { id: 'cau-trong', title: 'Mảnh giấy chép câu trống', text: 'Kinh Kiếm nấp nghe hai đêm, chép lại bằng ký hiệu: vòng tròn là tiếng tùng, gạch chéo là tiếng cắc. Bên dưới ghi thêm: đánh xuôi là ếm, muốn gỡ phải gõ ngược từ tiếng cuối trở lên.' },
+      { id: 'da-trong', title: 'Mặt trống biết thở', text: 'Dưới Âm Nhãn, mặt trống phập phồng như bụng người, bên trong hàng trăm chấm sáng nhúc nhích theo nhịp. Không có hồn, chỉ có trứng: trùng cổ. Có một sợi tơ vàng buộc ở quai, đầu kia kéo về phía thành phố.' },
+    ],
+    after: 'Tiếng cắc cuối cùng rơi vào im lặng, mặt trống rách một đường. Ở nhà họ Trương, Thịnh Lan nôn ra một con nhện khô, rồi kêu đói.\nSa La ngồi bệt dưới đất, khăn tuột, nói bằng thứ tiếng không ai hiểu. Rồi cô ta ngẩng lên. Mỗi con mắt có hai đồng tử. Một giọng đàn ông già nua mượn miệng cô nói: trả lại sợi tơ vàng.\nBầy dơi ập xuống mái đình, lúc tan đi thì cô ta cũng không còn ở đó. Kinh Kiếm nhặt cái trống lên. Trên mặt đất có dấu một chiếc giày da rất đắt tiền: có người giàu đang nuôi bọn này trong thành phố.',
+  },
+  {
+    id: 52, name: 'Phi Đầu', place: 'Hẻm phố đồ cổ, trước cửa tiệm', he: 'ta-than', level: 52, need: '1 bó gai bồ kết', playable: true,
+    key: { item: 'gai-bo-ket', qty: 1, spot: 'bo-gai', where: 'Trong cái thúng cạnh cửa tiệm, Hổ Tử nhúng tro hương sẵn' }, enemy: 'phi-dau',
+    summon: { spot: 'dong-ho-hem', note: 'Ngồi chờ dưới cây hòe tới đúng giờ Tý' }, client: 'Cả con hẻm, đêm nay không ai được mở cửa sổ',
+    reward: { tuVi: 100, money: 5300, replayMoney: 5900, relic: 'hong-ngoc-tim' },
+    clues: [
+      { id: 'que-hoa-gac', title: 'Hai chị em nhà họ Miêu', text: 'Miêu Quế Hoa thả rồng đỏ canh đầu hẻm, Tố Tố thả bướm đen canh cuối hẻm. Hai người giữ được nhiều nhất một canh giờ. Qua giờ đó thì phải tự lo.' },
+      { id: 'dau-mong', title: 'Dấu móng của Tiểu Hắc', text: 'Tiểu Hắc nằm trong góc, không ăn, không sủa. Cô chó trắng hay sang chơi với nó đã không về nữa. Trên tường có vết cào cao quá đầu người, cạnh đó là một vệt ướt kéo dài như ai lê sợi dây.' },
+      { id: 'so-nam-duong', title: 'Trang sổ của ông nội', text: 'Ông nội từng gặp một thầy bùa Nam Dương thờ thần dơi. Đầu rời cổ bay đi, kéo theo cả ruột gan. Bùa còn non thì phải về xác trước khi gà gáy. Vướng gai nhọn là gỡ không ra. Rất sợ tro hương trộn máu chó đen.' },
+      { id: 'coc-gai-hem', title: 'Cọc gai Hổ Tử dựng', text: 'Hổ Tử dựng sẵn mấy cái cọc quấn cành bồ kết giữa hẻm. Nó đuổi thì cứ chạy vòng ra sau cọc, cho nó lao qua. Khi nó bí, nó sẽ quay về tìm cái xác.' },
+      { id: 'cai-xac', title: 'Người ngồi ở cuối hẻm', text: 'Dưới Âm Nhãn, cuối hẻm có một người áo đen ngồi xếp bằng, khăn trùm kín cổ, không có hơi thở. Ánh vàng chạy vòng quanh vai như sợi tơ. Phía sau y là một cái bóng dơi khổng lồ đang được thờ: tà thần.' },
+    ],
+    after: 'Gà gáy tiếng đầu. Cái đầu đứng sững giữa trời, há miệng mà không ra tiếng, rồi hóa thành một nắm tro. Người ngồi cuối hẻm cũng đổ xuống, trong áo chỉ còn cát.\nTrong đám tro có một viên hồng ngọc hình tim. Quế Hoa mở cửa sổ mắng cả hẻm ồn quá, rồi ném xuống cho mỗi người một cái bánh bao.\nTiểu Hắc lết ra, đặt chân lên chỗ vệt ướt, tru một tiếng dài. Nó bị thương nặng hơn mọi người tưởng. Giả bán tiên bắt mạch cho chó, lắc đầu: phải có thịt một con heo đã thành tinh.',
+  },
+  {
+    id: 53, name: 'Heo Nái Nhìn Trộm', place: 'Trại heo của Chu Tú Quân', he: 'yeu', level: 53, need: '1 xấp bùa định thân', playable: true,
+    key: { item: 'bua-dinh-than', qty: 1, spot: 'hop-bua-trai', where: 'Trong hộp thiếc trên bàn trực của trại' }, enemy: 'heo-nai',
+    summon: { spot: 'chuong-nai', note: 'Đẩy cánh cửa chuồng cuối dãy, nơi con nái đang nằm' }, client: 'Chu Tú Quân, em vợ Cao Tứ Hải',
+    reward: { tuVi: 100, money: 5400, replayMoney: 6000, relic: 'da-heo-tinh' },
+    clues: [
+      { id: 'chu-tu-quan', title: 'Lời Chu Tú Quân', text: 'Đêm nào camera cũng nhiễu đúng mười hai giờ. Con nái đẻ xong là sáng ra không còn con nào. Có lần người trông trại thấy nó đứng bằng hai chân, tay chống lên thành chuồng, quay sang nhìn mình.' },
+      { id: 'so-cong', title: 'Sổ chấm công', text: 'Phùng Dũng ghi là nghỉ việc, vậy mà dép, điện thoại, nửa tháng lương vẫn để nguyên. Chữ ký xin nghỉ không giống các trang trước. Người ký thay có tật bỏ dấu ngược, giống chữ Mặt Rỗ.' },
+      { id: 'do-su-phu-trai', title: 'Lời Đồ sư phụ', text: 'Nghề mổ heo có ba con không giết: heo quỳ, heo khóc, heo biết nhìn người. Con này nhìn người đã lâu. Nó chỉ nhìn khi người ta quay lưng, quay lại là cúi xuống ăn như không. Khi húc thì nó dội vách mà quay lại.' },
+      { id: 'ban-mo', title: 'Dây trói trên bàn mổ', text: 'Dây còn mới, nút thắt buộc cổ tay người chứ không phải chân heo. Tối qua ba công nhân trói nhầm bạn mình lên đây, cứ đinh ninh là heo. Nó rống lên thì mắt người ta hoa đi. Phải lùi ra xa trước khi nó dứt tiếng.' },
+      { id: 'mat-trong-chuong', title: 'Ánh mắt trong chuồng', text: 'Dưới Âm Nhãn, cả dãy heo đều cúi ăn, chỉ có một đôi mắt sáng ở cuối chuồng. Không phải ma nhập, nó tự khôn ra: yêu. Trong đống rơm chỗ nó nằm có cái thẻ tên Phùng Dũng.' },
+    ],
+    after: 'Lá bùa thứ ba dán xuống, cả ba con đứng sững, rồi con nái đổ kềnh. Đồ sư phụ thắp nén hương trước khi cầm dao, lẩm bẩm xin lỗi như sư phụ mình từng dạy.\nCông an tới lúc trời hửng. Mặt Rỗ nợ cờ bạc, đẩy Phùng Dũng vào chuồng rồi viết giấy nghỉ việc thay. Anh ta khai hết, chỉ xin được ngồi quay mặt vào trong, đừng để heo nhìn lưng.\nTiểu Hắc ăn hết một chậu, ợ một cái, đi ra ngoài sủa trăng. Đồ sư phụ lau dao, mặt lại nhợt đi: ở quê ông, mấy đêm nay cũng có thứ đầu heo đứng ngoài cửa sổ.',
+  },
+  {
+    id: 54, name: 'Thôn Đầu Heo', place: 'Thôn của Đồ sư phụ', he: 'oan-hon', level: 54, need: '1 đèn công đức', playable: true,
+    key: { item: 'den-cong-duc', qty: 1, spot: 'den-mieu', where: 'Trong cái miếu nhỏ ở đầu thôn' }, enemy: 'heo-dau-nguoi',
+    summon: { spot: 'cua-so-nha', note: 'Vén tấm màn cửa sổ, nhìn thẳng ra ngoài' }, client: 'Đồ sư phụ, người mổ heo',
+    reward: { tuVi: 100, money: 5500, replayMoney: 6100, relic: 'dao-mo-heo' },
+    clues: [
+      { id: 'do-dai-tau', title: 'Đồ đại tẩu che mặt', text: 'Bà quấn khăn kín đầu, chỉ ngồi gần đèn mới chịu bỏ ra. Mũi bà đang bẹt lại, tai nhọn lên. Tối qua bà nhìn ra cửa sổ, có thứ thân người đầu heo đứng nhìn lại. Ngồi trong quầng đèn thì mũi xẹp bớt.' },
+      { id: 'mang-cam', title: 'Máng cám sạch bóng', text: 'Trong thôn không nhà nào còn heo mà máng cám nào cũng sạch bóng. Có vết răng người trên thành máng. Người ta lén ra ăn lúc nửa đêm, sáng dậy không nhớ gì.' },
+      { id: 'giay-dan-cua', title: 'Giấy dán sau cửa', text: 'Bà cụ hàng xóm dán tờ giấy: người gõ ba, quỷ gõ bốn. Đêm trước có tiếng Lục Phi gọi cửa, đúng giọng, chỉ gõ dư một cái. Ai mở ra thì không thấy quay vào.' },
+      { id: 'chuong-hoang-vi', title: 'Chuồng nhà Hoàng Vĩ', text: 'Hai con heo gầy trơ xương, không có đuôi, thấy người thì quỳ xuống chảy nước mắt. Trong nhà có hai người ngồi ăn cơm bằng mõm. Hai vợ chồng ấy đã bị đổi chỗ.' },
+      { id: 'xuong-heo-rung', title: 'Bộ xương dưới gốc cây', text: 'Dưới Âm Nhãn, một con heo rừng mẹ nằm che cho bầy con, đã chết từ lâu, bụng còn vết đạn thợ săn. Cả thôn chia nhau bữa thịt ấy, ăn cả con non. Nó không hiểu vì sao: oán hồn.' },
+    ],
+    after: 'Tiếng gõ cuối cùng tắt, trời sáng. Ngoài sân không có ai, chỉ có một bầy dấu móng nhỏ đi vòng quanh một dấu móng lớn.\nCả thôn đào một ngôi mộ dưới gốc cây, dựng bia gỗ. Hương cắm xuống không cháy, tiền giấy cũng không bén. Đồ sư phụ quỳ xuống, đặt con dao mổ ra trước mặt, nói từ nay ông không làm nghề nữa. Nén hương tự đỏ lên.\nMũi Đồ đại tẩu xẹp lại như cũ. Bên nhà Hoàng Vĩ, hai người gầy rộc bò ra khỏi chuồng, ôm nhau khóc. Con dao thì ông đưa cho Lục Phi: để ở tiệm, đừng để nó về nhà tôi.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {

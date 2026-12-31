@@ -21,7 +21,12 @@ export interface CombatConfig {
   wash?: Vec2[];
   /** Các miệng cống nó chui lên. */
   drains?: Vec2[];
+  /** Cọc gai làm ruột phi đầu vướng lại; hoặc các ngọn đèn xua cái nhìn đầu heo. */
+  posts?: Vec2[];
+  /** Bốn vách của chỗ đấu, để heo húc dội lại. */
+  arena?: Arena;
 }
+export interface Arena { minX: number; maxX: number; minZ: number; maxZ: number }
 /** facing: góc yaw, hướng nhìn = (sin, cos) trên mặt phẳng x, z. */
 export interface CombatInput {
   playerPos: Vec2; facing: number; attack: boolean; dodge: boolean;
@@ -57,6 +62,8 @@ export type CombatEvent =
   | { type: 'coilOn' } | { type: 'coilShut' } | { type: 'coilMissed' } | { type: 'scorched' }
   | { type: 'wheelOn'; dir: number } | { type: 'wheelHeld' } | { type: 'kindled'; seconds: number } | { type: 'kindleHit'; left: number } | { type: 'kindleOut' } | { type: 'blaze' }
   | { type: 'plagueOn' } | { type: 'plagueHeld' } | { type: 'threadTied'; seconds: number } | { type: 'threadPull' } | { type: 'threadLoose' } | { type: 'threadShut' }
+  | { type: 'drumOn' } | { type: 'drumBeat'; hit: boolean } | { type: 'drumBurst'; at: Vec2; hit: boolean } | { type: 'drumHeld' } | { type: 'snagOn' } | { type: 'snagged'; at: Vec2 } | { type: 'snagLost' }
+  | { type: 'bounceOn' } | { type: 'bounceWall'; at: Vec2 } | { type: 'bounceDazed' } | { type: 'hexed'; seconds: number } | { type: 'hexCured'; index: number } | { type: 'hexShut' }
   | { type: 'mending' } | { type: 'pinched'; seconds: number }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'phase'; index: number } | { type: 'kept' } | { type: 'scentLost'; seconds: number } | { type: 'scentFound' }
@@ -147,6 +154,19 @@ export const COIL_RADIUS = 2.7;
 const COIL = { band: 0.32, burn: 7, again: 0.6, daze: 3.3 };
 /** Ba nan gai, mỗi giây quay chừng này radian; người đi bộ vòng quanh ở cự ly quất roi là theo kịp. */
 export const WHEEL_SPOKES = 3;
+/** Bốn tiếng trống: vang lúc nào thì phải đứng im lúc đó; vang xong tiếng dội nổ ngay chỗ vừa đứng. */
+export const DRUM_BEATS = 4;
+export const DRUM_BURST = 1.15;
+const DRUM = { first: 1.1, gap: 1.75, echo: 0.8, still: 0.12, pace: 0.6, daze: 3.4 };
+/** Phi đầu đuổi: nhanh hơn người đi bộ, chậm hơn người chạy. */
+export const SNAG_POST = 0.8;
+const SNAG = { speed: 4.3, bite: 0.95, daze: 3.6, /** Lùi lấy đà bao lâu, nhanh chậm ra sao. */ rear: 0.65, back: 2.6 };
+/** Heo húc: nửa bề ngang, tốc độ, chừa vách. */
+export const BOUNCE_HALF = 0.9;
+const BOUNCE = { speed: 11, wall: 0.7, last: 6, again: 0.8, daze: 3.4 };
+/** Quầng đèn xua được cái nhìn; đèn dùng xong tối từng này giây. */
+export const HEX_LIGHT = 1.4;
+const HEX = { dark: 14, daze: 3.2 };
 export const WHEEL_REACH = 7;
 const WHEEL = { turn: 1.25, half: 0.3, inner: 0.5, again: 0.75, daze: 3.2 };
 export const KINDLE_HITS = 4;
@@ -247,6 +267,18 @@ export class CombatSim {
   petrified = 0;
   /** Hồng Long đang chạy vòng: from là góc bắt đầu, swept là đã đi được bao nhiêu radian theo chiều dir. */
   coil: { at: Vec2; from: number; dir: 1 | -1; swept: number; total: number; def: AttackDef } | null = null;
+  /** Trống đang đánh: next là bao lâu nữa vang; echo là chỗ tiếng dội sắp nổ. */
+  drum: { left: number; next: number; beating: boolean; hits: number; echo: { at: Vec2; left: number } | null; def: AttackDef } | null = null;
+  /** Đứng im được bao lâu rồi. */
+  private calm = 0;
+  /** Phi đầu đang đuổi theo. */
+  snag: { left: number; total: number; def: AttackDef } | null = null;
+  /** Đường húc gập qua các vách; leg là đang ở đoạn nào. */
+  bounce: { path: Vec2[]; leg: number; running: boolean; cd: number; hits: number; def: AttackDef } | null = null;
+  /** Mặt đang mọc mũi heo, còn bao lâu để tới đèn. */
+  hex: { left: number; total: number; def: AttackDef } | null = null;
+  /** Mỗi ngọn đèn còn tối bao lâu. */
+  dark: number[];
   /** Nan gai đang xoay: yaw là góc của nan đầu tiên. */
   wheel: { yaw: number; dir: 1 | -1; left: number; spinning: boolean; cd: number; hits: number; def: AttackDef } | null = null;
   /** Nó đang tự đốt mình, còn phải quất mấy roi. */
@@ -287,6 +319,7 @@ export class CombatSim {
   constructor(private cfg: CombatConfig) {
     this.stats = { ...cfg.stats };
     this.enemyPos = { ...cfg.enemyPos };
+    this.dark = (cfg.posts ?? []).map(() => 0);
     this.angry = cfg.angry;
     this.satKhiMax = cfg.enemy.satKhi * (cfg.angry ? ANGRY : 1);
     this.satKhi = this.satKhiMax;
@@ -348,11 +381,15 @@ export class CombatSim {
     this.burnUp(dt);
     this.cough(dt, input.playerPos);
     this.tug(dt, input.playerPos);
+    this.pound(dt, input.playerPos);
+    this.chase(dt, input.playerPos);
+    this.carom(dt, input.playerPos);
+    this.swine(dt, input.playerPos);
     if (this.telegraph?.def.hark && this.noisy(dt, input.playerPos)) this.heard = { ...input.playerPos };
     this.prior = { ...input.playerPos };
     this.stalk(dt, input.playerPos);
     if (!this.lurk(dt, input) && !this.plumb(dt, input.playerPos) && !this.masks(dt, input.playerPos)) this.enemy(dt, this.guard?.pos ?? input.playerPos);
-    if (!this.telegraph) { this.mark = this.spit = this.lane = this.heard = null; if (this.gale && !this.gale.blowing) this.gale = null; if (this.wheel && !this.wheel.spinning) this.wheel = null; if (this.plague && !this.plague.blowing) this.plague = null; }
+    if (!this.telegraph) { this.mark = this.spit = this.lane = this.heard = null; if (this.gale && !this.gale.blowing) this.gale = null; if (this.wheel && !this.wheel.spinning) this.wheel = null; if (this.plague && !this.plague.blowing) this.plague = null; if (this.drum && !this.drum.beating) this.drum = null; if (this.bounce && !this.bounce.running) this.bounce = null; }
     if (this.stats.duongKhi <= 0) {
       this.stats.duongKhi = 0;
       this.down = true;
@@ -364,7 +401,7 @@ export class CombatSim {
   /** Chân đang dính tơ. */
   webbed(p: Vec2): boolean { return this.webs.some((w) => dist(w.at, p) <= w.radius); }
   /** Dọn mọi thứ đang nằm trên nền khi sang nghi thức. */
-  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; this.heard = this.tread = null; this.itch = 0; this.gale = this.cage = this.pipe = this.coil = this.wheel = this.kindle = this.plague = this.thread = null; this.stone = this.petrified = 0; }
+  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; this.heard = this.tread = null; this.itch = 0; this.gale = this.cage = this.pipe = this.coil = this.wheel = this.kindle = this.plague = this.thread = this.drum = this.snag = this.bounce = this.hex = null; this.stone = this.petrified = 0; }
 
   /** Chạy, vung roi, dùng bùa hay đồ đều thành tiếng động. */
   private noisy(dt: number, p: Vec2): boolean {
@@ -465,10 +502,123 @@ export class CombatSim {
     this.out.push({ type: 'coilMissed' }, { type: 'opened', seconds: COIL.daze });
   }
 
-  private open(seconds: number, type: 'wheelHeld' | 'kindleOut' | 'plagueHeld' | 'threadLoose'): void {
+  private open(seconds: number, type: 'wheelHeld' | 'kindleOut' | 'plagueHeld' | 'threadLoose' | 'drumHeld' | 'bounceDazed'): void {
     this.recover = ENEMY_RECOVER;
     this.exposed = Math.max(this.exposed, seconds);
     this.out.push({ type }, { type: 'opened', seconds });
+  }
+
+  /** Trống vang thì ai còn nhúc nhích là trúng tim; vang xong, tiếng dội nổ dưới đất chỗ người vừa đứng. */
+  private pound(dt: number, p: Vec2): void {
+    const speed = this.prior && dt > 0 ? dist(p, this.prior) / dt : 0;
+    this.calm = speed > DRUM.pace ? 0 : this.calm + dt;
+    const d = this.drum;
+    if (!d?.beating) return;
+    if (this.stun > EPS) { this.drum = null; return; }
+    if (d.echo && (d.echo.left -= dt) <= 0) {
+      const hit = dist(p, d.echo.at) <= DRUM_BURST && !this.dodging;
+      this.out.push({ type: 'drumBurst', at: d.echo.at, hit });
+      d.echo = null;
+      if (hit) { d.hits++; this.land(d.def); }
+    }
+    d.next -= dt;
+    if (d.left > 0 && d.next <= EPS) {
+      const hit = this.calm < DRUM.still;
+      d.left--; d.next = DRUM.gap;
+      d.echo = { at: { ...p }, left: DRUM.echo };
+      this.out.push({ type: 'drumBeat', hit });
+      if (hit) { d.hits++; this.land(d.def); }
+    }
+    if (d.left > 0 || d.echo) return;
+    this.drum = null;
+    this.recover = ENEMY_RECOVER;
+    if (!d.hits) this.open(DRUM.daze, 'drumHeld');
+  }
+
+  /** Phi đầu lao theo người, ruột kéo lê phía sau: đi sát cọc gai là vướng. */
+  private chase(dt: number, p: Vec2): void {
+    const s = this.snag;
+    if (!s) return;
+    if (this.stun > EPS) { this.snag = null; return; }
+    const d = dist(p, this.enemyPos);
+    if (s.total - s.left < SNAG.rear) {
+      s.left -= dt;
+      if (d <= EPS) return;
+      const a = this.cfg.arena; const x = this.enemyPos.x + ((this.enemyPos.x - p.x) / d) * SNAG.back * dt; const z = this.enemyPos.z + ((this.enemyPos.z - p.z) / d) * SNAG.back * dt;
+      this.enemyPos.x = a ? Math.min(a.maxX - 0.4, Math.max(a.minX + 0.4, x)) : x; this.enemyPos.z = a ? Math.min(a.maxZ - 0.4, Math.max(a.minZ + 0.4, z)) : z; this.enemyFacing = Math.atan2(p.x - this.enemyPos.x, p.z - this.enemyPos.z);
+      return;
+    }
+    const move = Math.min(Math.max(0, d - 0.3), SNAG.speed * dt);
+    if (d > EPS) { this.enemyPos.x += ((p.x - this.enemyPos.x) / d) * move; this.enemyPos.z += ((p.z - this.enemyPos.z) / d) * move; this.enemyFacing = Math.atan2(p.x - this.enemyPos.x, p.z - this.enemyPos.z); }
+    const post = this.cfg.posts?.find((q) => dist(q, this.enemyPos) <= SNAG_POST);
+    if (post) {
+      this.snag = null; this.recover = ENEMY_RECOVER; this.exposed = Math.max(this.exposed, SNAG.daze);
+      this.out.push({ type: 'snagged', at: { ...post } }, { type: 'opened', seconds: SNAG.daze });
+      return;
+    }
+    if (dist(p, this.enemyPos) <= SNAG.bite && !this.dodging) { this.snag = null; this.recover = ENEMY_RECOVER; if (this.guard) this.out.push({ type: 'guarded' }); else this.land(s.def); return; }
+    if ((s.left -= dt) > EPS) return;
+    this.snag = null;
+    this.recover = ENEMY_RECOVER;
+    this.out.push({ type: 'snagLost' });
+  }
+
+  /** Đường húc tính sẵn: thẳng tới người, gặp vách thì dội như hòn bi. */
+  private plan(from: Vec2, to: Vec2, walls: number): Vec2[] {
+    const a = this.cfg.arena ?? { minX: -7, maxX: 7, minZ: -7, maxZ: 7 }; const m = BOUNCE.wall;
+    const box = { x0: a.minX + m, x1: a.maxX - m, z0: a.minZ + m, z1: a.maxZ - m };
+    const at = { x: Math.min(box.x1, Math.max(box.x0, from.x)), z: Math.min(box.z1, Math.max(box.z0, from.z)) };
+    const d = dist(from, to) || 1; let vx = (to.x - from.x) / d; let vz = (to.z - from.z) / d;
+    // Húc vuông góc với vách thì chỉ chạy tới chạy lui một đường, nên lệch đi một chút
+    if (Math.abs(vx) < 0.18) vx = vx < 0 ? -0.18 : 0.18; if (Math.abs(vz) < 0.18) vz = vz < 0 ? -0.18 : 0.18;
+    const n = Math.hypot(vx, vz); vx /= n; vz /= n;
+    const path = [{ ...at }];
+    for (let i = 0; i <= walls; i++) {
+      const tx = (vx > 0 ? box.x1 - at.x : box.x0 - at.x) / vx; const tz = (vz > 0 ? box.z1 - at.z : box.z0 - at.z) / vz;
+      const t = i === walls ? Math.min(BOUNCE.last, tx, tz) : Math.min(tx, tz);
+      at.x += vx * t; at.z += vz * t; path.push({ ...at });
+      if (tx <= tz) vx = -vx; else vz = -vz;
+    }
+    return path;
+  }
+
+  private carom(dt: number, p: Vec2): void {
+    const b = this.bounce;
+    if (!b?.running) return;
+    if (this.stun > EPS) { this.bounce = null; return; }
+    b.cd = Math.max(0, b.cd - dt);
+    let move = BOUNCE.speed * dt;
+    while (move > EPS && b.leg < b.path.length - 1) {
+      const next = b.path[b.leg + 1]!; const d = dist(this.enemyPos, next); const go = Math.min(d, move);
+      if (d > EPS) { this.enemyFacing = Math.atan2(next.x - this.enemyPos.x, next.z - this.enemyPos.z); this.enemyPos.x += ((next.x - this.enemyPos.x) / d) * go; this.enemyPos.z += ((next.z - this.enemyPos.z) / d) * go; }
+      move -= go;
+      if (d - go <= EPS) { b.leg++; if (b.leg < b.path.length - 1) this.out.push({ type: 'bounceWall', at: { ...next } }); }
+    }
+    if (b.cd <= 0 && dist(p, this.enemyPos) <= BOUNCE_HALF + 0.15) {
+      b.cd = BOUNCE.again;
+      if (this.guard) this.out.push({ type: 'guarded' }); else if (this.dodging) this.out.push({ type: 'dodged' }); else { b.hits++; this.land(b.def); }
+    }
+    if (b.leg < b.path.length - 1) return;
+    this.bounce = null;
+    this.recover = ENEMY_RECOVER;
+    if (!b.hits) this.open(BOUNCE.daze, 'bounceDazed');
+  }
+
+  /** Mũi heo đang mọc ra: vào được quầng đèn còn sáng thì tan. */
+  private swine(dt: number, p: Vec2): void {
+    this.dark = this.dark.map((x) => Math.max(0, x - dt));
+    const h = this.hex;
+    if (!h) return;
+    const index = this.cfg.posts?.findIndex((q, i) => this.dark[i]! <= 0 && dist(q, p) <= HEX_LIGHT) ?? -1;
+    if (index >= 0) {
+      this.hex = null; this.dark[index] = HEX.dark; this.telegraph = null; this.recover = ENEMY_RECOVER; this.exposed = Math.max(this.exposed, HEX.daze);
+      this.out.push({ type: 'hexCured', index }, { type: 'opened', seconds: HEX.daze });
+      return;
+    }
+    if ((h.left -= dt) > EPS) return;
+    this.hex = null;
+    this.out.push({ type: 'hexShut' });
+    this.land(h.def);
   }
 
   /** Nan gai xoay: ai để gai đuổi kịp thì bị quét. */
@@ -1044,7 +1194,7 @@ export class CombatSim {
   private enemy(dt: number, player: Vec2): void {
     if (this.stun > EPS || this.lost > 0) { this.spike = this.rush = null; return; }
     if (this.rush) return this.dash(dt, player);
-    if (this.tread || this.gale?.blowing || this.cage || this.coil || this.wheel?.spinning || this.kindle || this.plague?.blowing || this.thread) return;
+    if (this.tread || this.gale?.blowing || this.cage || this.coil || this.wheel?.spinning || this.kindle || this.plague?.blowing || this.thread || this.drum?.beating || this.snag || this.bounce?.running) return;
     if (this.spike) return this.sprout(dt, player);
     if (this.lock) return this.flee(dt, player);
     if (this.latched > 0) {
@@ -1072,7 +1222,7 @@ export class CombatSim {
     }
     const d = dist(player, this.enemyPos);
     if (this.recover <= EPS) {
-      const ready = this.form.attacks.filter((a) => d <= a.range && !(a.web && this.webbed(player)) && !(a.brood && this.broods.length) && !(a.gild && this.coins.length) && !(a.shrink && this.small > 0) && (this.enemyCd.get(a.id) ?? 0) <= EPS);
+      const ready = this.form.attacks.filter((a) => d <= a.range && !(a.web && this.webbed(player)) && !(a.brood && this.broods.length) && !(a.gild && this.coins.length) && !(a.shrink && this.small > 0) && !(a.hex && this.hex) && (this.enemyCd.get(a.id) ?? 0) <= EPS);
       const pick = ready.sort((a, b) => b.cooldown - a.cooldown)[0];
       if (pick) {
         const seconds = pick.telegraph * TELEGRAPH[this.cfg.difficulty];
@@ -1082,6 +1232,8 @@ export class CombatSim {
         this.gale = pick.gale ? { yaw: this.cfg.rng() * Math.PI * 2, left: pick.gale, blowing: false, bare: 0, hits: 0, def: pick } : null;
         const toward = Math.atan2(player.x - this.enemyPos.x, player.z - this.enemyPos.z);
         this.wheel = pick.wheel ? { yaw: toward + Math.PI / WHEEL_SPOKES, dir: this.cfg.rng() < 0.5 ? -1 : 1, left: pick.wheel, spinning: false, cd: 0, hits: 0, def: pick } : null;
+        this.drum = pick.drum ? { left: pick.drum, next: DRUM.first, beating: false, hits: 0, echo: null, def: pick } : null;
+        this.bounce = pick.bounce ? { path: this.plan(this.enemyPos, player, pick.bounce), leg: 0, running: false, cd: 0, hits: 0, def: pick } : null;
         this.plague = pick.plague ? { yaw: toward, left: pick.plague, blowing: false, bare: 0, hits: 0, def: pick } : null;
         this.mark = pick.pounce ? { ...(this.cfg.place?.(player) ?? player) } : null;
         this.spit = pick.web ? { ...player } : null;
@@ -1163,6 +1315,15 @@ export class CombatSim {
     if (def.wave) return this.howl(def, player);
     if (def.gale && this.gale) { this.gale.blowing = true; this.out.push({ type: 'galeOn', yaw: this.gale.yaw }); return; }
     if (def.wheel && this.wheel) { this.wheel.spinning = true; this.out.push({ type: 'wheelOn', dir: this.wheel.dir }); return; }
+    if (def.drum && this.drum) { this.drum.beating = true; this.out.push({ type: 'drumOn' }); return; }
+    if (def.bounce && this.bounce) { this.bounce.running = true; Object.assign(this.enemyPos, this.bounce.path[0]); this.out.push({ type: 'bounceOn' }); return; }
+    if (def.snag) { this.snag = { left: def.snag, total: def.snag, def }; this.out.push({ type: 'snagOn' }); return; }
+    if (def.hex) {
+      if (this.guard) this.out.push({ type: 'guarded' }); else if (this.dodging) this.out.push({ type: 'dodged' });
+      else if (dist(player, this.enemyPos) > def.range) this.out.push({ type: 'missed' });
+      else if (!this.hex) { this.hex = { left: def.hex, total: def.hex, def }; this.out.push({ type: 'hexed', seconds: def.hex }); }
+      return;
+    }
     if (def.plague && this.plague) { this.plague.blowing = true; this.out.push({ type: 'plagueOn' }); return; }
     if (def.kindle) { this.kindle = { left: def.kindle, total: def.kindle, hits: KINDLE_HITS, def }; this.out.push({ type: 'kindled', seconds: def.kindle }); return; }
     if (def.thread) {

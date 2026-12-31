@@ -289,7 +289,7 @@ test('đi đúng thứ tự thì luôn vừa đủ cấp cho vụ kế tiếp', 
     s = clearCase(s, c.id).state;
   }
   expect(Object.keys(s.staff)).toEqual(['ho-tu', 'hac-tu']);
-  expect(s.relics).toHaveLength(50);
+  expect(s.relics).toHaveLength(54);
 });
 test('bản lưu từ màn 3, chưa có món mới, vẫn đọc được', () => {
   const old = JSON.parse(exportSave(newGame()));

@@ -1423,6 +1423,44 @@ export const INTRO_TOC_VANG = [
   { who: 'Người tóc vàng', say: 'Năm mươi món. Nhiều hơn tôi nghe kể.' },
   { who: 'Hổ Tử', say: 'Cô ấy vừa ra khỏi cửa là gọi điện liền. Em nghe được đúng hai tiếng: sư phụ.' },
   { who: 'Lục Phi', say: 'Khóa cửa sớm đi. Tối nay kiểm lại sổ từng món một.' },
+  { who: 'Trương Mặc Lân', say: 'Đừng khóa vội! Thịnh Lan bị một người tóc vàng va vai ngoài phố, tối về bụng căng lên như cái trống. Có tiếng trống thật, ở công viên Tây Sơn.' },
+  { who: 'Lục Phi', say: 'Vừa ở đây ra xong. Cầm theo đôi dùi trống của cậu, mình đi ngay.' },
+];
+
+export const INTRO_PHI_DAU = [
+  { who: 'Kinh Kiếm', say: 'Tôi lần theo sợi tơ vàng ở quai trống. Chủ của nó là một thầy bùa Nam Dương, tên Tụng Mạt. Hắn có một ngôi nhà kho, trong kho có một người ngồi, không có đầu.' },
+  { who: 'Hổ Tử', say: 'Chết rồi à?' },
+  { who: 'Kinh Kiếm', say: 'Còn ấm. Tôi quay ra gọi người, trở vào thì không thấy đâu nữa.' },
+  { who: 'Lục Phi', say: 'Phi đầu. Đầu đi đêm, xác ngồi chờ. Hắn muốn đòi lại tơ vàng, chắc chắn sẽ tới tận hẻm này.' },
+  { who: 'Hổ Tử', say: 'Tiểu Hắc từ chiều cứ nằm im, anh ạ. Con chó trắng bạn nó đêm qua không về.' },
+  { who: 'Lục Phi', say: 'Báo cả hẻm cài cửa sổ. Em đi nhúng bó gai bồ kết vào tro hương với máu chó đen, càng nhiều gai càng tốt.' },
+];
+
+export const INTRO_TRAI_HEO = [
+  { who: 'Chu Tú Quân', say: 'Anh rể tôi, Cao Tứ Hải, bảo tìm cậu. Trại heo nhà tôi có con nái... nó nhìn người.' },
+  { who: 'Hổ Tử', say: 'Heo nào chẳng nhìn người?' },
+  { who: 'Chu Tú Quân', say: 'Nó chỉ nhìn lúc mình quay lưng. Quay lại thì nó cúi ăn như không. Tối qua nó đứng bằng hai chân, tay vịn thành chuồng.' },
+  { who: 'Lục Phi', say: 'Nó đẻ lứa nào chưa?' },
+  { who: 'Chu Tú Quân', say: 'Ba lứa. Sáng ra không còn con nào, mà cũng không thấy dấu vết. Thợ nghỉ gần hết rồi, có người nghỉ mà bỏ lại cả lương.' },
+  { who: 'Lục Phi', say: 'Heo khai trí. Thịt nó cứu được Tiểu Hắc. Gọi thêm một thợ mổ lâu năm, tôi đi với anh.' },
+];
+
+export const INTRO_THON_HEO = [
+  { who: 'Đồ sư phụ', say: 'Cậu Lục, con chó khỏe rồi chứ? Tôi tới không phải để hỏi chó.' },
+  { who: 'Lục Phi', say: 'Mặt bác xanh lắm. Ở quê có chuyện?' },
+  { who: 'Đồ sư phụ', say: 'Vợ tôi trùm khăn kín đầu ba hôm nay, không cho tôi nhìn. Đêm nào ngoài cửa sổ cũng có người đứng. Thân người, mà cái đầu thì... tôi mổ heo cả đời, tôi không nhầm được.' },
+  { who: 'Hổ Tử', say: 'Có phải tại mình mổ con nái không?' },
+  { who: 'Đồ sư phụ', say: 'Không, chuyện này trước đó rồi. Bà cụ hàng xóm dặn: người gõ ba, quỷ gõ bốn. Đêm qua có người gõ cửa nhà tôi, đúng giọng cậu.' },
+  { who: 'Lục Phi', say: 'Đêm qua tôi ở tiệm. Đi thôi, phải tới trước khi trời tối.' },
+];
+
+export const INTRO_CO_CHI_VIEN = [
+  { who: 'Hổ Tử', say: 'Anh Phi, có bác sĩ đứng ngoài cửa. Gõ ba cái, nên em mở.' },
+  { who: 'Lục Phi', say: 'Khoan. Nhìn dưới chân ông ấy đi.' },
+  { who: 'Hổ Tử', say: '... Không có bóng.' },
+  { who: 'Lục Phi', say: 'Ông ấy không nói được. Thẻ ghi Cố Chi Viễn, bệnh viện tâm thần Thanh Sơn. Mà trong áo blouse lại là áo bệnh nhân.' },
+  { who: 'Hổ Tử', say: 'Vậy ông ấy là bác sĩ hay người bệnh?' },
+  { who: 'Lục Phi', say: 'Để mai tới đó hỏi. Bác sĩ, mời ông ngồi. Tiệm này cũng nhận chuyện của người đã khuất.' },
 ];
 
 export const INTRO_TAY_NAM = [
@@ -1782,3 +1820,41 @@ export const NHI_THUAN = [
     { who: 'Lục Phi', say: 'Có ai đuổi theo không?' },
     { who: 'Quách Nhị Thuận', say: 'Một ông lão gù, chân thấp chân cao, đi tới bìa ruộng thì đứng lại. Ông ấy không nói gì, chỉ chỉ tay vào mấy quả dưa. Giờ nghĩ lại, chắc là bảo tôi đừng ăn.' },
   ];
+
+/** Thiết Kiều Sơn, Miêu Quế Hoa, Chu Tú Quân, Đồ sư phụ, Đồ đại tẩu: nghe xong thì ra manh mối. */
+export const THIET_KIEU_SON = [
+  { who: 'Thiết Kiều Sơn', say: 'Tôi đánh nhau ba mươi năm, chưa thua ai. Vậy mà nó nằm trong bụng con gái tôi, đao nào với tới.' },
+  { who: 'Thiết Thịnh Lan', say: 'Con không đau lắm. Chỉ lúc nào có tiếng trống thì nó... nó quay đầu lại.' },
+  { who: 'Lục Phi', say: 'Đừng ai lại gần đình. Tôi với Hổ Tử không nghe theo câu chú ấy được, để tôi vào.' },
+  { who: 'Thiết Kiều Sơn', say: 'Tôi để ý rồi. Trống vang mà mình đứng im thì nó không tìm thấy tim mình. Vang xong thì đất chỗ đó nổ, phải đi ngay.' },
+];
+
+export const QUE_HOA_GAC = [
+  { who: 'Miêu Quế Hoa', say: 'Nửa đêm nửa hôm bắt người ta ra đứng gió. Con rồng của tôi canh đầu hẻm, bướm của Tố Tố canh cuối hẻm. Một canh giờ thôi đấy.' },
+  { who: 'Lục Phi', say: 'Một canh giờ là đủ. Nó đuổi người có nhanh không chị?' },
+  { who: 'Miêu Quế Hoa', say: 'Nhanh hơn cậu đi, chậm hơn cậu chạy. Nhưng nó kéo theo cả chùm lòng thòng phía sau, quẹo không gọn.' },
+  { who: 'Miêu Tố Tố', say: 'Nó sợ gai. Lúc nãy bay ngang cái cọc, nó né hẳn sang một bên.' },
+];
+
+export const CHU_TU_QUAN = [
+  { who: 'Chu Tú Quân', say: 'Camera cứ mười hai giờ là nhiễu. Tôi thử ngồi canh, quay ra châm điếu thuốc, thấy sau gáy lạnh toát.' },
+  { who: 'Lục Phi', say: 'Người thợ nghỉ việc sau cùng tên gì?' },
+  { who: 'Chu Tú Quân', say: 'Phùng Dũng. Mặt Rỗ đưa giấy xin nghỉ giúp. Mà lạ, dép nó còn ở kia, nửa tháng lương cũng chưa lấy.' },
+  { who: 'Lục Phi', say: 'Anh Mặt Rỗ sao cứ đứng dựa tường thế?' },
+  { who: 'Mặt Rỗ', say: 'Tôi... tôi quen vậy. Ở đây đừng có quay lưng ra ngoài.' },
+];
+
+export const DO_SU_PHU = [
+  { who: 'Đồ sư phụ', say: 'Sư phụ tôi dặn ba con không được giết: heo quỳ, heo khóc, heo biết nhìn người. Con này phạm cái thứ ba.' },
+  { who: 'Lục Phi', say: 'Vậy sao bác còn nhận lời?' },
+  { who: 'Đồ sư phụ', say: 'Vì nó đã ăn người. Con như vậy thì phải giết, mà phải xin lỗi trước.' },
+  { who: 'Đồ sư phụ', say: 'Nó húc thì đừng chạy trước mũi nó. Nó đâm vách rồi dội lại, chỗ an toàn là chỗ không nằm trên đường dội.' },
+];
+
+export const DO_DAI_TAU = [
+  { who: 'Đồ đại tẩu', say: 'Đừng nhìn tôi. Cậu cứ đứng đó mà hỏi.' },
+  { who: 'Lục Phi', say: 'Bác ngồi sát đèn thì thấy đỡ hơn không?' },
+  { who: 'Đồ đại tẩu', say: 'Đỡ. Sáng ra tôi soi gương, mũi xẹp lại được một chút. Rời đèn là nó nặng xuống.' },
+  { who: 'Lục Phi', say: 'Người đứng ngoài cửa sổ có nói gì không?' },
+  { who: 'Đồ đại tẩu', say: 'Không nói. Chỉ nhìn. Mà nhìn như... như mình nợ nó cái gì.' },
+];

@@ -43,6 +43,10 @@ import type { BellRitual } from '../core/bellRitual';
 import type { GrainRitual } from '../core/grainRitual';
 import type { SprayRitual } from '../core/sprayRitual';
 import type { UnwindRitual } from '../core/unwindRitual';
+import type { DrumRitual } from '../core/drumRitual';
+import type { WardRitual } from '../core/wardRitual';
+import type { PeekRitual } from '../core/peekRitual';
+import type { KnockRitual } from '../core/knockRitual';
 import type { RollArea, RollRitual } from '../core/rollRitual';
 import type { TowerRitual } from '../core/towerRitual';
 import type { WindRitual } from '../core/windRitual';
@@ -170,11 +174,24 @@ export interface CaseWorld extends World {
   spray?: { holes: Vec2[]; trunk: Vec2 };
   bell?: { bodies: Vec2[]; drawers: Vec2[] };
   unwind?: { trunks: Vec2[] };
+  /** Có cái trống để đánh ngược; chỗ cái xác không đầu ngồi; chín con heo; ba cánh cửa. */
+  drum?: boolean;
+  ward?: { body: Vec2 };
+  peek?: { pigs: Vec2[] };
+  knock?: { doors: Vec2[] };
+  /** Cọc gai làm vướng phi đầu, hoặc đèn công đức xua cái nhìn đầu heo. */
+  posts?: Vec2[];
   /** at, yaw: người chơi, để gánh thóc, cầm vòi, cầm chuông. */
   setGrain?(r: GrainRitual | null, at: Vec2, yaw: number): void;
   setSpray?(r: SprayRitual | null, at: Vec2, yaw: number): void;
   setBell?(r: BellRitual | null, at: Vec2, yaw: number): void;
   setUnwind?(r: UnwindRitual | null, at: Vec2, yaw: number): void;
+  setDrum?(r: DrumRitual | null, at: Vec2, yaw: number): void;
+  setWard?(r: WardRitual | null, at: Vec2, yaw: number): void;
+  setPeek?(r: PeekRitual | null, at: Vec2, yaw: number): void;
+  setKnock?(r: KnockRitual | null, at: Vec2, yaw: number): void;
+  /** dark: mỗi ngọn còn tối bao lâu; on: đang cần tới chúng. */
+  setPosts?(dark: number[], on: boolean): void;
   /** Miệng cống đang sủi; k từ 0 tới 1 là sắp trồi lên. */
   setPipe?(p: { index: number; k: number } | null): void;
   setMarbles?(r: MarbleRitual | null, at: Vec2): void;

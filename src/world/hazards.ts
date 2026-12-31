@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CAGE_HITS, CAGE_RADIUS, COIL_RADIUS, PLAGUE_HALF, PLAGUE_REACH, WHEEL_REACH, WHEEL_SPOKES } from '../core/combat';
+import { BOUNCE_HALF, DRUM_BURST, CAGE_HITS, CAGE_RADIUS, COIL_RADIUS, PLAGUE_HALF, PLAGUE_REACH, WHEEL_REACH, WHEEL_SPOKES } from '../core/combat';
 import type { Vec2 } from '../core/types';
 import { loft } from './body';
 import { disposeTree } from './kit';
@@ -23,6 +23,12 @@ export class Hazards {
   private puffs: THREE.Sprite[];
   private rope: THREE.Mesh;
   private pyre: THREE.InstancedMesh;
+  private toll: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private burst: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private legs: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[];
+  private curse = new THREE.Group();
+  private halo: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private guide: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   private t = 0;
   private shake = 0;
 
@@ -61,6 +67,11 @@ export class Hazards {
     this.rope = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: 0xd8202a, roughness: 0.5, emissive: 0x8a0c10 })); this.rope.frustumCulled = false;
     this.pyre = new THREE.InstancedMesh(cone, this.flames.material as THREE.Material, 34); this.pyre.frustumCulled = false; for (let i = 0; i < 34; i++) this.pyre.setColorAt(i, new THREE.Color(i % 3 ? 0xffb088 : 0xffffff));
     this.spokes.visible = this.breath.visible = this.rope.visible = this.pyre.visible = false; this.object.add(this.spokes, this.breath, this.rope, this.pyre);
+    // Vòng nhịp trống co về chân, vòng tiếng dội; vệt heo húc gập khúc; mũi heo và mũi tên chỉ đèn
+    const lay = (g: THREE.BufferGeometry, c: number, y: number) => { g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, flat(c, 0.6)); m.position.y = y; m.renderOrder = 4; m.visible = false; this.object.add(m); return m; };
+    this.toll = lay(new THREE.RingGeometry(0.92, 1, 64), 0xffe0a0, 0.07); this.burst = lay(new THREE.CircleGeometry(DRUM_BURST, 50), 0xff3820, 0.05); this.legs = Array.from({ length: 4 }, () => lay(new THREE.PlaneGeometry(BOUNCE_HALF * 2, 1), 0xff3020, 0.045));
+    const snout = new THREE.MeshStandardMaterial({ color: 0xc88078, roughness: 0.45, emissive: 0x3a1410 }); { const g = loft([[-0.012, 0.03, 0.026], [0.012, 0.034, 0.03], [0.02, 0.025, 0.021], [0.021, 0.001, 0.001]], { rows: 10, seg: 24 }); g.rotateX(Math.PI / 2); const q = new THREE.Mesh(g, snout); q.scale.setScalar(4); q.position.y = 2.35; this.curse.add(q); const d = new THREE.MeshBasicMaterial({ color: 0x1a0806 }); for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 9), d); o.scale.z = 0.4; o.position.set(s * 0.05, 2.35, 0.085); this.curse.add(o); } }
+    this.curse.visible = false; this.object.add(this.curse); this.halo = lay(new THREE.RingGeometry(0.5, 0.62, 50), 0xff90a0, 0.06); this.guide = new THREE.Mesh(arrow, flat(0xffe080, 0.95)); this.guide.scale.setScalar(1.7); this.guide.renderOrder = 4; this.guide.visible = false; this.object.add(this.guide);
     this.wind.visible = this.walls.visible = this.gap.visible = false;
     this.object.add(this.wind, this.walls); scene.add(this.object);
   }
@@ -119,6 +130,26 @@ export class Hazards {
     if (!l) return;
     const a = v3(l.from.x, 1.15, l.from.z); const b = v3(l.to.x, 0.12, l.to.z); const mid = a.clone().lerp(b, 0.55); mid.y = Math.max(0.06, mid.y - 0.45 * (1 - l.taut)); mid.x += 0.03 * l.taut * Math.sin(this.t * 60);
     this.rope.geometry.dispose(); this.rope.geometry = taperTube([a, mid, b], () => 0.013, 22, 6);
+  }
+
+  /** wait: bao lâu nữa trống vang, null là hết tiếng; echo: chỗ tiếng dội sắp nổ. */
+  drum(d: { me: Vec2; wait: number | null; echo: { at: Vec2; left: number } | null } | null): void {
+    this.toll.visible = !!d && d.wait !== null; this.burst.visible = !!d?.echo;
+    if (d && d.wait !== null) { this.toll.position.set(d.me.x, 0.07, d.me.z); const near = d.wait < 0.45; this.toll.scale.setScalar(0.4 + Math.min(1.75, d.wait) * 1.5); this.toll.material.color.setHex(near ? 0xff3020 : 0xffe0a0); this.toll.material.opacity = near ? 0.95 : 0.55; }
+    if (d?.echo) { this.burst.position.set(d.echo.at.x, 0.05, d.echo.at.z); this.burst.material.opacity = 0.3 + 0.25 * Math.sin(this.t * 24); }
+  }
+
+  /** leg: đang chạy đoạn nào, đoạn đã qua thì tắt; k: báo trước tới đâu. */
+  bounce(b: { path: readonly Vec2[]; leg: number; k: number } | null): void {
+    this.legs.forEach((m, i) => { const a = b?.path[i]; const c = b?.path[i + 1]; m.visible = !!a && !!c && i >= (b?.leg ?? 0); if (!a || !c || !b) return; const l = Math.hypot(c.x - a.x, c.z - a.z); m.scale.set(1, 1, l); m.position.set((a.x + c.x) / 2, 0.045 + i * 0.003, (a.z + c.z) / 2); m.rotation.y = Math.atan2(c.x - a.x, c.z - a.z); m.material.opacity = (0.2 + 0.24 * b.k) * (0.85 + 0.15 * Math.sin(this.t * 14 - i)); });
+  }
+
+  /** k: còn bao nhiêu phần thời gian; to: ngọn đèn gần nhất còn sáng. */
+  hex(x: { me: Vec2; k: number; to: Vec2 | null } | null): void {
+    this.curse.visible = this.halo.visible = !!x; this.guide.visible = !!x?.to;
+    if (!x) return;
+    this.curse.position.set(x.me.x, 0.04 * Math.sin(this.t * 5), x.me.z); this.curse.scale.setScalar(1); this.curse.rotation.y = this.t * 1.4; this.halo.position.set(x.me.x, 0.06, x.me.z); this.halo.scale.setScalar(0.7 + x.k * 1.4); this.halo.material.opacity = 0.6 + 0.35 * Math.sin(this.t * (8 + 16 * (1 - x.k)));
+    if (x.to) { const a = Math.atan2(x.to.x - x.me.x, x.to.z - x.me.z); const r = 1.55 + 0.15 * Math.sin(this.t * 8); this.guide.position.set(x.me.x + Math.sin(a) * r, 0.08, x.me.z + Math.cos(a) * r); this.guide.rotation.y = a; }
   }
 
   /** k: lửa đã lan tới đâu, 0 tới 1. */
