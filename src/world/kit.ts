@@ -51,6 +51,10 @@ import type { PairRitual } from '../core/pairRitual';
 import type { LiarRitual } from '../core/liarRitual';
 import type { LidRitual } from '../core/lidRitual';
 import type { MoonRitual } from '../core/moonRitual';
+import type { SnareRitual } from '../core/snareRitual';
+import type { FacesRitual } from '../core/facesRitual';
+import type { TowRitual } from '../core/towRitual';
+import type { LampRitual } from '../core/lampRitual';
 import type { RollArea, RollRitual } from '../core/rollRitual';
 import type { TowerRitual } from '../core/towerRitual';
 import type { WindRitual } from '../core/windRitual';
@@ -185,6 +189,8 @@ export interface CaseWorld extends World {
   knock?: { doors: Vec2[] };
   /** Chỗ đôi quỷ bị kề đao; ba chỗ áo blouse đứng; tám cỗ quan tài; bốn gốc rễ quanh cây. */
   pair?: { body: Vec2 }; liar?: { spots: Vec2[] }; lid?: { coffins: Vec2[] }; moon?: { roots: Vec2[] };
+  /** Chỗ lão đạo lao ra và bốn tấm lưới; chín giá mặt nạ; đường dắt anh họ ra chỗ sáng; vùng nước soi đèn. */
+  snare?: { from: Vec2; nets: Vec2[] }; faces?: { stands: Vec2[] }; tow?: { path: Vec2[] }; lamp?: { box: Box };
   /** Cọc gai làm vướng phi đầu, hoặc đèn công đức xua cái nhìn đầu heo. */
   posts?: Vec2[];
   /** at, yaw: người chơi, để gánh thóc, cầm vòi, cầm chuông. */
@@ -200,6 +206,10 @@ export interface CaseWorld extends World {
   setLiar?(r: LiarRitual | null, at: Vec2, yaw: number): void;
   setLid?(r: LidRitual | null, at: Vec2, yaw: number): void;
   setMoon?(r: MoonRitual | null, at: Vec2, yaw: number): void;
+  setSnare?(r: SnareRitual | null, at: Vec2, yaw: number): void;
+  setFaces?(r: FacesRitual | null, at: Vec2, yaw: number): void;
+  setTow?(r: TowRitual | null, at: Vec2, yaw: number): void;
+  setGlow?(r: LampRitual | null, at: Vec2, yaw: number): void;
   /** dark: mỗi ngọn còn tối bao lâu; on: đang cần tới chúng. */
   setPosts?(dark: number[], on: boolean): void;
   /** Miệng cống đang sủi; k từ 0 tới 1 là sắp trồi lên. */

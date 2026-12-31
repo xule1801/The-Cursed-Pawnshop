@@ -1948,3 +1948,77 @@ export const TINH_KHONG = [
   { who: 'Hổ Tử', say: 'Vậy cứ chơi trò đứng tượng là được.' },
   { who: 'Tịnh Không', say: 'Trước khi ngẩng lên người họ run run. Thí chủ thấy run là dừng tay ngay nhé.' },
 ];
+
+export const INTRO_HUYET_DA_LA = [
+  { who: 'Khổ Đăng đại sư', say: 'Cậu Lục, làng cương thi còn một chuyện chưa xong. Sau làng có con dốc, đi hết dốc là vách núi.' },
+  { who: 'Lục Phi', say: 'Trên vách có gì?' },
+  { who: 'Khổ Đăng đại sư', say: 'Một cây Mạn Đà La già, hoa đỏ như máu. Bần tăng thấy một lão đạo cụt tay ngồi canh dưới gốc, dắt theo hai đứa trẻ.' },
+  { who: 'Hổ Tử', say: 'Cụt tay thì lên núi canh hoa làm gì?' },
+  { who: 'Lục Phi', say: 'Quả của cây ấy ăn vào mọc lại được tay chân. Nhưng thứ mọc ra chưa chắc là của mình.' },
+  { who: 'Khổ Đăng đại sư', say: 'Bần tăng lo cho hai đứa trẻ. Mình đi ngay đêm nay được không?' },
+];
+
+export const INTRO_MAT_NA = [
+  { who: 'Hướng đại sư', say: 'Lục chưởng quỹ, tôi dẫn một người bạn tới. Ông Lê Hoài Dương, buôn đồ cổ, người thật thà.' },
+  { who: 'Lục Phi', say: 'Ông cầm món gì?' },
+  { who: 'Hướng đại sư', say: 'Không cầm. Có cái mặt nạ vàng, ai đeo cũng gặp họa, giờ nó biến mất rồi. Người cuối cùng giữ nó họ Dịch.' },
+  { who: 'Hổ Tử', say: 'Dịch... Dịch Dung Sư? Ông già bán đạo cụ quay phim đó hả?' },
+  { who: 'Hướng đại sư', say: 'Chúng tôi tìm được nhà hắn. Sau gương bàn phấn có một căn phòng. Tôi đứng ngoài cửa mà nghe trong đó có tiếng cười.' },
+  { who: 'Lục Phi', say: 'Vào thì nhớ một điều: nó cười mặc nó, mình đừng cười theo.' },
+];
+
+export const INTRO_YEU_GOI = [
+  { who: 'Kinh Kiếm', say: 'Lục Phi, anh họ tôi ngủ ba ngày rồi chưa dậy. Bệnh viện bảo mọi thứ bình thường.' },
+  { who: 'Lục Phi', say: 'Trong lúc ngủ anh ấy có nói gì không?' },
+  { who: 'Kinh Kiếm', say: 'Cười. Cười suốt. Gọi vợ, mà gọi sai tên. Chị dâu tôi ngồi ngay bên cạnh khóc cả đêm.' },
+  { who: 'Hổ Tử', say: 'Mơ đẹp quá không chịu về đây mà.' },
+  { who: 'Lục Phi', say: 'Thắp một cây nến, tôi vào mộng tìm anh ấy. Nến cháy hết mà chưa ra thì gọi tên tôi ba lần.' },
+  { who: 'Kinh Kiếm', say: 'Tôi đi cùng. Lạ người thì anh ấy không theo đâu.' },
+];
+
+export const INTRO_DO_TE = [
+  { who: 'Lương ca', say: 'Mưa ba đêm, ba người đi taxi mất tích. Xe thì tìm được cả, lần nào ghế lái cũng ướt sũng.' },
+  { who: 'Lục Phi', say: 'Ghế sau thì sao?' },
+  { who: 'Lương ca', say: 'Khô. Đêm qua cậu Tiểu Ninh đội tôi bám theo, suýt nữa không về. Cậu ấy bảo cái thứ đó tháo mặt ra vắt nước.' },
+  { who: 'Hổ Tử', say: 'Tháo mặt... Quỷ Da Người! Em tưởng nó chết ở phim trường rồi chứ?' },
+  { who: 'Lục Phi', say: 'Da còn một mảnh thì nó còn. Lần này nó mặc nhầm áo của người chết đuối, nên đi đâu cũng có nước.' },
+  { who: 'Lương ca', say: 'Xe đang nằm ở ngõ trọ ven sông Lan Đình. Trời lại sắp mưa.' },
+];
+
+export const INTRO_NAM_QUY = [
+  { who: 'Lê Hoài Dương', say: 'Lục chưởng quỹ, tôi lại tới làm phiền. Lần này không phải chuyện của tôi, là của giáo sư Đinh, bạn cũ.' },
+  { who: 'Lục Phi', say: 'Giáo sư gặp chuyện gì?' },
+  { who: 'Lê Hoài Dương', say: 'Ở thôn Long Môn có một ngôi mộ mọc nấm. Nấm trắng, mọc thành vòng, đêm nào cũng khóc như trẻ con.' },
+  { who: 'Hổ Tử', say: 'Có ai hái ăn chưa?' },
+  { who: 'Lê Hoài Dương', say: 'Có. Nên tôi mới tới đây.' },
+  { who: 'Lục Phi', say: 'Hổ Tử, xếp đồ. Mang nhiều nến vào.' },
+];
+
+export const DONG_TU = [
+  { who: 'Kim Đồng', say: 'Chú đừng la to. Sư phụ mù rồi, nhưng tai với mũi thính lắm.' },
+  { who: 'Lục Phi', say: 'Ông ấy làm gì hai đứa?' },
+  { who: 'Ngọc Đồng', say: 'Sư phụ bảo cây khát. Tụi con nghe là hiểu, đêm qua cắt dây trốn ra đây.' },
+  { who: 'Kim Đồng', say: 'Trên vách có bốn cái lưới bạc sư phụ giăng để bắt tụi con. Kéo dây cho căng lên thì ai chạy qua cũng dính.' },
+  { who: 'Hổ Tử', say: 'Hay. Lưới của ổng thì để ổng nếm.' },
+];
+
+export const LE_HOAI_DUONG = [
+  { who: 'Lê Hoài Dương', say: 'Cậu nhìn cái tủ kia đi. Tôi vừa bắt tay một người có đúng khuôn mặt đó, sáng hôm qua.' },
+  { who: 'Lục Phi', say: 'Mặt nạ vàng ở đâu ra, ông biết không?' },
+  { who: 'Lê Hoài Dương', say: 'Mộ cổ. Người chết được đắp mặt vàng để giữ hơi thở cuối. Giữ lâu quá, hơi thở ấy tự biết cười.' },
+  { who: 'Hướng đại sư', say: 'Muốn nó nín thì đốt hết đồ chơi của nó. Mặt sáp trong này cất từng đôi, trừ một cái cười. Đừng đụng cái cười.' },
+];
+
+export const DIEU_DUONG = [
+  { who: 'Kinh Diệu Dương', say: 'A, em họ! Mua bóng không? Vợ anh thích bóng lắm, cô ấy đang đợi trong kia.' },
+  { who: 'Kinh Kiếm', say: 'Chị dâu tên gì, anh nói em nghe.' },
+  { who: 'Kinh Diệu Dương', say: 'Tên... tên là... Lạ thật. Mới gọi đây mà.' },
+  { who: 'Lục Phi', say: 'Buộc chỉ đỏ vào cổ tay anh ấy, dắt về phía cổng có ánh sáng. Bóng bay sà tới thì đánh vỡ, đừng để anh ấy cầm.' },
+];
+
+export const TIEU_NINH = [
+  { who: 'Tiểu Ninh', say: 'Anh Phi, em không điên đâu nhé. Nó tháo mặt ra thật, vắt như vắt khăn rồi đeo lại.' },
+  { who: 'Lục Phi', say: 'Tôi tin. Nó vồ cậu lúc nào?' },
+  { who: 'Tiểu Ninh', say: 'Lúc em bắn xuống nước. Bắn hoài không trúng, vừa ngừng tay thì cái mặt trồi lên ngay trước mũi.' },
+  { who: 'Lương ca', say: 'Đợi nó trồi lên hẵng đánh. Cậu ấy đổi mười hai mũi khâu mới học được câu đó.' },
+];

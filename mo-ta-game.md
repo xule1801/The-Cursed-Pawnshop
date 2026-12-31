@@ -93,7 +93,7 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Đứng yên cho cương thi mất dấu rồi quất. Lạy ngược sáu lượt: nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới. Cần 1 dùi gỗ táo |
 | 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Hồng Ngọc đại hạ, sảnh tiệc cháy dở | Sát | 20 | Trùm ba giai đoạn: áo cưới, áo tang, hai mặt hợp một; nó hỏi thì im lặng. Giữ cửa 48 giây: lửa đỏ mở ô, lửa trắng rải tiền. Cần 1 bó tiền giấy và bốn người giữ cửa |
 
-**Giai đoạn 2** (đã chơi được màn 21–58):
+**Giai đoạn 2** (đã chơi được màn 21–62):
 
 | # | Vụ (chương) | Dấu vết trong truyện | Bối cảnh | Hệ | Cấp | Cách thu phục và món mấu chốt |
 |---|---|---|---|---|---|---|
@@ -135,10 +135,14 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 56 | Bệnh Nhân Số Chín | Bác sĩ Lâm, Chín tấm thẻ phòng, Biên bản hội chẩn, Người bị trói, Đóa sen dưới nền | Khu đặc biệt, bệnh viện Thanh Sơn | Sát | 56 | Nhựa dâng thì chạy vào đảo khô và trôi theo nó. Ba câu chỉ một câu thật, suy ra ai là Số Chín rồi đâm, đủ bốn lượt. Cần 1 bùa trấn cửa |
 | 57 | Tám Cỗ Quan Tài | Lời Hà Gia Vĩ, Tám tấm di ảnh, Dây mực quanh nắp, Khổ Đăng đại sư, Bụi đỏ trong móng tay | Nhà tang lễ thôn Thái Hà | Thi | 57 | Chạy trọn một vòng quanh nó cho dây mực siết. Nắp nào hé cao thì ấn xuống, kín rồi đóng ba cây đinh. Cần 1 bao đinh gỗ đào |
 | 58 | Làng Cương Thi | Ba cỗ quan tài áo, Cỏ rễ đỏ, Tiểu hòa thượng Tịnh Không, Dấu giày của người lạ, Nụ hoa viền đỏ | Làng hoang sau núi Thái Hà | Yêu | 58 | Nhớ thứ tự bốn góc hoa nở mà tránh. Dân làng cúi lạy thì cắt rễ, ngẩng lên thì đứng im, đủ bốn rễ. Cần 1 áo liệm |
+| 59 | Huyết Đà La | Đống lửa tàn, Hai đồng tử, Ống tay áo đạo bào, Cánh hoa phơi khô, Cuống quả nứt toác | Vách núi có cây Mạn Đà La | Yêu | 59 | Đan xì khói thì quay về phía nó, quất bật ngược lại. Căng lưới bạc rồi đứng sau lưới cho lão lao qua, đủ bốn lần. Cần 1 tấm lưới bạc |
+| 60 | Mặt Nạ Cười | Ảnh hai vợ chồng họ Viên, Cái bát úp, Lê Hoài Dương, Tủ mặt, Mặt nạ dưới vải đen | Mật thất của Dịch Dung Sư | Khí linh | 60 | Rắn tai khí đuổi thì chạy vòng nhỏ cho nó cắn mình nó. Nhớ chỗ rồi lật bốn đôi mặt sáp giống nhau, chừa mặt cười. Cần 1 bó tịnh uế hương |
+| 61 | Yêu Gối | Đồng hồ không kim, Hiệu xổ số, Kinh Diệu Dương, Quả bóng bay dưới đất, Người vợ sau cửa kính | Phố Vui Vẻ trong mộng | Yêu | 61 | Tìm quả bóng khóc giữa bảy quả mà quất. Giữ chỉ đỏ dắt anh họ ra cổng sáng, bóng sà tới thì đánh vỡ. Cần 1 cuộn chỉ đỏ |
+| 62 | Đồ Tể Đêm Mưa | Chiếc taxi ướt sũng, Mẩu da vụn, Cảnh sát Tiểu Ninh, Hình nhân rong, Căn phòng ngập nước | Ngõ Lan Đình | Thủy túy | 62 | Nó lặn thì khoan đánh, mặt trồi lên mới quất. Xách đèn đi về phía lửa cao, lửa xanh thì đâm, đủ năm nhát. Cần 1 dao mổ của Dịch Dung Sư |
 
-Màn 35–38 lấy từ chương 471–496, màn 39–42 từ chương 497–547, màn 43–46 từ chương 548–589, màn 47–50 từ chương 590–630, màn 51–54 từ chương 631–670, màn 55–58 từ chương 671–710. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
+Màn 35–38 lấy từ chương 471–496, màn 39–42 từ chương 497–547, màn 43–46 từ chương 548–589, màn 47–50 từ chương 590–630, màn 51–54 từ chương 631–670, màn 55–58 từ chương 671–710, màn 59–62 từ chương 711–755. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
 
-**Các đợt sau:** từ chương 711 trở đi (Đường Minh Đức và cô nhi viện), chưa đọc kỹ để chia màn.
+**Các đợt sau:** từ chương 756 trở đi (nấm quỷ khóc ở Long Môn thôn), chưa đọc kỹ để chia màn.
 
 Nội dung và lời thoại viết lại bằng lời của game, không chép nguyên văn truyện.
 

@@ -810,6 +810,62 @@ export const CASES: CaseDef[] = [
     ],
     after: 'Sợi rễ cuối cùng đứt. Đám cương thi đang cúi lạy thì không ngẩng lên nữa, từng người nằm xuống như ngủ.\nMột đóa loa kèn trắng viền đỏ rụng vào tay Lục Phi. Nghiền nhụy hoa pha nước gạo nếp, bụi đỏ trên người dân Thái Hà bong ra từng mảng. Tám nhà cùng thắp hương, lần này không ai nói dối nữa.\nTrên sườn núi có một ông lão đạo sĩ và hai đồng tử đứng nhìn xuống, trong tay là tấm lưới trắng chưa kịp quăng. Lúc Hổ Tử chạy lên tới nơi thì chỉ còn ba dấu giày.',
   },
+  {
+    id: 59, name: 'Huyết Đà La', place: 'Vách núi sau làng hoang', he: 'yeu', level: 59, need: '1 tấm lưới bạc', playable: true,
+    key: { item: 'luoi-bac', qty: 1, spot: 'tui-dao', where: 'Trong tay nải lão đạo bỏ lại cạnh đống lửa tàn' }, enemy: 'dao-si-da-la',
+    summon: { spot: 'qua-do', note: 'Lại gần gốc cây trên vách, chỗ quả đỏ vừa bị bứt' }, client: 'Khổ Đăng, trụ trì Tiểu Linh miếu',
+    reward: { tuVi: 100, money: 6000, replayMoney: 6600, relic: 'hoa-phach' },
+    clues: [
+      { id: 'lua-tan', title: 'Đống lửa tàn', text: 'Ba người ngồi quanh lửa, hai chỗ nhỏ một chỗ lớn. Chỗ lớn vứt đầy vỏ thuốc bọc giấy dầu: hỏa liệt đan. Mép giấy ghi ngòi cháy chừng hơn một giây mới nổ, ai nhanh tay thì gạt đi còn kịp.' },
+      { id: 'dong-tu', title: 'Hai đồng tử', text: 'Kim Đồng và Ngọc Đồng ngồi co ro sau tảng đá, kể rằng sư phụ định đem hai đứa ra nuôi cây cho quả chín, nên hai đứa cắt dây chạy trốn. Lão tự rạch tay mình mà tưới. Đêm nay quả chín.' },
+      { id: 'canh-tay-ao', title: 'Ống tay áo đạo bào', text: 'Một ống tay áo rách bươm, trong lót đầy cánh hoa đỏ. Chỗ vai áo không có máu, chỉ có nhựa cây đặc quánh. Cánh tay cũ của lão hỏng rồi, thứ mọc ra thay không phải là tay.' },
+      { id: 'canh-hoa-kho', title: 'Cánh hoa phơi khô', text: 'Khổ Đăng nhặt một nắm cánh hoa khô nhét vào miệng nhai. Phấn tươi làm người ta thấy ảo cảnh, cánh khô thì giải được. Cùng một cây mà vừa là độc vừa là thuốc, đúng tính cây Mạn Đà La.' },
+      { id: 'cuong-qua', title: 'Cuống quả nứt toác', text: 'Dưới Âm Nhãn, trên cây chỉ còn cái cuống rỏ nhựa đỏ. Kẻ ăn quả không còn hơi người, trong ngực là một đóa hoa đang đập như tim. Nó mù mắt, chỉ đuổi theo mùi dương khí: đã thành yêu.' },
+    ],
+    after: 'Lần thứ tư lưới sập xuống, đóa hoa trong ngực lão héo dần. Gai rụng lả tả, dưới lớp vỏ cây lộ ra khuôn mặt một ông già rất mệt.\nLão nhìn hai đồng tử, há miệng mà không nói được, rồi lùi một bước, trượt chân xuống màn sương dưới vách. Cả bọn soi đèn tìm tới sáng cũng chỉ thấy cây phất trần mắc trên cành.\nDưới gốc cây bị nhổ lên có một nhà ba người nằm ôm nhau. Hổ Tử đắp mộ, Khổ Đăng tụng kinh. Ba cỗ quan tài áo trong căn nhà đổ cuối cùng cũng có người về nằm.',
+  },
+  {
+    id: 60, name: 'Mặt Nạ Cười', place: 'Mật thất của Dịch Dung Sư', he: 'khi-linh', level: 60, need: '1 bó Tịnh Uế Hương', playable: true,
+    key: { item: 'tinh-ue-huong', qty: 1, spot: 'hop-huong', where: 'Trong ngăn kéo bàn phấn, bọc giấy sáp thơm mùi xà phòng' }, enemy: 'mat-na-cuoi',
+    summon: { spot: 'be-mat-na', note: 'Lật tấm vải đen trùm trên bệ giữa mật thất' }, client: 'Hướng đại sư và Lê Hoài Dương',
+    reward: { tuVi: 100, money: 6100, replayMoney: 6700, relic: 'mat-na-vang' },
+    clues: [
+      { id: 'anh-vo-chong', title: 'Ảnh hai vợ chồng họ Viên', text: 'Hai người ôm cái mặt nạ vàng chụp ảnh khoe. Cả hai đều cười, miệng rộng y như cái mặt nạ. Từ hôm chụp ảnh, nhà cháy, xe hỏng, người ngã cầu thang. Ai nhìn nó mà cười theo là dính tai khí.' },
+      { id: 'bat-up', title: 'Cái bát úp', text: 'Dưới đáy bát có một vệt đen ngoằn ngoèo như con rắn, vẫn còn cựa. Tai khí rút ra khỏi người thì hóa thành rắn, đuổi theo ai cười trước. Nó dài mà ngu: cứ chạy vòng nhỏ là nó cắn vào mình nó.' },
+      { id: 'le-hoai-duong', title: 'Lê Hoài Dương', text: 'Ông Lê kể lại đường đi của cái mặt nạ: thằng bán đồ cổ mua của một người bạn nhà họ Viên, người bạn ấy lại được một ông họ Dịch cho không. Cho không một món bằng vàng thì chỉ có thể là muốn người ta chết.' },
+      { id: 'tu-da-mat', title: 'Tủ mặt', text: 'Mười mấy khuôn mặt căng trên khuôn gỗ, mềm và mát như vừa mới ngủ. Kẻ chủ nhà này muốn làm ai thì đeo mặt người đó. Mỗi khuôn dán một chữ: khóc, giận, sợ, ngủ. Hắn cất theo từng đôi.' },
+      { id: 'mat-na-den', title: 'Mặt nạ dưới vải đen', text: 'Dưới Âm Nhãn, trong mặt nạ không có hồn ai cả. Là cái mặt nạ tự biết cười. Hơi thở cuối cùng của người chết bị giữ trong vàng, lâu ngày thành ý thức: khí linh.' },
+    ],
+    after: 'Cặp mặt cuối cùng cháy thành tro thơm mùi xà phòng. Mặt nạ vàng rơi xuống bệ kêu một tiếng keng, khóe miệng từ từ hạ xuống, cuối cùng chỉ còn là một khuôn mặt bình thản.\nTrong tủ có một khuôn gỗ trống, chữ dán bên dưới còn ướt mực: Lục Phi.\nDịch tiên sinh đã đi từ lâu. Hắn để lại một tờ giấy, chữ rất đẹp, hẹn lần sau gặp sẽ không để ai nhận ra. Lê Hoài Dương đọc xong thì xin số điện thoại của tiệm.',
+  },
+  {
+    id: 61, name: 'Yêu Gối', place: 'Phố cũ trong giấc mộng', he: 'yeu', level: 61, need: '1 cuộn chỉ đỏ', playable: true,
+    key: { item: 'cuon-chi-do', qty: 1, spot: 'gio-may', where: 'Trong giỏ may trước hiệu tạp hóa đầu phố' }, enemy: 'yeu-goi',
+    summon: { spot: 'cua-thuong-xa', note: 'Bước lên thềm thương xá, chỗ người vợ giả đang vẫy' }, client: 'Kinh Kiếm, tìm cách đánh thức anh họ',
+    reward: { tuVi: 100, money: 6200, replayMoney: 6800, relic: 'goi-gom' },
+    clues: [
+      { id: 'dong-ho-dung', title: 'Đồng hồ không kim', text: 'Đồng hồ đầu phố có số mà không có kim. Biển hiệu nào cũng mới tinh ở mặt trước, mặt sau thì trắng trơn. Đây không phải phố, là thứ một người nhớ về phố.' },
+      { id: 've-so', title: 'Hiệu xổ số', text: 'Cả tường dán vé trúng, tờ nào cũng mười triệu, tờ nào cũng tên Kinh Diệu Dương. Người ta không muốn tỉnh vì trong này cái gì cũng được. Nó không giữ người bằng xích, nó giữ bằng kẹo.' },
+      { id: 'dieu-duong', title: 'Kinh Diệu Dương', text: 'Anh họ của Kinh Kiếm cầm chùm bóng bay, cười mơ màng, bảo vợ đang đợi trong thương xá. Hỏi tên vợ thì anh ấy nghĩ mãi không ra. Lưng áo lấm tấm vết đỏ như bị côn trùng đốt.' },
+      { id: 'bong-bay', title: 'Quả bóng bay dưới đất', text: 'Quả nào cũng vẽ mặt cười, dây buộc mềm và ấm như tua thịt. Có một quả bị nhốt trong thùng rác, trên mặt vẽ miệng mếu. Đánh vỡ nó thì cả dãy bóng trên phố cùng rúm lại: chỉ quả khóc là thật.' },
+      { id: 'vo-gia', title: 'Người vợ sau cửa kính', text: 'Dưới Âm Nhãn, sau gáy cô ta có một sợi dây, đầu dây là quả bóng to. Phía sau nữa là đôi cánh bướm đen in trên nền sứ trắng. Cái gối cổ vẽ hoa bướm, nằm lâu năm hút mộng người mà thành yêu.' },
+    ],
+    after: 'Ra tới chỗ sáng, bướm đen đậu kín cả cửa. Hồng Ý đưa tay xé một đường, nắng tràn vào, phố xá gập lại như tờ giấy.\nTrong phòng ngủ ở trấn Thanh Khê, cây nến còn đúng một đốt. Kinh Diệu Dương mở mắt, việc đầu tiên là ôm chầm lấy vợ thật rồi gọi đúng tên cô.\nCái gối bông trên giường rách toạc, bên trong lăn ra một chiếc gối sứ vẽ hoa bướm. Kinh Kiếm hỏi ai bán. Người nhà nhớ mãi chỉ nhớ được một người đàn ông có khuôn mặt rất dễ quên.',
+  },
+  {
+    id: 62, name: 'Đồ Tể Đêm Mưa', place: 'Ngõ trọ ven sông Lan Đình', he: 'thuy-tuy', level: 62, need: '1 con dao mổ của Dịch Dung Sư', playable: true,
+    key: { item: 'dao-dich-dung', qty: 1, spot: 'taxi', where: 'Dưới ghế lái chiếc taxi bỏ lại đầu ngõ' }, enemy: 'do-te-dem-mua',
+    summon: { spot: 'cua-phong-tro', note: 'Đẩy cánh cửa phòng trọ cuối ngõ, chỗ nước đang rỉ ra' }, client: 'Lương ca, đội hình sự',
+    reward: { tuVi: 100, money: 6300, replayMoney: 6900, relic: 'mau-da-chi-duong' },
+    clues: [
+      { id: 'taxi-uot', title: 'Chiếc taxi ướt sũng', text: 'Ghế sau khô, ghế lái ướt sũng, sàn xe đọng rong. Người cầm lái mấy đêm nay đã chết đuối từ trước đó rồi. Dưới ghế lăn ra một con dao mổ nhỏ, cùng lò rèn với con dao lột da ở vụ đạo cụ.' },
+      { id: 'mau-da', title: 'Mẩu da vụn', text: 'Mẩu da bằng đồng xu để trên lòng bàn tay thì tự bò, lúc nào cũng quay về cuối ngõ. Quỷ Da Người chưa chết hẳn, chỉ là đổi bộ quần áo khác mà mặc.' },
+      { id: 'tieu-ninh', title: 'Cảnh sát Tiểu Ninh', text: 'Tay quấn băng, mặt vẫn còn trắng. Cậu ấy bảo hình nhân bện bằng rong dụ cả đội ra bờ sông, còn nó thì nấp dưới nước. Nó lặn rất lâu, chỉ lúc mặt trồi lên mới vồ. Đánh lúc đó thì trúng, đánh sớm chỉ trúng nước.' },
+      { id: 'rong-nuoc', title: 'Hình nhân rong', text: 'Rong sông bện thành hình người, khoác áo mưa cảnh sát. Lõi bên trong không có gì, chỉ một sợi tóc ướt. Đèn thường soi xuống vũng nước thì tối om, đèn công đức soi mới thấy đáy.' },
+      { id: 'phong-nuoc', title: 'Căn phòng ngập nước', text: 'Dưới Âm Nhãn, sau cánh cửa không có phòng nào, chỉ có một khúc sông không bờ. Tấm da mặc xác người chết đuối lâu ngày, no nước, giờ đi đâu cũng kéo theo sông: thủy túy.' },
+    ],
+    after: 'Nhát thứ năm ghim nó xuống sàn. Nước rút qua khe gạch, căn phòng trở lại là căn phòng, bốn mét vuông, một cái giường sắt.\nTấm da quắt lại quanh cán dao còn định bò đi. Tiểu Hắc nhấc chân. Từ đó trở đi nó không bò nữa.\nTrời gần sáng thì tạnh. Lương ca ngồi trên bậc thềm, châm mãi không được điếu thuốc ướt. Hồng Ý đứng dưới ô nhìn cái ngõ rất lâu, rồi nói một câu không ăn nhập gì: hình như ngày trước cô cũng ở trong một cái ngõ, nhưng ngõ ấy không có đèn.',
+  },
 ];
 
 export const caseById = (id: number): CaseDef => {

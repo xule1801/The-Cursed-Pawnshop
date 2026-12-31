@@ -258,4 +258,20 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'ao-liem', name: 'Bộ áo liệm', price: 730, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Vải lạnh ngắt, mặc vào thì mặt trắng bệch, hơi người tắt hẳn. Rách một đường là mất linh.',
   },
+  'luoi-bac': {
+    id: 'luoi-bac', name: 'Tấm lưới bạc', price: 740, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Lưới của lão đạo, đan bằng tóc bạc và chỉ gai. Lão định bẫy cái cây, cuối cùng lại bẫy chính mình.',
+  },
+  'tinh-ue-huong': {
+    id: 'tinh-ue-huong', name: 'Bó Tịnh Uế Hương', price: 750, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Đốt lên có mùi xà phòng mới giặt. Dịch Dung Sư dùng để gột mùi của khuôn mặt cũ, tai khí cũng gột được.',
+  },
+  'cuon-chi-do': {
+    id: 'cuon-chi-do', name: 'Cuộn chỉ đỏ', price: 760, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Buộc một đầu vào ngón út người ngủ mê, đầu kia cầm chắc. Trong mộng cái gì cũng giả, chỉ sợi chỉ là thật.',
+  },
+  'dao-dich-dung': {
+    id: 'dao-dich-dung', name: 'Dao mổ của Dịch Dung Sư', price: 770, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Lưỡi mỏng như lá lúa, chuôi quấn da. Cắt được thứ mà dao thường chỉ làm nhăn.',
+  },
 };

@@ -352,4 +352,28 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Ánh trăng rót xuống: hồi 45 dương khí, mất 80 sát khí.',
     price: 144000, refine: 100, mana: 55, root: 0, cooldown: 34, backlash: 55, bite: 80, heal: 45,
   },
+  'hoa-phach': {
+    id: 'hoa-phach', name: 'Hoa phách Mạn Đà La',
+    desc: 'Tám đốm sáng hồng nhốt trong lọ, lay nhẹ thì nghe tiếng cười khúc khích. Hổ Tử đòi nuôi một con.',
+    skill: 'Rắc phấn mê: giữ chân 2,5 giây, mất 110 sát khí.',
+    price: 147000, refine: 100, mana: 50, root: 2.5, cooldown: 31, backlash: 60, bite: 110, heal: 0,
+  },
+  'mat-na-vang': {
+    id: 'mat-na-vang', name: 'Mặt nạ vàng',
+    desc: 'Hết cười rồi. Để trên kệ lâu lâu lại thấy nó hơi nghiêng đầu về phía người đang nói dối.',
+    skill: 'Mặt nạ nhếch mép: mất 135 sát khí, lộ sơ hở 2 giây.',
+    price: 150000, refine: 100, mana: 55, root: 0, cooldown: 34, backlash: 65, bite: 135, heal: 0, expose: 2,
+  },
+  'goi-gom': {
+    id: 'goi-gom', name: 'Gối sứ hoa bướm',
+    desc: 'Mát lạnh, vẽ hoa mẫu đơn và một con bướm đen. Ai mất ngủ thì gối thử, nhưng phải có người canh.',
+    skill: 'Chợp mắt một thoáng: hồi 50 dương khí, mất 75 sát khí.',
+    price: 153000, refine: 100, mana: 55, root: 0, cooldown: 35, backlash: 55, bite: 75, heal: 50,
+  },
+  'mau-da-chi-duong': {
+    id: 'mau-da-chi-duong', name: 'Mẩu da chỉ đường',
+    desc: 'Bằng đồng xu, để trong hộp thiếc vẫn nghe tiếng sột soạt. Nó luôn bò về phía thứ gì còn mặc da người khác.',
+    skill: 'Bò lên người rồi siết lại: giữ chân 3 giây, mất 100 sát khí.',
+    price: 156000, refine: 100, mana: 50, root: 3, cooldown: 33, backlash: 60, bite: 100, heal: 0,
+  },
 };

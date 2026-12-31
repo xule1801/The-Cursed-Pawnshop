@@ -616,6 +616,42 @@ export const HOA_BAI_NGUYET: EnemyDef = {
   ],
 };
 
+/** Lão đạo sĩ ăn quả Mạn Đà La để mọc lại tay. Tay mọc rồi, người thì không còn. */
+export const DAO_SI_DA_LA: EnemyDef = {
+  id: 'dao-si-da-la', name: 'Đạo Sĩ Đà La', he: 'yeu', satKhi: 1280, speed: 2.5,
+  attacks: [
+    { id: 'tay-gai', name: 'Quật tay gai', telegraph: 0.95, range: 3.3, duongKhi: 22, tamTri: 0, cooldown: 3 },
+    { id: 'hoa-liet-dan', name: 'Quăng hỏa liệt đan', telegraph: 1.1, range: 11, duongKhi: 19, tamTri: 0, cooldown: 14, pills: 3 },
+    { id: 'phat-tran', name: 'Phất trần phun lửa', telegraph: 1.15, range: 8.5, duongKhi: 21, tamTri: 0, cooldown: 9, lane: 0.85 },
+  ],
+};
+/** Mặt nạ vàng đào từ mộ cổ, giữ hơi thở cuối cùng của người chết. Ai nhìn nó mà cười theo là gặp tai ương. */
+export const MAT_NA_CUOI: EnemyDef = {
+  id: 'mat-na-cuoi', name: 'Mặt Nạ Cười', he: 'khi-linh', satKhi: 880, speed: 2.4,
+  attacks: [
+    { id: 'tat-mat', name: 'Tát nghiêng mặt', telegraph: 0.9, range: 3.1, duongKhi: 21, tamTri: 3, cooldown: 3 },
+    { id: 'tai-khi', name: 'Thả tai khí', telegraph: 1.2, range: 11, duongKhi: 17, tamTri: 5, cooldown: 17, viper: 9 },
+    { id: 'cuoi-vang', name: 'Cười lây', telegraph: 1.3, range: 5.5, duongKhi: 0, tamTri: 14, cooldown: 11 },
+  ],
+};
+/** Gối sứ vẽ hoa bướm, trong mộng khoác hình người vợ. */
+export const YEU_GOI: EnemyDef = {
+  id: 'yeu-goi', name: 'Yêu Gối', he: 'yeu', satKhi: 940, speed: 2.5,
+  attacks: [
+    { id: 'canh-buom', name: 'Quạt cánh bướm', telegraph: 0.95, range: 3.3, duongKhi: 21, tamTri: 4, cooldown: 3 },
+    { id: 'bong-bay-cuoi', name: 'Bóng bay mặt cười', telegraph: 1.2, range: 11, duongKhi: 13, tamTri: 5, cooldown: 14, balloons: 7 },
+    { id: 'ho-san', name: 'Sàn mộng sụp', telegraph: 1.2, range: 8, duongKhi: 10, tamTri: 4, cooldown: 14, web: 1.5 },
+  ],
+};
+/** Quỷ Da Người mặc xác một người chết đuối, đi đâu cũng kéo theo cả khúc sông. */
+export const DO_TE_DEM_MUA: EnemyDef = {
+  id: 'do-te-dem-mua', name: 'Đồ Tể Đêm Mưa', he: 'thuy-tuy', satKhi: 1160, speed: 2.6,
+  attacks: [
+    { id: 'dao-mua', name: 'Rạch dao trong mưa', telegraph: 0.9, range: 3.2, duongKhi: 23, tamTri: 0, cooldown: 3 },
+    { id: 'lan-vo', name: 'Lặn xuống nước', telegraph: 1.1, range: 11, duongKhi: 21, tamTri: 2, cooldown: 15, dive: 3 },
+    { id: 'dong-nuoc', name: 'Dòng nước xiết', telegraph: 1.15, range: 9, duongKhi: 20, tamTri: 0, cooldown: 9, lane: 0.85 },
+  ],
+};
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -631,6 +667,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'ac-quy': AC_QUY, 'bun-linh': BUN_LINH, 'quy-bon': QUY_BON, 'hong-long': HONG_LONG,
   'bia-gai': BIA_GAI, 'thu-tinh': THU_TINH, 'benh-quy': BENH_QUY, 'hoa-my-nhan': HOA_MY_NHAN,
   'giang-dau': GIANG_DAU, 'phi-dau': PHI_DAU, 'heo-nai': HEO_NAI, 'heo-dau-nguoi': HEO_DAU_NGUOI,
-  'y-ta-dam-mau': Y_TA_DAM_MAU, 'so-chin': SO_CHIN, 'cuong-thi-xanh': CUONG_THI_XANH, 'hoa-bai-nguyet': HOA_BAI_NGUYET,
+  'y-ta-dam-mau': Y_TA_DAM_MAU, 'so-chin': SO_CHIN, 'cuong-thi-xanh': CUONG_THI_XANH, 'hoa-bai-nguyet': HOA_BAI_NGUYET, 'dao-si-da-la': DAO_SI_DA_LA, 'mat-na-cuoi': MAT_NA_CUOI, 'yeu-goi': YEU_GOI, 'do-te-dem-mua': DO_TE_DEM_MUA,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

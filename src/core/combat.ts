@@ -66,6 +66,10 @@ export type CombatEvent =
   | { type: 'bounceOn' } | { type: 'bounceWall'; at: Vec2 } | { type: 'bounceDazed' } | { type: 'hexed'; seconds: number } | { type: 'hexCured'; index: number } | { type: 'hexShut' }
   | { type: 'twinOn' } | { type: 'twinDash'; at: Vec2 } | { type: 'twinBit'; at: Vec2 } | { type: 'twinBack' } | { type: 'tarOn' } | { type: 'tarHeld' }
   | { type: 'wrapOn' } | { type: 'wrapHop'; at: Vec2 } | { type: 'wrapBound' } | { type: 'wrapLost' } | { type: 'bloomShow'; quad: number } | { type: 'bloomBurst'; quad: number; hit: boolean } | { type: 'bloomHeld' }
+  | { type: 'pillOn' } | { type: 'pillBack'; at: Vec2 } | { type: 'pillBurst'; at: Vec2; hit: boolean } | { type: 'pillHeld' }
+  | { type: 'viperOn' } | { type: 'viperBite' } | { type: 'viperBit'; at: Vec2 } | { type: 'viperGone' }
+  | { type: 'driftOn' } | { type: 'driftPop'; at: Vec2 } | { type: 'driftReal'; at: Vec2 } | { type: 'driftGone' }
+  | { type: 'diveOn' } | { type: 'diveRise'; at: Vec2 } | { type: 'diveParry'; at: Vec2 } | { type: 'diveEarly' } | { type: 'diveHeld' } | { type: 'diveOut' }
   | { type: 'mending' } | { type: 'pinched'; seconds: number }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
   | { type: 'phase'; index: number } | { type: 'kept' } | { type: 'scentLost'; seconds: number } | { type: 'scentFound' }
@@ -183,6 +187,19 @@ const WRAP = { rest: 0.8, air: 0.34, hop: 2, land: 0.9, slack: 0.5, daze: 4, /**
 /** Bốn góc sân: 0 trái trong, 1 phải trong, 2 trái ngoài, 3 phải ngoài. */
 export const BLOOM_BEDS = 4;
 const BLOOM = { show: 0.7, hush: 0.9, burst: 1.25, daze: 3.6 };
+/** Hỏa liệt đan: rơi xuống rồi còn xì khói chừng này giây; nổ rộng bao nhiêu; quất tới đâu. */
+export const PILL_FUSE = 1.5;
+export const PILL_BLAST = 1.35;
+const PILL = { fly: 0.55, gap: 0.5, whip: 1.95, burn: 14, need: 2, daze: 3.6 };
+/** Rắn tai khí: mình dài tối đa; chậm hơn người chạy, quay đầu có hạn. */
+export const VIPER_LENGTH = 10;
+const VIPER = { speed: 3.2, turn: 2.8, seg: 0.25, neck: 7, self: 0.5, bite: 0.6, again: 1.3, daze: 3.8 };
+/** Bóng bay: vây quanh từ xa rồi khép lại, vừa khép vừa xoay. */
+export const DRIFT_FROM = 4.3;
+const DRIFT = { speed: 0.72, spin: 0.22, touch: 0.6, whip: 2, last: 8, daze: 3.6 };
+/** Lặn rồi vồ: khoảng mặt nó trồi lên mà quất thì đỡ được. */
+export const DIVE_WINDOW = 0.6;
+const DIVE = { least: 0.95, more: 0.85, ring: 2.1, spin: 1.5, reach: 2.9, need: 2, daze: 3.6 };
 const BOX: Arena = { minX: -7, maxX: 7, minZ: -7, maxZ: 7 };
 export const quadOf = (a: Arena, p: Vec2): number => (p.x > (a.minX + a.maxX) / 2 ? 1 : 0) + (p.z > (a.minZ + a.maxZ) / 2 ? 2 : 0);
 export const WHEEL_REACH = 7;
@@ -302,6 +319,14 @@ export class CombatSim {
   /** Dây mực đang kéo quanh nó: turn là đã quấn được bao nhiêu, có dấu theo chiều. */
   wrap: { left: number; total: number; turn: number; bearing: number; rest: number; air: number; from: Vec2; to: Vec2; def: AttackDef } | null = null;
   /** Thứ tự hoa nở; show là đang nở cho xem, burst là đang nổ. */
+  /** Mấy viên hỏa liệt đan: còn bay bao lâu, còn xì khói bao lâu. */
+  pills: { list: { at: Vec2; fly: number; fuse: number }[]; toss: number; next: number; back: number; def: AttackDef } | null = null;
+  /** Rắn tai khí: đầu, hướng, các đốt mình (gần đầu trước). */
+  viper: { at: Vec2; yaw: number; trail: Vec2[]; left: number; cd: number; def: AttackDef } | null = null;
+  /** Đám bóng bay mặt cười, đúng một quả khóc. */
+  drift: { list: { at: Vec2; sad: boolean }[]; left: number; def: AttackDef } | null = null;
+  /** Nó đang lặn hay đang trồi lên, ở đâu. */
+  dive: { phase: 'prowl' | 'rise'; at: Vec2; yaw: number; next: number; round: number; early: boolean; parried: number; def: AttackDef } | null = null;
   bloom: { order: number[]; step: number; phase: 'wait' | 'show' | 'burst'; next: number; hits: number; def: AttackDef } | null = null;
   /** Mỗi ngọn đèn còn tối bao lâu. */
   dark: number[];
@@ -415,6 +440,10 @@ export class CombatSim {
     this.ooze(dt, input.playerPos);
     this.lasso(dt, input.playerPos);
     this.garden(dt, input.playerPos);
+    this.juggle(dt, input.playerPos);
+    this.slither(dt, input.playerPos);
+    this.float(dt, input.playerPos);
+    this.lunge(dt, input.playerPos);
     if (this.telegraph?.def.hark && this.noisy(dt, input.playerPos)) this.heard = { ...input.playerPos };
     this.prior = { ...input.playerPos };
     this.stalk(dt, input.playerPos);
@@ -431,7 +460,7 @@ export class CombatSim {
   /** Chân đang dính tơ. */
   webbed(p: Vec2): boolean { return this.webs.some((w) => dist(w.at, p) <= w.radius); }
   /** Dọn mọi thứ đang nằm trên nền khi sang nghi thức. */
-  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; this.heard = this.tread = null; this.itch = 0; this.gale = this.cage = this.pipe = this.coil = this.wheel = this.kindle = this.plague = this.thread = this.drum = this.snag = this.bounce = this.hex = this.twin = this.tar = this.wrap = this.bloom = null; this.stone = this.petrified = 0; }
+  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; this.heard = this.tread = null; this.itch = 0; this.gale = this.cage = this.pipe = this.coil = this.wheel = this.kindle = this.plague = this.thread = this.drum = this.snag = this.bounce = this.hex = this.twin = this.tar = this.wrap = this.bloom = this.pills = this.viper = this.drift = this.dive = null; this.stone = this.petrified = 0; }
 
   /** Chạy, vung roi, dùng bùa hay đồ đều thành tiếng động. */
   private noisy(dt: number, p: Vec2): boolean {
@@ -532,11 +561,101 @@ export class CombatSim {
     this.out.push({ type: 'coilMissed' }, { type: 'opened', seconds: COIL.daze });
   }
 
-  private open(seconds: number, type: 'wheelHeld' | 'kindleOut' | 'plagueHeld' | 'threadLoose' | 'drumHeld' | 'bounceDazed' | 'tarHeld' | 'wrapBound' | 'bloomHeld'): void {
+  private open(seconds: number, type: 'wheelHeld' | 'kindleOut' | 'plagueHeld' | 'threadLoose' | 'drumHeld' | 'bounceDazed' | 'tarHeld' | 'wrapBound' | 'bloomHeld' | 'pillHeld' | 'viperBit' | 'driftReal' | 'diveHeld', at?: Vec2): void {
     this.recover = ENEMY_RECOVER;
     this.exposed = Math.max(this.exposed, seconds);
-    this.out.push({ type }, { type: 'opened', seconds });
+    this.out.push((at ? { type, at: { ...at } } : { type }) as CombatEvent, { type: 'opened', seconds });
   }
+
+  /** Vừa vung roi ở bước này. */
+  private get swung(): boolean { return this.out.some((e) => e.type === 'swing'); }
+
+  /** Thứ nằm trong tầm roi, gần hướng mặt nhất. -1 là không có. */
+  private aimed(list: Vec2[], p: Vec2, reach: number): number {
+    let best = -1; let most = Math.cos(ROI_LIEU.halfAngle);
+    list.forEach((q, i) => { const d = dist(q, p); if (d > reach) return; const c = d < 0.3 ? 1 : ((q.x - p.x) * Math.sin(this.gaze) + (q.z - p.z) * Math.cos(this.gaze)) / d; if (c >= most) { best = i; most = c; } });
+    return best;
+  }
+
+  /** Hỏa liệt đan: quăng từng viên tới chỗ người đứng. Quất lúc nó còn xì khói thì bật ngược về phía lão. */
+  private juggle(dt: number, p: Vec2): void {
+    const s = this.pills;
+    if (!s) return;
+    if (this.stun > EPS) { this.pills = null; return; }
+    if (s.toss > 0 && (s.next -= dt) <= 0) {
+      s.toss--; s.next = PILL.gap; const a = this.cfg.arena ?? BOX; const turn = this.cfg.rng() * Math.PI * 2; const off = 0.5;
+      s.list.push({ at: { x: Math.min(a.maxX, Math.max(a.minX, p.x + Math.sin(turn) * off)), z: Math.min(a.maxZ, Math.max(a.minZ, p.z + Math.cos(turn) * off)) }, fly: PILL.fly, fuse: PILL_FUSE });
+    }
+    const lying = s.list.filter((q) => q.fly <= 0);
+    if (this.swung) { const i = this.aimed(lying.map((q) => q.at), p, PILL.whip); if (i >= 0) { const q = lying[i]!; s.list = s.list.filter((x) => x !== q); s.back++; this.out.push({ type: 'pillBack', at: { ...q.at } }); this.satKhi = Math.max(1, this.satKhi - PILL.burn); } }
+    s.list = s.list.filter((q) => {
+      if (q.fly > 0) { q.fly -= dt; return true; }
+      if ((q.fuse -= dt) > 0) return true;
+      const hit = dist(q.at, p) <= PILL_BLAST && !this.dodging;
+      this.out.push({ type: 'pillBurst', at: { ...q.at }, hit }); if (hit) this.land(s.def);
+      return false;
+    });
+    if (s.toss || s.list.length) return;
+    this.pills = null; this.recover = ENEMY_RECOVER;
+    if (s.back >= PILL.need) this.open(PILL.daze, 'pillHeld');
+  }
+
+  /** Rắn tai khí bám theo người, mình dài dần. Đầu nó đâm vào mình nó thì nó tự cắn. */
+  private slither(dt: number, p: Vec2): void {
+    const s = this.viper;
+    if (!s) return;
+    if (this.stun > EPS || (s.left -= dt) <= 0) { this.viper = null; this.recover = ENEMY_RECOVER; this.out.push({ type: 'viperGone' }); return; }
+    s.cd = Math.max(0, s.cd - dt);
+    const want = Math.atan2(p.x - s.at.x, p.z - s.at.z); const d = Math.atan2(Math.sin(want - s.yaw), Math.cos(want - s.yaw));
+    s.yaw += Math.max(-VIPER.turn * dt, Math.min(VIPER.turn * dt, d));
+    const a = this.cfg.arena ?? BOX; const go = VIPER.speed * dt * (s.cd > 0 ? 0.55 : 1);
+    s.at = { x: Math.min(a.maxX, Math.max(a.minX, s.at.x + Math.sin(s.yaw) * go)), z: Math.min(a.maxZ, Math.max(a.minZ, s.at.z + Math.cos(s.yaw) * go)) };
+    if (!s.trail.length || dist(s.trail[0]!, s.at) >= VIPER.seg) { s.trail.unshift({ ...s.at }); s.trail.length = Math.min(s.trail.length, Math.round(VIPER_LENGTH / VIPER.seg)); }
+    if (s.trail.some((q, i) => i > VIPER.neck && dist(q, s.at) <= VIPER.self)) { this.viper = null; this.open(VIPER.daze, 'viperBit', s.at); return; }
+    if (s.cd <= 0 && dist(s.at, p) <= VIPER.bite && !this.dodging) { s.cd = VIPER.again; s.trail = []; this.out.push({ type: 'viperBite' }); this.land(s.def); }
+  }
+
+  /** Bóng bay khép vòng. Quất vỡ quả khóc thì cả đám vỡ theo; quất nhầm hoặc để chạm thì dính. */
+  private float(dt: number, p: Vec2): void {
+    const s = this.drift;
+    if (!s) return;
+    const end = () => { this.drift = null; this.recover = ENEMY_RECOVER; this.out.push({ type: 'driftGone' }); };
+    if (this.stun > EPS || (s.left -= dt) <= 0) return end();
+    if (this.swung) {
+      const i = this.aimed(s.list.map((q) => q.at), p, DRIFT.whip); const q = s.list[i];
+      if (q?.sad) { this.drift = null; this.open(DRIFT.daze, 'driftReal', q.at); return; }
+      if (q) { s.list.splice(i, 1); this.out.push({ type: 'driftPop', at: { ...q.at } }); this.land(s.def); }
+    }
+    for (const q of [...s.list]) {
+      const d = dist(q.at, p);
+      if (d <= DRIFT.touch) { s.list.splice(s.list.indexOf(q), 1); this.out.push({ type: 'driftPop', at: { ...q.at } }); if (!this.dodging) this.land(s.def); if (q.sad) return end(); continue; }
+      const a = Math.atan2(q.at.x - p.x, q.at.z - p.z) + DRIFT.spin * dt; const r = Math.max(0, d - DRIFT.speed * dt);
+      q.at = { x: p.x + Math.sin(a) * r, z: p.z + Math.cos(a) * r };
+    }
+  }
+
+  /** Lặn vòng quanh dưới nước rồi trồi mặt lên vồ. Quất đúng lúc trồi lên thì đỡ được; quất sớm thì hụt nhịp. */
+  private lunge(dt: number, p: Vec2): void {
+    const s = this.dive;
+    if (!s) return;
+    if (this.stun > EPS) { this.dive = null; return; }
+    if (s.phase === 'prowl') {
+      s.yaw += DIVE.spin * dt; const a = this.cfg.arena ?? BOX;
+      s.at = { x: Math.min(a.maxX, Math.max(a.minX, p.x + Math.sin(s.yaw) * DIVE.ring)), z: Math.min(a.maxZ, Math.max(a.minZ, p.z + Math.cos(s.yaw) * DIVE.ring)) };
+      Object.assign(this.enemyPos, s.at);
+      if (this.swung && !s.early) { s.early = true; this.out.push({ type: 'diveEarly' }); }
+      if ((s.next -= dt) <= 0) { s.phase = 'rise'; s.next = DIVE_WINDOW; this.enemyFacing = Math.atan2(p.x - s.at.x, p.z - s.at.z); this.out.push({ type: 'diveRise', at: { ...s.at } }); }
+      return;
+    }
+    s.next -= dt;
+    const parry = !s.early && this.swung && this.aimed([s.at], p, DIVE.reach) >= 0;
+    if (!parry && s.next > 0) return;
+    if (parry) { s.parried++; this.out.push({ type: 'diveParry', at: { ...s.at } }); } else if (!this.dodging && dist(s.at, p) <= DIVE.reach) this.land(s.def);
+    if (++s.round < s.def.dive!) { s.phase = 'prowl'; s.early = false; s.next = this.lull(); return; }
+    this.dive = null; this.recover = ENEMY_RECOVER;
+    if (s.parried >= DIVE.need) this.open(DIVE.daze, 'diveHeld'); else this.out.push({ type: 'diveOut' });
+  }
+  private lull(): number { return DIVE.least + DIVE.more * this.cfg.rng(); }
 
   /** Trống vang thì ai còn nhúc nhích là trúng tim; vang xong, tiếng dội nổ dưới đất chỗ người vừa đứng. */
   private pound(dt: number, p: Vec2): void {
@@ -1220,7 +1339,7 @@ export class CombatSim {
   }
 
   private inCone({ playerPos, facing }: CombatInput): boolean {
-    if (this.hidden > 0 || (this.mark && !this.telegraph?.def.slam)) return false;
+    if (this.hidden > 0 || this.dive || (this.mark && !this.telegraph?.def.slam)) return false;
     const dx = this.enemyPos.x - playerPos.x;
     const dz = this.enemyPos.z - playerPos.z;
     const d = Math.hypot(dx, dz);
@@ -1340,7 +1459,7 @@ export class CombatSim {
   private enemy(dt: number, player: Vec2): void {
     if (this.stun > EPS || this.lost > 0) { this.spike = this.rush = null; return; }
     if (this.rush) return this.dash(dt, player);
-    if (this.tread || this.gale?.blowing || this.cage || this.coil || this.wheel?.spinning || this.kindle || this.plague?.blowing || this.thread || this.drum?.beating || this.snag || this.bounce?.running || this.twin || this.tar?.rising || this.wrap || (this.bloom && this.bloom.phase !== 'wait')) return;
+    if (this.tread || this.gale?.blowing || this.cage || this.coil || this.wheel?.spinning || this.kindle || this.plague?.blowing || this.thread || this.drum?.beating || this.snag || this.bounce?.running || this.twin || this.tar?.rising || this.wrap || (this.bloom && this.bloom.phase !== 'wait') || this.pills || this.viper || this.drift || this.dive) return;
     if (this.spike) return this.sprout(dt, player);
     if (this.lock) return this.flee(dt, player);
     if (this.latched > 0) {
@@ -1479,6 +1598,14 @@ export class CombatSim {
       this.out.push({ type: 'wrapOn' });
       return;
     }
+    if (def.pills) { this.pills = { list: [], toss: def.pills, next: 0, back: 0, def }; this.out.push({ type: 'pillOn' }); return; }
+    if (def.viper) { const yaw = Math.atan2(player.x - this.enemyPos.x, player.z - this.enemyPos.z); this.viper = { at: { x: this.enemyPos.x + Math.sin(yaw) * 0.6, z: this.enemyPos.z + Math.cos(yaw) * 0.6 }, yaw, trail: [], left: def.viper, cd: 0, def }; this.out.push({ type: 'viperOn' }); return; }
+    if (def.balloons) {
+      const n = def.balloons; const sad = Math.min(n - 1, Math.floor(this.cfg.rng() * n)); const turn = this.cfg.rng() * Math.PI * 2;
+      this.drift = { left: DRIFT.last, def, list: Array.from({ length: n }, (_, i) => { const q = turn + (i / n) * Math.PI * 2; return { sad: i === sad, at: { x: player.x + Math.sin(q) * DRIFT_FROM, z: player.z + Math.cos(q) * DRIFT_FROM } }; }) };
+      this.out.push({ type: 'driftOn' }); return;
+    }
+    if (def.dive) { const yaw = Math.atan2(this.enemyPos.x - player.x, this.enemyPos.z - player.z); this.dive = { phase: 'prowl', at: { ...this.enemyPos }, yaw, next: this.lull(), round: 0, early: false, parried: 0, def }; this.out.push({ type: 'diveOn' }); return; }
     if (def.bloom && this.bloom) { this.bloom.phase = 'show'; return; }
     if (def.hex) {
       if (this.guard) this.out.push({ type: 'guarded' }); else if (this.dodging) this.out.push({ type: 'dodged' });
