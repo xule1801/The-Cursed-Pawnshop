@@ -652,6 +652,78 @@ export const DO_TE_DEM_MUA: EnemyDef = {
     { id: 'dong-nuoc', name: 'Dòng nước xiết', telegraph: 1.15, range: 9, duongKhi: 20, tamTri: 0, cooldown: 9, lane: 0.85 },
   ],
 };
+/** Cô con dâu nhà họ Mã, mất cùng đứa con chưa kịp đặt tên. Đêm nào cũng bế cái tã trống ra mộ mà khóc. */
+export const QUY_ME_KHOC: EnemyDef = {
+  id: 'quy-me-khoc', name: 'Quỷ Mẹ Khóc Đêm', he: 'oan-hon', satKhi: 1160, speed: 2.4,
+  attacks: [
+    { id: 'tay-tang', name: 'Quật tay áo tang', telegraph: 0.95, range: 3.3, duongKhi: 22, tamTri: 2, cooldown: 3 },
+    { id: 'khoc-vong', name: 'Gào khóc lan vòng', telegraph: 1.1, range: 13, duongKhi: 18, tamTri: 5, cooldown: 16, act: 'wail' },
+    { id: 'gio-mo', name: 'Gió lạnh từ mả', telegraph: 1.15, range: 8.5, duongKhi: 20, tamTri: 0, cooldown: 9, lane: 0.85 },
+  ],
+};
+/** Ông thợ hàng mã chân thọt, thổi kèn đưa tang cho chính những người mình định bắt. Cả đời chỉ còn một đứa cháu gái. */
+export const TRUONG_NGUOI_GIAY: EnemyDef = {
+  id: 'truong-nguoi-giay', name: 'Trương Người Giấy', he: 'khi-linh', satKhi: 660, speed: 2.3,
+  attacks: [
+    { id: 'ken-dong', name: 'Quật kèn đồng', telegraph: 0.95, range: 3.2, duongKhi: 22, tamTri: 0, cooldown: 3 },
+    { id: 'bat-chuoc', name: 'Người giấy bắt chước', telegraph: 1.2, range: 14, duongKhi: 22, tamTri: 3, cooldown: 18, act: 'mimic' },
+    { id: 'ken-dua-tang', name: 'Thổi kèn đưa tang', telegraph: 1.3, range: 5.5, duongKhi: 4, tamTri: 14, cooldown: 11 },
+  ],
+};
+/** Con yêu già đã hết da mặt của mình, phải vẽ từng khuôn mặt lên xương mà dùng. Ai khen đẹp là nó lấy luôn người đó. */
+export const NGOC_DIEN: EnemyDef = {
+  id: 'ngoc-dien', name: 'Ngọc Diện Tiên Cô', he: 'yeu', satKhi: 1200, speed: 2.6,
+  attacks: [
+    { id: 'mong-ve', name: 'Vuốt móng sơn đỏ', telegraph: 0.9, range: 3.2, duongKhi: 23, tamTri: 0, cooldown: 3 },
+    { id: 'nho-toc', name: 'Nhổ ba sợi tóc', telegraph: 1.15, range: 13, duongKhi: 15, tamTri: 6, cooldown: 15, act: 'hairs' },
+    { id: 'khoi-phan', name: 'Phả khói phấn hồng', telegraph: 1.3, range: 5.5, duongKhi: 0, tamTri: 15, cooldown: 11 },
+  ],
+};
+/** Nhị tỷ trong nhà cáo, to béo, ham ăn, nóng tính. Chuyên đứng sau rèm thu lễ của đám yêu nhỏ. */
+export const HO_LY_BA_DUOI: EnemyDef = {
+  id: 'ho-ly-ba-duoi', name: 'Hồ Ly Ba Đuôi', he: 'yeu', satKhi: 1240, speed: 2.5,
+  attacks: [
+    { id: 'vo-cao', name: 'Vồ bằng hai tay', telegraph: 0.95, range: 3.4, duongKhi: 23, tamTri: 0, cooldown: 3 },
+    { id: 'ba-duoi', name: 'Quật ba cái đuôi', telegraph: 1.05, range: 12, duongKhi: 21, tamTri: 0, cooldown: 14, act: 'tails' },
+    { id: 'chuong-mau', name: 'Rung chuông đỏ', telegraph: 1.15, range: 8.5, duongKhi: 20, tamTri: 3, cooldown: 9, lane: 0.9 },
+  ],
+};
+/** Một đôi sư tử đá há miệng ra đường. Người đi qua mất một chút lộc, mỗi đêm một chút, tới lúc cả phố không còn ai cười. */
+export const SU_TU_NUOT_LOC: EnemyDef = {
+  id: 'su-tu-nuot-loc', name: 'Sư Tử Đá Nuốt Lộc', he: 'khi-linh', satKhi: 920, speed: 2.3,
+  attacks: [
+    { id: 'vuot-da', name: 'Tát bằng chân đá', telegraph: 1, range: 3.4, duongKhi: 24, tamTri: 0, cooldown: 3 },
+    { id: 'cau-da', name: 'Tát quả cầu đá', telegraph: 1.15, range: 14, duongKhi: 22, tamTri: 0, cooldown: 15, act: 'orb' },
+    { id: 'gam-loc', name: 'Gầm nuốt lộc', telegraph: 1.3, range: 5.5, duongKhi: 5, tamTri: 15, cooldown: 11 },
+  ],
+};
+/** Một mình hai đầu. Đầu đen thì dữ, đầu đỏ thì dỗ ngọt. Đầu này ngủ thì đầu kia thức canh ổ trứng. */
+export const SONG_DAU_XA: EnemyDef = {
+  id: 'song-dau-xa', name: 'Song Đầu Xà', he: 'yeu', satKhi: 1000, speed: 2.5,
+  attacks: [
+    { id: 'hai-dau-mo', name: 'Hai đầu cùng mổ', telegraph: 0.95, range: 3.5, duongKhi: 24, tamTri: 0, cooldown: 3 },
+    { id: 'do-nguoi', name: 'Rướn lên đo người', telegraph: 1.1, range: 13, duongKhi: 24, tamTri: 4, cooldown: 16, act: 'measure' },
+    { id: 'phun-doc', name: 'Phun nọc', telegraph: 1.15, range: 8.5, duongKhi: 20, tamTri: 3, cooldown: 9, lane: 0.85 },
+  ],
+};
+/** Khoác cà sa, tụng kinh, cho người ta điều ước. Dưới lớp da người là một con khỉ già, mỗi điều ước là một cây nến cháy bằng mạng người. */
+export const LAO_KHI_NEN: EnemyDef = {
+  id: 'lao-khi-nen', name: 'Lão Tăng Nến', he: 'ta-than', satKhi: 720, speed: 2.5,
+  attacks: [
+    { id: 'gay-sap', name: 'Quét gậy sáp', telegraph: 0.95, range: 3.4, duongKhi: 24, tamTri: 0, cooldown: 3 },
+    { id: 'ban-tay-phat', name: 'Giáng bàn tay Phật', telegraph: 1.15, range: 14, duongKhi: 19, tamTri: 3, cooldown: 20, act: 'palm' },
+    { id: 'sap-nong', name: 'Hắt sáp nóng', telegraph: 1.15, range: 8.5, duongKhi: 20, tamTri: 3, cooldown: 9, lane: 0.9 },
+  ],
+};
+/** Con trai già nằm dưới đáy hồ máu, nuôi viên ngọc bằng oan hồn bị nhốt dưới vòm kính. Ngọc càng sáng, người chết càng quên đường về. */
+export const TRAI_TINH: EnemyDef = {
+  id: 'trai-tinh', name: 'Trai Tinh Ao Máu', he: 'thuy-tuy', satKhi: 1290, speed: 2.2,
+  attacks: [
+    { id: 'vo-kep', name: 'Kẹp bằng hai mảnh vỏ', telegraph: 1, range: 3.5, duongKhi: 25, tamTri: 0, cooldown: 3 },
+    { id: 'trao-ngoc', name: 'Tráo vỏ giấu ngọc', telegraph: 1.15, range: 14, duongKhi: 24, tamTri: 4, cooldown: 18, act: 'shells' },
+    { id: 'song-mau', name: 'Sóng máu dâng', telegraph: 1.3, range: 5.5, duongKhi: 16, tamTri: 8, cooldown: 11 },
+  ],
+};
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -668,5 +740,7 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'bia-gai': BIA_GAI, 'thu-tinh': THU_TINH, 'benh-quy': BENH_QUY, 'hoa-my-nhan': HOA_MY_NHAN,
   'giang-dau': GIANG_DAU, 'phi-dau': PHI_DAU, 'heo-nai': HEO_NAI, 'heo-dau-nguoi': HEO_DAU_NGUOI,
   'y-ta-dam-mau': Y_TA_DAM_MAU, 'so-chin': SO_CHIN, 'cuong-thi-xanh': CUONG_THI_XANH, 'hoa-bai-nguyet': HOA_BAI_NGUYET, 'dao-si-da-la': DAO_SI_DA_LA, 'mat-na-cuoi': MAT_NA_CUOI, 'yeu-goi': YEU_GOI, 'do-te-dem-mua': DO_TE_DEM_MUA,
+  'quy-me-khoc': QUY_ME_KHOC, 'truong-nguoi-giay': TRUONG_NGUOI_GIAY, 'ngoc-dien': NGOC_DIEN, 'ho-ly-ba-duoi': HO_LY_BA_DUOI,
+  'su-tu-nuot-loc': SU_TU_NUOT_LOC, 'song-dau-xa': SONG_DAU_XA, 'lao-khi-nen': LAO_KHI_NEN, 'trai-tinh': TRAI_TINH,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

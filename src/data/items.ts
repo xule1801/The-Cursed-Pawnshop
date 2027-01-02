@@ -274,4 +274,36 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'dao-dich-dung', name: 'Dao mổ của Dịch Dung Sư', price: 770, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Lưỡi mỏng như lá lúa, chuôi quấn da. Cắt được thứ mà dao thường chỉ làm nhăn.',
   },
+  'bat-hung-le': {
+    id: 'bat-hung-le', name: 'Cái bát sứ trắng', price: 780, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Bát ăn cơm của cô dâu nhà họ Mã, chưa dùng được mấy bữa. Nước mắt rơi vào bát này thì không tan.',
+  },
+  'kim-vang': {
+    id: 'kim-vang', name: 'Kim vàng của nương nương', price: 790, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Ngắn bằng đốt ngón tay, xâu sẵn sợi tóc vàng. Kim Châm nương nương cho mượn, khâu giấy thì giấy liền, khâu người thì người tỉnh.',
+  },
+  'guong-cot': {
+    id: 'guong-cot', name: 'Gương đồng soi cốt', price: 800, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Bằng lòng bàn tay, mặt gương mờ. Người soi thấy người, yêu soi chỉ thấy xương.',
+  },
+  'bui-xui': {
+    id: 'bui-xui', name: 'Gói bụi đá xúi quẩy', price: 810, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Mài từ hòn đá ai nhặt cũng gặp vận đen. Rắc một nhúm vào chén, người uống đi đâu cũng vấp.',
+  },
+  'binh-dau-me': {
+    id: 'binh-dau-me', name: 'Bình dầu mè', price: 820, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Dầu mè nguyên chất, ép từ sáng. Chuột nào ngửi cũng mê, chuột nặn bằng đất cũng vậy.',
+  },
+  'rua-da': {
+    id: 'rua-da', name: 'Con rùa đá con', price: 830, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Bằng cái bát, mai đá rêu xanh, biết bò. Nó ôm chân người nào là nhận người đó làm mẹ.',
+  },
+  'den-tim-sen': {
+    id: 'den-tim-sen', name: 'Đèn tim sen', price: 840, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Đèn công đức bằng đồng, tim bấc hình nụ sen. Ánh sáng mát, soi vào sáp thì sáp thôi chảy.',
+  },
+  'bua-thoat-hiem': {
+    id: 'bua-thoat-hiem', name: 'Búa thoát hiểm', price: 850, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Búa đỏ trong hộp kính, chữ khắc trên cán: chỉ dùng khi cần thoát ra. Trong này ai cũng cần.',
+  },
 };

@@ -27,6 +27,16 @@ import { createMatThatDichDung } from '../src/world/matThatDichDung';
 import { createPhoTrongMong } from '../src/world/phoTrongMong';
 import { createNgoLanDinh } from '../src/world/ngoLanDinh';
 import { DreamFx } from '../src/world/dreamFx';
+import { createNghiaTrangLongMon } from '../src/world/nghiaTrangLongMon';
+import { createLinhDuongGiay } from '../src/world/linhDuongGiay';
+import { createHamNgocDung } from '../src/world/hamNgocDung';
+import { createMieuHoTien } from '../src/world/mieuHoTien';
+import { createFatFox, createThinFox } from '../src/world/veilFiends';
+import { createCandleMonk, createClamSpirit, createLuckLion, createTwinSerpent } from '../src/world/stoneWaxFiends';
+import { createPhoDemVictoria } from '../src/world/phoDemVictoria';
+import { createDaoRan } from '../src/world/daoRan';
+import { createChuaNen } from '../src/world/chuaNen';
+import { createThuongXaVai } from '../src/world/thuongXaVai';
 import { ENEMIES } from '../src/data/enemies';
 import { balloon } from '../src/world/dreamFiends';
 import { createBowers, createDoctors, createHound } from '../src/world/wardFiends';
@@ -43,12 +53,12 @@ const badMeshes = (root: THREE.Object3D): string[] => {
   return bad;
 };
 
-describe('hình dựng vụ 43–62', () => {
+describe('hình dựng vụ 43–70', () => {
   test('không tà vật nào có toạ độ hỏng', () => {
     for (const make of [createMudSpirit, createFireCentipede, createHungryOnes]) expect(badMeshes(make().object)).toEqual([]);
-    for (const o of [createThornStone().object, createTwinTree().object, createStarved(3).object, createDrifters(2).object, createPeepingSow().object, createPigMan().object, createHeadless().object, createHerd(3).object, createWatchers(3).object, createHound().object, createDoctors().object, createBowers([{ x: 1, z: 1 }, { x: -1, z: 2 }], { x: 0, z: 0 }).object, new DreamFx().object, balloon(true, 0xffffff).object, balloon(false, 0xff0000).object]) expect(badMeshes(o)).toEqual([]);
+    for (const o of [createFatFox().object, createLuckLion().object, createTwinSerpent().object, createCandleMonk().object, createClamSpirit().object, createThinFox().object, createThornStone().object, createTwinTree().object, createStarved(3).object, createDrifters(2).object, createPeepingSow().object, createPigMan().object, createHeadless().object, createHerd(3).object, createWatchers(3).object, createHound().object, createDoctors().object, createBowers([{ x: 1, z: 1 }, { x: -1, z: 2 }], { x: 0, z: 0 }).object, new DreamFx().object, balloon(true, 0xffffff).object, balloon(false, 0xff0000).object]) expect(badMeshes(o)).toEqual([]);
   });
-  test.each([['createVachNuiDaLa', createVachNuiDaLa], ['createMatThatDichDung', createMatThatDichDung], ['createPhoTrongMong', createPhoTrongMong], ['createNgoLanDinh', createNgoLanDinh], ['createPhongKhamThanhSon', createPhongKhamThanhSon], ['createKhuDacBiet', createKhuDacBiet], ['createLinhDuongThaiHa', createLinhDuongThaiHa], ['createLangCuongThi', createLangCuongThi], ['createDuongHoangTuyen', createDuongHoangTuyen], ['createDayHoLo', createDayHoLo], ['createKhachSan', createKhachSan], ['createNhaMieu', createNhaMieu], ['createThanhGiang', createThanhGiang], ['createMaoNhiSon', createMaoNhiSon], ['createNhaXac', createNhaXac], ['createRungChuoi', createRungChuoi], ['createCongVienTaySon', createCongVienTaySon], ['createHemPhoCo', createHemPhoCo], ['createTraiHeo', createTraiHeo], ['createThonDauHeo', createThonDauHeo]] as const)('cảnh %s không có toạ độ hỏng', (_, make) => { expect(badMeshes(make().scene)).toEqual([]); });
+  test.each([['createNghiaTrangLongMon', createNghiaTrangLongMon], ['createLinhDuongGiay', createLinhDuongGiay], ['createHamNgocDung', createHamNgocDung], ['createMieuHoTien', createMieuHoTien], ['createPhoDemVictoria', createPhoDemVictoria], ['createDaoRan', createDaoRan], ['createChuaNen', createChuaNen], ['createThuongXaVai', createThuongXaVai], ['createVachNuiDaLa', createVachNuiDaLa], ['createMatThatDichDung', createMatThatDichDung], ['createPhoTrongMong', createPhoTrongMong], ['createNgoLanDinh', createNgoLanDinh], ['createPhongKhamThanhSon', createPhongKhamThanhSon], ['createKhuDacBiet', createKhuDacBiet], ['createLinhDuongThaiHa', createLinhDuongThaiHa], ['createLangCuongThi', createLangCuongThi], ['createDuongHoangTuyen', createDuongHoangTuyen], ['createDayHoLo', createDayHoLo], ['createKhachSan', createKhachSan], ['createNhaMieu', createNhaMieu], ['createThanhGiang', createThanhGiang], ['createMaoNhiSon', createMaoNhiSon], ['createNhaXac', createNhaXac], ['createRungChuoi', createRungChuoi], ['createCongVienTaySon', createCongVienTaySon], ['createHemPhoCo', createHemPhoCo], ['createTraiHeo', createTraiHeo], ['createThonDauHeo', createThonDauHeo]] as const)('cảnh %s không có toạ độ hỏng', (_, make) => { expect(badMeshes(make().scene)).toEqual([]); });
   test('ống loft: mốc thiếu cột lệch vẫn dựng được, thành chậu gập vào trong tới đúng đáy', () => {
     const g = loft([[-0.2, 0.05, 0.05], [0.12, 0.15, 0.15], [0.225, 0.005, 0.005]], { rows: 34, seg: 8 });
     expect(Array.from(g.attributes.position!.array).every(Number.isFinite)).toBe(true);
@@ -66,7 +76,7 @@ test('hai mẹ con họ Miêu tỉnh táo, không hiện mắt trắng của ng�
   expect(gameSource).toContain('p.extra && !p.awake');
 });
 
-test.each([43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62])('lời hẹn mở vụ %i chỉ nhắc đúng món khắc được nó', (id) => {
+test.each([43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70])('lời hẹn mở vụ %i chỉ nhắc đúng món khắc được nó', (id) => {
   const hint = gameSource.match(new RegExp(`hint: '(Vụ ${id} ở tranh cuộn[^']*)'`))?.[1];
   expect(hint).toBeTruthy();
   const cure = JSON.stringify(treatment({ ...newGame(), cases: { [id]: { clues: caseById(id).clues.map((c) => c.id), identified: true, wrong: false, cluesAtLastGuess: 5, cleared: false } } }, id)).toLowerCase();

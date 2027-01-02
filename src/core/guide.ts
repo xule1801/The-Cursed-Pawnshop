@@ -1,3 +1,5 @@
+import type { ActKind } from './acts';
+import type { RitePrompt } from './rites';
 import { caseById } from '../data/cases';
 import { ENEMIES } from '../data/enemies';
 import { ITEMS } from '../data/items';
@@ -35,6 +37,8 @@ export interface HintView { ratio: number; exposed: boolean; charmed?: boolean; 
   twin?: boolean; tar?: 'in' | 'out' | false; wrap?: boolean; bloom?: 'show' | 'burst' | false;
   /** Hỏa đan đang xì khói; rắn tai khí đang đuổi; bóng bay đang khép; nó đang lặn hay đang trồi. */
   pills?: boolean; viper?: boolean; drift?: boolean; dive?: 'under' | 'rise' | false;
+  /** Chiêu riêng đang diễn ra và việc nên làm trong nghi thức, của các vụ từ 63. */
+  act?: ActKind | null; rite?: RitePrompt | null;
   ritual: 'light' | 'throw' | 'sun' | 'inSun' | 'place' | 'pick' | 'take' | 'guard'
     | 'aim' | 'mirrors' | 'steady' | 'chop' | 'soul' | 'lead' | 'relight' | 'snatch' | 'watch' | 'block' | 'lash' | 'seal'
     | 'pull' | 'pour' | 'brick' | 'doll' | 'prop' | 'arm' | 'album' | 'sidestep' | 'source' | 'trail' | 'salt' | 'dry'
@@ -125,6 +129,14 @@ const RITUAL: Record<number, string> = {
   60: 'Chín khuôn mặt trên giá ngửa lên năm giây rồi úp lại: bốn đôi giống nhau và một mặt cười. Nhớ lấy chỗ. Tới sát một khuôn, nhấn phím đánh để lật, rồi lật khuôn giống nó thì cả đôi cháy trong Tịnh Uế Hương. Lật lệch đôi hay lật phải mặt cười đều mất một lượt. Đủ bốn đôi là xong, sai bốn lần là hỏng.',
   61: 'Buộc chỉ đỏ vào ngón út Diệu Dương rồi dắt anh ấy ra chỗ sáng. Đứng gần, giữ phím tương tác để kéo từng bước. Bóng bay mặt cười sà tới dỗ, để nó chạm vào là anh ấy lùi lại: buông chỉ ra, nhấn phím đánh cho bóng vỡ rồi kéo tiếp. Bị dỗ ba lần, hoặc nến ngoài kia cháy hết, là hỏng.',
   62: 'Tấm da quấn quanh con dao, trườn dưới nước đen, mắt không thấy được. Xách đèn công đức mà dò: lửa cao dần là đang tới gần, lửa thấp đi là sai hướng. Lửa hóa xanh là nó ở ngay dưới chân, nhấn phím đánh đâm xuống. Trúng thì nó lủi đi chỗ khác. Năm nhát là xong, đâm hụt ba lần là hỏng.',
+  63: 'Bưng bát sứ hứng nước mắt của cô ấy. Trên đất hiện vòng sáng là sắp có giọt rơi xuống đó, chạy tới đứng trong vòng trước khi vòng khép. Lúc nó nín khóc là sắp cười: đứng lại, giữ phím tương tác để bịt tai cho tới khi nó khóc lại. Mười hai giọt là đủ cho nấm mọc, nghe phải tiếng cười ba lần là hỏng.',
+  64: 'Cầm kim vàng khâu lại linh đường giấy: chạy tới từng mũi theo đúng số, chỉ vàng kéo theo sau lưng. Hình nhân cầm kéo đuổi theo mũi vừa khâu để cắt. Nó tới gần thì quay lại, nhấn phím đánh cho nó văng ra rồi khâu tiếp. Đủ bảy mũi là xong, bị cắt ba lần là hỏng.',
+  65: 'Nó trốn vào sáu khuôn mặt trống quanh hầm rồi mọc mắt ra nhìn. Mắt nào mở thì có ánh vàng: chạy tới sát, nhấn phím đánh trước khi nó nhìn rõ mình. Đừng quất lúc mắt đang nhắm. Tám lần là xong, để nó nhìn đủ lâu hoặc quất nhầm bốn lần là hỏng.',
+  66: 'Nhị tỷ uống phải bụi xúi quẩy, nhị ca cũng vậy. Đứng yên ở chỗ trống làm mồi, hai con sẽ vòng ra hai bên rồi cùng rạp người xuống. Lúc ấy bước ngang ra ngay, chúng đâm đầu vào nhau. Chạy lung tung thì chúng chỉ đi vòng chứ không lao. Năm lần là xong, bị kẹp giữa ba lần là hỏng.',
+  67: 'Rưới dầu mè lên đàn chuột đất rồi nhặt chúng: chạy ngang là chuột bám theo, mỗi lần dắt được hai con. Đưa tới sát chân sư tử thì chúng tự gặm, con sư tử ấy rùng mình mấy giây rồi mới đưa tiếp được. Mỗi con sư tử cần bốn con chuột. Đứng gần sư tử thì nó giơ chân tát, thấy vòng đỏ là bước ra. Bị tát ba lần là hỏng.',
+  68: 'Con rùa đá thấy mình đi đâu thì bò theo đó. Dắt nó tới từng miệng hang, đứng ngay miệng hang cho nó bò lên ngồi bịt lại. Rắn con chui ra từ hang khác sẽ bò tới cắn rùa: nhấn phím đánh cho chúng lủi. Bịt đủ bốn hang là xong, rùa bị cắn ba lần là hỏng.',
+  69: 'Nó trốn vào giữa tám pho tượng sáp giống hệt nhau. Giơ đèn tim sen, đi vòng ra sau lưng từng pho: pho nào thò cái đuôi khỉ thì nhấn phím đánh. Quất trúng thì khói bốc lên, nó đổi sang pho khác. Ba lần là xong. Mấy pho kia có người thật bên trong, quất nhầm ba lần là hỏng.',
+  70: 'Cầm búa thoát hiểm đập vòm kính: tới dưới từng ô, giữ phím tương tác cho tới khi kính vỡ, trăng rọi xuống thành một vũng sáng. Cứ một lúc hồ máu lại sôi lên: bỏ búa, chạy vào vũng trăng gần nhất mà đứng. Đập đủ sáu ô là xong, bị máu cuốn ba lần là hỏng.',
   6: 'Nó bò quanh tường rồi vồ tới. Vòng đỏ gần đầy thì giơ gương bát quái bằng phím đánh. Nó đập vào gương, nằm đờ ra, chạy tới cắm kim bạc vào trán. Đủ ba kim là tan.',
 };
 /** Lời dặn riêng cho đòn của từng tà vật từ màn 39. */
@@ -312,6 +324,62 @@ const OWN: Record<number, GuideStep[]> = {
     title: 'Khi dòng nước xiết tới',
     text: 'Vệt đỏ dài là đường nước cuốn. Bước ngang ra khỏi vệt.',
   }],
+  63: [{
+    title: 'Khi nó gào khóc',
+    text: 'Ba vòng sáng lan ra từ chỗ nó, mỗi vòng hở một khe. Nhìn khe ở đâu thì chạy tới đứng đúng hướng ấy trước khi vòng đi qua. Lọt khe hai vòng là nó hụt hơi, hở sườn hơn ba giây. Không kịp thì lộn người xuyên qua.',
+  }, {
+    title: 'Khi gió lạnh thổi từ mả',
+    text: 'Vệt đỏ dài là đường gió. Bước ngang ra khỏi vệt.',
+  }],
+  64: [{
+    title: 'Khi người giấy bắt chước',
+    text: 'Nó luôn đứng đối xứng với mình qua giữa sân: mình sang trái thì nó sang phải, mình tiến thì nó cũng tiến. Nhìn chậu than đang cháy ở đâu thì đi tới chỗ đối diện, người giấy sẽ tự giẫm vào lửa. Cháy hai lần là ông ta hở sườn gần bốn giây. Để quá giờ thì nó lao vào mình.',
+  }, {
+    title: 'Khi ông ta thổi kèn đưa tang',
+    text: 'Vòng đỏ đầy là tâm trí tụt mạnh. Lùi ra khỏi vòng, hoặc lộn người né.',
+  }],
+  65: [{
+    title: 'Khi nó nhổ tóc',
+    text: 'Ba sợi tóc sáng lên rồi trôi chậm về phía nó. Đuổi theo sợi nào gần nó nhất mà quất đứt trước. Cắt được hai sợi là nó thiếu nét vẽ, hở sườn hơn ba giây. Sợi nào tới nơi thì mình mất máu.',
+  }, {
+    title: 'Khi khói phấn hồng tỏa ra',
+    text: 'Khói không đau nhưng rút tâm trí rất nhanh. Lùi ra khỏi vòng đỏ, hoặc lộn người né.',
+  }],
+  66: [{
+    title: 'Khi nó quật đuôi',
+    text: 'Ba cái đuôi giáng xuống lần lượt ngay chỗ mình đứng. Thấy vòng đỏ dưới chân thì bước ra, đuôi cắm vào đất hơn hai giây: quay lại quất nó. Quất trúng hai cái là nó hở sườn hơn ba giây.',
+  }, {
+    title: 'Khi nó rung chuông đỏ',
+    text: 'Vệt đỏ dài là đường tiếng chuông. Bước ngang ra khỏi vệt.',
+  }],
+  67: [{
+    title: 'Khi nó tát quả cầu đá',
+    text: 'Quả cầu lăn thẳng tới chỗ mình và bám theo. Đứng lại, đợi cầu vào tầm roi rồi nhấn phím đánh cho nó bật ngược. Nó sẽ tát trả, lượt sau nhanh hơn lượt trước. Trả được ba lượt là cầu đập vào đầu nó, hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó gầm nuốt lộc',
+    text: 'Vòng đỏ đầy là tâm trí bị hút mạnh. Lùi ra khỏi vòng, hoặc lộn người né.',
+  }],
+  68: [{
+    title: 'Khi nó rướn lên đo người',
+    text: 'Bốn cột đá trồi lên, chỉ một cột cao hơn nó, đỉnh cột có ánh xanh. Chạy tới đứng sát cột đó trước khi nó đo xong. Đúng cả hai lượt là nó xấu hổ gục đầu, hở sườn hơn ba giây. Đứng cột thấp hay đứng trơ giữa sân thì bị đớp.',
+  }, {
+    title: 'Khi nó phun nọc',
+    text: 'Vệt đỏ dài là đường nọc bay. Bước ngang ra khỏi vệt.',
+  }],
+  69: [{
+    title: 'Khi bóng bàn tay phủ xuống',
+    text: 'Nửa sân chỗ mình đứng tối đi, có một đường vàng ngăn hai bên. Chạy băng qua đường vàng trước khi bàn tay giáng xuống. Có ba lượt, tránh được hai lượt là nó hụt hơi, hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó hắt sáp nóng',
+    text: 'Vệt đỏ dài là đường sáp bay. Bước ngang ra khỏi vệt.',
+  }],
+  70: [{
+    title: 'Khi nó tráo vỏ giấu ngọc',
+    text: 'Ba vỏ trai nổi lên, một vỏ hé ra cho thấy viên ngọc rồi khép lại. Mắt bám theo vỏ đó qua năm lần tráo, xong thì chạy tới quay mặt vào nó mà quất. Đúng thì nó hở bốn giây, nhầm thì bị kẹp. Lúc này camera không ngắm hộ, phải tự nhìn.',
+  }, {
+    title: 'Khi sóng máu dâng',
+    text: 'Vòng đỏ đầy là sóng dội ra. Lùi khỏi vòng, hoặc lộn người né.',
+  }],
 };
 const stock = (n: number, where: string) => (n > 0 ? { have: `Đang có ${n}` } : { have: `Hết. ${where}`, short: true });
 
@@ -479,7 +547,19 @@ export function treatment(s: GameState, caseId: number): GuideStep[] {
 }
 
 /** Một dòng nhắc việc nên làm ngay lúc này trong trận. */
+const ACT_HINT: Record<ActKind, string> = {
+  wail: 'Tiếng khóc lan tới! Chạy vào đúng khe hở của vòng sáng',
+  mimic: 'Người giấy soi gương mình! Đi tới chỗ đối diện chậu than cho nó giẫm vào lửa',
+  hairs: 'Nó nhổ tóc mình! Đuổi theo sợi tóc đang bay, quất cho đứt',
+  tails: 'Đuôi giáng xuống chân! Bước ra, rồi quất cái đuôi đang cắm trong đất',
+  orb: 'Cầu đá lăn tới! Đợi vào tầm rồi quất cho nó bật ngược về',
+  measure: 'Nó đang đo mình! Chạy tới đứng sát cột đá có đỉnh sáng xanh',
+  palm: 'Bàn tay sắp giáng! Chạy băng qua đường vàng sang nửa sân bên kia',
+  shells: 'Nhìn theo vỏ trai có ngọc! Tráo xong thì tới quất đúng vỏ đó',
+};
 export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Action) => string): string {
+  if (v.rite) return v.rite.key ? `${v.rite.text}: ${key(v.rite.key)}` : v.rite.text;
+  if (v.act) return ACT_HINT[v.act];
   if (v.ritual === 'light') return `Tới gần đèn chưa thắp, nhấn ${key('interact')} để tách bóng`;
   if (v.ritual === 'throw') return `Ném gạo nếp vào bóng: ${key('capture')}`;
   if (v.latched) return `${caseId === 11 ? 'Nước quấn chân rồi' : 'Nó bám chặt rồi'}! Nhấn ${key('capture')} liên tục để giật ra`;

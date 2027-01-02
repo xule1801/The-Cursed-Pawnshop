@@ -93,7 +93,7 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Đứng yên cho cương thi mất dấu rồi quất. Lạy ngược sáu lượt: nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới. Cần 1 dùi gỗ táo |
 | 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Hồng Ngọc đại hạ, sảnh tiệc cháy dở | Sát | 20 | Trùm ba giai đoạn: áo cưới, áo tang, hai mặt hợp một; nó hỏi thì im lặng. Giữ cửa 48 giây: lửa đỏ mở ô, lửa trắng rải tiền. Cần 1 bó tiền giấy và bốn người giữ cửa |
 
-**Giai đoạn 2** (đã chơi được màn 21–62):
+**Giai đoạn 2** (đã chơi được màn 21–70):
 
 | # | Vụ (chương) | Dấu vết trong truyện | Bối cảnh | Hệ | Cấp | Cách thu phục và món mấu chốt |
 |---|---|---|---|---|---|---|
@@ -139,10 +139,18 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 60 | Mặt Nạ Cười | Ảnh hai vợ chồng họ Viên, Cái bát úp, Lê Hoài Dương, Tủ mặt, Mặt nạ dưới vải đen | Mật thất của Dịch Dung Sư | Khí linh | 60 | Rắn tai khí đuổi thì chạy vòng nhỏ cho nó cắn mình nó. Nhớ chỗ rồi lật bốn đôi mặt sáp giống nhau, chừa mặt cười. Cần 1 bó tịnh uế hương |
 | 61 | Yêu Gối | Đồng hồ không kim, Hiệu xổ số, Kinh Diệu Dương, Quả bóng bay dưới đất, Người vợ sau cửa kính | Phố Vui Vẻ trong mộng | Yêu | 61 | Tìm quả bóng khóc giữa bảy quả mà quất. Giữ chỉ đỏ dắt anh họ ra cổng sáng, bóng sà tới thì đánh vỡ. Cần 1 cuộn chỉ đỏ |
 | 62 | Đồ Tể Đêm Mưa | Chiếc taxi ướt sũng, Mẩu da vụn, Cảnh sát Tiểu Ninh, Hình nhân rong, Căn phòng ngập nước | Ngõ Lan Đình | Thủy túy | 62 | Nó lặn thì khoan đánh, mặt trồi lên mới quất. Xách đèn đi về phía lửa cao, lửa xanh thì đâm, đủ năm nhát. Cần 1 dao mổ của Dịch Dung Sư |
+| 63 | Nấm Quỷ Khóc | Giáo sư Đinh Chí Viễn, Mã đại ca, Gói giấy viên đen, Cái tã trống, Cái bóng bên mộ | Nghĩa trang sau làng Long Môn | Oán hồn | 63 | Tiếng khóc lan từng vòng thì chạy vào khe hở. Bưng bát hứng đủ 12 giọt nước mắt. Cần 1 cái bát sứ trắng |
+| 64 | Người Giấy Đưa Tang | Vệt tiền giấy, Cái kéo đồng, Hổ Tử, Di ảnh cô gái trẻ, Ba người giấy canh cửa | Linh đường giấy giữa ruộng ngô | Khí linh | 64 | Nó đứng phía đối diện như soi gương, dắt nó giẫm vào chậu than. Khâu bảy mũi theo số, hình nhân cầm kéo tới thì quất. Cần 1 kim vàng của nương nương |
+| 65 | Ngọc Diện Tiên Cô | Trần Kim Phát, Lọ sơn móng tay, Những người ngồi thiền, A Long, Cái bóng sau rèm | Hầm rượu Ngọc Dung Cư | Yêu | 65 | Đuổi theo quất đứt tóc trước khi tóc tới tay nó. Mắt nào mở thì chạy tới quất, đủ tám lần. Cần 1 gương đồng soi cốt |
+| 66 | Hồ Ly Ba Đuôi | Lũ cáo con gác cửa, Mâm tiệc, Nhị ca cụt đuôi, Cuốn sổ lễ vật, Cái bóng trên bệ | Miếu hồ tiên | Yêu | 66 | Bước khỏi vòng đỏ rồi quất cái đuôi cắm trong đất. Đứng làm mồi, hai con cáo rạp người thì bước ngang, đủ năm lần. Cần 1 gói bụi đá xúi quẩy |
+| 67 | Sư Tử Đá Nuốt Lộc | Trần Kim Phát, Lưu Khải Vinh, Miệng sư tử, Đồng xu dưới bệ, Những sợi khí vàng | Trước hộp đêm Victoria | Khí linh | 67 | Cầu đá lăn vào tầm, vòng đổi xanh thì quất trả. Dắt tám con chuột bột tới chân hai sư tử, tránh vuốt. Cần 1 bình dầu mè |
+| 68 | Song Đầu Xà | Kinh Kiếm, Uông Đức Phát, Cột đá khắc vạch, Lớp da rắn lột, Cái bóng trong trứng | Đảo rắn | Yêu | 68 | Rắn rướn lên đo người thì chạy tới cột đá có đỉnh sáng xanh. Dắt rùa đá bịt bốn miệng hang, rắn con bám thì quất. Cần 1 con rùa đá con |
+| 69 | Nến Tim Quỷ | Triệu Hương Cần, Hổ Tử, Sổ ghi điều ước, Bức tượng sáp ấm, Cái bóng dưới cà sa | Chùa nến | Tà thần | 69 | Bàn tay phủ nửa sân thì chạy qua đường vàng. Vòng ra sau tượng, pho nào thò đuôi khỉ thì quất, đủ ba lần. Cần 1 đèn tim sen |
+| 70 | Ao Máu Thương Xá | Đinh Bảo Nguyên, Bà bán hoành thánh, Sơ đồ vòm kính, Sợi xích vàng, Cái bóng đáy hồ | Thương xá Vải Thiều | Thủy túy | 70 | Nhìn theo vỏ trai có ngọc, tráo xong thì quất đúng vỏ. Đập sáu ô kính, máu sôi thì vào vũng trăng mà đứng. Cần 1 búa thoát hiểm |
 
-Màn 35–38 lấy từ chương 471–496, màn 39–42 từ chương 497–547, màn 43–46 từ chương 548–589, màn 47–50 từ chương 590–630, màn 51–54 từ chương 631–670, màn 55–58 từ chương 671–710, màn 59–62 từ chương 711–755. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
+Màn 35–38 lấy từ chương 471–496, màn 39–42 từ chương 497–547, màn 43–46 từ chương 548–589, màn 47–50 từ chương 590–630, màn 51–54 từ chương 631–670, màn 55–58 từ chương 671–710, màn 59–62 từ chương 711–755, màn 63–70 từ chương 756–861. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
 
-**Các đợt sau:** từ chương 756 trở đi (nấm quỷ khóc ở Long Môn thôn), chưa đọc kỹ để chia màn.
+**Các đợt sau:** từ chương 862 trở đi (quan tài trong phòng, đồng tử phù kê), chưa đọc kỹ để chia màn.
 
 Nội dung và lời thoại viết lại bằng lời của game, không chép nguyên văn truyện.
 

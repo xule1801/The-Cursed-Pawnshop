@@ -376,4 +376,52 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Bò lên người rồi siết lại: giữ chân 3 giây, mất 100 sát khí.',
     price: 156000, refine: 100, mana: 50, root: 3, cooldown: 33, backlash: 60, bite: 100, heal: 0,
   },
+  'nam-quy-khoc': {
+    id: 'nam-quy-khoc', name: 'Cây nấm quỷ khóc',
+    desc: 'Mũ nấm nhăn như mặt trẻ con đang ngủ. Phải bọc giấy vàng, để chỗ tối, không thì nó thức dậy.',
+    skill: 'Hé giấy vàng cho nó mếu: mất 140 sát khí, lộ sơ hở 1,5 giây.',
+    price: 159000, refine: 105, mana: 55, root: 0, cooldown: 34, backlash: 65, bite: 140, heal: 0, expose: 1.5,
+  },
+  'nguoi-giay-the-mang': {
+    id: 'nguoi-giay-the-mang', name: 'Người giấy thế mạng',
+    desc: 'Cao bằng gang tay, mặt vẽ giống mình như đúc, chỉ thiếu một bên lông mày. Trương Người Giấy dặn chết thay được một lần.',
+    skill: 'Đẩy người giấy ra đỡ: hồi 45 dương khí, mất 90 sát khí.',
+    price: 162000, refine: 105, mana: 55, root: 0, cooldown: 36, backlash: 55, bite: 90, heal: 45,
+  },
+  'hop-phan-ngoc-dung': {
+    id: 'hop-phan-ngoc-dung', name: 'Hộp phấn Ngọc Dung',
+    desc: 'Phấn mịn như sương, không bao giờ vơi. Trần Kim Phát xin một ít, cả tiệm đồng thanh nói không.',
+    skill: 'Thổi phấn vào mắt: giữ chân 2 giây, mất 125 sát khí.',
+    price: 165000, refine: 105, mana: 55, root: 2, cooldown: 33, backlash: 65, bite: 125, heal: 0,
+  },
+  'duoi-ho-ly': {
+    id: 'duoi-ho-ly', name: 'Cái đuôi hồ ly',
+    desc: 'Mềm, ấm, thỉnh thoảng tự phe phẩy. Hổ Tử quàng thử một lần, bị nó siết cổ, từ đó thôi.',
+    skill: 'Đuôi quất ngược: mất 130 sát khí, lộ sơ hở 2 giây.',
+    price: 168000, refine: 105, mana: 55, root: 0, cooldown: 34, backlash: 65, bite: 130, heal: 0, expose: 2,
+  },
+  'su-tu-chan-giay': {
+    id: 'su-tu-chan-giay', name: 'Sư tử đá chặn giấy',
+    desc: 'Bằng nắm tay, miệng ngậm viên bi đá. Từ ngày nuốt no thì hiền, chỉ gặm bi chứ không gặm lộc.',
+    skill: 'Nhả quả cầu đá: mất 135 sát khí, giữ chân 1,5 giây.',
+    price: 171000, refine: 105, mana: 55, root: 1.5, cooldown: 34, backlash: 65, bite: 135, heal: 0,
+  },
+  'vay-hai-mau': {
+    id: 'vay-hai-mau', name: 'Cái vảy hai màu',
+    desc: 'Nửa đen nửa đỏ. Cầm lâu thì nghe hai giọng cãi nhau nên đi trái hay đi phải.',
+    skill: 'Hai bóng rắn cùng đớp: mất 145 sát khí.',
+    price: 174000, refine: 105, mana: 55, root: 0, cooldown: 34, backlash: 65, bite: 145, heal: 0,
+  },
+  'nen-tim-quy': {
+    id: 'nen-tim-quy', name: 'Cây nến tim quỷ',
+    desc: 'Đã tắt, tim nến cứng như gỗ. Ai cầm cũng nghe một giọng hiền hậu hỏi: con ước gì?',
+    skill: 'Mượn lửa nến: mất 120 sát khí, hồi 30 dương khí.',
+    price: 177000, refine: 105, mana: 55, root: 0, cooldown: 35, backlash: 65, bite: 120, heal: 30,
+  },
+  'am-linh-chau': {
+    id: 'am-linh-chau', name: 'Âm linh châu',
+    desc: 'Viên ngọc đỏ sẫm, lắc nhẹ thì nghe tiếng nước. Trong ngọc thỉnh thoảng có bóng đèn cửa hàng nhấp nháy.',
+    skill: 'Ngọc hút máu: hồi 50 dương khí, mất 95 sát khí.',
+    price: 180000, refine: 105, mana: 55, root: 0, cooldown: 36, backlash: 65, bite: 95, heal: 50,
+  },
 };

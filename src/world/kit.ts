@@ -51,6 +51,8 @@ import type { PairRitual } from '../core/pairRitual';
 import type { LiarRitual } from '../core/liarRitual';
 import type { LidRitual } from '../core/lidRitual';
 import type { MoonRitual } from '../core/moonRitual';
+import type { Rite } from '../core/rites';
+import type { SfxName } from '../audio/themes';
 import type { SnareRitual } from '../core/snareRitual';
 import type { FacesRitual } from '../core/facesRitual';
 import type { TowRitual } from '../core/towRitual';
@@ -68,7 +70,7 @@ import type { Box } from '../engine/collision';
 import type { ActorState, Outfit } from './actors';
 import * as tex from './textures';
 
-export interface Interactable { id: string; pos: Vec2; radius: number; label: string; needsAmNhan?: boolean }
+export interface Interactable { id: string; pos: Vec2; radius: number; label: string; needsAmNhan?: boolean; /** Tiếng kêu khi chạm vào. */ sfx?: SfxName }
 export interface World {
   scene: THREE.Scene; walls: Box[]; spawn: Vec2; spawnYaw: number; interactables: Interactable[];
   update(dt: number): void; dispose(): void;
@@ -206,6 +208,9 @@ export interface CaseWorld extends World {
   setLiar?(r: LiarRitual | null, at: Vec2, yaw: number): void;
   setLid?(r: LidRitual | null, at: Vec2, yaw: number): void;
   setMoon?(r: MoonRitual | null, at: Vec2, yaw: number): void;
+  /** Nghi thức của các vụ từ 63: cảnh tự dựng và tự vẽ. */
+  rite?: (rng: () => number, player: Vec2) => Rite;
+  setRite?(r: Rite | null, at: Vec2, yaw: number, dt: number): void;
   setSnare?(r: SnareRitual | null, at: Vec2, yaw: number): void;
   setFaces?(r: FacesRitual | null, at: Vec2, yaw: number): void;
   setTow?(r: TowRitual | null, at: Vec2, yaw: number): void;

@@ -3,6 +3,7 @@ import { TWIN_HALF, TWIN_LENGTH, WRAP_FAR, WRAP_TURN, BOUNCE_HALF, DRUM_BURST, C
 import type { Vec2 } from '../core/types';
 import { loft } from './body';
 import { DreamFx } from './dreamFx';
+import { ActFx } from './actFx';
 import { disposeTree } from './kit';
 import { createHound, trumpetParts, type Hound } from './wardFiends';
 import { merged, taperTube, v3 } from './props';
@@ -13,6 +14,7 @@ export class Hazards {
   readonly object = new THREE.Group();
   /** Đan, rắn khí, bóng bay, gợn nước của màn 59–62. */
   readonly extra = new DreamFx();
+  readonly acts = new ActFx();
   private streaks: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[];
   private arrows: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[];
   private walls = new THREE.Group();
@@ -41,7 +43,7 @@ export class Hazards {
   private shake = 0;
 
   constructor(scene: THREE.Scene) {
-    this.object.add(this.extra.object);
+    this.object.add(this.extra.object, this.acts.object);
     const flat = (color: number, opacity: number) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide });
     // Vệt gió: dải mờ kéo dài theo +z
     const soft = tex.glow();
@@ -205,5 +207,5 @@ export class Hazards {
   }
 
   update(dt: number): void { this.t += dt; this.shake = Math.max(0, this.shake - dt * 3); }
-  dispose(): void { this.extra.dispose(); this.hound?.dispose(); this.petals.forEach((m) => m.dispose()); this.object.removeFromParent(); disposeTree(this.object); }
+  dispose(): void { this.extra.dispose(); this.acts.dispose(); this.hound?.dispose(); this.petals.forEach((m) => m.dispose()); this.object.removeFromParent(); disposeTree(this.object); }
 }

@@ -30,6 +30,7 @@ export type Outfit = 'luc-phi' | 'ta-dao' | 'ho-tu' | 'dan-lang' | 'lao-trieu'
   | 'nguoi-chong' | 'xuan-yen' | 'so-mong-ly' | 'y-mi' | 'dao-dien-truong' | 'quan-ly' | 'cao-tu-hai' | 'on-nhu-ngoc' | 'mieu-que-hoa' | 'mieu-to-to' | 'kim-hoa-ba-ba'
   | 'bach-tam-thai-nai' | 'tieu-van' | 'vo-dai-ca' | 'ngo-hac' | 'uong-tu-thong' | 'thay-uong' | 'toc-vang'
   | 'so-bon' | 'lam-bac-si' | 'co-chi-vien-that' | 'ha-gia-vi' | 'tinh-khong'
+  | 'dinh-chi-vien' | 'ma-dai-ca' | 'luu-khai-vinh' | 'uong-duc-phat' | 'trieu-huong-can' | 'dinh-bao-nguyen'
   | 'dong-tu' | 'le-hoai-duong' | 'dieu-duong' | 'tieu-ninh'
   | 'thiet-kieu-son' | 'chu-tu-quan' | 'do-su-phu' | 'do-dai-tau' | 'mat-ro' | 'co-chi-vien';
 
@@ -82,6 +83,7 @@ const COATS = {
   'nguoi-chong': [0x2e4048, 0x141c20, 0x1c2428], 'dao-dien-truong': [0x5a5436, 0x1a1a1c, 0x2c2c30], 'quan-ly': [0x3a1c22, 0xa8a094, 0x18161a], 'cao-tu-hai': [0x22262e, 0x9a948a, 0x1a1c22], 'on-nhu-ngoc': [0x8a9a94, 0x3e544c, 0x3a4440],
   'tieu-van': [0x4a5a34, 0x8a7a48, 0x2e3426], 'vo-dai-ca': [0x5c4630, 0x2a2018, 0x33302a], 'ngo-hac': [0x24262e, 0x8a2a24, 0x1a1b22], 'uong-tu-thong': [0x9aa6b4, 0xe0dcd0, 0x2c3440], 'thay-uong': [0x6a6456, 0xc8c0ae, 0x2e2c2a],
   'so-bon': [0x8a9cb0, 0xc4ccd0, 0x6a7c94], 'lam-bac-si': [0xdcdfda, 0x6a7a84, 0x7c8c9c], 'co-chi-vien-that': [0xd0ccbc, 0x9a9484, 0x8aa4b4], 'ha-gia-vi': [0x2c3038, 0xd4d0c4, 0x22242a], 'tinh-khong': [0xa87834, 0x5a3412, 0x7a5220],
+  'dinh-chi-vien': [0x8a8070, 0xe0dccc, 0x3a362e], 'ma-dai-ca': [0x4a4438, 0x2a261e, 0x2c2e30], 'luu-khai-vinh': [0x4a1830, 0xc0a060, 0x141218], 'uong-duc-phat': [0x4a5238, 0x2c2c22, 0x3a382c], 'dinh-bao-nguyen': [0x2a2c34, 0xb8b4a8, 0x1e2026],
   'dong-tu': [0x8a9a5a, 0x3a2c1a, 0x5a5a3a], 'le-hoai-duong': [0x3a4454, 0xd8d2c0, 0x2a2c32], 'dieu-duong': [0xc8b8c4, 0x8a7a90, 0x5a5468], 'tieu-ninh': [0x2e4870, 0x1c2434, 0x1c222e],
   'thiet-kieu-son': [0x3a2620, 0x8a2a1c, 0x1c1a1c], 'chu-tu-quan': [0x3c4a34, 0xb0a890, 0x2a2824], 'do-su-phu': [0x5a5a5c, 0x3a3634, 0x26262a], 'mat-ro': [0x6a6a44, 0x3a2c1c, 0x34343a], 'co-chi-vien': [0xd4d8d6, 0x7a9ab0, 0x8aa4b4],
   'lieu-sung-minh': [0x2c3038, 0x8a7a5a, 0x1c1e24], 'quach-nhi-thuan': [0x5c6a4a, 0x2a2e22, 0x34332c],
@@ -240,6 +242,12 @@ const GUESTS: Partial<Record<Outfit, { body: [number, number, number]; head: [nu
   'co-chi-vien-that': { body: [0.93, 1.0, 0.9], head: [0.92, 1.01, 0.94], tint: [0.8, 0.8, 0.82], grey: 0.12 },
   'ha-gia-vi': { body: [1.06, 0.98, 1.08], head: [0.98, 0.98, 0.98], tint: [0.68, 0.62, 0.58], grey: 0.22 },
   'dong-tu': { body: [0.72, 0.62, 0.76], head: [1.3, 1.3, 1.28], tint: [1.08, 0.98, 0.92], grey: 0 },
+  'dinh-chi-vien': { body: [0.94, 1.02, 0.94], head: [0.9, 1.02, 0.93], tint: [1.12, 0.84, 0.78], grey: 0.35 },
+  'luu-khai-vinh': { body: [1.16, 0.98, 1.2], head: [0.95, 0.98, 0.94], tint: [1.06, 0.9, 0.8], grey: 0.08 },
+  'uong-duc-phat': { body: [1.04, 1.02, 1.0], head: [0.95, 1.0, 0.97], tint: [0.76, 0.62, 0.5], grey: 0.12 },
+  'trieu-huong-can': { body: [0.94, 0.97, 0.93], head: [0.92, 0.98, 0.95], tint: [0.98, 0.86, 0.78], grey: 0.06 },
+  'dinh-bao-nguyen': { body: [0.9, 1.02, 0.88], head: [0.9, 1.02, 0.93], tint: [1.16, 1.1, 1.08], grey: 0 },
+  'ma-dai-ca': { body: [1.05, 0.96, 1.02], head: [0.97, 0.98, 0.97], tint: [0.72, 0.6, 0.48], grey: 0.25 },
   'le-hoai-duong': { body: [1.03, 0.98, 1.05], head: [0.97, 0.99, 0.98], tint: [0.88, 0.8, 0.74], grey: 0.5 },
   'dieu-duong': { body: [0.95, 1.01, 0.93], head: [0.91, 1.01, 0.94], tint: [1.0, 0.98, 1.02], grey: 0 },
   'tieu-ninh': { body: [0.96, 1.02, 0.95], head: [0.92, 0.99, 0.95], tint: [1.04, 1.02, 1.02], grey: 0 },
@@ -271,6 +279,7 @@ const GIRLS: Partial<Record<Outfit, { cloth: readonly [number, number, number]; 
   'lam-thi-thi': { cloth: [0xc8c0b4, 0x2c2a34, 0x5a2a30], covered: true },
   'lieu-nai-nai': { cloth: [0x4a1c26, 0x1c1418, 0xb08a48], covered: true },
   'xuan-yen': { cloth: [0x3a5a5e, 0x2a2c30, 0x8a7a5a], covered: true },
+  'trieu-huong-can': { cloth: [0x6a4a54, 0x2c262c, 0x9a8878], covered: true },
   'so-mong-ly': { cloth: [0x8a2c3c, 0x2a1a20, 0xb09058], covered: true },
   'y-mi': { cloth: [0x2a2c34, 0x18181c, 0xb8b0a8], covered: true },
   'mieu-que-hoa': { cloth: [0x2a3a5a, 0x1c2030, 0x9a3a2a], covered: true },
@@ -644,6 +653,11 @@ export function createHuman(who: Outfit): Actor {
   if (who === 'ngo-hac') put(torso, loft([[-0.075, 0.034, 0.006], [0.05, 0.036, 0.007], [0.075, 0.02, 0.006]], { rows: 10, seg: 20, square: 4 }), new THREE.MeshStandardMaterial({ color: 0x6a4020, roughness: 0.6 }), 0.06, 0.2, 0.2);
   if (who === 'uong-tu-thong') fringe(head);
   if (who === 'dong-tu') twinBuns(head);
+  if (who === 'dinh-chi-vien') glasses(face.group, face.eyes);
+  if (who === 'luu-khai-vinh') { jewels(torso, face.group, false); moustache(face.group, 0x18120e, 0.55); }
+  if (who === 'uong-duc-phat') { beanie(head, 0x4a4a34, 1.05); moustache(face.group, 0x1c1814, 0.9); }
+  if (who === 'dinh-bao-nguyen') glasses(face.group, face.eyes);
+  if (who === 'ma-dai-ca') { moustache(face.group, 0x3a342c, 0.8); beanie(head, 0x3a382e, 1.05); }
   if (who === 'le-hoai-duong') { glasses(face.group, face.eyes); moustache(face.group, 0x5a564e, 0.8); }
   if (who === 'tieu-ninh') { policeShirt(torso); }
   if (who === 'lam-bac-si') { surgeryScars(head); labCoat(torso); }

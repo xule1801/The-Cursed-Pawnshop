@@ -1,3 +1,4 @@
+import { ACTS, type Act, type ActCue, type ActKind, type ActWorld } from './acts';
 import { ITEMS } from '../data/items';
 import { RELICS } from '../data/relics';
 import { TALISMANS } from '../data/talismans';
@@ -69,6 +70,7 @@ export type CombatEvent =
   | { type: 'pillOn' } | { type: 'pillBack'; at: Vec2 } | { type: 'pillBurst'; at: Vec2; hit: boolean } | { type: 'pillHeld' }
   | { type: 'viperOn' } | { type: 'viperBite' } | { type: 'viperBit'; at: Vec2 } | { type: 'viperGone' }
   | { type: 'driftOn' } | { type: 'driftPop'; at: Vec2 } | { type: 'driftReal'; at: Vec2 } | { type: 'driftGone' }
+  | { type: 'act'; kind: ActKind; cue: ActCue; at?: Vec2 }
   | { type: 'diveOn' } | { type: 'diveRise'; at: Vec2 } | { type: 'diveParry'; at: Vec2 } | { type: 'diveEarly' } | { type: 'diveHeld' } | { type: 'diveOut' }
   | { type: 'mending' } | { type: 'pinched'; seconds: number }
   | { type: 'guarded' } | { type: 'fed'; amount: number }
@@ -444,6 +446,7 @@ export class CombatSim {
     this.slither(dt, input.playerPos);
     this.float(dt, input.playerPos);
     this.lunge(dt, input.playerPos);
+    this.perform(dt, input.playerPos);
     if (this.telegraph?.def.hark && this.noisy(dt, input.playerPos)) this.heard = { ...input.playerPos };
     this.prior = { ...input.playerPos };
     this.stalk(dt, input.playerPos);
@@ -460,7 +463,7 @@ export class CombatSim {
   /** Chân đang dính tơ. */
   webbed(p: Vec2): boolean { return this.webs.some((w) => dist(w.at, p) <= w.radius); }
   /** Dọn mọi thứ đang nằm trên nền khi sang nghi thức. */
-  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; this.heard = this.tread = null; this.itch = 0; this.gale = this.cage = this.pipe = this.coil = this.wheel = this.kindle = this.plague = this.thread = this.drum = this.snag = this.bounce = this.hex = this.twin = this.tar = this.wrap = this.bloom = this.pills = this.viper = this.drift = this.dive = null; this.stone = this.petrified = 0; }
+  sweep(): void { this.mark = this.spit = this.lane = this.spike = null; this.webs = []; this.broods = []; this.rush = this.ring = this.ripple = this.lock = null; this.small = 0; this.coins = []; this.debt = 0; this.heard = this.tread = null; this.itch = 0; this.gale = this.cage = this.pipe = this.coil = this.wheel = this.kindle = this.plague = this.thread = this.drum = this.snag = this.bounce = this.hex = this.twin = this.tar = this.wrap = this.bloom = this.pills = this.viper = this.drift = this.dive = this.act = null; this.stone = this.petrified = 0; }
 
   /** Chạy, vung roi, dùng bùa hay đồ đều thành tiếng động. */
   private noisy(dt: number, p: Vec2): boolean {
@@ -565,6 +568,23 @@ export class CombatSim {
     this.recover = ENEMY_RECOVER;
     this.exposed = Math.max(this.exposed, seconds);
     this.out.push((at ? { type, at: { ...at } } : { type }) as CombatEvent, { type: 'opened', seconds });
+  }
+
+  /** Chiêu đang diễn ra của các vụ từ 63. */
+  act: Act | null = null;
+  private stage(def: AttackDef, player: Vec2): ActWorld {
+    const kind = def.act!;
+    return { player, foe: this.enemyPos, arena: this.cfg.arena ?? BOX, rng: this.cfg.rng, dodging: this.dodging, swing: this.swung, aim: (list, reach) => this.aimed(list, player, reach), hit: () => { this.land(def); }, cue: (cue, at) => { this.out.push({ type: 'act', kind, cue, ...(at ? { at: { ...at } } : {}) }); } };
+  }
+  private perform(dt: number, p: Vec2): void {
+    const a = this.act;
+    if (!a) return;
+    if (this.stun > EPS) { this.act = null; return; }
+    if (!a.step(dt, this.stage(a.def, p))) return;
+    this.act = null; this.recover = ENEMY_RECOVER;
+    if (!a.won) { this.out.push({ type: 'act', kind: a.kind, cue: 'out' }); return; }
+    this.exposed = Math.max(this.exposed, a.daze);
+    this.out.push({ type: 'act', kind: a.kind, cue: 'held' }, { type: 'opened', seconds: a.daze });
   }
 
   /** Vừa vung roi ở bước này. */
@@ -1459,7 +1479,7 @@ export class CombatSim {
   private enemy(dt: number, player: Vec2): void {
     if (this.stun > EPS || this.lost > 0) { this.spike = this.rush = null; return; }
     if (this.rush) return this.dash(dt, player);
-    if (this.tread || this.gale?.blowing || this.cage || this.coil || this.wheel?.spinning || this.kindle || this.plague?.blowing || this.thread || this.drum?.beating || this.snag || this.bounce?.running || this.twin || this.tar?.rising || this.wrap || (this.bloom && this.bloom.phase !== 'wait') || this.pills || this.viper || this.drift || this.dive) return;
+    if (this.tread || this.gale?.blowing || this.cage || this.coil || this.wheel?.spinning || this.kindle || this.plague?.blowing || this.thread || this.drum?.beating || this.snag || this.bounce?.running || this.twin || this.tar?.rising || this.wrap || (this.bloom && this.bloom.phase !== 'wait') || this.pills || this.viper || this.drift || this.dive || this.act) return;
     if (this.spike) return this.sprout(dt, player);
     if (this.lock) return this.flee(dt, player);
     if (this.latched > 0) {
@@ -1605,6 +1625,7 @@ export class CombatSim {
       this.drift = { left: DRIFT.last, def, list: Array.from({ length: n }, (_, i) => { const q = turn + (i / n) * Math.PI * 2; return { sad: i === sad, at: { x: player.x + Math.sin(q) * DRIFT_FROM, z: player.z + Math.cos(q) * DRIFT_FROM } }; }) };
       this.out.push({ type: 'driftOn' }); return;
     }
+    if (def.act) { this.act = new ACTS[def.act](def, this.stage(def, player)); this.out.push({ type: 'act', kind: def.act, cue: 'on', at: { ...this.enemyPos } }); return; }
     if (def.dive) { const yaw = Math.atan2(this.enemyPos.x - player.x, this.enemyPos.z - player.z); this.dive = { phase: 'prowl', at: { ...this.enemyPos }, yaw, next: this.lull(), round: 0, early: false, parried: 0, def }; this.out.push({ type: 'diveOn' }); return; }
     if (def.bloom && this.bloom) { this.bloom.phase = 'show'; return; }
     if (def.hex) {
