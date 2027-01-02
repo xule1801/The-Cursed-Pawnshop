@@ -855,16 +855,16 @@ export const AM_BA_MOI: EnemyDef = {
   id: 'am-ba-moi', name: 'Bà Mối Âm', he: 'oan-hon', satKhi: 1300, speed: 2.3,
   attacks: [
     { id: 'khay-sinh-le', name: 'Phang khay sính lễ', telegraph: 0.95, range: 3.4, duongKhi: 23, tamTri: 1, cooldown: 3 },
-    { id: 'buoc-to-hong', name: 'Buộc dây tơ hồng', telegraph: 1.1, range: 14, duongKhi: 21, tamTri: 4, cooldown: 19, act: 'thread' },
+    { id: 'buoc-to-hong', name: 'Buộc dây tơ hồng', telegraph: 1.1, range: 14, duongKhi: 34, tamTri: 6, cooldown: 14, act: 'thread' },
     { id: 'rao-hon-thu', name: 'Ném hôn thư', telegraph: 1.1, range: 8.5, duongKhi: 18, tamTri: 4, cooldown: 9, lane: 0.88 },
   ],
 };
 /** Cái vỏ hình người của một cổ sư, bên trong là con ve vàng lớn. Chủ nó trốn mất rồi, nó vẫn đứng đó mà kêu. */
 export const KIM_THIEN_CO: EnemyDef = {
-  id: 'kim-thien-co', name: 'Kim Thiền Cổ', he: 'trung-co', satKhi: 660, speed: 2.6,
+  id: 'kim-thien-co', name: 'Kim Thiền Cổ', he: 'trung-co', satKhi: 740, speed: 2.6,
   attacks: [
     { id: 'canh-dao', name: 'Chém cánh vàng', telegraph: 0.9, range: 3.4, duongKhi: 24, tamTri: 0, cooldown: 3 },
-    { id: 've-keu-ba-tieng', name: 'Cho ve kêu ba tiếng', telegraph: 1.1, range: 14, duongKhi: 21, tamTri: 5, cooldown: 20, act: 'chorus' },
+    { id: 've-keu-ba-tieng', name: 'Cho ve kêu ba tiếng', telegraph: 1.1, range: 14, duongKhi: 46, tamTri: 8, cooldown: 11, act: 'chorus' },
     { id: 'rung-canh-vang', name: 'Rung cánh chói tai', telegraph: 1.3, range: 5.5, duongKhi: 6, tamTri: 15, cooldown: 11 },
   ],
 };

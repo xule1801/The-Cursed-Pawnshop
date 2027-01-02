@@ -107,7 +107,7 @@ export class SealAct implements Act {
   }
 }
 
-export const THREAD = { need: 2, speed: 1.9, touch: 0.85, lick: 0.36, burn: 0.8, last: 19, candles: 3 };
+export const THREAD = { need: 2, speed: 2.5, touch: 0.85, lick: 0.36, burn: 0.8, last: 19, candles: 3 };
 /** Dây tơ hồng buộc mình với chú rể giấy, hắn cứ lần theo dây mà tới. Đứng sao cho sợi dây vắt qua ngọn nến. */
 export class ThreadAct implements Act {
   readonly kind = 'thread'; readonly daze = 3.7; won = false; groom: Vec2; candles: Vec2[] = []; /** Nến đang liếm dây, -1 là không. */ lick = -1; burn = 0; cut = 0; private left = THREAD.last;
@@ -125,7 +125,7 @@ export class ThreadAct implements Act {
   private tie(w: ActWorld): void { this.groom = this.far(w); this.burn = 0; this.lick = -1; this.clear(w); w.cue('tick', this.groom); }
 }
 
-export const CHORUS = { long: 3, beat: 0.72, answer: 8.4, tries: 2, rest: 0.6 };
+export const CHORUS = { long: 3, beat: 0.72, answer: 6.5, tries: 2, rest: 0.6 };
 /** Bốn hũ ve vàng kêu lần lượt ba tiếng. Nghe hết rồi quất lại đúng thứ tự ấy. */
 export class ChorusAct implements Act {
   readonly kind = 'chorus'; readonly daze = 3.9; won = false; jars: Vec2[]; order: number[] = []; /** Hũ thứ mấy đang kêu, -1 là tới lượt mình. */ singing = 0; hit = 0; tries = 0; left: number = CHORUS.answer; private clock = 0;
