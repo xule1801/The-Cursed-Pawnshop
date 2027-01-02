@@ -1,7 +1,8 @@
 import { dist, type Vec2 } from './types';
 import type { SfxName } from '../audio/themes';
 
-export type RiteKind = 'tears' | 'sew' | 'eyes' | 'quarrel' | 'mice' | 'turtle' | 'statues' | 'dome';
+export type RiteKind = 'tears' | 'sew' | 'eyes' | 'quarrel' | 'mice' | 'turtle' | 'statues' | 'dome'
+  | 'flame' | 'heart' | 'dowse' | 'nine' | 'pegs' | 'drive' | 'hours' | 'tug';
 export type RiteCue = 'good' | 'bad' | 'tick' | 'slip';
 export type RiteEvent = { type: 'rite'; cue: RiteCue; sfx: SfxName; at?: Vec2; /** Chữ bay trên đầu. */ label?: string; /** Dòng báo giữa màn hình. */ text?: string } | { type: 'success' } | { type: 'fail' };
 export interface RiteInput { player: Vec2; facing: number; interact: boolean; attack: boolean }
@@ -29,7 +30,7 @@ const inBox = (b: Box4, p: Vec2) => p.x >= b.minX && p.x <= b.maxX && p.z >= b.m
 const roll = (b: Box4, rng: () => number): Vec2 => ({ x: b.minX + rng() * (b.maxX - b.minX), z: b.minZ + rng() * (b.maxZ - b.minZ) });
 
 /** Phần chung: đồng hồ, lượt sai, và chỗ báo thắng thua. */
-abstract class Base {
+export abstract class Base {
   timeLeft: number; lives = 3; protected out: RiteEvent[] = []; private over = false;
   constructor(readonly total: number) { this.timeLeft = total; }
   protected say(cue: RiteCue, sfx: SfxName, more: { at?: Vec2; label?: string; text?: string } = {}): void { this.out.push({ type: 'rite', cue, sfx, ...more }); }

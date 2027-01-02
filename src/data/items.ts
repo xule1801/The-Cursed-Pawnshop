@@ -306,4 +306,36 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'bua-thoat-hiem', name: 'Búa thoát hiểm', price: 850, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Búa đỏ trong hộp kính, chữ khắc trên cán: chỉ dùng khi cần thoát ra. Trong này ai cũng cần.',
   },
+  'nen-chan-ngon': {
+    id: 'nen-chan-ngon', name: 'Nến chân ngôn', price: 860, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Nến ép từ sáp ong già, tim bện tóc người ngay thẳng. Đứng trước lửa này không ai nói dối được, kể cả người chết.',
+  },
+  'giap-da-rong': {
+    id: 'giap-da-rong', name: 'Giáp vá trời', price: 870, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Áo giáp của thợ vá trời, khâu từ da gì không ai dám hỏi. Axit nhỏ vào thì chảy đi, mùi thì vẫn vào.',
+  },
+  'luc-lac-dong': {
+    id: 'luc-lac-dong', name: 'Lục lạc đồng', price: 880, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Chuông dẫn đường của đoàn buôn. Gặp đồng loại của nó ở gần thì tự rung, càng gần càng dồn.',
+  },
+  'gang-tay-ong-noi': {
+    id: 'gang-tay-ong-noi', name: 'Găng tay của ông nội', price: 890, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Da đã sờn, ngón trỏ vá chỉ vàng. Đeo vào thì đặt tay lên đồ trấn yểm không bị cắn.',
+  },
+  'day-dong': {
+    id: 'day-dong', name: 'Cuộn dây đồng dẫn sét', price: 900, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Dây đồng đỏ quấn quanh lõi gỗ táo. Nối vào cọc gỗ thì cọc biết gọi sét.',
+  },
+  'den-don-bong': {
+    id: 'den-don-bong', name: 'Đèn dồn bóng', price: 910, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Đèn lồng sắt, ba mặt bịt kín, chỉ hở một phía. Ánh sáng đi tới đâu, bóng tối phải lùi tới đó.',
+  },
+  'qua-can-chi-do': {
+    id: 'qua-can-chi-do', name: 'Quả cân buộc chỉ đỏ', price: 920, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Quả cân đồng của người bán thuốc ngay thẳng nhất làng. Buộc vào kim thì giờ nào ra giờ nấy.',
+  },
+  'thuoc-dan-co': {
+    id: 'thuoc-dan-co', name: 'Gói thuốc dẫn cổ', price: 930, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Miêu Tô Tô gói trong lá chuối khô. Mùi này cổ trùng ngửi là thò đầu ra, nhưng kéo mạnh thì nó cắn.',
+  },
 };

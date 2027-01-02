@@ -14,7 +14,7 @@ export interface SceneSpec {
   /** Món mấu chốt: lấy xong thì giấu đi. */
   prop: { spot: string; object: THREE.Object3D };
   rite: (rng: () => number, player: Vec2) => Rite;
-  lights: THREE.PointLight[]; tick(dt: number, s: SceneState): void; spawn?: Vec2; lair?: Vec2; enemySpawn?: Vec2; fightStart?: Vec2; dispose?(): void;
+  lights: THREE.PointLight[]; tick(dt: number, s: SceneState): void; spawn?: Vec2; lair?: Vec2; enemySpawn?: Vec2; fightStart?: Vec2; curb?: CaseWorld['curb']; dispose?(): void;
 }
 /** Ráp một cảnh của các vụ từ 63: phòng đấu phía trong từ z = -10,4 tới 0,6, sân phía ngoài tới z = 7,4. */
 export function stageCase(b: WorldBuilder, o: SceneSpec): CaseWorld {
@@ -22,7 +22,7 @@ export function stageCase(b: WorldBuilder, o: SceneSpec): CaseWorld {
   for (const [id, x, z, label, sfx] of o.spots) b.interactables.push({ id, pos: { x, z }, radius: 0.68, label, ...(sfx ? { sfx } : {}), ...(o.amNhan.includes(id) ? { needsAmNhan: true } : {}) });
   b.finish(); const s: SceneState = { t: 0, eye: 0, shut: 0, dread: 0, fought: false, done: false, rite: null, me: { x: 0, z: 0 }, yaw: 0 }; let eyeOn = false; const power = o.lights.map((l) => l.intensity);
   return {
-    ...quiet, scene: b.scene, walls: b.walls, interactables: b.interactables, spawn: o.spawn ?? { x: 0.2, z: 6.0 }, spawnYaw: Math.PI, lamps: [], arena: { minX: -6.2, maxX: 6.2, minZ: -10.4, maxZ: 0.6 }, door: { minX: -1.2, maxX: 1.2, minZ: 0.62, maxZ: 1.05 },
+    ...quiet, ...(o.curb ? { curb: o.curb } : {}), scene: b.scene, walls: b.walls, interactables: b.interactables, spawn: o.spawn ?? { x: 0.2, z: 6.0 }, spawnYaw: Math.PI, lamps: [], arena: { minX: -6.2, maxX: 6.2, minZ: -10.4, maxZ: 0.6 }, door: { minX: -1.2, maxX: 1.2, minZ: 0.62, maxZ: 1.05 },
     lair: o.lair ?? { x: 0, z: -8.9 }, enemySpawn: o.enemySpawn ?? { x: 0, z: -6.8 }, fightStart: o.fightStart ?? { x: 0, z: -1.2 }, patrols: [], people: o.people, theme: o.theme, dust: o.dust, warm: o.warm, intro: o.intro, rite: o.rite,
     setAmNhan(on) { eyeOn = on; }, setDoor(closed) { s.fought = closed; }, setDread(v) { s.dread = v; }, setTaken(id) { const i = b.interactables.findIndex((x) => x.id === id); if (i >= 0) b.interactables.splice(i, 1); if (id === o.prop.spot) o.prop.object.visible = false; },
     setRite(r, at, yaw, dt) { s.rite = r; s.me.x = at.x; s.me.z = at.z; s.yaw = yaw; fx.show(r, at, yaw, dt); }, setBroken() { s.rite = null; s.done = true; fx.show(null, s.me, 0, 0); },

@@ -150,6 +150,8 @@ export interface CaseWorld extends World {
   /** Sáu miệng hang, chỗ đặt cây đèn, chỗ cái bóng bò ra. */
   holes?: { holes: Vec2[]; beg: Vec2; from: Vec2 };
   /** Các chỗ dơi yêu đậu; các cột đá nấp được khi nó gào. */
+  /** Miệng giếng giữa sân, tà vật phải đi vòng. */
+  curb?: { at: Vec2; r: number };
   glass?: { perches: Vec2[] }; cover?: Vec2[];
   /** Chỗ Hoa Tỷ đứng đợi táo, chỗ đứng cạnh năm nắp quan tài. */
   weigh?: { pig: Vec2; lids: Vec2[] };

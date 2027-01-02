@@ -1,7 +1,9 @@
+import { ACTS2 } from './acts2';
 import { dist, type AttackDef, type Vec2 } from './types';
 
 /** Chiêu riêng của các vụ từ 63 trở đi. Mỗi chiêu tự giữ trạng thái; trận đánh chỉ bước nó và nghe nó báo. */
-export type ActKind = 'wail' | 'mimic' | 'hairs' | 'tails' | 'orb' | 'measure' | 'palm' | 'shells';
+export type ActKind = 'wail' | 'mimic' | 'hairs' | 'tails' | 'orb' | 'measure' | 'palm' | 'shells'
+  | 'strokes' | 'burrow' | 'caravan' | 'stars' | 'gravel' | 'behind' | 'hands' | 'whisper';
 /** on: vừa bắt đầu; tick: báo nhịp; good: người chơi làm đúng một lượt; bad: lỡ một lượt; held: phá được cả chiêu; out: hết chiêu. */
 export type ActCue = 'on' | 'tick' | 'good' | 'bad' | 'held' | 'out';
 export interface Arena4 { minX: number; maxX: number; minZ: number; maxZ: number }
@@ -215,4 +217,4 @@ export class ShellsAct implements Act {
   }
 }
 
-export const ACTS: Record<ActKind, new (def: AttackDef, w: ActWorld) => Act> = { wail: WailAct, mimic: MimicAct, hairs: HairsAct, tails: TailsAct, orb: OrbAct, measure: MeasureAct, palm: PalmAct, shells: ShellsAct };
+export const ACTS: Record<ActKind, new (def: AttackDef, w: ActWorld) => Act> = { wail: WailAct, mimic: MimicAct, hairs: HairsAct, tails: TailsAct, orb: OrbAct, measure: MeasureAct, palm: PalmAct, shells: ShellsAct, ...ACTS2 };

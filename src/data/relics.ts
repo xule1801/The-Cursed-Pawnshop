@@ -424,4 +424,52 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Ngọc hút máu: hồi 50 dương khí, mất 95 sát khí.',
     price: 180000, refine: 105, mana: 55, root: 0, cooldown: 36, backlash: 65, bite: 95, heal: 50,
   },
+  'gay-phu-ke': {
+    id: 'gay-phu-ke', name: 'Cây gậy phù kê',
+    desc: 'Gậy chẻ hình chữ Y, đầu còn dính tro. Đặt lên cát thì tự viết, nhưng chỉ viết toàn con số.',
+    skill: 'Nét chữ tro bốc cháy: mất 130 sát khí, giữ chân 1,5 giây.',
+    price: 183000, refine: 105, mana: 55, root: 1.5, cooldown: 34, backlash: 65, bite: 130, heal: 0,
+  },
+  'rang-sa-trung': {
+    id: 'rang-sa-trung', name: 'Vòng răng sa trùng',
+    desc: 'Ba mươi sáu cái răng cong xâu thành vòng. Để yên trên bàn thì sáng ra dưới vòng có một nhúm cát.',
+    skill: 'Cát lún dưới chân: mất 145 sát khí.',
+    price: 186000, refine: 105, mana: 55, root: 0, cooldown: 35, backlash: 65, bite: 145, heal: 0,
+  },
+  'khan-voan-ca-nu': {
+    id: 'khan-voan-ca-nu', name: 'Khăn voan ca nữ',
+    desc: 'Voan trắng mỏng như sương, áp vào tai nghe có người hát ru. Hát xong thì hỏi: tới nhà chưa?',
+    skill: 'Khúc hát ru: mất 105 sát khí, hồi 42 dương khí.',
+    price: 189000, refine: 105, mana: 55, root: 0, cooldown: 36, backlash: 65, bite: 105, heal: 42,
+  },
+  'la-ban-cuu-tinh': {
+    id: 'la-ban-cuu-tinh', name: 'La bàn cửu tinh',
+    desc: 'Chín chấm khảm bạc, kim chỉ đi vòng chứ không chỉ hướng. Lạc đường thì nó đếm số bước còn lại.',
+    skill: 'Chín sao cùng soi: mất 130 sát khí, tà vật hở sườn 2 giây.',
+    price: 192000, refine: 105, mana: 55, root: 0, cooldown: 34, backlash: 65, bite: 130, heal: 0, expose: 2,
+  },
+  'nanh-thuy-tinh': {
+    id: 'nanh-thuy-tinh', name: 'Nanh thủy tinh',
+    desc: 'Cái nanh sói trong vắt, bên trong có một hạt cát không chịu đứng yên.',
+    skill: 'Sói thủy tinh vồ: mất 150 sát khí.',
+    price: 195000, refine: 105, mana: 55, root: 0, cooldown: 35, backlash: 65, bite: 150, heal: 0,
+  },
+  'dao-ngan-khong-bong': {
+    id: 'dao-ngan-khong-bong', name: 'Đao ngắn không bóng',
+    desc: 'Đặt dưới đèn không có bóng. Người cầm nó lâu thì cái bóng của mình cũng đi chậm hơn một nhịp.',
+    skill: 'Một nhát từ sau lưng: mất 125 sát khí, tà vật hở sườn 2,5 giây.',
+    price: 198000, refine: 105, mana: 55, root: 0, cooldown: 36, backlash: 65, bite: 125, heal: 0, expose: 2.5,
+  },
+  'kim-phut-gi': {
+    id: 'kim-phut-gi', name: 'Kim phút gỉ',
+    desc: 'Dài bằng gang tay, luôn chỉ về phía người đang nợ. Trong tiệm này nó xoay liên tục.',
+    skill: 'Dừng lại một khắc: mất 110 sát khí, giữ chân 2,5 giây.',
+    price: 201000, refine: 105, mana: 55, root: 2.5, cooldown: 34, backlash: 65, bite: 110, heal: 0,
+  },
+  'hu-co-cam': {
+    id: 'hu-co-cam', name: 'Hũ cổ câm',
+    desc: 'Hũ sành bịt ba lớp lá chuối. Ghé tai vào thì nghe chính giọng mình nói những điều mình chưa từng nói.',
+    skill: 'Trùng câm cắn: mất 115 sát khí, hồi 35 dương khí.',
+    price: 204000, refine: 105, mana: 55, root: 0, cooldown: 35, backlash: 65, bite: 115, heal: 35,
+  },
 };

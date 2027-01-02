@@ -137,6 +137,14 @@ const RITUAL: Record<number, string> = {
   68: 'Con rùa đá thấy mình đi đâu thì bò theo đó. Dắt nó tới từng miệng hang, đứng ngay miệng hang cho nó bò lên ngồi bịt lại. Rắn con chui ra từ hang khác sẽ bò tới cắn rùa: nhấn phím đánh cho chúng lủi. Bịt đủ bốn hang là xong, rùa bị cắn ba lần là hỏng.',
   69: 'Nó trốn vào giữa tám pho tượng sáp giống hệt nhau. Giơ đèn tim sen, đi vòng ra sau lưng từng pho: pho nào thò cái đuôi khỉ thì nhấn phím đánh. Quất trúng thì khói bốc lên, nó đổi sang pho khác. Ba lần là xong. Mấy pho kia có người thật bên trong, quất nhầm ba lần là hỏng.',
   70: 'Cầm búa thoát hiểm đập vòm kính: tới dưới từng ô, giữ phím tương tác cho tới khi kính vỡ, trăng rọi xuống thành một vũng sáng. Cứ một lúc hồ máu lại sôi lên: bỏ búa, chạy vào vũng trăng gần nhất mà đứng. Đập đủ sáu ô là xong, bị máu cuốn ba lần là hỏng.',
+  71: 'Bưng nến chân ngôn đi thắp lại hai hàng nến: đứng sát cây nến chưa cháy rồi giữ phím tương tác cho tới khi lửa bén. Cứ vài giây nắp quan lại hé ra: nghe gió rít thì đứng yên, giữ phím tương tác để lấy tay che lửa. Lửa tắt thì phải chạy về vòng xanh trước linh quan lấy lại. Đủ tám cây là xong, để gió thổi tắt ba lần là hỏng.',
+  72: 'Nó nuốt cả mình vào bụng, mặc giáp vá trời thì chưa chết ngay. Trái tim treo giữa hang đập từng nhịp: vòng sáng trên đất khép vào tới vạch đỏ, đổi sang xanh, là lúc tim co lại. Nhấn phím đánh đúng lúc đó. Quất lệch nhịp thì mất một nhịp đã được. Thấy vòng xanh lá dưới chân là dịch chua sắp nhỏ, bước ra. Đủ mười nhịp là xong, dính dịch chua bốn lần là hỏng.',
+  73: 'Năm cái lục lạc của đoàn buôn chôn dưới cát. Cầm lục lạc đồng đi dò: chuông lắc càng dồn, vòng sáng dưới chân càng ngả vàng cam thì càng gần. Khi chuông rung bần bật thì giữ phím tương tác để đào. Đào sai chỗ thì chạm phải tay người chết. Đủ năm cái là xong, đào nhầm ba lần là hỏng.',
+  74: 'Chín cỗ quan, một cỗ giấu chìa. Cỗ nào đã mở thì trên nắp nổi vài đốm sáng: số đốm là số bước đi ngang đi dọc từ đó tới cỗ có chìa. Nhìn các nắp đã mở, tìm cỗ khớp với mọi con số, đeo găng tay của ông nội rồi giữ phím tương tác để cạy. Lấy được chìa thì chúng đổi chỗ. Đủ ba chìa là xong, cạy nhầm ba lần là hỏng.',
+  75: 'Chém bao nhiêu nó cũng tụ lại. Cuộn dây đồng dẫn sét đã nối vào bốn cọc gỗ: cọc nào có vòng xanh là đầy điện. Chạy ra sau cọc cho con sói đuổi theo, đợi nó vào trong vòng, vòng đổi màu lục thì nhấn phím đánh vào cọc. Mỗi cọc đánh xong phải đợi mấy giây. Đủ năm tia là xong, bị nó vồ ba lần là hỏng.',
+  76: 'Giơ đèn dồn bóng: bóng nào lọt vào vòng sáng quanh mình thì chạy ngược về phía đối diện. Vòng ra sau lưng nó, để nó nằm giữa mình và miệng giếng, rồi tiến từng bước mà lùa. Lại gần quá thì nó đâm. Đủ ba cái bóng rơi xuống giếng là xong, bị đâm ba lần là hỏng.',
+  77: 'Lấy từng giờ ở chiếc đồng hồ, trả về đúng chỗ ba người nhà họ Bao: mặt số màu nào thì đem tới ngọn đèn màu đó. Quả cân buộc chỉ đỏ giữ cho kim quay chậm, nhưng kim dài vẫn quét quanh nhà: chạy cùng chiều với nó, đừng để nó đuổi kịp. Đủ sáu giờ là xong, bị kim quét ba lần là hỏng.',
+  78: 'Gói thuốc dẫn cổ làm con trùng thò đầu ra khỏi miệng ba người trong ban nhạc. Tới sát từng người, giữ phím tương tác để kéo. Đốm sáng trên đầu họ màu xanh là con trùng lỏng, cứ kéo; màu vàng là nó sắp gồng, buông ra; màu đỏ thì đừng kéo. Đủ ba con là xong, kéo lúc nó gồng ba lần là hỏng.',
   6: 'Nó bò quanh tường rồi vồ tới. Vòng đỏ gần đầy thì giơ gương bát quái bằng phím đánh. Nó đập vào gương, nằm đờ ra, chạy tới cắm kim bạc vào trán. Đủ ba kim là tan.',
 };
 /** Lời dặn riêng cho đòn của từng tà vật từ màn 39. */
@@ -380,6 +388,62 @@ const OWN: Record<number, GuideStep[]> = {
     title: 'Khi sóng máu dâng',
     text: 'Vòng đỏ đầy là sóng dội ra. Lùi khỏi vòng, hoặc lộn người né.',
   }],
+  71: [{
+    title: 'Khi nó viết chữ trên tro',
+    text: 'Ba nét chữ hiện ra lần lượt, nét nào cũng đi ngang qua chỗ mình. Bước ngang ra khỏi vệt đỏ trước khi chữ bốc cháy, đừng bước vào nét đang cháy. Viết xong, cây gậy cắm lại trên đất có vòng vàng: chạy tới quất gãy, nó hở sườn hơn ba giây.',
+  }, {
+    title: 'Khi nắp quan bật tung',
+    text: 'Vòng đỏ đầy là nắp quan nổ ra, mất cả máu lẫn tâm trí. Lùi khỏi vòng, hoặc lộn người né.',
+  }],
+  72: [{
+    title: 'Khi nó thả trùng con',
+    text: 'Ụ cát đuổi theo mình, chạy nhanh nhưng bẻ lái chậm. Đứng nấp sau phiến đá có vòng xanh, để phiến đá nằm giữa mình và nó. Nó đâm đầu vào đá thì trồi lên choáng, quất ngay. Hai lần như vậy là con mẹ hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó phun nhớt',
+    text: 'Vệt đỏ dài là đường nhớt bay. Bước ngang ra khỏi vệt.',
+  }],
+  73: [{
+    title: 'Khi cô ấy gọi đoàn lạc đà',
+    text: 'Sân chia thành bốn làn, ba làn in dấu móng, một làn sáng xanh để trống. Chạy vào làn trống trước khi đoàn lạc đà băng qua. Có ba lượt, tránh được hai lượt là cô ấy hụt hơi, hở sườn hơn ba giây.',
+  }, {
+    title: 'Khi cô ấy hát khúc ai oán',
+    text: 'Tiếng hát rút tâm trí rất nhanh. Lùi ra khỏi vòng đỏ, hoặc lộn người né.',
+  }],
+  74: [{
+    title: 'Khi ông ta bày cửu tinh',
+    text: 'Bảy trong chín ngôi sao trên đất sáng lên từng cái một. Hai ngôi không sáng sẽ đổi thành vòng xanh lục: chạy tới đứng vào đó trước khi bảy ngôi kia nổ. Đúng cả hai lượt là ông ta hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi ông ta phóng khí đao',
+    text: 'Vệt đỏ dài là đường đao bay. Bước ngang ra khỏi vệt.',
+  }],
+  75: [{
+    title: 'Khi nó phun sỏi',
+    text: 'Hình nhân cát trồi lên quanh phòng, sau lưng mỗi hình có một dải xanh. Chạy vào dải xanh, để hình nhân đứng giữa mình và con sói. Mỗi hình nhân chỉ chắn được một lượt. Có ba lượt, nấp được hai lượt là nó hở sườn hơn ba giây.',
+  }, {
+    title: 'Khi nó hú gọi cát',
+    text: 'Vòng đỏ đầy là cát bắn lên. Lùi khỏi vòng, hoặc lộn người né.',
+  }],
+  76: [{
+    title: 'Khi nó lặn vào bóng tối',
+    text: 'Vũng đen chạy vòng quanh rồi trồi lên ngay sau lưng mình. Thấy vòng đỏ hiện ra thì quay lại quất ngay, chậm hơn một giây là bị đâm. Có ba lượt, quất trúng hai lượt là nó hở sườn hơn ba giây. Không kịp thì lộn người né.',
+  }, {
+    title: 'Khi nó phóng kim đen',
+    text: 'Vệt đỏ dài là đường kim bay. Bước ngang ra khỏi vệt.',
+  }],
+  77: [{
+    title: 'Khi hai cây kim quét sân',
+    text: 'Đứng ở phía trước kim dài rồi chạy cùng chiều với nó, theo mũi tên. Giữa chừng có tiếng tích tắc, kim đổi chiều thì mình cũng quay lại. Ở vòng ngoài thì kim ngắn không với tới. Bị quét không quá một lần là nó hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó đổ chuông đòi nợ',
+    text: 'Chuông rút tâm trí rất nhanh. Lùi ra khỏi vòng đỏ, hoặc lộn người né.',
+  }],
+  78: [{
+    title: 'Khi dàn loa nói xấu',
+    text: 'Bốn thùng loa cùng phập phồng. Ba thùng phồng chung một nhịp, một thùng lệch nhịp: con trùng nằm trong đó. Chạy tới quay mặt vào thùng lệch nhịp mà quất, có năm giây. Có ba lượt, trúng hai lượt là nó hở sườn gần bốn giây. Lúc này camera không ngắm hộ, phải tự nhìn.',
+  }, {
+    title: 'Khi loa hú chói tai',
+    text: 'Tiếng hú rút tâm trí rất nhanh. Lùi ra khỏi vòng đỏ, hoặc lộn người né.',
+  }],
 };
 const stock = (n: number, where: string) => (n > 0 ? { have: `Đang có ${n}` } : { have: `Hết. ${where}`, short: true });
 
@@ -556,6 +620,14 @@ const ACT_HINT: Record<ActKind, string> = {
   measure: 'Nó đang đo mình! Chạy tới đứng sát cột đá có đỉnh sáng xanh',
   palm: 'Bàn tay sắp giáng! Chạy băng qua đường vàng sang nửa sân bên kia',
   shells: 'Nhìn theo vỏ trai có ngọc! Tráo xong thì tới quất đúng vỏ đó',
+  strokes: 'Chữ tro sắp cháy! Bước ngang khỏi vệt đỏ, xong thì quất gãy cây gậy',
+  burrow: 'Trùng con ủi tới! Nấp sau phiến đá cho nó đâm đầu vào, rồi quất',
+  caravan: 'Đoàn lạc đà băng qua! Chạy vào làn sáng xanh không có dấu móng',
+  stars: 'Bảy ngôi sao sắp nổ! Tới đứng ở ngôi không sáng',
+  gravel: 'Nó sắp phun sỏi! Chạy vào dải xanh sau lưng hình nhân cát',
+  behind: 'Nó ở sau lưng! Quay lại quất ngay khi vòng đỏ hiện ra',
+  hands: 'Kim đồng hồ quét quanh sân! Chạy cùng chiều mũi tên, nó đổi chiều thì quay lại',
+  whisper: 'Ba thùng loa phồng cùng nhịp, một thùng lệch! Tới quất thùng lệch nhịp',
 };
 export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Action) => string): string {
   if (v.rite) return v.rite.key ? `${v.rite.text}: ${key(v.rite.key)}` : v.rite.text;

@@ -26,6 +26,8 @@ export interface CombatConfig {
   posts?: Vec2[];
   /** Bốn vách của chỗ đấu, để heo húc dội lại. */
   arena?: Arena;
+  /** Miệng giếng giữa sân: tà vật phải đi vòng qua. */
+  curb?: { at: Vec2; r: number };
 }
 export interface Arena { minX: number; maxX: number; minZ: number; maxZ: number }
 /** facing: góc yaw, hướng nhìn = (sin, cos) trên mặt phẳng x, z. */
@@ -414,6 +416,7 @@ export class CombatSim {
     if (Number.isNaN(this.enemyFacing)) this.enemyFacing = Math.atan2(input.playerPos.x - this.enemyPos.x, input.playerPos.z - this.enemyPos.z);
     this.tick(dt);
     this.player(dt, input);
+    this.skirt(dt, input.playerPos);
     if (this.telegraph && this.out.some((e) => e.type === 'swing' || e.type === 'talismanUsed' || e.type === 'relicUsed' || e.type === 'castStart')) this.spoke = true;
     this.sniff(dt, input.playerPos);
     if (this.guard && (this.guard.left -= dt) <= 0) this.guard = null;
@@ -702,6 +705,13 @@ export class CombatSim {
     this.drum = null;
     this.recover = ENEMY_RECOVER;
     if (!d.hits) this.open(DRUM.daze, 'drumHeld');
+  }
+
+  /** Lách quanh miệng giếng về phía người chơi, không bước vào lòng giếng. */
+  private skirt(dt: number, p: Vec2): void {
+    const w = this.cfg.curb; if (!w || dist(this.enemyPos, w.at) >= w.r) return;
+    const a = Math.atan2(this.enemyPos.x - w.at.x, this.enemyPos.z - w.at.z); const d = Math.atan2(p.x - w.at.x, p.z - w.at.z) - a; const to = Math.atan2(Math.sin(d), Math.cos(d));
+    const b = a + Math.sign(to) * Math.min(Math.abs(to), (this.cfg.enemy.speed * dt) / w.r); this.enemyPos.x = w.at.x + w.r * Math.sin(b); this.enemyPos.z = w.at.z + w.r * Math.cos(b);
   }
 
   /** Phi đầu lao theo người, ruột kéo lê phía sau: đi sát cọc gai là vướng. */

@@ -724,6 +724,78 @@ export const TRAI_TINH: EnemyDef = {
     { id: 'song-mau', name: 'Sóng máu dâng', telegraph: 1.3, range: 5.5, duongKhi: 16, tamTri: 8, cooldown: 11 },
   ],
 };
+/** Ông cụ mặc áo thọ ngồi trong linh quan, mượn tay người đồng cốt viết chữ lên tro để mặc cả với người sống. */
+export const LINH_QUAN_QUY: EnemyDef = {
+  id: 'linh-quan-quy', name: 'Ông Cụ Trong Linh Quan', he: 'oan-hon', satKhi: 1300, speed: 2.3,
+  attacks: [
+    { id: 'gay-go', name: 'Quét gậy phù kê', telegraph: 0.95, range: 3.4, duongKhi: 24, tamTri: 0, cooldown: 3 },
+    { id: 'viet-tro', name: 'Viết chữ tro cháy', telegraph: 1.1, range: 14, duongKhi: 21, tamTri: 4, cooldown: 17, act: 'strokes' },
+    { id: 'bat-nap-quan', name: 'Bật nắp linh quan', telegraph: 1.3, range: 5.5, duongKhi: 10, tamTri: 14, cooldown: 11 },
+  ],
+};
+/** Con trùng mẹ nằm cuộn dưới cả một tàn tích. Trùng con đi săn, trùng mẹ chỉ há miệng chờ. */
+export const SA_TRUNG_MAU: EnemyDef = {
+  id: 'sa-trung-mau', name: 'Sa Trùng Mẫu', he: 'trung-co', satKhi: 580, speed: 1.9,
+  attacks: [
+    { id: 'ngoam-cat', name: 'Chụp miệng xuống', telegraph: 1.05, range: 3.6, duongKhi: 25, tamTri: 0, cooldown: 3 },
+    { id: 'tha-trung-con', name: 'Thả trùng con ủi cát', telegraph: 1.1, range: 14, duongKhi: 22, tamTri: 3, cooldown: 23, act: 'burrow' },
+    { id: 'phun-nhot', name: 'Phun nhớt chua', telegraph: 1.15, range: 8.5, duongKhi: 20, tamTri: 3, cooldown: 9, lane: 0.88 },
+  ],
+};
+/** Cô ca nữ theo đoàn buôn lạc đường. Ngày thứ chín cô vẫn hát cho cả đoàn ngủ, rồi cứ thế hát mãi. */
+export const CA_NU_SA_MAC: EnemyDef = {
+  id: 'ca-nu-sa-mac', name: 'Ca Nữ Sương Trắng', he: 'oan-hon', satKhi: 1200, speed: 2.5,
+  attacks: [
+    { id: 'tay-ao-dai', name: 'Vung tay áo dài', telegraph: 0.95, range: 3.5, duongKhi: 23, tamTri: 2, cooldown: 3 },
+    { id: 'goi-doan-lac-da', name: 'Gọi đoàn lạc đà', telegraph: 1.15, range: 14, duongKhi: 22, tamTri: 4, cooldown: 18, act: 'caravan' },
+    { id: 'hat-ai-oan', name: 'Hát khúc ai oán', telegraph: 1.3, range: 5.5, duongKhi: 4, tamTri: 17, cooldown: 11 },
+  ],
+};
+/** Viên tướng chết khô canh chín cỗ quan. Ông ta không đuổi theo kẻ trộm, chỉ bắt kẻ trộm phải đếm cho đúng. */
+export const THI_TUONG_CUU_TINH: EnemyDef = {
+  id: 'thi-tuong-cuu-tinh', name: 'Thi Tướng Cửu Tinh', he: 'thi', satKhi: 1120, speed: 2.2,
+  attacks: [
+    { id: 'dai-dao', name: 'Chém đại đao gỉ', telegraph: 1, range: 3.6, duongKhi: 26, tamTri: 0, cooldown: 3 },
+    { id: 'bay-cuu-tinh', name: 'Bày trận cửu tinh', telegraph: 1.1, range: 14, duongKhi: 23, tamTri: 4, cooldown: 18, act: 'stars' },
+    { id: 'dam-giao', name: 'Phóng khí đao', telegraph: 1.15, range: 8.5, duongKhi: 21, tamTri: 2, cooldown: 9, lane: 0.88 },
+  ],
+};
+/** Con sói già nằm trong mật thất, lông là cát chảy. Ai bị nó thở vào người thì đứng lại đó mãi, thành một hình nhân. */
+export const LANG_VUONG_CAT: EnemyDef = {
+  id: 'lang-vuong-cat', name: 'Lang Vương Cát', he: 'yeu', satKhi: 1000, speed: 2.7,
+  attacks: [
+    { id: 'vuot-cat', name: 'Vả móng cát', telegraph: 0.9, range: 3.4, duongKhi: 24, tamTri: 0, cooldown: 3 },
+    { id: 'phun-soi', name: 'Phun sỏi khắp phòng', telegraph: 1.1, range: 14, duongKhi: 22, tamTri: 2, cooldown: 18, act: 'gravel' },
+    { id: 'hu-dai', name: 'Hú gọi cát dâng', telegraph: 1.3, range: 5.5, duongKhi: 14, tamTri: 10, cooldown: 11 },
+  ],
+};
+/** Sát khí của trăm mạng người bị ép lại thành cái bóng biết cầm đao. Ai trả tiền thì nó đứng sau lưng người đó chỉ. */
+export const ANH_SAT: EnemyDef = {
+  id: 'anh-sat', name: 'Ảnh Sát', he: 'sat', satKhi: 880, speed: 2.8,
+  attacks: [
+    { id: 'dao-ngan', name: 'Đâm đao ngắn', telegraph: 0.85, range: 3.3, duongKhi: 24, tamTri: 0, cooldown: 3 },
+    { id: 'sau-lung', name: 'Trồi lên sau lưng', telegraph: 1.05, range: 14, duongKhi: 22, tamTri: 3, cooldown: 16, act: 'behind' },
+    { id: 'kim-den', name: 'Phóng kim đen', telegraph: 1.1, range: 8.5, duongKhi: 19, tamTri: 3, cooldown: 9, lane: 0.88 },
+  ],
+};
+/** Chiếc đồng hồ dừng lúc năm giờ mười hai, giờ cả nhà họ Bao mất. Mỗi vòng kim quay là một năm tuổi của kẻ mang nợ. */
+export const DONG_HO_DOI_NO: EnemyDef = {
+  id: 'dong-ho-doi-no', name: 'Đồng Hồ Đòi Nợ', he: 'khi-linh', satKhi: 660, speed: 2.1,
+  attacks: [
+    { id: 'qua-lac', name: 'Văng quả lắc', telegraph: 1, range: 3.5, duongKhi: 24, tamTri: 0, cooldown: 3 },
+    { id: 'hai-kim-quet', name: 'Hai kim quét sân', telegraph: 1.1, range: 14, duongKhi: 22, tamTri: 4, cooldown: 23, act: 'hands' },
+    { id: 'chuong-dong-ho', name: 'Đổ chuông đòi nợ', telegraph: 1.3, range: 5.5, duongKhi: 6, tamTri: 16, cooldown: 11 },
+  ],
+};
+/** Cổ trùng nuôi bằng lời nói xấu. Con nhỏ nằm dưới lưỡi người ta mà học nói, con mẹ nằm trong dàn loa mà nghe. */
+export const CO_LUOI_DAI: EnemyDef = {
+  id: 'co-luoi-dai', name: 'Cổ Lưỡi Dài', he: 'trung-co', satKhi: 700, speed: 2.4,
+  attacks: [
+    { id: 'quat-luoi', name: 'Quật lưỡi', telegraph: 0.95, range: 3.6, duongKhi: 24, tamTri: 0, cooldown: 3 },
+    { id: 'loa-noi-xau', name: 'Cho loa nói xấu', telegraph: 1.1, range: 14, duongKhi: 21, tamTri: 5, cooldown: 23, act: 'whisper' },
+    { id: 'hu-loa', name: 'Hú chói loa', telegraph: 1.3, range: 5.5, duongKhi: 5, tamTri: 16, cooldown: 11 },
+  ],
+};
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -742,5 +814,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'y-ta-dam-mau': Y_TA_DAM_MAU, 'so-chin': SO_CHIN, 'cuong-thi-xanh': CUONG_THI_XANH, 'hoa-bai-nguyet': HOA_BAI_NGUYET, 'dao-si-da-la': DAO_SI_DA_LA, 'mat-na-cuoi': MAT_NA_CUOI, 'yeu-goi': YEU_GOI, 'do-te-dem-mua': DO_TE_DEM_MUA,
   'quy-me-khoc': QUY_ME_KHOC, 'truong-nguoi-giay': TRUONG_NGUOI_GIAY, 'ngoc-dien': NGOC_DIEN, 'ho-ly-ba-duoi': HO_LY_BA_DUOI,
   'su-tu-nuot-loc': SU_TU_NUOT_LOC, 'song-dau-xa': SONG_DAU_XA, 'lao-khi-nen': LAO_KHI_NEN, 'trai-tinh': TRAI_TINH,
+  'linh-quan-quy': LINH_QUAN_QUY, 'sa-trung-mau': SA_TRUNG_MAU, 'ca-nu-sa-mac': CA_NU_SA_MAC, 'thi-tuong-cuu-tinh': THI_TUONG_CUU_TINH, 'lang-vuong-cat': LANG_VUONG_CAT, 'anh-sat': ANH_SAT, 'dong-ho-doi-no': DONG_HO_DOI_NO, 'co-luoi-dai': CO_LUOI_DAI,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

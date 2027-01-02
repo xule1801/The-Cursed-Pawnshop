@@ -6,6 +6,7 @@ import { createSnakelet } from './animals';
 import { loft } from './body';
 import { disposeTree } from './kit';
 import { merged, rope, taperTube, v3, woodPuppet } from './props';
+import { BUILD_RITE2 } from './riteFx2';
 import { monkeyTail, monkRobe } from './stoneWaxFiends';
 import * as tex from './textures';
 import { createThinFox } from './veilFiends';
@@ -73,5 +74,6 @@ const BUILD: Record<RiteKind, (root: THREE.Group, sample: never) => Draw> = {
       const high = r.tide === 'high' ? 0.62 : r.tide === 'warn' ? 0.1 : -0.4; blood.position.y += (high - blood.position.y) * Math.min(1, dt * (r.tide === 'high' ? 9 : 3)); blood.visible = blood.position.y > -0.2; if (blood.visible) { for (let i = 0; i < p.count; i++) p.setY(i, 0.05 * Math.sin(p.getX(i) * 1.7 + t * 4) + 0.04 * Math.cos(p.getZ(i) * 2.1 - t * 3.3)); p.needsUpdate = true; }
       const hit = r.at >= 0 ? Math.abs(Math.sin(t * 7)) : 0; hammer.position.set(me.x + Math.sin(yaw + 0.7) * 0.34, 1.15 + hit * 0.75, me.z + Math.cos(yaw + 0.7) * 0.34); hammer.rotation.set(0.4 - hit, yaw, 0); void DOME_NEED; };
   },
+  ...BUILD_RITE2,
 };
 const TAU = Math.PI * 2;
