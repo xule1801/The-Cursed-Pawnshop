@@ -1,11 +1,15 @@
 import { ACTS2 } from './acts2';
 import { ACTS3 } from './acts3';
+import { ACTS4 } from './acts4';
+import { ACTS5 } from './acts5';
 import { dist, type AttackDef, type Vec2 } from './types';
 
 /** Chiêu riêng của các vụ từ 63 trở đi. Mỗi chiêu tự giữ trạng thái; trận đánh chỉ bước nó và nghe nó báo. */
 export type ActKind = 'wail' | 'mimic' | 'hairs' | 'tails' | 'orb' | 'measure' | 'palm' | 'shells'
   | 'strokes' | 'burrow' | 'caravan' | 'stars' | 'gravel' | 'behind' | 'hands' | 'whisper'
-  | 'mud' | 'tilt' | 'breath' | 'freeze' | 'veils' | 'seal' | 'thread' | 'chorus';
+  | 'mud' | 'tilt' | 'breath' | 'freeze' | 'veils' | 'seal' | 'thread' | 'chorus'
+  | 'steps' | 'drop' | 'finger' | 'steam' | 'pounce' | 'roots' | 'walls'
+  | 'coffin' | 'imps' | 'rings' | 'bulls' | 'tiles' | 'quills' | 'web';
 /** on: vừa bắt đầu; tick: báo nhịp; good: người chơi làm đúng một lượt; bad: lỡ một lượt; held: phá được cả chiêu; out: hết chiêu. */
 export type ActCue = 'on' | 'tick' | 'good' | 'bad' | 'held' | 'out';
 export interface Arena4 { minX: number; maxX: number; minZ: number; maxZ: number }
@@ -219,4 +223,4 @@ export class ShellsAct implements Act {
   }
 }
 
-export const ACTS: Record<ActKind, new (def: AttackDef, w: ActWorld) => Act> = { wail: WailAct, mimic: MimicAct, hairs: HairsAct, tails: TailsAct, orb: OrbAct, measure: MeasureAct, palm: PalmAct, shells: ShellsAct, ...ACTS2, ...ACTS3 };
+export const ACTS: Record<ActKind, new (def: AttackDef, w: ActWorld) => Act> = { wail: WailAct, mimic: MimicAct, hairs: HairsAct, tails: TailsAct, orb: OrbAct, measure: MeasureAct, palm: PalmAct, shells: ShellsAct, ...ACTS2, ...ACTS3, ...ACTS4, ...ACTS5 };

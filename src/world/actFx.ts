@@ -3,6 +3,7 @@ import { ACTS, MEASURE, PALM, TAILS, WAIL, type Act, type ActKind, type ActWorld
 import type { AttackDef, Vec2 } from '../core/types';
 import { BUILD2 } from './actFx2';
 import { BUILD3 } from './actFx3';
+import { BUILD4 } from './actFx4';
 import { loft } from './body';
 import { disposeTree } from './kit';
 import { merged, taperTube, v3 } from './props';
@@ -85,6 +86,6 @@ const BUILD: Record<ActKind, (root: THREE.Group) => unknown> = {
     const shell = lit(0x6a4a48, 0.6, { side: THREE.DoubleSide }); const inner = lit(0xa89498, 0.38, { side: THREE.DoubleSide }); const pearl = lit(0xe0c8c8, 0.34, { emissive: 0xa03040 }); const list = [0, 1, 2].map(() => { const o = new THREE.Group(); const low = new THREE.Group(); low.add(solid(clamShell(0.72).scale(1, -0.55, 1), shell), solid(clamShell(0.69).scale(1, -0.48, 1).translate(0, 0.012, 0), inner)); const top = new THREE.Group(); top.add(solid(clamShell(0.72), shell), solid(clamShell(0.69).translate(0, -0.016, 0), inner)); for (const q of [low, top]) { q.position.set(0, 0.2, -0.38); o.add(q); } const gem = solid(new THREE.SphereGeometry(0.15, 30, 22), pearl); gem.position.set(0, 0.24, 0.1); const halo = spark(0xff90a0, 0.7, 0.45); halo.position.copy(gem.position); o.add(gem, halo); const ring = flat(band(0.85, 0.06), 0xffe080, 0.9); ring.position.y = 0.055; o.add(ring); root.add(o); return { o, top, gem, halo, ring }; });
     return (a, _me, dt, t) => list.forEach((q, i) => { const s = a?.shells[i]; q.o.visible = !!s; if (!s || !a) return; q.o.position.set(s.at.x, 0, s.at.z); const show = a.phase === 'show'; const gape = show && a.left > 0.35 ? (s.pearl ? 1.15 : 0.5) : 0.04; q.top.rotation.x += (-gape - q.top.rotation.x) * Math.min(1, dt * 14); q.gem.visible = q.halo.visible = s.pearl && q.top.rotation.x < -0.12; q.ring.visible = a.phase === 'pick'; q.ring.scale.setScalar(1 + 0.05 * Math.sin(t * 7)); q.o.rotation.z = a.phase === 'swap' ? 0.06 * Math.sin(t * 24 + i) : 0; });
   },
-  ...BUILD2, ...BUILD3,
+  ...BUILD2, ...BUILD3, ...BUILD4,
 };
 export { ACTS, type ActWorld };

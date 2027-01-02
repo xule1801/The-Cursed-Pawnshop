@@ -370,4 +370,60 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'nuoc-mat-ve', name: 'Lọ nước mắt ve', price: 1010, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Mỗi con ve chỉ rơi một giọt lúc lột xác. Bôi lên cổ tay thì cả bầy ve tìm tới, chạy cho nhanh.',
   },
+  'den-soi-bong': {
+    id: 'den-soi-bong', name: 'Đèn soi bóng', price: 1020, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Đèn pin cũ, mặt kính dán một lá bùa khoét tròn. Rọi vào gương thì bóng nào mượn mặt người khác phải quay đi.',
+  },
+  'cong-sat-cu': {
+    id: 'cong-sat-cu', name: 'Còng sắt cũ', price: 1030, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Cái còng của người cai ngục họ Phương, gỉ xanh. Kẹp vào then nóng thì giữ được tay khỏi bỏng.',
+  },
+  'ngu-hanh-phu': {
+    id: 'ngu-hanh-phu', name: 'Bộ ngũ hành phù', price: 1040, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Năm tấm phù kim, thủy, mộc, hỏa, thổ. Đặt đúng vòng tương sinh thì trận tự quay, sai một tấm là tan.',
+  },
+  'den-bao': {
+    id: 'den-bao', name: 'Đèn bão', price: 1050, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Đèn dầu có chụp kính, gió không tắt. Trong ngõ không đèn, xe mì chỉ chịu dẫn đường cho người có lửa.',
+  },
+  'day-dai-diu': {
+    id: 'day-dai-diu', name: 'Dây đai dìu người', price: 1060, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Dây vải bố bản rộng, hai đầu có quai. Phu khiêng dùng để dìu người nặng mà không phát ra tiếng động.',
+  },
+  'kim-theu-cu': {
+    id: 'kim-theu-cu', name: 'Cây kim thêu cũ', price: 1070, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Kim của một người mẹ, thêu dở chữ bình an. Lò luyện bằng lòng tham thì sợ nhất thứ này.',
+  },
+  'dao-tre-got': {
+    id: 'dao-tre-got', name: 'Dao tre gọt bùn', price: 1080, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Dao thợ gốm, lưỡi tre hun khói. Buộc vào đầu roi thì quất tới đâu bùn bong tới đó.',
+  },
+  'gao-nuoc-am': {
+    id: 'gao-nuoc-am', name: 'Gáo nước âm', price: 1090, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Gáo dừa từng múc nước giếng nghĩa trang. Âm hỏa không sợ nước thường, chỉ sợ nước này.',
+  },
+  'giay-de-dong': {
+    id: 'giay-de-dong', name: 'Giày đế đồng', price: 1100, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Đế đóng bảy đinh đồng theo hình Bắc Đẩu. Giẫm lên bùa sai quỷ thì bùa rách, chân không bị kéo.',
+  },
+  'khan-lau-muc': {
+    id: 'khan-lau-muc', name: 'Khăn lau mực', price: 1110, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Vải gai ngâm nước vo gạo bảy đêm. Mực nào viết bằng sát khí, lau một đường là bay.',
+  },
+  'gang-da-trau': {
+    id: 'gang-da-trau', name: 'Găng da trâu', price: 1120, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Găng thợ rèn, da dày hai lớp. Cầm cán dao đang nóng được một lúc, không được lâu.',
+  },
+  'quan-bach-ban': {
+    id: 'quan-bach-ban', name: 'Quân bạch bản', price: 1130, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Quân bài trắng trơn, không chữ không hình. Ngồi vào chiếu bạc với nó thì bài không đọc được lòng mình.',
+  },
+  'luoi-bat-am': {
+    id: 'luoi-bat-am', name: 'Lưới bắt âm', price: 1140, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Lưới đan bằng tóc và chỉ bạc, mắt lưới nhỏ hơn hạt gạo. Chim không có thịt cũng không lọt.',
+  },
+  'am-hoa-phu': {
+    id: 'am-hoa-phu', name: 'Âm hỏa phù', price: 1150, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Lá bùa giữ một đốm lửa lạnh, búng tay là cháy. Tơ của thứ sống trăm năm chỉ sợ lửa này.',
+  },
 };

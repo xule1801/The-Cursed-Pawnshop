@@ -154,6 +154,20 @@ const RITUAL: Record<number, string> = {
   84: 'Múc rượu nếp cái ở vò, bưng tới chén trên bàn tiệc. Giữ phím tương tác để rót, rượu lên tới vạch xanh thì thả. Rót thiếu thì rót thêm được, rót tràn là nó nghi. Mắt nó đỏ lên là đang liếc sang: dừng tay. Đủ sáu chén nó gục, bị nghi ba lần là hỏng.',
   85: 'Cả hành lang có năm cánh cửa. Cánh nào rung là có người gõ: ba tiếng là người sống, bốn tiếng là quỷ. Chạy tới trước cửa, đếm cho hết lượt gõ, bốn tiếng thì giữ phím tương tác để dán bùa giữ cửa, ba tiếng thì mặc kệ. Giữ được sáu lần là xong. Dán nhầm hoặc để quỷ mở cửa ba lần là hỏng.',
   86: 'Bôi nước mắt ve lên cổ tay, bầy ve vàng sẽ đuổi theo mình. Chạy vòng ra sau chậu lửa đang cháy để bầy ve bay ngang ngọn lửa. Chậu nào vừa đốt xong thì tàn, mấy giây sau mới bén lại, nên chạy qua chậu khác. Đủ bảy lượt ve cháy là xong, để chúng đuổi kịp ba lần là hỏng.',
+  87: 'Mỗi tấm gương quanh phòng có một bóng người múa. Chỉ một bóng quay mặt ra, mắt sáng vàng, các bóng kia quay lưng. Chạy tới tấm gương đó, giữ phím tương tác để rọi đèn soi bóng. Soi xong bóng nhảy sang gương khác. Đôi giày cứ gõ theo sau lưng, đừng đứng lâu một chỗ. Đủ năm lần là xong, soi nhầm hoặc bị giày đuổi kịp ba lần là hỏng.',
+  88: 'Lồng sắt giữa sân có năm cái then. Tới từng then, giữ phím tương tác để kẹp còng sắt cũ mà kéo. Cái áo khoác cứ vài giây lại nổi khí đen: then đỏ rực lên thì buông tay, lùi lại, khí tan rồi kéo tiếp, then không tụt lại. Đủ năm then là xong, cầm then nóng ba lần là hỏng.',
+  89: 'Năm bệ quanh sân để năm tấm phù: kim, thủy, mộc, hỏa, thổ. Kim sinh thủy, thủy sinh mộc, mộc sinh hỏa, hỏa sinh thổ, thổ sinh kim. Góc màn hình ghi hành đang cần. Tới bệ nhấn phím tương tác để cầm, mang vào giữa trận. Dùng bộ ngũ hành phù cho đúng thứ tự, thấy vòng đỏ dưới chân thì bước ra. Sai hoặc trúng ngón tay ba lần là hỏng.',
+  90: 'Xách đèn bão đi theo sau xe mì. Giữ khoảng cách vài bước: vòng vàng quanh xe là quá gần, ra khỏi vòng xanh là quá xa. Xe dừng thì mình cũng dừng. Không cần nhấn phím nào. Theo qua đủ bảy ngọn đèn là tới cuối ngõ, áp sát hoặc lạc mất xe ba lần là hỏng.',
+  91: 'Lương Ca phồng to, đi không vững. Lại gần, giữ phím tương tác để quàng dây đai dìu người mà đưa ra cửa. Con chó đang ngáy thì đi được, tiếng ngáy ngừng là nó sắp hé mắt: thả phím ra, đứng im. Ra tới cửa là xong, bị nó thấy ba lần là hỏng.',
+  92: 'Lò nứt từng chỗ một. Chạy tới vết nứt đang sáng, giữ phím tương tác để đâm cây kim thêu cũ vào. Hai lưỡi lửa quay chậm quanh lò, chạy vòng cùng chiều với nó hoặc lùi hẳn ra xa. Vết sáng lâu quá thì tắt, chỗ khác nứt. Đủ sáu vết là lò vỡ, bị lửa quét ba lần là hỏng.',
+  93: 'Nhà bùn có sáu mặt. Mặt nào phồng lên là nó sắp phun. Chạy tới trước chỗ phồng, buộc dao tre gọt bùn vào roi mà đánh một nhát. Chậm quá ba giây rưỡi là bùn nổ vào mặt. Gọt đủ tám lớp là xong, để nổ ba lần là hỏng.',
+  94: 'Tám ngọn âm hỏa cháy dọc hành lang. Tới lu nước, giữ phím tương tác để múc đầy gáo nước âm, rồi bưng tới một ngọn lửa, giữ phím lần nữa để hắt. Mỗi gáo tắt một ngọn. Vòng xanh hiện dưới chân là lửa sắp phụt, bước ra kẻo đổ nước. Tắt đủ tám ngọn là xong, bị phụt trúng ba lần là hỏng.',
+  95: 'Giữa sân có năm lá bùa xếp hình ngôi sao, hai con quỷ thay nhau nhảy tới canh. Mang giày đế đồng tới lá không có quỷ, giữ phím tương tác để giẫm nát. Lá nào có vòng đỏ nhấp nháy là quỷ sắp nhảy tới: bỏ đó mà chạy. Nát đủ năm lá là xong, bị quỷ cào ba lần là hỏng.',
+  96: 'Từ bàn vẽ có bốn vệt mực bò ra bốn ngọn nến mệnh. Chạy tới đầu vệt mực gần nến nhất, giữ phím tương tác để lau ngược lại bằng khăn lau mực. Lau sạch vệt này thì sang vệt khác, mực sẽ bò lại từ đầu. Lau đủ mười một lần là xong, để mực chạm nến ba lần là hỏng.',
+  97: 'Chín cán dao cắm dưới nền chuồng. Đeo găng da trâu, tới từng con dao, giữ phím tương tác để nhổ. Lưỡi dao lúc đỏ lúc nguội: đỏ thì chờ hoặc sang con khác, vừa nguội là nhổ cho dứt khoát. Nhổ đủ chín con là xong, cầm dao nóng ba lần là hỏng.',
+  98: 'Ngồi vào chiếu bạc với quân bạch bản trong tay áo. Bài gọi cửa nào thì vòng vàng sáng ở ghế đó: chạy tới, giữ phím tương tác để đánh. Nếu quân phát đỏ lật lên giữa bàn thì rời khỏi mọi cái ghế, đứng xa ra cho tới khi nó úp lại. Đánh đủ chín ván là xong, trễ lượt hoặc dính phát đỏ ba lần là hỏng.',
+  99: 'Con chim đậu hết chỗ này tới chỗ khác. Chạy lại gần được, nhưng vào trong vòng trắng quanh nó thì phải đi bộ, chạy là nó giật mình bay mất. Tới sát thì giữ phím tương tác để chụp lưới bắt âm. Chụp đủ năm lần là xong. Để nó yên lâu quá thì nó lao xuống mổ, ba lần là hỏng.',
+  100: 'Tám sợi tơ buộc ở tám cửa của trận. Tới một đầu tơ, giữ phím tương tác để búng âm hỏa phù, rồi chạy ngay qua giữa trận tới sợi đối diện mà đốt trước khi lửa tàn. Đúng cặp thì cả hai đứt. Vòng tím dưới chân là nọc sắp rỏ, bước ra. Đủ bốn cặp là xong, đốt lệch cặp hoặc trúng nọc ba lần là hỏng.',
 };
 /** Lời dặn riêng cho đòn của từng tà vật từ màn 39. */
 const OWN: Record<number, GuideStep[]> = {
@@ -508,6 +522,104 @@ const OWN: Record<number, GuideStep[]> = {
     title: 'Khi nó rung cánh',
     text: 'Tiếng ve chói tai rút tâm trí. Lùi ra khỏi vòng đỏ, hoặc lộn người né.',
   }],
+  87: [{
+    title: 'Khi nó gõ nhịp múa',
+    text: 'Một dấu giày sáng lên gần mình, vòng quanh nó khép dần. Vòng khép hết là tiếng gõ: lúc đó phải đang đứng trên dấu. Tám nhịp, đúng sáu nhịp là nó lỡ bước, hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó xoay trên mũi giày',
+    text: 'Vòng đỏ đầy là nó ra đòn. Lùi ra khỏi vòng, hoặc lộn người né.',
+  }],
+  88: [{
+    title: 'Khi nó xô đồ trên mái xuống',
+    text: 'Bóng tròn dưới sàn lớn dần là chỗ tạ đĩa sắp rơi. Cứ chạy đều, đừng quay lại chỗ cũ. Món cuối là quả bóng lăn tới: quay mặt lại quất trả. Trả được bóng là cô ta hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó quát tên từng người',
+    text: 'Đòn này rút tâm trí rất nhanh. Lùi ra khỏi vòng đỏ, hoặc lộn người né.',
+  }],
+  89: [{
+    title: 'Khi nó chỉ tội',
+    text: 'Ngón tay quay theo mình, vệt sáng kéo dài. Vệt đổi sang đỏ là nó đã khóa, bước ngang ra ngay. Né bốn trong năm lần là nó hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó giậm nứt nền',
+    text: 'Vòng đỏ đầy là nó ra đòn. Lùi ra khỏi vòng, hoặc lộn người né.',
+  }],
+  90: [{
+    title: 'Khi nó đẩy xe trong hơi nước',
+    text: 'Cột hơi trắng bốc lên ở đâu thì xe lao ra từ đó, nhắm thẳng vào mình. Đợi xe sắp tới thì bước sang bên rồi quất vào xe lúc nó lướt qua. Quất trúng ba lần là nồi đổ, bà cụ hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó hắt nước lèo',
+    text: 'Vệt đỏ dài là đường bay. Bước ngang ra khỏi vệt.',
+  }],
+  91: [{
+    title: 'Khi nó nhấp nhổm vờ lao',
+    text: 'Nó nhổm lên mấy lần cho mình quất hụt. Mắt còn vàng là vờ, đừng đánh. Mắt đỏ rực là lao thật: quất ngay. Đúng ba lần là nó hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó tru giọng người',
+    text: 'Đòn này rút tâm trí rất nhanh. Lùi ra khỏi vòng đỏ, hoặc lộn người né.',
+  }],
+  92: [{
+    title: 'Khi nó gọi rễ Trường Sinh',
+    text: 'Sáu gốc rễ mọc thành vòng quanh mình. Một gốc đỏ sáng là rễ cái. Bước tới, quay mặt vào nó mà quất, cả vòng sẽ héo. Chặt được ba vòng là nó hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó ném quả đỏ',
+    text: 'Vệt đỏ dài là đường bay. Bước ngang ra khỏi vệt.',
+  }],
+  93: [{
+    title: 'Khi nó dựng tường bùn',
+    text: 'Tường bùn trườn từ một đầu sân sang đầu kia, chỉ có một khe, khe có vệt sáng dưới đất. Chạy tới đứng thẳng khe mà chờ tường qua. Lọt bốn trong năm bức là nó hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó phun bùn đặc',
+    text: 'Vệt đỏ dài là đường bay. Bước ngang ra khỏi vệt.',
+  }],
+  94: [{
+    title: 'Khi nó rước quan tài hỉ',
+    text: 'Cỗ quan tài chỉ tiến lên khi mình không nhìn nó. Mũi tên đỏ dưới chân chỉ hướng nó đang đứng: quay mặt về phía đó, nhìn thẳng một giây cho nó lui. Ba lần như vậy là nó hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó rải tiền giấy cháy',
+    text: 'Vệt đỏ dài là đường bay. Bước ngang ra khỏi vệt.',
+  }],
+  95: [{
+    title: 'Khi nó thả ngũ quỷ',
+    text: 'Năm con quỷ xoay quanh mình, bốn con chỉ là bóng. Con thật thỉnh thoảng há miệng cười, mắt vàng. Quay mặt vào nó mà quất. Trúng ba lần là Ôn Thượng hở sườn gần bốn giây, quất nhầm bóng thì bị cào.',
+  }, {
+    title: 'Khi nó ném bùa vàng',
+    text: 'Vệt đỏ dài là đường bay. Bước ngang ra khỏi vệt.',
+  }],
+  96: [{
+    title: 'Khi nó vẽ vòng sinh tử',
+    text: 'Vòng vàng là sinh, phải đứng trong. Vòng đỏ là tử, phải ra ngoài. Mỗi vòng khoảng một giây rưỡi là khép. Đúng sáu trong bảy vòng là ông ta hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó phong tỏa giác quan',
+    text: 'Đòn này rút tâm trí rất nhanh. Lùi ra khỏi vòng đỏ, hoặc lộn người né.',
+  }],
+  97: [{
+    title: 'Khi nó cào đất lao thẳng',
+    text: 'Con bò hiện ra ở góc sân, cào đất, vệt đỏ chỉ đường nó lao. Vệt đứng yên là nó đã nhắm xong, bước ngang ra. Nó cắm sừng xuống đất thì chạy tới quất. Ba lần như vậy là nó hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó giậm sập nền chuồng',
+    text: 'Vòng đỏ đầy là nó ra đòn. Lùi ra khỏi vòng, hoặc lộn người né.',
+  }],
+  98: [{
+    title: 'Khi nó úp sáu quân bài',
+    text: 'Sáu quân bài lớn lật trên sàn, chỉ một loại có đủ ba quân giống nhau. Giẫm lên đủ ba quân đó, đi vòng ngoài để khỏi đụng quân lẻ. Xong hai ván là nó hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó xô trường thành',
+    text: 'Vệt đỏ dài là đường bay. Bước ngang ra khỏi vệt.',
+  }],
+  99: [{
+    title: 'Khi nó rũ lông xương',
+    text: 'Lông cắm xuống chỗ có vòng đỏ, né ra. Rồi nó gọi lông bay về tổ: những vệt sáng nối từ lông tới chỗ nó đứng là đường bay, đứng vào khoảng trống giữa các vệt. Né năm trong sáu lượt là nó hở sườn gần bốn giây.',
+  }, {
+    title: 'Khi nó vỗ cánh xương',
+    text: 'Vòng đỏ đầy là nó ra đòn. Lùi ra khỏi vòng, hoặc lộn người né.',
+  }],
+  100: [{
+    title: 'Khi nó giăng thiên la',
+    text: 'Lưới tơ giăng khắp sân, bốn nút thắt phát sáng. Nọc rỏ theo chân mình nên đừng đứng yên. Chạy tới từng nút mà quất, đứt đủ bốn nút là lưới sập, nó hở sườn bốn giây.',
+  }, {
+    title: 'Khi nó phun nọc',
+    text: 'Vệt đỏ dài là đường bay. Bước ngang ra khỏi vệt.',
+  }],
 };
 const stock = (n: number, where: string) => (n > 0 ? { have: `Đang có ${n}` } : { have: `Hết. ${where}`, short: true });
 
@@ -700,6 +812,20 @@ const ACT_HINT: Record<ActKind, string> = {
   seal: 'Ra khỏi bóng ấn, rồi quất vào cái ấn đang lún dưới sàn',
   thread: 'Chạy vòng sao cho ngọn nến nằm giữa mình và chú rể giấy',
   chorus: 'Nhớ thứ tự ba hũ ve kêu, im rồi quất lại đúng thứ tự',
+  steps: 'Dấu giày sáng lên! Đứng lên nó trước khi vòng khép',
+  drop: 'Tránh bóng tròn dưới sàn, quả bóng lăn tới thì quất trả',
+  finger: 'Vệt sáng đổi đỏ là nó đã khóa, bước ngang ra',
+  steam: 'Xe lao ra từ cột hơi! Né ngang rồi quất vào xe',
+  pounce: 'Mắt vàng là vờ, mắt đỏ mới quất',
+  roots: 'Tìm gốc rễ sáng đỏ trong vòng rễ mà quất',
+  walls: 'Chạy tới khe sáng, để tường bùn trườn qua',
+  coffin: 'Quay mặt nhìn thẳng vào cỗ quan tài cho nó lui',
+  imps: 'Chỉ quất con quỷ đang cười, mắt vàng',
+  rings: 'Vòng vàng thì nhảy vào, vòng đỏ thì nhảy ra',
+  bulls: 'Né ngang đường bò lao, nó cắm sừng thì quất',
+  tiles: 'Giẫm đủ ba quân bài giống nhau, đừng đụng quân lẻ',
+  quills: 'Né vòng đỏ, rồi đứng vào khoảng trống giữa các đường lông bay về',
+  web: 'Vừa chạy vừa quất đứt bốn nút tơ đang sáng',
 };
 export function fightHint(s: GameState, caseId: number, v: HintView, key: (a: Action) => string): string {
   if (v.rite) return v.rite.key ? `${v.rite.text}: ${key(v.rite.key)}` : v.rite.text;

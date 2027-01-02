@@ -93,7 +93,7 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 19 | Bái Âm Miếu (227–247) | Nhân sâm biết chạy, tượng không đầu, lạy ngược, cương thi lông trắng | Núi sâu, miếu cổ | Tà thần | 18 | Đứng yên cho cương thi mất dấu rồi quất. Lạy ngược sáu lượt: nến vàng thì chắp tay rồi lùi, nến xanh thì chắp tay rồi bước tới. Cần 1 dùi gỗ táo |
 | 20 | Hồng Bạch Sát (255–273) | Đám cưới gặp đám tang, quỷ phu thê, tân nương ngồi quan tài | Hồng Ngọc đại hạ, sảnh tiệc cháy dở | Sát | 20 | Trùm ba giai đoạn: áo cưới, áo tang, hai mặt hợp một; nó hỏi thì im lặng. Giữ cửa 48 giây: lửa đỏ mở ô, lửa trắng rải tiền. Cần 1 bó tiền giấy và bốn người giữ cửa |
 
-**Giai đoạn 2** (đã chơi được màn 21–86):
+**Giai đoạn 2** (đã chơi được màn 21–100):
 
 | # | Vụ (chương) | Dấu vết trong truyện | Bối cảnh | Hệ | Cấp | Cách thu phục và món mấu chốt |
 |---|---|---|---|---|---|---|
@@ -163,10 +163,24 @@ Tên vụ, số chương và chi tiết trong cột "Dấu vết" lấy từ tê
 | 84 | Hà Bá Giả | Thẩm Nguyệt, Kinh Kiếm, Ấn quan trên án, Bài vị trong kho, Cái bóng sau bàn tiệc | Phủ Hà Bá trong tàu đắm | Yêu | 84 | Nhảy khỏi bóng ấn, quất nó lúc còn lún, đủ ba lần thì nứt. Múc rượu, rót tới vạch xanh thì thả, nó liếc thì dừng, đủ sáu chén. Cần 1 vò rượu nếp cái |
 | 85 | Bà Mối Âm | Chung Tiểu Tinh, Lưu Phú Quý, Quản lý Sử, Tấm vải đỏ dưới gầm giường, Cái bóng bên bàn thờ | Tầng mười một chung cư | Oán hồn | 85 | Cho ngọn nến nằm giữa mình và chú rể giấy để đốt đứt hai sợi dây. Năm cánh cửa, gõ bốn tiếng thì dán bùa, ba tiếng thì mặc kệ. Cần 1 xấp bùa giữ cửa |
 | 86 | Kim Thiền Thoát Xác | Miêu Tô Tô, Miêu Quế Hoa, Mảnh tre gảy cửa, Con ve vàng đã chết, Cái bóng trong vỏ ve | Nhà thuê đối diện tiệm | Trùng cổ | 86 | Nhớ thứ tự ba hũ ve kêu rồi quất lại. Chạy vòng ra sau chậu lửa cho bầy ve bay ngang, đủ bảy lượt. Cần 1 lọ nước mắt ve |
+| 87 | Giày Múa Máu | Trương Tân Tài, Lạc Tiểu Từ, Chữ trên tường, Vết chân trên sàn, Cái bóng của đôi giày | Phòng múa trường Tân Tài | Khí linh | 87 | Đứng lên dấu giày sáng trước khi vòng khép. Soi đèn vào tấm gương có bóng quay mặt ra, đủ năm lần. Cần 1 đèn soi bóng |
+| 88 | Chị Đại Áo Khoác | Bác bảo vệ, Lạc Tiểu Từ, Sổ trực nhật, Lồng sắt góc sân, Cái bóng trong áo khoác | Nhà thi đấu trường Tân Tài | Oán hồn | 88 | Tránh bóng tròn dưới sàn, bóng lăn tới thì quất trả. Kéo năm then lồng sắt, nổi khí đen thì buông. Cần 1 còng sắt cũ |
+| 89 | Cực Ác Chi Cốt | Tề lão, Phương Cương, Mặt nạ đao phủ, Hố bùn, Cái bóng dưới hố | Hố hành hình dưới trường học | Thi | 89 | Vệt sáng đổi đỏ thì bước ngang. Đặt năm lá phù vào trận theo vòng tương sinh. Cần 1 bộ ngũ hành phù |
+| 90 | Bà Bán Mì Cá | Tạ Dao, Ông già nhặt điện thoại, Tô mì còn nóng, Vệt bánh xe, Cái bóng sau nồi nước | Ngõ Ốc Vít không đèn | Oán hồn | 90 | Né xe lao ra từ cột hơi rồi quất vào xe. Bám theo tiếng bánh xe qua bảy ngọn đèn. Cần 1 chiếc đèn bão |
+| 91 | Chó Mặt Người | Tiểu Hắc, Người đàn bà ngồi bậc thềm, Dấu răng trên cột, Áo khoác của Lương Ca, Cái bóng dưới mái hiên | Sân trong cửa son | Yêu | 91 | Mắt vàng là vờ, mắt đỏ mới quất. Dìu Lương Ca ra cửa, tiếng ngáy ngừng thì đứng im. Cần 1 dây đai dìu người |
+| 92 | Tiểu Lão Nhân | Kinh Kiếm, Tiểu Thạch Đầu, Con búp bê vải, Quả Trường Sinh, Cái bóng trên cành | Phòng lò sau cửa son | Yêu | 92 | Tìm gốc rễ sáng đỏ trong vòng rễ mà quất. Đâm kim vào sáu vết nứt của lò, tránh lửa quay. Cần 1 cây kim thêu cũ |
+| 93 | Nê Phược Linh | Kinh Kiếm, Con khỉ nước, Gương mặt trong vách, Đàn tép trong suốt, Cái bóng trong vách bùn | Nhà bùn dưới đáy Hồ Lô Hà | Thủy túy | 93 | Chạy tới khe sáng cho tường bùn trườn qua. Bùn phồng chỗ nào thì quất xẹp chỗ đó, đủ tám lớp. Cần 1 dao tre gọt bùn |
+| 94 | Chữ Hỉ Đỏ | Người thuê nhà, Hổ Tử, Tiền giấy cháy dở, Vết kéo trên sàn, Cái bóng sau chữ Hỉ | Hành lang chung cư Hồng Ngọc | Khí linh | 94 | Quay mặt nhìn thẳng cỗ quan tài bám sau lưng. Múc nước âm dập tám ngọn âm hỏa. Cần 1 cái gáo nước âm |
+| 95 | Ôn Thượng | Hổ Tử, Quản gia nhà họ Chu, Năm hình nhân giấy, Lá bùa dưới gạch, Năm cái bóng giữa sân | Sân Chính Thanh Đường | Oán hồn | 95 | Chỉ quất con quỷ đang cười, mắt vàng. Giẫm nát năm lá bùa, lá nào có quỷ canh thì tránh. Cần 1 đôi giày đế đồng |
+| 96 | Chu Thủ Lễ | Hổ Tử, Người hầu câm, Bức tranh tự vẽ, Bốn ngọn nến mệnh, Cái bóng sau ngòi bút | Mật thất nhà họ Chu | Sát | 96 | Vòng vàng thì nhảy vào, vòng đỏ thì nhảy ra. Lau mười một vệt mực trước khi nó tới nến. Cần 1 chiếc khăn lau mực |
+| 97 | Bò Điên | Ngưu lão bản, Trương Siêu, Chậu đất cắm dao, Vết húc trên cột, Cái bóng trong chuồng | Trại bò Đao Tiêm Sơn | Yêu | 97 | Né ngang đường bò lao, nó cắm sừng thì quất. Nhổ chín con dao, lưỡi còn đỏ thì đợi. Cần 1 đôi găng da trâu |
+| 98 | Bảy Quân Vàng | Trần Tử Hạo, Lưu Phú Quý, Cuốn sổ nợ, Bức tường bài đổ, Cái bóng trên chiếu bạc | Quán mạt chược lão Trần | Khí linh | 98 | Giẫm đủ ba quân bài giống nhau. Bài gọi cửa nào thì chạy tới ghế đó, phát đỏ thì rời bàn, đủ chín ván. Cần 1 quân bạch bản |
+| 99 | Tước Xương | Hồng tỷ, Yêu Kê, Bộ bài xương, Bệ thần tài trống, Cái bóng trên chụp đèn | Sòng bạc ngầm Thái Tước | Khí linh | 99 | Né vòng đỏ rồi đứng vào khoảng trống giữa các đường lông bay về. Lại gần thật nhẹ, chụp lưới trúng năm lần. Cần 1 tấm lưới bắt âm |
+| 100 | Ưu Nhện | Triệu Đức Trụ, Dê con Tiểu Mị, Hoa khóc tang, Tổ ong đỏ, Cái bóng giữa trận | Hang nhện đá sau làng | Yêu | 100 | Vừa chạy vừa quất đứt bốn nút tơ sáng. Đốt một sợi tơ rồi chạy ngay sang sợi đối diện, đủ bốn cặp. Cần 1 lá âm hỏa phù |
 
-Màn 35–38 lấy từ chương 471–496, màn 39–42 từ chương 497–547, màn 43–46 từ chương 548–589, màn 47–50 từ chương 590–630, màn 51–54 từ chương 631–670, màn 55–58 từ chương 671–710, màn 59–62 từ chương 711–755, màn 63–70 từ chương 756–861, màn 71–78 từ chương 862–915, màn 79–86 từ chương 916–969. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
+Màn 35–38 lấy từ chương 471–496, màn 39–42 từ chương 497–547, màn 43–46 từ chương 548–589, màn 47–50 từ chương 590–630, màn 51–54 từ chương 631–670, màn 55–58 từ chương 671–710, màn 59–62 từ chương 711–755, màn 63–70 từ chương 756–861, màn 71–78 từ chương 862–915, màn 79–86 từ chương 916–969, màn 87–100 từ chương 970–1087. Chương 431–470 (tập 10) không có phụ đề nên chưa đọc được, game bỏ qua.
 
-**Các đợt sau:** từ chương 970 trở đi (phòng múa ở trường Tân Tài), chưa đọc kỹ để chia màn.
+**Các đợt sau:** từ chương 1088 trở đi (pho tượng Tống Tử Phật), chưa đọc kỹ để chia màn.
 
 Nội dung và lời thoại viết lại bằng lời của game, không chép nguyên văn truyện.
 

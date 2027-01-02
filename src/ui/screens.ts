@@ -2466,6 +2466,352 @@ export const INTRO_GIAY_MUA = [
   { who: 'Lục Phi', say: 'Ừ. Mười trường học thì chín cái xây trên mồ. Cái thứ mười thì chưa đào tới.' },
 ];
 
+export const TRUONG_TAN_TAI = [
+  { who: 'Trương Tân Tài', say: 'Cậu nói nhỏ thôi. Ba đứa trực đêm vẫn đang nằm phòng y tế, chân quấn băng.' },
+  { who: 'Lục Phi', say: 'Tụi nó múa cả đêm à?' },
+  { who: 'Trương Tân Tài', say: 'Tụi nó không biết múa. Một đứa đội bóng rổ, một đứa nặng chín chục ký.' },
+  { who: 'Lục Phi', say: 'Trường mang tên thầy mà thầy lại giữ chìa khóa phòng này trong túi. Thầy biết chủ đôi giày?' },
+  { who: 'Trương Tân Tài', say: '...Con bé múa giỏi nhất tôi từng dạy. Tôi chỉ nói với nó một câu: ngã thì đứng dậy.' },
+];
+
+export const LAC_TIEU_TU = [
+  { who: 'Lạc Tiểu Từ', say: 'Tôi đứng đây được rồi. Cậu đếm giùm tôi xem trong gương có mấy người.' },
+  { who: 'Lục Phi', say: 'Hai. Tôi với cô.' },
+  { who: 'Lạc Tiểu Từ', say: 'Cậu đếm lại đi. Đếm cái người đang nhìn cậu ấy.' },
+  { who: 'Lục Phi', say: '...Mấy cái kia quay lưng hết. Chỉ có một cái quay mặt ra.' },
+  { who: 'Lạc Tiểu Từ', say: 'Vậy cái đó mới là thật. Nó đổi chỗ liên tục, cậu rọi đèn phải nhanh tay.' },
+];
+
+export const INTRO_AO_KHOAC = [
+  { who: 'Lạc Tiểu Từ', say: 'Tiếng bóng nảy đó. Nhà thi đấu khóa từ sáu giờ, chìa khóa bác bảo vệ cầm.' },
+  { who: 'Lục Phi', say: 'Có khi bác ấy chơi bóng.' },
+  { who: 'Lạc Tiểu Từ', say: 'Bác ấy đang đứng sau lưng cậu.' },
+  { who: 'Bảo vệ', say: 'Tôi sáu mươi bảy tuổi rồi, cậu ơi.' },
+  { who: 'Lục Phi', say: 'Ai bị nhốt trong đó?' },
+  { who: 'Lạc Tiểu Từ', say: 'Các chị khóa trên gọi là chị đại. Mang nến trắng đi, chị ấy không thích bóng tối.' },
+];
+
+export const BAO_VE_TRUONG = [
+  { who: 'Bảo vệ', say: 'Đêm nào cũng đập. Đúng mười một giờ rưỡi. Mở ra chỉ có cái áo, hôm thì ở khán đài, hôm thì treo trên rổ.' },
+  { who: 'Lục Phi', say: 'Bác không đem đi giặt à?' },
+  { who: 'Bảo vệ', say: 'Có. Sáng sau nó về, còn thơm mùi bột giặt.' },
+  { who: 'Lục Phi', say: 'Cái lồng sắt kia cài then từ ngoài hả bác?' },
+  { who: 'Bảo vệ', say: 'Năm then. Hồi tôi mới vào làm, bên trong có người cào. Tôi tới trễ sáu ngày.' },
+];
+
+export const LAC_TIEU_TU_BONG = [
+  { who: 'Lạc Tiểu Từ', say: 'Cậu có thấy cái áo khoanh tay không? Áo không có tay người mà vẫn khoanh được.' },
+  { who: 'Lục Phi', say: 'Chắc đang giận.' },
+  { who: 'Lạc Tiểu Từ', say: 'Giận lâu lắm rồi. Bốn người nhốt chị ấy đều đã có con đi học ở đây.' },
+  { who: 'Lục Phi', say: 'Chị ấy làm gì mấy đứa nhỏ chưa?' },
+  { who: 'Lạc Tiểu Từ', say: 'Chưa. Chị ấy chỉ kiểm tra xem có đứa nào bị nhốt không thôi.' },
+];
+
+export const INTRO_CUC_AC = [
+  { who: 'Lạc Tiểu Từ', say: 'Nền nhà thi đấu sụt rồi. Dưới đó sâu lắm, tôi ném hòn đá xuống mà nghe tiếng... xương.' },
+  { who: 'Lục Phi', say: 'Xương kêu khác đá chỗ nào?' },
+  { who: 'Lạc Tiểu Từ', say: 'Đá không kêu tiếp sau khi đã dừng.' },
+  { who: 'Lục Phi', say: 'Tề lão vừa nhắn, ông ấy bắt xe từ Bằng Thành tới. Bảo mình đứng yên, đừng nhận tội gì hết.' },
+  { who: 'Lạc Tiểu Từ', say: 'Tội gì?' },
+  { who: 'Lục Phi', say: 'Tội gì cũng đừng nhận. Đưa tôi gạo nếp.' },
+];
+
+export const TE_LAO = [
+  { who: 'Tề lão', say: 'Lúc tôi còn trẻ có xem qua tấm bản đồ cũ. Chỗ này ghi ba chữ: nơi trả nợ.' },
+  { who: 'Lục Phi', say: 'Trả nợ tiền hay nợ mạng?' },
+  { who: 'Tề lão', say: 'Chín mươi chín cái mạng. Có một tay đạo sĩ muốn cho tròn trăm, tròn thì nó đứng dậy.' },
+  { who: 'Lục Phi', say: 'Người thứ một trăm là ai?' },
+  { who: 'Tề lão', say: 'Ai bị nó chỉ vào mà không tránh, người đó. Cậu đi cho khéo chân.' },
+];
+
+export const PHUONG_CUONG = [
+  { who: 'Phương Cương', say: 'Ông nội tôi làm cai ngục ba mươi năm. Trước khi mất, ông không nhắc tên con cháu, chỉ đọc số.' },
+  { who: 'Lục Phi', say: 'Đọc tới bao nhiêu?' },
+  { who: 'Phương Cương', say: 'Chín mươi chín. Rồi ông nắm tay tôi, bảo đừng để ai đọc tiếp.' },
+  { who: 'Lục Phi', say: 'Cái còng này tôi dùng xong rồi, trả anh.' },
+  { who: 'Phương Cương', say: 'Cậu giữ đi. Tôi cầm nó là tôi lại muốn đếm.' },
+];
+
+export const INTRO_MI_CA = [
+  { who: 'Tạ Dao', say: 'Ngõ Ốc Vít. Bản đồ không ghi, tài xế không chở, mà tuần nào cũng có người đi vào.' },
+  { who: 'Lục Phi', say: 'Cô tới đó chưa?' },
+  { who: 'Tạ Dao', say: 'Tới đầu ngõ. Nghe mùi mì cá thơm quá nên tôi quay về.' },
+  { who: 'Hổ Tử', say: 'Thơm sao lại quay về chị?' },
+  { who: 'Tạ Dao', say: 'Vì lúc đó hai giờ sáng, và tôi vừa nhận ra mình đang đi vào.' },
+  { who: 'Lục Phi', say: 'Hổ Tử ở nhà. Nến trắng, thêm cái đèn bão. Tới nơi cấm ai khen ngon.' },
+];
+
+export const TA_DAO_NGO = [
+  { who: 'Tạ Dao', say: 'Thám tử này tên Lương Ca. Anh ta nhắn tôi đúng một tin: tìm được cửa rồi.' },
+  { who: 'Lục Phi', say: 'Ngõ cụt thì cửa ở đâu?' },
+  { who: 'Tạ Dao', say: 'Tôi cũng hỏi vậy. Anh ta gửi lại ảnh bức tường.' },
+  { who: 'Lục Phi', say: 'Xe mì đi vào tường mà không ra. Vậy phải có người đi theo nó cho đúng nhịp.' },
+  { who: 'Tạ Dao', say: 'Đừng vượt lên trước. Mấy người mất tích đều là người hay vội.' },
+];
+
+export const ONG_NHAT_DIEN_THOAI = [
+  { who: 'Ông già', say: 'Cái này rung. Cái này cũng rung. Cậu nghe máy giùm tôi được không, tay tôi bận.' },
+  { who: 'Lục Phi', say: '...Alô? Người ta hỏi đường ra, ông ơi.' },
+  { who: 'Ông già', say: 'Nói với họ đứng yên đó, đợi xe mì. Đi theo ánh đèn chứ đừng đi theo mùi.' },
+  { who: 'Lục Phi', say: 'Ông ở đây bao lâu rồi?' },
+  { who: 'Ông già', say: 'Từ lúc ngõ còn đèn. Bà ấy múc cho tôi một tô, tôi nói không đói. Nhờ vậy còn ngồi đây.' },
+];
+
+export const INTRO_CHO_MAT_NGUOI = [
+  { who: 'Lục Phi', say: 'Cửa son đỏ, không có tay nắm, bên trong có người ngáy.' },
+  { who: 'Tạ Dao', say: 'Là Lương Ca. Tôi ngồi chung xe với anh ta bốn tiếng, tôi nhận ra tiếng ngáy này.' },
+  { who: 'Lục Phi', say: 'Vậy còn sống.' },
+  { who: 'Tạ Dao', say: 'Nhưng có tiếng ngáy thứ hai. Nhẹ hơn. Và nó đang cười.' },
+  { who: 'Lục Phi', say: 'Tiểu Hắc dựng hết lông rồi kìa. Phi đao răng chó, lấy chó trị chó.' },
+];
+
+export const TIEU_HAC_SAN = [
+  { who: 'Lục Phi', say: 'Mày biết nó hả?' },
+  { who: 'Tiểu Hắc', say: 'Meo.' },
+  { who: 'Lục Phi', say: 'Nó là chó hay là người?' },
+  { who: 'Tiểu Hắc', say: '...' },
+  { who: 'Lục Phi', say: 'Ừ, tao cũng nghĩ vậy. Nó giả vờ lao, mày đừng có nhảy lên đầu tao nữa.' },
+];
+
+export const NGUOI_DAN_BA_DIEN = [
+  { who: 'Người đàn bà', say: 'Bốn cái thì mở. Ba cái thì ăn. Anh kia gõ ba cái rưỡi, nó đang suy nghĩ.' },
+  { who: 'Lục Phi', say: 'Anh kia còn ở trong đó không cô?' },
+  { who: 'Người đàn bà', say: 'Ngủ rồi. Ăn quả vào là buồn ngủ, buồn ngủ là béo, béo là tới lượt.' },
+  { who: 'Lục Phi', say: 'Dìu ảnh ra được không?' },
+  { who: 'Người đàn bà', say: 'Nó ngủ thì đi. Nó thức thì đứng. Con tôi dặn vậy đó, nó ở nhà chơi, mai nó về.' },
+];
+
+export const INTRO_LO_VANG_SINH = [
+  { who: 'Lương Ca', say: 'Tôi đếm được mười hai cái nôi. Không nghe khóc tiếng nào hết, cái đó mới đáng sợ.' },
+  { who: 'Kinh Kiếm', say: 'Ta đi vòng ra sau rồi. Lò nóng, nhưng chưa bén lửa.' },
+  { who: 'Lục Phi', say: 'Bọn trẻ còn sống?' },
+  { who: 'Kinh Kiếm', say: 'Còn. Trước giờ Tý thì còn.' },
+  { who: 'Lục Phi', say: 'Bây giờ là mười giờ tối. Hổ Tử, gọi xe cứu thương chờ ở đầu ngõ. Gỗ táo với phi đao, mang hết.' },
+];
+
+export const KINH_KIEM_LO = [
+  { who: 'Kinh Kiếm', say: 'Kiếm ta chém không đứt được vách lò. Nó làm bằng lòng tham, chém một nhát dày thêm một lớp.' },
+  { who: 'Lục Phi', say: 'Vậy cái gì đâm thủng?' },
+  { who: 'Kinh Kiếm', say: 'Cây kim trong giỏ kia. Có người mẹ thêu dở thì bị lừa tới đây.' },
+  { who: 'Lục Phi', say: 'Chữ gì vậy?' },
+  { who: 'Kinh Kiếm', say: 'Bình an. Đâm vào chỗ nứt đang sáng, tránh hai lưỡi lửa. Ta đưa bọn nhỏ ra.' },
+];
+
+export const TIEU_THACH_DAU = [
+  { who: 'Tiểu Thạch Đầu', say: 'Anh ơi, tụi nó ngủ từ hôm kia. Em cù lét mà không đứa nào cười.' },
+  { who: 'Lục Phi', say: 'Sao em không ngủ?' },
+  { who: 'Tiểu Thạch Đầu', say: 'Em dị ứng trái cây.' },
+  { who: 'Lục Phi', say: 'Em giỏi lắm. Ông già nhỏ đó có nói gì không?' },
+  { who: 'Tiểu Thạch Đầu', say: 'Ổng hỏi em mấy tuổi. Em nói mười tuổi, ổng nói hồi xưa ổng cũng mười tuổi, rồi ổng khóc.' },
+];
+
+export const INTRO_NHA_BUN = [
+  { who: 'Kinh Kiếm', say: 'Bảo tháp trong lò làm bằng bùn Hồ Lô Hà. Cả thành phố chỉ một chỗ có loại bùn này.' },
+  { who: 'Lục Phi', say: 'Lại xuống nước hả?' },
+  { who: 'Kinh Kiếm', say: 'Rùa đá của ta nói nó nợ ngươi một chuyến.' },
+  { who: 'Hổ Tử', say: 'Rùa mà cũng biết nợ.' },
+  { who: 'Lục Phi', say: 'Khách quen cả đấy. Đưa anh gỗ táo sét đánh, dưới nước sét mới là vua.' },
+];
+
+export const KINH_KIEM_HO = [
+  { who: 'Kinh Kiếm', say: 'Lần đầu ta xuống, ở đây có cái nền. Lần hai có bốn cái cột. Lần này có cửa.' },
+  { who: 'Lục Phi', say: 'Xây nhanh ghê. Bùn lấy đâu ra?' },
+  { who: 'Kinh Kiếm', say: 'Bùn thì sẵn. Cái khó là vữa.' },
+  { who: 'Lục Phi', say: '...Anh đừng nói vữa là gì.' },
+  { who: 'Kinh Kiếm', say: 'Ta không nói. Ngươi nhìn vách đi. Chỗ nào phồng lên thì gọt trước khi nó vỡ.' },
+];
+
+export const KHI_NUOC = [
+  { who: 'Lục Phi', say: 'Nó chỉ vào vách kìa.' },
+  { who: 'Khỉ nước', say: 'Khẹc.' },
+  { who: 'Lục Phi', say: 'Vách nhìn mình à?' },
+  { who: 'Khỉ nước', say: 'Khẹc khẹc.' },
+  { who: 'Lục Phi', say: 'Hiểu rồi. Mày che mắt tao thấy mày là đứa khôn nhất ở đây.' },
+];
+
+export const INTRO_CHU_HI = [
+  { who: 'Hổ Tử', say: 'Anh Phi, tấm thiệp cưới này mực còn mới. Mà chú rể không có ngày sinh, chỉ có ngày mất.' },
+  { who: 'Lục Phi', say: 'Chung cư Hồng Ngọc. Mình quen chỗ đó mà.' },
+  { who: 'Hổ Tử', say: 'Em tới trước rồi nè. Hành lang tầng mười bốn đèn đỏ hết trơn.' },
+  { who: 'Lục Phi', say: 'Ai cho mày đi một mình?' },
+  { who: 'Hổ Tử', say: 'Em đi chung với cái quan tài. Nó đi theo em nãy giờ... Anh tới lẹ lẹ. Nhớ lông gà trống.' },
+];
+
+export const NGUOI_THUE_NHA = [
+  { who: 'Người thuê nhà', say: 'Tôi độc thân. Sáng nào mở cửa cũng thấy chữ Hỉ, mẹ tôi gọi lên hỏi cưới ai sao không nói.' },
+  { who: 'Lục Phi', say: 'Anh bóc ra thì sao?' },
+  { who: 'Người thuê nhà', say: 'Nó phỏng tay. Mà lạnh, anh hiểu không? Phỏng lạnh.' },
+  { who: 'Lục Phi', say: 'Âm hỏa. Đừng dùng nước thường, nó tưởng anh mời rượu.' },
+  { who: 'Người thuê nhà', say: 'Thảo nào hôm qua tôi dội nước, nó cúi đầu chào.' },
+];
+
+export const HO_TU_HANH_LANG = [
+  { who: 'Hổ Tử', say: 'Anh đừng quay lưng lại nó. Em thử rồi, em chớp mắt nó cũng đi.' },
+  { who: 'Lục Phi', say: 'Nãy giờ em đứng vậy bao lâu rồi?' },
+  { who: 'Hổ Tử', say: 'Bốn chục phút. Mắt em khô queo.' },
+  { who: 'Lục Phi', say: 'Giờ nhắm lại nghỉ đi, tới phiên anh nhìn.' },
+  { who: 'Hổ Tử', say: 'Em còn lần ra ông thầy tà rồi đó anh. Mà để ra khỏi đây cái đã, em kể sau.' },
+];
+
+export const INTRO_NGU_QUY_PHU = [
+  { who: 'Hổ Tử', say: 'Chính Thanh Đường nhà họ Chu. Ông thầy tên Ôn Thượng, ăn cơm khách mà bày sáu bát.' },
+  { who: 'Lục Phi', say: 'Ăn khỏe vậy.' },
+  { who: 'Hổ Tử', say: 'Một mình ổng ăn một bát thôi anh.' },
+  { who: 'Lục Phi', say: '...Năm bát kia ai ăn?' },
+  { who: 'Hổ Tử', say: 'Ai cũng nhỏ nhỏ, chạy quanh sân, không đứa nào có bóng.' },
+  { who: 'Lục Phi', say: 'Nuôi người ta làm đầy tớ mà không trả công. Chuẩn bị nến trắng, đêm nay mình đi đòi lương giùm.' },
+];
+
+export const HO_TU_SAN = [
+  { who: 'Hổ Tử', say: 'Anh, có một đứa cứ nhìn em cười. Bốn đứa kia cười mà mắt không cười.' },
+  { who: 'Lục Phi', say: 'Đứa cười thật là đứa nào?' },
+  { who: 'Hổ Tử', say: 'Nó đổi chỗ hoài. Mà mấy viên gạch lỏng thì không đổi.' },
+  { who: 'Lục Phi', say: 'Bùa chôn dưới đó. Đứa nào canh viên nào thì mình đạp viên khác.' },
+  { who: 'Hổ Tử', say: 'Giày em đế cao su. Anh đi nha.' },
+];
+
+export const QUAN_GIA_CHU = [
+  { who: 'Quản gia', say: 'Mời cậu dùng trà. Xin cậu đừng hỏi gì hết, tôi còn mẹ già.' },
+  { who: 'Lục Phi', say: 'Tôi chỉ hỏi trà gì thôi.' },
+  { who: 'Quản gia', say: 'Trà này khách của ông chủ pha. Tôi khuyên cậu đừng uống.' },
+  { who: 'Lục Phi', say: 'Ông tốt bụng nhỉ. Năm đứa nhỏ kia tên gì?' },
+  { who: 'Quản gia', say: 'Hồi trước chúng có tên. Ông ta cất tên của chúng dưới gạch rồi.' },
+];
+
+export const INTRO_NGU_THAN_THONG = [
+  { who: 'Hổ Tử', say: 'Dưới này có mùi mực, anh. Mà em bịt mũi vẫn nghe mùi.' },
+  { who: 'Lục Phi', say: 'Bịt luôn tai đi.' },
+  { who: 'Hổ Tử', say: 'Sao anh biết em sắp bịt tai?' },
+  { who: 'Lục Phi', say: 'Vì có người đang đọc thành tiếng mấy thứ anh nghĩ. Ông chủ nhà họ Chu đó.' },
+  { who: 'Hổ Tử', say: 'Vậy anh đừng nghĩ tới mật mã két của tiệm nha.' },
+  { who: 'Lục Phi', say: '...Lên lấy gỗ táo sét đánh cho anh. Với lại đổi mật mã.' },
+];
+
+export const HO_TU_MAT_THAT = [
+  { who: 'Hổ Tử', say: 'Em nghe được tiếng kiến bò ngoài phố. Tiếng nào cũng to như nhau hết.' },
+  { who: 'Lục Phi', say: 'Ráng chịu một chút.' },
+  { who: 'Hổ Tử', say: 'Em còn nghe anh nghĩ nữa. Anh đang lo cho em.' },
+  { who: 'Lục Phi', say: 'Anh đang nghĩ tới bữa tối.' },
+  { who: 'Hổ Tử', say: 'Dạ, anh nghĩ tới bữa tối, mà trong bữa tối có em.' },
+];
+
+export const NGUOI_HAU_CAM = [
+  { who: 'Lục Phi', say: 'Anh không nói được, hay không được nói?' },
+  { who: 'Người hầu', say: '...' },
+  { who: 'Lục Phi', say: 'Anh chỉ vào lọ thứ tư. Lưỡi của ông chủ?' },
+  { who: 'Người hầu', say: '(gật đầu, rồi chỉ vào bốn ngọn nến, rồi chắp tay)' },
+  { who: 'Lục Phi', say: 'Có nến của anh trong đó. Tôi hiểu rồi. Mực không bò tới nơi đâu, tôi lau giỏi lắm.' },
+];
+
+export const INTRO_BO_DIEN = [
+  { who: 'Ngưu lão bản', say: 'Lục lão bản, em họ tôi nhờ cậu cứu một lần, giờ tới lượt bò nhà tôi.' },
+  { who: 'Lục Phi', say: 'Bò làm sao?' },
+  { who: 'Ngưu lão bản', say: 'Một tháng ngã mười hai con. Thú y xem rồi, không bệnh gì hết, chỉ là mắt đỏ rồi húc nền chuồng.' },
+  { who: 'Hổ Tử', say: 'Bò mà húc nền chuồng. Nó ghét ai dưới đó hả chú?' },
+  { who: 'Lục Phi', say: 'Câu này của em đáng tiền đó. Lấy phi đao răng chó, với lại hỏi xem có ai bán găng da trâu không.' },
+];
+
+export const NGUU_LAO_BAN = [
+  { who: 'Ngưu lão bản', say: 'Con đầu đàn tên Hắc Đầu. Hồi tôi phá sản, chỉ còn mình nó, nó kéo cày trả nợ cho tôi.' },
+  { who: 'Lục Phi', say: 'Nó húc đúng một chỗ thôi hả chú?' },
+  { who: 'Ngưu lão bản', say: 'Ừ. Húc tới chảy máu đầu. Tôi lấy thân ra chắn, nó đứng lại, rồi nó khóc.' },
+  { who: 'Lục Phi', say: 'Nó không điên. Nó đang chỉ cho chú.' },
+  { who: 'Ngưu lão bản', say: 'Chỉ cái gì?' },
+  { who: 'Lục Phi', say: 'Dưới nền có thứ đâm nó. Chín cái.' },
+];
+
+export const TRUONG_SIEU = [
+  { who: 'Trương Siêu', say: 'Tôi trực đêm. Hai chị em đó nói tới xem phong thủy, xem đúng hai giờ sáng.' },
+  { who: 'Lục Phi', say: 'Anh có thấy họ chôn gì không?' },
+  { who: 'Trương Siêu', say: 'Thấy chậu đất thôi. Nặng lắm mà cô em xách một tay.' },
+  { who: 'Lục Phi', say: 'Lúc về chậu còn đất không?' },
+  { who: 'Trương Siêu', say: 'Còn. Mà mất chín cái gì đó cắm trên đất. Tôi cứ tưởng hành.' },
+];
+
+export const INTRO_BAY_QUAN = [
+  { who: 'Trần Tử Hạo', say: 'Cha tôi đánh mạt chược bảy đêm chưa đứng dậy. Ông thắng, thắng hoài, mà người ông càng ngày càng nhẹ.' },
+  { who: 'Lục Phi', say: 'Nhẹ bao nhiêu?' },
+  { who: 'Trần Tử Hạo', say: 'Hôm qua tôi bế ông đi vệ sinh. Tôi chưa từng bế nổi bao gạo.' },
+  { who: 'Lưu Phú Quý', say: 'Tiểu Lục, bộ bài đó bằng vàng thật đấy. Tôi cắn thử rồi.' },
+  { who: 'Lục Phi', say: 'Anh còn răng là may. Lông gà trống, với một quân bạch bản. Chơi với nó thì đừng để nó đọc được mình.' },
+];
+
+export const TRAN_TU_HAO = [
+  { who: 'Trần Tử Hạo', say: 'Ván nào cũng bốn tay. Mà tôi nhìn bàn chỉ có cha tôi.' },
+  { who: 'Lục Phi', say: 'Ba ghế kia không ngồi được đâu, có người rồi.' },
+  { who: 'Trần Tử Hạo', say: 'Tôi đếm bảy người trong sổ nợ. Bốn người bỏ xứ, ba người... không thấy nữa.' },
+  { who: 'Lục Phi', say: 'Nghe cửa nào bị gọi thì ngồi cửa đó, ngồi cho kịp. Còn thấy quân Hồng Trung thì đứng dậy liền.' },
+  { who: 'Trần Tử Hạo', say: 'Sao lại là Hồng Trung?' },
+  { who: 'Lục Phi', say: 'Nó đỏ. Cái gì đỏ vào giờ này cũng không tốt.' },
+];
+
+export const LUU_PHU_QUY_MAT_CHUOC = [
+  { who: 'Lưu Phú Quý', say: 'Đừng ngồi cửa Bắc. Có người rồi.' },
+  { who: 'Lục Phi', say: 'Ai?' },
+  { who: 'Lưu Phú Quý', say: 'Tôi đâu biết. Tôi chỉ biết lúc tôi kéo ghế ra, có người nói cảm ơn.' },
+  { who: 'Lục Phi', say: 'Anh thua bao nhiêu rồi?' },
+  { who: 'Lưu Phú Quý', say: 'Ba vạn với một cái tên. Mà tên tôi viết sai chính tả nên chắc không tính.' },
+];
+
+export const INTRO_TUOC_XUONG = [
+  { who: 'Hồng tỷ', say: 'Cái lông chim cậu gửi ta xem rồi. Xương. Ngón cái, tay phải, người hay chơi bài.' },
+  { who: 'Lục Phi', say: 'Chị nhìn mà biết hay quá.' },
+  { who: 'Hồng tỷ', say: 'Ta mở lầu trà ba mươi năm, khách nào nâng chén bằng bốn ngón ta nhớ hết.' },
+  { who: 'Lục Phi', say: 'Họ từ sòng nào ra?' },
+  { who: 'Hồng tỷ', say: 'Sòng của Thái Tước, dưới hầm. Ta dẫn vào được, nhưng cậu mà thắng ba ván thì ta không quen cậu.' },
+  { who: 'Lục Phi', say: 'Tôi có biết chơi đâu. Tôi đi bắt chim. Mang theo lông gà trống, gà gặp chim cho vui.' },
+];
+
+export const HONG_TY_SONG = [
+  { who: 'Hồng tỷ', say: 'Đứng cạnh ta, cười đi. Người ta tưởng cậu là cháu ta.' },
+  { who: 'Lục Phi', say: 'Cháu tới đòi tượng thần tài giùm bạn.' },
+  { who: 'Hồng tỷ', say: 'Thần tài ở đây không ai thờ. Họ thờ con chim kia.' },
+  { who: 'Lục Phi', say: 'Nó ghét gì?' },
+  { who: 'Hồng tỷ', say: 'Tiếng chân. Bước nhẹ thôi, nó giật mình là bay sang chụp đèn khác.' },
+];
+
+export const YEU_KE = [
+  { who: 'Yêu Kê', say: 'Huynh đệ, thấy găng tay tôi đẹp không? Hồi trước tôi không đeo.' },
+  { who: 'Lục Phi', say: 'Anh gian lận mấy ván?' },
+  { who: 'Yêu Kê', say: 'Đời tôi có ván nào không gian đâu! Từ hôm nó đậu lên vai, tôi chơi thật, thua sạch, ngủ ngon.' },
+  { who: 'Lục Phi', say: 'Nó nói gì với anh không?' },
+  { who: 'Yêu Kê', say: 'Nó gõ mỏ vào ngón cái tôi. Hai cái. Tôi hiểu liền.' },
+];
+
+export const INTRO_HANG_NHEN = [
+  { who: 'Triệu Đức Trụ', say: 'Lục đại sư, làng tôi mất dê, mất chó, giờ mất luôn ông Ba thợ săn.' },
+  { who: 'Lục Phi', say: 'Để lại gì không?' },
+  { who: 'Triệu Đức Trụ', say: 'Một bông hoa trắng. Chạm vào thì nó chảy nước, như khóc.' },
+  { who: 'Lục Phi', say: 'Sợi tơ tím ở bệ thần tài, rồi hoa khóc tang... Cùng một chỗ cả.' },
+  { who: 'Hổ Tử', say: 'Anh, dê con Tiểu Mị cắn gấu quần em không cho đi.' },
+  { who: 'Lục Phi', say: 'Cho nó theo, nó biết đường. Phi đao răng chó với âm hỏa phù. Chuyến này chủ trận chắc đang đợi mình.' },
+];
+
+export const TRIEU_DUC_TRU = [
+  { who: 'Triệu Đức Trụ', say: 'Tôi chỉ dám tới đây thôi. Ông nội tôi nói trong hang có bàn cờ, ai bước vào là thành quân cờ.' },
+  { who: 'Lục Phi', say: 'Bàn cờ mấy ô?' },
+  { who: 'Triệu Đức Trụ', say: 'Tám. Ở giữa có cái gì nhiều chân lắm.' },
+  { who: 'Lục Phi', say: 'Bát quái. Đốt một cung thì phải đốt luôn cung đối diện, không là tơ mọc lại.' },
+  { who: 'Triệu Đức Trụ', say: 'Cậu nói gì tôi không hiểu, mà nghe cậu nói tôi đỡ sợ.' },
+];
+
+export const TIEU_MI_DE = [
+  { who: 'Lục Phi', say: 'Tiểu Mị, buông áo ra.' },
+  { who: 'Tiểu Mị', say: 'Be.' },
+  { who: 'Lục Phi', say: 'Ông thợ săn hay cho mày ăn cà rốt ở trong đó đúng không?' },
+  { who: 'Tiểu Mị', say: 'Be be.' },
+  { who: 'Lục Phi', say: 'Vậy đứng đây giữ cửa. Tao vô đón ổng.' },
+];
+
+export const INTRO_TONG_TU_PHAT = [
+  { who: 'Người chồng', say: 'Anh là chủ tiệm cầm đồ? Vợ chồng tôi lấy nhau bốn năm, cầu đủ chùa rồi.' },
+  { who: 'Hổ Tử', say: 'Hai người cứ ngồi, để em pha trà.' },
+  { who: 'Người chồng', say: 'Có người bán cho chúng tôi một pho tượng nhỏ, bảo thờ trong phòng ngủ là có con.' },
+  { who: 'Lục Phi', say: 'Rồi có chưa?' },
+  { who: 'Người chồng', say: 'Có. Vợ tôi mang thai được ba tháng. Mà đêm nào pho tượng cũng đổi tư thế.' },
+  { who: 'Lục Phi', say: '...Hổ Tử, đóng cửa tiệm lại. Cái hồ lô vừa gọi tên anh lần nữa.' },
+];
+
 export const TRINH_VINH_HUNG = [
   { who: 'Trình Vĩnh Hưng', say: 'Mấy bác ấy đi bộ từ sáu giờ sáng. Tôi nói để tôi đi thôi, không ai chịu về.' },
   { who: 'Lục Phi', say: 'Em anh quay phim để làm gì?' },

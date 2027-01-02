@@ -101,11 +101,68 @@ export const ACT_SAY: Record<ActKind, Partial<Record<ActCue, ActLine>>> = {
     on: { sfx: 've-keu', toast: 'Ba hũ ve kêu lần lượt! Nhớ thứ tự, im rồi thì quất lại đúng như vậy.' },
     tick: { sfx: 've-keu' }, good: { sfx: 'trung-dich', label: 'Đúng hũ!' }, bad: { sfx: 've-keu' },
   },
+  steps: {
+    on: { sfx: 'giay-go', toast: 'Đôi giày gõ nhịp! Đứng lên dấu giày đang sáng trước khi vòng khép.' },
+    tick: { sfx: 'giay-go' }, good: { sfx: 'trung-dich', label: 'Đúng nhịp!' }, bad: { sfx: 'trung-don' },
+  },
+  drop: {
+    on: { sfx: 'ao-khoac', toast: 'Đồ trên mái rơi xuống! Tránh bóng tròn dưới sàn, bóng lăn tới thì quất trả.' },
+    tick: { sfx: 'an-dap' }, good: { sfx: 'trung-dich', label: 'Trả bóng!' }, bad: { sfx: 'trung-don' },
+  },
+  finger: {
+    on: { sfx: 'xuong-chi', toast: 'Ngón tay xương chỉ vào mình! Vệt sáng đổi đỏ thì bước ngang.' },
+    tick: { sfx: 'xuong-chi' }, good: { sfx: 'trung-dich', label: 'Trượt rồi!' }, bad: { sfx: 'trung-don' },
+  },
+  steam: {
+    on: { sfx: 'banh-xe-mi', toast: 'Xe mì lao ra từ làn hơi! Né ngang rồi quất vào xe.' },
+    tick: { sfx: 'banh-xe-mi' }, good: { sfx: 'trung-dich', label: 'Đổ nồi!' }, bad: { sfx: 'trung-don' },
+  },
+  pounce: {
+    on: { sfx: 'ngay-ngu', toast: 'Nó nhấp nhổm vờ lao! Mắt vàng thì nhịn, mắt đỏ mới quất.' },
+    tick: { sfx: 'gam-da' }, good: { sfx: 'trung-dich', label: 'Trúng mõm!' }, bad: { sfx: 'trung-don' },
+  },
+  roots: {
+    on: { sfx: 'lo-nut', toast: 'Rễ mọc quanh chân! Tìm gốc rễ sáng đỏ mà quất.' },
+    tick: { sfx: 'bun-sui' }, good: { sfx: 'trung-dich', label: 'Đứt rễ cái!' }, bad: { sfx: 'trung-don' },
+  },
+  walls: {
+    on: { sfx: 'bun-sui', toast: 'Tường bùn trườn tới! Chạy vào khe sáng.' },
+    tick: { sfx: 'bun-sui' }, good: { sfx: 'trung-dich', label: 'Lọt khe!' }, bad: { sfx: 'bun-nem' },
+  },
+  coffin: {
+    on: { sfx: 'am-hoa', toast: 'Quan tài hỉ bám theo sau lưng! Quay lại nhìn thẳng vào nó.' },
+    tick: { sfx: 'thuyen-ket' }, good: { sfx: 'trung-dich', label: 'Nó lui rồi!' }, bad: { sfx: 'trung-don' },
+  },
+  imps: {
+    on: { sfx: 'quy-cuoi', toast: 'Năm con quỷ xoay vòng! Chỉ quất con đang cười.' },
+    tick: { sfx: 'quy-cuoi' }, good: { sfx: 'trung-dich', label: 'Đúng con thật!' }, bad: { sfx: 'quy-cuoi' },
+  },
+  rings: {
+    on: { sfx: 'but-quet', toast: 'Bút vẽ vòng sinh tử! Vàng thì vào, đỏ thì ra.' },
+    tick: { sfx: 'but-quet' }, good: { sfx: 'trung-dich', label: 'Thoát nét bút!' }, bad: { sfx: 'trung-don' },
+  },
+  bulls: {
+    on: { sfx: 'gam-da', toast: 'Bò điên cào đất! Né ngang đường lao, nó cắm sừng thì quất.' },
+    tick: { sfx: 'dat-rung' }, good: { sfx: 'trung-dich', label: 'Trúng hông!' }, bad: { sfx: 'trung-don' },
+  },
+  tiles: {
+    on: { sfx: 'quan-bai', toast: 'Sáu quân bài lật ra! Giẫm đủ ba quân giống nhau.' },
+    tick: { sfx: 'quan-bai' }, good: { sfx: 'trung-dich', label: 'Đủ bộ ba!' }, bad: { sfx: 'danh-bai' },
+  },
+  quills: {
+    on: { sfx: 'vo-canh', toast: 'Lông xương rơi xuống! Né vòng đỏ, rồi né đường lông bay về.' },
+    tick: { sfx: 'long-xuong' }, good: { sfx: 'trung-dich', label: 'Né được!' }, bad: { sfx: 'long-xuong' },
+  },
+  web: {
+    on: { sfx: 'to-dut', toast: 'Lưới tơ giăng kín sân! Vừa chạy vừa quất đứt bốn nút tơ sáng.' },
+    tick: { sfx: 'doc-ro' }, good: { sfx: 'trung-dich', label: 'Đứt nút!' }, bad: { sfx: 'doc-ro' },
+  },
 };
 /** Dáng của tà vật theo chiêu đang ra (từ vụ 63). */
 export const MOVE_MODE: Record<string, string> = { 'khoc-vong': 'khoc', 'bat-chuoc': 'guong', 'ken-dua-tang': 'ken', 'nho-toc': 'toc', 'khoi-phan': 'khoi', 'ba-duoi': 'duoi', 'chuong-mau': 'chuong', 'cau-da': 'cau', 'gam-loc': 'gam', 'do-nguoi': 'do', 'phun-doc': 'phun', 'ban-tay-phat': 'tay', 'sap-nong': 'sap', 'trao-ngoc': 'ngoc', 'song-mau': 'song',
   'viet-tro': 'viet', 'bat-nap-quan': 'nap', 'tha-trung-con': 'goi', 'phun-nhot': 'phun', 'goi-doan-lac-da': 'goi', 'hat-ai-oan': 'hat', 'bay-cuu-tinh': 'tran', 'dam-giao': 'dao', 'phun-soi': 'phun', 'hu-dai': 'hu', 'sau-lung': 'lan', 'kim-den': 'kim', 'hai-kim-quet': 'quet', 'chuong-dong-ho': 'chuong', 'loa-noi-xau': 'noi', 'hu-loa': 'hu',
-  'goi-bup-be-bun': 'goi', 'la-lieu-bay': 'phun', 'om-man-thuyen': 'om', 'phun-nuoc-song': 'phun', 'tha-khi-xac': 'khi', 'nhay-chom': 'chom', 'tron-mat': 'mat', 'nem-dao-bep': 'nem', 'tung-khan-voan': 'tung', 'khoc-kieu': 'khoc', 'dap-an': 'an', 'ganh-quan-uy': 'quat', 'buoc-to-hong': 'buoc', 'rao-hon-thu': 'rao', 've-keu-ba-tieng': 've', 'rung-canh-vang': 'rung' };
+  'goi-bup-be-bun': 'goi', 'la-lieu-bay': 'phun', 'om-man-thuyen': 'om', 'phun-nuoc-song': 'phun', 'tha-khi-xac': 'khi', 'nhay-chom': 'chom', 'tron-mat': 'mat', 'nem-dao-bep': 'nem', 'tung-khan-voan': 'tung', 'khoc-kieu': 'khoc', 'dap-an': 'an', 'ganh-quan-uy': 'quat', 'buoc-to-hong': 'buoc', 'rao-hon-thu': 'rao', 've-keu-ba-tieng': 've', 'rung-canh-vang': 'rung',
+  'go-nhip': 'mua', 'xoay-tren-mui': 'xoay', 'xo-do-tren-mai': 'xo', 'quat-ten': 'quat', 'chi-toi': 'chi', 'dam-dat-xuong': 'giam', 'day-xe-trong-hoi': 'day', 'hat-nuoc-leo': 'hat', 'vo-lao': 'vo', 'tru-giong-nguoi': 'tru', 'goi-re': 're', 'nem-qua-do': 'nem', 'dung-tuong-bun': 'dung', 'phun-bun': 'phun', 'ruoc-quan-tai': 'ruoc', 'rai-tien-giay': 'rai', 'tha-ngu-quy': 'tha', 'nem-bua-vang': 'nem', 've-vong-sinh-tu': 've', 'phong-nam-giac': 'phong', 'cao-dat-lao': 'lao', 'giam-chuong': 'giam', 'up-sau-quan': 'up', 'xep-thanh-tuong': 'xo', 'ru-long-xuong': 'ru', 'vo-canh-xuong': 'vo', 'giang-thien-la': 'giang', 'phun-noc': 'phun' };
 /** Câu báo lúc nghi thức bắt đầu. */
 export const RITE_START: Record<RiteKind, string> = {
   tears: 'Nó ngồi sụp xuống mà khóc. Bưng bát hứng nước mắt! Lúc nó nín khóc thì đứng lại bịt tai.',
@@ -132,4 +189,18 @@ export const RITE_START: Record<RiteKind, string> = {
   wine: 'Nó đòi uống rượu! Múc rượu, rót đúng vạch, nó liếc thì dừng tay.',
   knock: 'Cả hành lang cùng gõ cửa! Người gõ ba, quỷ gõ bốn, dán bùa cho đúng.',
   swarm: 'Bầy ve vàng ngửi thấy mùi nước mắt! Dụ chúng bay ngang chậu lửa.',
+  mirrors: 'Gương sáng lên khắp phòng! Chỉ soi tấm có bóng quay mặt ra.',
+  cage: 'Lồng sắt còn năm then! Áo khoác lặng thì kéo, nổi khí đen thì buông.',
+  elements: 'Trận ngũ hành mở rồi! Cầm phù trên bệ, đặt vào giữa theo vòng tương sinh.',
+  alley: 'Bà cụ đẩy xe đi trước! Theo sau vài bước, xe dừng thì mình dừng.',
+  sleeper: 'Nó ngủ rồi! Dìu Lương Ca ra cửa, tiếng ngáy ngừng thì đứng im.',
+  furnace: 'Lò nứt rồi! Đâm kim thêu vào vết nứt đang sáng, tránh lưỡi lửa quay.',
+  carve: 'Nhà bùn phập phồng! Chỗ nào phồng lên thì chạy tới quất xẹp.',
+  douse: 'Âm hỏa bén khắp hành lang! Múc nước âm, hắt tắt từng ngọn.',
+  charms: 'Năm lá bùa lộ ra! Giẫm nát lá nào không có quỷ canh.',
+  ink: 'Mực bò về bốn ngọn nến! Chạy tới đầu vệt mực mà lau.',
+  blades: 'Chín cán dao lộ ra dưới nền! Dao nguội thì nhổ, dao đỏ thì đợi.',
+  table: 'Bài gọi cửa nào thì chạy tới ghế đó mà đánh! Thấy phát đỏ thì rời bàn.',
+  net: 'Con chim đi đậu chỗ khác! Lại gần thật nhẹ rồi chụp lưới.',
+  silk: 'Tám sợi tơ hiện ra! Đốt một sợi, chạy ngay sang sợi đối diện.',
 };
