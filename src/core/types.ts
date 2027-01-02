@@ -21,6 +21,7 @@ export type ItemId = 'gao-nep' | 'nen-trang' | 'giay-chu-sa' | 'hoi-khi-dan' | '
   | 'bat-hung-le' | 'kim-vang' | 'guong-cot' | 'bui-xui'
   | 'binh-dau-me' | 'rua-da' | 'den-tim-sen' | 'bua-thoat-hiem'
   | 'nen-chan-ngon' | 'giap-da-rong' | 'luc-lac-dong' | 'gang-tay-ong-noi' | 'day-dong' | 'den-don-bong' | 'qua-can-chi-do' | 'thuoc-dan-co'
+  | 'ten-chu-sa' | 'tro-huong' | 'moc-vo-tinh' | 'ao-rong' | 'keo-tinh-cot' | 'vo-ruou-nep' | 'bua-giu-cua' | 'nuoc-mat-ve'
   | 'dui-trong' | 'gai-bo-ket' | 'bua-dinh-than' | 'den-cong-duc';
 export type TalismanId = 'tru-ta' | 'tran-quy' | 'ho-than' | 'dan-lo' | 'loi';
 export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ran-con' | 'hu-am-tram' | 'long-quy-nha'
@@ -41,7 +42,8 @@ export type RelicId = 'day-chuyen-xuong' | 'tien-quy-doi' | 'da-ran-me' | 'da-ra
   | 'dong-phuc-y-ta' | 'hat-sen-do' | 'chay-go' | 'hoa-loa-ken' | 'hoa-phach' | 'mat-na-vang' | 'goi-gom' | 'mau-da-chi-duong'
   | 'nam-quy-khoc' | 'nguoi-giay-the-mang' | 'hop-phan-ngoc-dung' | 'duoi-ho-ly'
   | 'su-tu-chan-giay' | 'vay-hai-mau' | 'nen-tim-quy' | 'am-linh-chau'
-  | 'gay-phu-ke' | 'rang-sa-trung' | 'khan-voan-ca-nu' | 'la-ban-cuu-tinh' | 'nanh-thuy-tinh' | 'dao-ngan-khong-bong' | 'kim-phut-gi' | 'hu-co-cam';
+  | 'gay-phu-ke' | 'rang-sa-trung' | 'khan-voan-ca-nu' | 'la-ban-cuu-tinh' | 'nanh-thuy-tinh' | 'dao-ngan-khong-bong' | 'kim-phut-gi' | 'hu-co-cam'
+  | 'canh-lieu-am' | 'day-cho-den' | 'nanh-luc-mao' | 'dao-bep-vay-ca' | 'khan-hi-phai' | 'an-ha-ba' | 'cuon-to-hong' | 've-ngoc-cam';
 export type StaffId = 'ho-tu' | 'hac-tu';
 export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-bai' | 'tieu-quy'
   | 'quy-dau-dao' | 'tan-nuong' | 'tieu-my'
@@ -61,7 +63,8 @@ export type EnemyId = 'quy-da-anh' | 'nga-quy' | 'xa-mau' | 'ran-con' | 'ty-ty-b
   | 'y-ta-dam-mau' | 'so-chin' | 'cuong-thi-xanh' | 'hoa-bai-nguyet' | 'dao-si-da-la' | 'mat-na-cuoi' | 'yeu-goi' | 'do-te-dem-mua'
   | 'quy-me-khoc' | 'truong-nguoi-giay' | 'ngoc-dien' | 'ho-ly-ba-duoi'
   | 'su-tu-nuot-loc' | 'song-dau-xa' | 'lao-khi-nen' | 'trai-tinh'
-  | 'linh-quan-quy' | 'sa-trung-mau' | 'ca-nu-sa-mac' | 'thi-tuong-cuu-tinh' | 'lang-vuong-cat' | 'anh-sat' | 'dong-ho-doi-no' | 'co-luoi-dai';
+  | 'linh-quan-quy' | 'sa-trung-mau' | 'ca-nu-sa-mac' | 'thi-tuong-cuu-tinh' | 'lang-vuong-cat' | 'anh-sat' | 'dong-ho-doi-no' | 'co-luoi-dai'
+  | 'am-lieu-ba' | 'xac-om-thuyen' | 'luc-mao-cuong' | 'ngu-yeu-dau-bep' | 'tan-nuong-kieu-do' | 'ha-ba-gia' | 'am-ba-moi' | 'kim-thien-co';
 export type Difficulty = 'de' | 'thuong' | 'kho';
 
 export interface Vec2 { x: number; z: number }

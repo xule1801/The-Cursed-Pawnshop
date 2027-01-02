@@ -472,4 +472,52 @@ export const RELICS: Record<RelicId, RelicDef> = {
     skill: 'Trùng câm cắn: mất 115 sát khí, hồi 35 dương khí.',
     price: 204000, refine: 105, mana: 55, root: 0, cooldown: 35, backlash: 65, bite: 115, heal: 35,
   },
+  'canh-lieu-am': {
+    id: 'canh-lieu-am', name: 'Nhành liễu âm',
+    desc: 'Cắm trong lọ không nước vẫn xanh. Đêm trăng nó tự đung đưa, và đếm người trong tiệm.',
+    skill: 'Rễ liễu quấn chân: mất 125 sát khí, giữ chân 2 giây.',
+    price: 207000, refine: 105, mana: 55, root: 2, cooldown: 34, backlash: 65, bite: 125, heal: 0,
+  },
+  'day-cho-den': {
+    id: 'day-cho-den', name: 'Dây lông chó đen',
+    desc: 'Dây bện lông chó đen, một đầu có móc sắt. Tiểu Hắc thấy nó là nằm úp mặt vào tường.',
+    skill: 'Dây siết: mất 150 sát khí.',
+    price: 210000, refine: 105, mana: 55, root: 0, cooldown: 35, backlash: 65, bite: 150, heal: 0,
+  },
+  'nanh-luc-mao': {
+    id: 'nanh-luc-mao', name: 'Nanh lục mao',
+    desc: 'Chiếc nanh xanh rêu dài bằng ngón tay giữa. Để cạnh chậu cá thì cá xếp hàng bơi một chiều.',
+    skill: 'Một cú ngoạm: mất 155 sát khí.',
+    price: 213000, refine: 105, mana: 55, root: 0, cooldown: 36, backlash: 65, bite: 155, heal: 0,
+  },
+  'dao-bep-vay-ca': {
+    id: 'dao-bep-vay-ca', name: 'Dao bếp vảy cá',
+    desc: 'Dao to bản, cán bọc vảy. Hổ Tử mượn làm cá một lần, cá tự nằm ngay ngắn, từ đó cậu ấy ăn chay hai ngày.',
+    skill: 'Nhát dao gọn: mất 130 sát khí, tà vật hở sườn 2,5 giây.',
+    price: 216000, refine: 105, mana: 55, root: 0, cooldown: 34, backlash: 65, bite: 130, heal: 0, expose: 2.5,
+  },
+  'khan-hi-phai': {
+    id: 'khan-hi-phai', name: 'Khăn hỉ phai màu',
+    desc: 'Khăn đỏ giặt mãi thành hồng. Ai sắp lấy người mình không thương mà chạm vào thì khăn đổi sang trắng.',
+    skill: 'Khăn phủ xuống: mất 110 sát khí, hồi 42 dương khí.',
+    price: 219000, refine: 105, mana: 55, root: 0, cooldown: 35, backlash: 65, bite: 110, heal: 42,
+  },
+  'an-ha-ba': {
+    id: 'an-ha-ba', name: 'Ấn Hà Bá giả',
+    desc: 'Khắc chữ ngược, đóng ra đọc thành “Ăn Hết”. Dùng chặn cửa rất tốt.',
+    skill: 'Ấn dập: mất 135 sát khí, giữ chân 2 giây.',
+    price: 222000, refine: 105, mana: 55, root: 2, cooldown: 36, backlash: 65, bite: 135, heal: 0,
+  },
+  'cuon-to-hong': {
+    id: 'cuon-to-hong', name: 'Cuộn tơ hồng',
+    desc: 'Chỉ hồng không có đầu cuối. Buộc vào tay hai người ghét nhau thì họ vẫn ghét nhau, chỉ là không đi xa được.',
+    skill: 'Dây buộc ba vòng: mất 120 sát khí, giữ chân 2,5 giây.',
+    price: 225000, refine: 105, mana: 55, root: 2.5, cooldown: 34, backlash: 65, bite: 120, heal: 0,
+  },
+  've-ngoc-cam': {
+    id: 've-ngoc-cam', name: 'Ve ngọc câm',
+    desc: 'Con ve ngọc không kêu. Đặt dưới gối thì ngủ ngon, sáng dậy thấy nó đổi chỗ.',
+    skill: 'Im lặng một khắc: mất 130 sát khí, tà vật hở sườn 2 giây.',
+    price: 228000, refine: 105, mana: 55, root: 0, cooldown: 35, backlash: 65, bite: 130, heal: 0, expose: 2,
+  },
 };

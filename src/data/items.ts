@@ -338,4 +338,36 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     id: 'thuoc-dan-co', name: 'Gói thuốc dẫn cổ', price: 930, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
     desc: 'Miêu Tô Tô gói trong lá chuối khô. Mùi này cổ trùng ngửi là thò đầu ra, nhưng kéo mạnh thì nó cắn.',
   },
+  'ten-chu-sa': {
+    id: 'ten-chu-sa', name: 'Bó tên chu sa', price: 940, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Sáu mũi tên sắt nhúng chu sa, đuôi buộc lông gà. Kim khắc mộc: cây cỏ thành tinh gặp nó thì khô nhựa.',
+  },
+  'tro-huong': {
+    id: 'tro-huong', name: 'Hũ tàn hương', price: 950, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Tàn nhang gom từ ba ngôi miếu ven sông. Rắc thành vòng kín thì người dưới nước không với qua được.',
+  },
+  'moc-vo-tinh': {
+    id: 'moc-vo-tinh', name: 'Bộ móc vô tình', price: 960, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Bốn cái móc sắt sáu ngạnh, nối xích dài. Nghề vớt xác gọi vậy vì móc trúng rồi thì không được nghĩ ngợi.',
+  },
+  'ao-rong': {
+    id: 'ao-rong', name: 'Tấm áo rong', price: 970, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Rong sông bện thành áo choàng, mặc vào là thành một đám rong biết đi. Nhớ đừng đi.',
+  },
+  'keo-tinh-cot': {
+    id: 'keo-tinh-cot', name: 'Cây kéo bạc', price: 980, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Kéo của người khuân xác để lại, lưỡi bạc đã xỉn. Cắt được thứ buộc người chết, không cắt được giấy.',
+  },
+  'vo-ruou-nep': {
+    id: 'vo-ruou-nep', name: 'Vò rượu nếp cái', price: 990, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Rượu nấu ba lần, thả thêm một viên thuốc ngủ của Miêu Tô Tô. Cá uống còn say.',
+  },
+  'bua-giu-cua': {
+    id: 'bua-giu-cua', name: 'Xấp bùa giữ cửa', price: 1000, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Bùa vàng khổ nhỏ vừa mắt mèo. Dán lên cửa có quỷ thì yên, dán nhầm cửa người thì mất lòng hàng xóm.',
+  },
+  'nuoc-mat-ve': {
+    id: 'nuoc-mat-ve', name: 'Lọ nước mắt ve', price: 1010, dong: null, damage: 0, castTime: 0, mana: 0, usable: false,
+    desc: 'Mỗi con ve chỉ rơi một giọt lúc lột xác. Bôi lên cổ tay thì cả bầy ve tìm tới, chạy cho nhanh.',
+  },
 };

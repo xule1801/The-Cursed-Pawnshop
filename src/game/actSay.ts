@@ -69,10 +69,43 @@ export const ACT_SAY: Record<ActKind, Partial<Record<ActCue, ActLine>>> = {
     on: { sfx: 'loa-re', toast: 'Ba thùng loa phồng cùng nhịp, một thùng lệch! Tới quất đúng thùng lệch.' },
     tick: { sfx: 'loa-re' }, good: { sfx: 'keo-luoi', label: 'Đúng loa!' }, bad: { sfx: 'loa-re' },
   },
+  mud: {
+    on: { sfx: 'bun-sui', toast: 'Búp bê bùn trồi lên quanh chân! Quay lại quất từng con trước khi nó ném.' },
+    tick: { sfx: 'bun-sui' }, good: { sfx: 'trung-dich', label: 'Tan bùn!' }, bad: { sfx: 'bun-nem' },
+  },
+  tilt: {
+    on: { sfx: 'thuyen-ket', toast: 'Xác ôm một bên mạn, thuyền sắp lật! Chạy sang bên kia đứng cho cân.' },
+    tick: { sfx: 'thuyen-ket' }, good: { sfx: 'tan-huong', label: 'Giữ được thuyền!' }, bad: { sfx: 'bun-nem' },
+  },
+  breath: {
+    on: { sfx: 'muc-loang', toast: 'Khí xác nhuộm đen cả nước! Chạy tới từng bong bóng khí mà hớp.' },
+    tick: { sfx: 'bong-khi' }, good: { sfx: 'bong-khi', label: 'Hớp được hơi!' }, bad: { sfx: 'muc-loang' },
+  },
+  freeze: {
+    on: { sfx: 'muc-loang', toast: 'Mực loang dưới chân thì bước ra. Mắt nó mở to thì ĐỨNG IM!' },
+    tick: { sfx: 'mat-mo' }, good: { sfx: 'bong-khi', label: 'Không thấy mình!' }, bad: { sfx: 'dao-anh' },
+  },
+  veils: {
+    on: { sfx: 'lua-roi', toast: 'Khăn voan rơi theo chân mình rồi nằm lại! Chạy vòng quanh sân, đừng dừng.' },
+    tick: { sfx: 'lua-roi' }, good: { sfx: 'keo-cat', label: 'Thoát khăn!' }, bad: { sfx: 'lua-roi' },
+  },
+  seal: {
+    on: { sfx: 'mat-mo', toast: 'Bóng ấn đuổi theo! Nó đỏ lên thì nhảy ra, ấn lún xuống thì quất.' },
+    tick: { sfx: 'an-dap' }, good: { sfx: 'an-nut', label: 'Nứt ấn!' }, bad: { sfx: 'an-dap' },
+  },
+  thread: {
+    on: { sfx: 'lua-roi', toast: 'Tơ hồng buộc mình với chú rể giấy! Chạy sao cho sợi dây vắt qua ngọn nến.' },
+    tick: { sfx: 'lua-roi' }, good: { sfx: 'to-chay', label: 'Đứt tơ!' }, bad: { sfx: 'trung-don' },
+  },
+  chorus: {
+    on: { sfx: 've-keu', toast: 'Ba hũ ve kêu lần lượt! Nhớ thứ tự, im rồi thì quất lại đúng như vậy.' },
+    tick: { sfx: 've-keu' }, good: { sfx: 'trung-dich', label: 'Đúng hũ!' }, bad: { sfx: 've-keu' },
+  },
 };
 /** Dáng của tà vật theo chiêu đang ra (từ vụ 63). */
 export const MOVE_MODE: Record<string, string> = { 'khoc-vong': 'khoc', 'bat-chuoc': 'guong', 'ken-dua-tang': 'ken', 'nho-toc': 'toc', 'khoi-phan': 'khoi', 'ba-duoi': 'duoi', 'chuong-mau': 'chuong', 'cau-da': 'cau', 'gam-loc': 'gam', 'do-nguoi': 'do', 'phun-doc': 'phun', 'ban-tay-phat': 'tay', 'sap-nong': 'sap', 'trao-ngoc': 'ngoc', 'song-mau': 'song',
-  'viet-tro': 'viet', 'bat-nap-quan': 'nap', 'tha-trung-con': 'goi', 'phun-nhot': 'phun', 'goi-doan-lac-da': 'goi', 'hat-ai-oan': 'hat', 'bay-cuu-tinh': 'tran', 'dam-giao': 'dao', 'phun-soi': 'phun', 'hu-dai': 'hu', 'sau-lung': 'lan', 'kim-den': 'kim', 'hai-kim-quet': 'quet', 'chuong-dong-ho': 'chuong', 'loa-noi-xau': 'noi', 'hu-loa': 'hu' };
+  'viet-tro': 'viet', 'bat-nap-quan': 'nap', 'tha-trung-con': 'goi', 'phun-nhot': 'phun', 'goi-doan-lac-da': 'goi', 'hat-ai-oan': 'hat', 'bay-cuu-tinh': 'tran', 'dam-giao': 'dao', 'phun-soi': 'phun', 'hu-dai': 'hu', 'sau-lung': 'lan', 'kim-den': 'kim', 'hai-kim-quet': 'quet', 'chuong-dong-ho': 'chuong', 'loa-noi-xau': 'noi', 'hu-loa': 'hu',
+  'goi-bup-be-bun': 'goi', 'la-lieu-bay': 'phun', 'om-man-thuyen': 'om', 'phun-nuoc-song': 'phun', 'tha-khi-xac': 'khi', 'nhay-chom': 'chom', 'tron-mat': 'mat', 'nem-dao-bep': 'nem', 'tung-khan-voan': 'tung', 'khoc-kieu': 'khoc', 'dap-an': 'an', 'ganh-quan-uy': 'quat', 'buoc-to-hong': 'buoc', 'rao-hon-thu': 'rao', 've-keu-ba-tieng': 've', 'rung-canh-vang': 'rung' };
 /** Câu báo lúc nghi thức bắt đầu. */
 export const RITE_START: Record<RiteKind, string> = {
   tears: 'Nó ngồi sụp xuống mà khóc. Bưng bát hứng nước mắt! Lúc nó nín khóc thì đứng lại bịt tai.',
@@ -91,4 +124,12 @@ export const RITE_START: Record<RiteKind, string> = {
   drive: 'Nó vỡ thành ba cái bóng! Giơ đèn lùa từng cái xuống giếng.',
   hours: 'Đồng hồ nhả ra từng giờ! Đem trả đúng chỗ ba người, tránh cây kim đang quét.',
   tug: 'Trùng con thò ra khỏi miệng ba người! Lỏng thì kéo, nó gồng thì buông.',
+  arrows: 'Ba mệnh môn của cây liễu hiện ra! Giữ để kéo cung, kim vào vạch xanh thì thả.',
+  ashes: 'Tay thò lên khắp mép thuyền! Chạy một vòng rắc tàn hương cho kín.',
+  capstan: 'Móc trúng rồi! Đứng sau thanh tời mà đẩy, xích rung thì buông tay.',
+  sneak: 'Nó quay đi tìm gia vị! Trùm áo rong, đưa từng bọc vải ra cửa.',
+  knots: 'Cô ấy ngồi yên lại! Cắt bảy dải lụa, dải nằm trên cùng cắt trước.',
+  wine: 'Nó đòi uống rượu! Múc rượu, rót đúng vạch, nó liếc thì dừng tay.',
+  knock: 'Cả hành lang cùng gõ cửa! Người gõ ba, quỷ gõ bốn, dán bùa cho đúng.',
+  swarm: 'Bầy ve vàng ngửi thấy mùi nước mắt! Dụ chúng bay ngang chậu lửa.',
 };

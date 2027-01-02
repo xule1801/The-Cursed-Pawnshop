@@ -796,6 +796,78 @@ export const CO_LUOI_DAI: EnemyDef = {
     { id: 'hu-loa', name: 'Hú chói loa', telegraph: 1.3, range: 5.5, duongKhi: 5, tamTri: 16, cooldown: 11 },
   ],
 };
+/** Cây liễu già bên khúc sông chết. Nó nặn bùn thành búp bê cho đỡ buồn, rồi đếm người đi qua cho vui. */
+export const AM_LIEU_BA: EnemyDef = {
+  id: 'am-lieu-ba', name: 'Âm Liễu Bà', he: 'yeu', satKhi: 1000, speed: 2.1,
+  attacks: [
+    { id: 'quat-canh-lieu', name: 'Quật cành liễu', telegraph: 0.95, range: 3.7, duongKhi: 24, tamTri: 0, cooldown: 3 },
+    { id: 'goi-bup-be-bun', name: 'Gọi búp bê bùn', telegraph: 1.1, range: 14, duongKhi: 20, tamTri: 3, cooldown: 18, act: 'mud' },
+    { id: 'la-lieu-bay', name: 'Phóng lá liễu', telegraph: 1.15, range: 8.5, duongKhi: 20, tamTri: 2, cooldown: 9, lane: 0.88 },
+  ],
+};
+/** Ba người chết đuối cùng một đêm, dính vào nhau mà trôi. Ôm được cái thuyền nào là tưởng mình sắp về tới nhà. */
+export const XAC_OM_THUYEN: EnemyDef = {
+  id: 'xac-om-thuyen', name: 'Trôi Nước Ôm Thuyền', he: 'thi', satKhi: 860, speed: 2,
+  attacks: [
+    { id: 'vo-tay-xac', name: 'Vồ bằng bốn tay', telegraph: 1, range: 3.5, duongKhi: 24, tamTri: 0, cooldown: 3 },
+    { id: 'om-man-thuyen', name: 'Ôm ghì mạn thuyền', telegraph: 1.1, range: 14, duongKhi: 21, tamTri: 3, cooldown: 19, act: 'tilt' },
+    { id: 'phun-nuoc-song', name: 'Ọc nước sông', telegraph: 1.15, range: 8.5, duongKhi: 20, tamTri: 2, cooldown: 9, lane: 0.88 },
+  ],
+};
+/** Cái xác chôn nhầm đất nước, trăm năm không rữa mà mọc lông xanh. Dưới đáy sông này nó là kẻ canh cửa. */
+export const LUC_MAO_CUONG: EnemyDef = {
+  id: 'luc-mao-cuong', name: 'Lục Mao Cương', he: 'thi', satKhi: 1100, speed: 2.5,
+  attacks: [
+    { id: 'vuot-xanh', name: 'Cào móng xanh', telegraph: 0.9, range: 3.4, duongKhi: 26, tamTri: 0, cooldown: 3 },
+    { id: 'tha-khi-xac', name: 'Thả khí xác đen', telegraph: 1.1, range: 14, duongKhi: 22, tamTri: 3, cooldown: 19, act: 'breath' },
+    { id: 'nhay-chom', name: 'Nhảy chồm', telegraph: 1.25, range: 5.2, duongKhi: 24, tamTri: 2, cooldown: 11 },
+  ],
+};
+/** Đầu bếp của phủ Hà Bá, mắt lác, tay dao rất khéo. Nó chỉ ghét đúng một thứ: nguyên liệu biết cử động. */
+export const NGU_YEU_DAU_BEP: EnemyDef = {
+  id: 'ngu-yeu-dau-bep', name: 'Ngư Yêu Đầu Bếp', he: 'yeu', satKhi: 840, speed: 2.4,
+  attacks: [
+    { id: 'chem-dao-bep', name: 'Chém dao bếp', telegraph: 0.95, range: 3.5, duongKhi: 25, tamTri: 0, cooldown: 3 },
+    { id: 'tron-mat', name: 'Trợn mắt soi bếp', telegraph: 1.1, range: 14, duongKhi: 21, tamTri: 4, cooldown: 17, act: 'freeze' },
+    { id: 'nem-dao-bep', name: 'Ném dao bếp', telegraph: 1.1, range: 8.5, duongKhi: 21, tamTri: 2, cooldown: 9, lane: 0.88 },
+  ],
+};
+/** Con gái nhà họ Thẩm, được dâng chung một dòng với trâu, heo và dê. Cô ngồi trong kiệu đợi một người biết chữ đọc lại dòng đó. */
+export const TAN_NUONG_KIEU_DO: EnemyDef = {
+  id: 'tan-nuong-kieu-do', name: 'Tân Nương Kiệu Đỏ', he: 'oan-hon', satKhi: 1220, speed: 2.5,
+  attacks: [
+    { id: 'tay-ao-hi', name: 'Vung tay áo hỉ', telegraph: 0.95, range: 3.5, duongKhi: 23, tamTri: 2, cooldown: 3 },
+    { id: 'tung-khan-voan', name: 'Tung khăn voan đỏ', telegraph: 1.1, range: 14, duongKhi: 21, tamTri: 4, cooldown: 18, act: 'veils' },
+    { id: 'khoc-kieu', name: 'Khóc trong kiệu', telegraph: 1.3, range: 5.5, duongKhi: 5, tamTri: 16, cooldown: 11 },
+  ],
+};
+/** Con cá trê tu lâu năm nhặt được mũ quan, từ đó tự phong làm thần sông. Dân dâng gì nó cũng ăn, rồi chê ít. */
+export const HA_BA_GIA: EnemyDef = {
+  id: 'ha-ba-gia', name: 'Hà Bá Giả', he: 'yeu', satKhi: 1180, speed: 1.9,
+  attacks: [
+    { id: 'quat-duoi-beo', name: 'Quật đuôi', telegraph: 1.05, range: 3.8, duongKhi: 26, tamTri: 0, cooldown: 3 },
+    { id: 'dap-an', name: 'Dập ấn quan', telegraph: 1.1, range: 14, duongKhi: 24, tamTri: 3, cooldown: 18, act: 'seal' },
+    { id: 'ganh-quan-uy', name: 'Quát quan uy', telegraph: 1.3, range: 5.5, duongKhi: 10, tamTri: 13, cooldown: 11 },
+  ],
+};
+/** Sống làm mai cho người, chết làm mai cho ma. Cả đời bà chưa từng hỏi cô dâu nào một câu: có ưng không. */
+export const AM_BA_MOI: EnemyDef = {
+  id: 'am-ba-moi', name: 'Bà Mối Âm', he: 'oan-hon', satKhi: 1300, speed: 2.3,
+  attacks: [
+    { id: 'khay-sinh-le', name: 'Phang khay sính lễ', telegraph: 0.95, range: 3.4, duongKhi: 23, tamTri: 1, cooldown: 3 },
+    { id: 'buoc-to-hong', name: 'Buộc dây tơ hồng', telegraph: 1.1, range: 14, duongKhi: 21, tamTri: 4, cooldown: 19, act: 'thread' },
+    { id: 'rao-hon-thu', name: 'Ném hôn thư', telegraph: 1.1, range: 8.5, duongKhi: 18, tamTri: 4, cooldown: 9, lane: 0.88 },
+  ],
+};
+/** Cái vỏ hình người của một cổ sư, bên trong là con ve vàng lớn. Chủ nó trốn mất rồi, nó vẫn đứng đó mà kêu. */
+export const KIM_THIEN_CO: EnemyDef = {
+  id: 'kim-thien-co', name: 'Kim Thiền Cổ', he: 'trung-co', satKhi: 660, speed: 2.6,
+  attacks: [
+    { id: 'canh-dao', name: 'Chém cánh vàng', telegraph: 0.9, range: 3.4, duongKhi: 24, tamTri: 0, cooldown: 3 },
+    { id: 've-keu-ba-tieng', name: 'Cho ve kêu ba tiếng', telegraph: 1.1, range: 14, duongKhi: 21, tamTri: 5, cooldown: 20, act: 'chorus' },
+    { id: 'rung-canh-vang', name: 'Rung cánh chói tai', telegraph: 1.3, range: 5.5, duongKhi: 6, tamTri: 15, cooldown: 11 },
+  ],
+};
 export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'nga-quy': NGA_QUY, 'xa-mau': XA_MAU,
   'ran-con': RAN_CON, 'ty-ty-bai': TY_TY_BAI, 'tieu-quy': TIEU_QUY,
   'quy-dau-dao': QUY_DAU_DAO, 'tan-nuong': TAN_NUONG, 'tieu-my': TIEU_MY,
@@ -815,5 +887,6 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = { 'quy-da-anh': QUY_DA_ANH, 'n
   'quy-me-khoc': QUY_ME_KHOC, 'truong-nguoi-giay': TRUONG_NGUOI_GIAY, 'ngoc-dien': NGOC_DIEN, 'ho-ly-ba-duoi': HO_LY_BA_DUOI,
   'su-tu-nuot-loc': SU_TU_NUOT_LOC, 'song-dau-xa': SONG_DAU_XA, 'lao-khi-nen': LAO_KHI_NEN, 'trai-tinh': TRAI_TINH,
   'linh-quan-quy': LINH_QUAN_QUY, 'sa-trung-mau': SA_TRUNG_MAU, 'ca-nu-sa-mac': CA_NU_SA_MAC, 'thi-tuong-cuu-tinh': THI_TUONG_CUU_TINH, 'lang-vuong-cat': LANG_VUONG_CAT, 'anh-sat': ANH_SAT, 'dong-ho-doi-no': DONG_HO_DOI_NO, 'co-luoi-dai': CO_LUOI_DAI,
+  'am-lieu-ba': AM_LIEU_BA, 'xac-om-thuyen': XAC_OM_THUYEN, 'luc-mao-cuong': LUC_MAO_CUONG, 'ngu-yeu-dau-bep': NGU_YEU_DAU_BEP, 'tan-nuong-kieu-do': TAN_NUONG_KIEU_DO, 'ha-ba-gia': HA_BA_GIA, 'am-ba-moi': AM_BA_MOI, 'kim-thien-co': KIM_THIEN_CO,
   'niem-linh': NIEM_LINH, 'quy-da-nguoi': QUY_DA_NGUOI, 'am-khuyen': AM_KHUYEN,
 };

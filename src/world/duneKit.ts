@@ -23,7 +23,7 @@ export function ruinWall(x0: number, z0: number, x1: number, z1: number, h: numb
 /** Dải sương đứng, tan dần ra hai đầu và lên trên nên không lộ mép phẳng. */
 export function mistBand(w: number, h: number, color: number, opacity: number): THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial> {
   const g = new THREE.PlaneGeometry(w, h, 40, 8).translate(0, h / 2, 0); const p = g.attributes.position!; const c = new Float32Array(p.count * 4);
-  for (let i = 0; i < p.count; i++) { const u = Math.abs(p.getX(i)) / (w / 2); const v = p.getY(i) / h; c.set([1, 1, 1, (1 - u * u) ** 1.5 * (1 - v) ** 1.6 * (0.8 + 0.2 * Math.sin(p.getX(i) * 1.7))], i * 4); } g.setAttribute('color', new THREE.BufferAttribute(c, 4));
+  for (let i = 0; i < p.count; i++) { const u = Math.abs(p.getX(i)) / (w / 2); const v = p.getY(i) / h; c.set([1, 1, 1, Math.max(0, 1 - u * u) ** 1.5 * Math.max(0, 1 - v) ** 1.6 * (0.8 + 0.2 * Math.sin(p.getX(i) * 1.7))], i * 4); } g.setAttribute('color', new THREE.BufferAttribute(c, 4));
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, vertexColors: true })); m.renderOrder = 3; return m;
 }
 /** Tảng đá sa thạch bị gió bào. */

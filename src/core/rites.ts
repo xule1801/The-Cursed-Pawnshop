@@ -2,7 +2,8 @@ import { dist, type Vec2 } from './types';
 import type { SfxName } from '../audio/themes';
 
 export type RiteKind = 'tears' | 'sew' | 'eyes' | 'quarrel' | 'mice' | 'turtle' | 'statues' | 'dome'
-  | 'flame' | 'heart' | 'dowse' | 'nine' | 'pegs' | 'drive' | 'hours' | 'tug';
+  | 'flame' | 'heart' | 'dowse' | 'nine' | 'pegs' | 'drive' | 'hours' | 'tug'
+  | 'arrows' | 'ashes' | 'capstan' | 'sneak' | 'knots' | 'wine' | 'knock' | 'swarm';
 export type RiteCue = 'good' | 'bad' | 'tick' | 'slip';
 export type RiteEvent = { type: 'rite'; cue: RiteCue; sfx: SfxName; at?: Vec2; /** Chữ bay trên đầu. */ label?: string; /** Dòng báo giữa màn hình. */ text?: string } | { type: 'success' } | { type: 'fail' };
 export interface RiteInput { player: Vec2; facing: number; interact: boolean; attack: boolean }
