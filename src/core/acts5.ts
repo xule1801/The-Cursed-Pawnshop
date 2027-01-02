@@ -21,12 +21,13 @@ export class CoffinAct implements Act {
   }
 }
 
-export const IMPS = { count: 5, rounds: 4, need: 3, r: 1.9, spin: 0.85, think: 3.6, rest: 0.7, show: 0.5 };
+export const IMPS = { count: 5, rounds: 4, need: 3, r: 1.9, spin: 1.05, think: 3.1, rest: 0.6, show: 0.5 };
 /** Năm con quỷ xoay vòng quanh mình, bốn con chỉ là bóng. Con thật là con đang cười, quất đúng nó. */
 export class ImpsAct implements Act {
   readonly kind = 'imps'; readonly daze = 3.7; won = false; imps: Vec2[] = []; real = 0; left: number = IMPS.think; round = 1; private yaw: number; private good = 0; private rest = 0;
   constructor(readonly def: AttackDef, w: ActWorld) { this.yaw = w.rng() * Math.PI * 2; this.real = pickOne(IMPS.count, w.rng); this.ring(w); }
-  prey(): Vec2 | null { return this.imps[this.real] ?? null; }
+  /** Phải tự nhìn mà chọn, game không ngắm hộ kẻo lộ con thật. */
+  prey(): null | false { return this.imps.length ? false : null; }
   /** Nó đang há miệng cười hay không: cười từng đợt, lúc đầu thì chưa. */
   get laughing(): boolean { const t = IMPS.think - this.left; return t > IMPS.show && Math.sin(t * 9) > -0.35; }
   private ring(w: ActWorld): void { this.imps = Array.from({ length: IMPS.count }, (_, i) => off(w.player, this.yaw + (i * Math.PI * 2) / IMPS.count, IMPS.r)); }

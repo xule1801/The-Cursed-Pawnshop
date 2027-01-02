@@ -897,11 +897,11 @@ export const CUC_AC_CHI_COT: EnemyDef = {
 };
 /** Bà đẩy xe mì qua ngõ này ba mươi năm, đợi đứa con đi làm ca đêm. Ngõ đổi tên, đèn tháo hết, xe vẫn đúng giờ kẽo kẹt đi ra. */
 export const BA_BAN_MI_CA: EnemyDef = {
-  id: 'ba-ban-mi-ca', name: 'Bà Bán Mì Cá', he: 'oan-hon', satKhi: 1180, speed: 2.3,
+  id: 'ba-ban-mi-ca', name: 'Bà Bán Mì Cá', he: 'oan-hon', satKhi: 1300, speed: 2.3,
   attacks: [
-    { id: 'vut-vot-mi', name: 'Vụt vợt mì', telegraph: 0.95, range: 3.5, duongKhi: 23, tamTri: 2, cooldown: 3 },
-    { id: 'day-xe-trong-hoi', name: 'Đẩy xe trong hơi nước', telegraph: 1.1, range: 14, duongKhi: 23, tamTri: 3, cooldown: 19, act: 'steam' },
-    { id: 'hat-nuoc-leo', name: 'Hắt nước lèo', telegraph: 1.1, range: 8.5, duongKhi: 21, tamTri: 2, cooldown: 9, lane: 0.88 },
+    { id: 'vut-vot-mi', name: 'Vụt vợt mì', telegraph: 0.95, range: 3.5, duongKhi: 27, tamTri: 2, cooldown: 2.5 },
+    { id: 'day-xe-trong-hoi', name: 'Đẩy xe trong hơi nước', telegraph: 1.1, range: 14, duongKhi: 30, tamTri: 3, cooldown: 15, act: 'steam' },
+    { id: 'hat-nuoc-leo', name: 'Hắt nước lèo', telegraph: 1.1, range: 8.5, duongKhi: 26, tamTri: 2, cooldown: 7, lane: 0.88 },
   ],
 };
 /** Con chó giữ cửa nuốt nhiều tiếng kêu cứu quá, mặt dần giống người. Nó cười khi đói và khóc khi no. */
@@ -942,11 +942,11 @@ export const CHU_HI_DO: EnemyDef = {
 };
 /** Tà sư mặc áo dài xám, nuôi năm con quỷ làm đầy tớ. Hắn không tự tay làm gì, chỉ cười và chỉ. */
 export const ON_THUONG: EnemyDef = {
-  id: 'on-thuong', name: 'Ôn Thượng', he: 'oan-hon', satKhi: 1260, speed: 2.2,
+  id: 'on-thuong', name: 'Ôn Thượng', he: 'oan-hon', satKhi: 1300, speed: 2.2,
   attacks: [
-    { id: 'quat-phat-tran', name: 'Quất phất trần', telegraph: 0.95, range: 3.5, duongKhi: 23, tamTri: 2, cooldown: 3 },
-    { id: 'tha-ngu-quy', name: 'Thả ngũ quỷ', telegraph: 1.1, range: 14, duongKhi: 22, tamTri: 5, cooldown: 19, act: 'imps' },
-    { id: 'nem-bua-vang', name: 'Ném bùa vàng', telegraph: 1.1, range: 8.5, duongKhi: 20, tamTri: 3, cooldown: 9, lane: 0.88 },
+    { id: 'quat-phat-tran', name: 'Quất phất trần', telegraph: 0.95, range: 3.5, duongKhi: 27, tamTri: 2, cooldown: 2.5 },
+    { id: 'tha-ngu-quy', name: 'Thả ngũ quỷ', telegraph: 1.1, range: 14, duongKhi: 30, tamTri: 5, cooldown: 15, act: 'imps' },
+    { id: 'nem-bua-vang', name: 'Ném bùa vàng', telegraph: 1.1, range: 8.5, duongKhi: 26, tamTri: 3, cooldown: 7, lane: 0.88 },
   ],
 };
 /** Ông chủ nhà họ Chu đổi năm giác quan lấy năm phép thần thông. Giờ ông ta nghe được cả phố, mà không nghe được mình đang khóc. */

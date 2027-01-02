@@ -58,7 +58,7 @@ export class FingerAct implements Act {
   }
 }
 
-export const STEAM = { runs: 5, need: 3, warn: 1.25, speed: 7.2, half: 0.8, gap: 0.55 };
+export const STEAM = { runs: 5, need: 3, warn: 1.1, speed: 8, half: 0.8, gap: 0.45 };
 /** Xe mì lao ra từ làn hơi nước. Nghe bánh xe kẽo kẹt bên nào thì né ngang, xe lướt qua thì quất cho đổ nồi. */
 export class SteamAct implements Act {
   readonly kind = 'steam'; readonly daze = 3.7; won = false; phase: 'warn' | 'run' | 'gap' = 'warn'; left: number = STEAM.warn; cart: Vec2; to: Vec2; runs = 1; private good = 0; private hurt = false; private whipped = false;

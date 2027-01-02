@@ -820,7 +820,7 @@ const ACT_HINT: Record<ActKind, string> = {
   roots: 'Tìm gốc rễ sáng đỏ trong vòng rễ mà quất',
   walls: 'Chạy tới khe sáng, để tường bùn trườn qua',
   coffin: 'Quay mặt nhìn thẳng vào cỗ quan tài cho nó lui',
-  imps: 'Chỉ quất con quỷ đang cười, mắt vàng',
+  imps: 'Quay mặt về con quỷ đang cười, mắt vàng, rồi quất',
   rings: 'Vòng vàng thì nhảy vào, vòng đỏ thì nhảy ra',
   bulls: 'Né ngang đường bò lao, nó cắm sừng thì quất',
   tiles: 'Giẫm đủ ba quân bài giống nhau, đừng đụng quân lẻ',
